@@ -1,0 +1,18 @@
+# Godot 4 editor cache and import output (regenerated automatically)
+.godot/
+/android/
+
+# Exported game builds
+/builds/
+
+# Python helper scripts (tools/)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
