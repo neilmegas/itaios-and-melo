@@ -17,7 +17,7 @@ extends Node
 ## line, logs a red error. Broken lines are skipped; a conversation that cannot
 ## run at all simply does not start. The game never stops.
 ##
-## The JSON schema is documented in CLAUDE.md section 17.
+## The JSON schema is documented in CLAUDE.md section 18.
 
 ## Emitted when a conversation opens.
 signal conversation_started(conversation_id: String)
@@ -83,7 +83,7 @@ func start(conversation_id: String) -> bool:
 	if is_active():
 		push_warning("DialogueManager: '%s' asked to start while '%s' is open. Ignored." % [conversation_id, _conversation_id])
 		return false
-	var path := ContentDB.find_conversation_path(conversation_id)
+	var path := GameData.find_conversation_path(conversation_id)
 	if path.is_empty():
 		push_error("DialogueManager: no file for conversation '%s' (expected data/chN/dialogue/%s.json)." % [conversation_id, conversation_id])
 		return false
@@ -185,7 +185,6 @@ func _enter_node(node_id: String) -> void:
 func _show_line(line: Dictionary) -> void:
 	_apply_effects(line)
 	var speaker_id: String = line["speaker"]
-	var speaker := ContentDB.get_speaker(speaker_id)
 	var side: String = line["side"]
 	if side.is_empty():
 		side = _default_side(speaker_id)
@@ -195,8 +194,8 @@ func _show_line(line: Dictionary) -> void:
 		side,
 		line["expression"],
 		TextFormat.to_bbcode(line["text"]),
-		StringName(speaker.get("blip", "npc")),
-		float(speaker.get("blip_pitch", 1.0))
+		GameData.get_speaker_blip(speaker_id),
+		GameData.get_speaker_blip_pitch(speaker_id)
 	)
 	line_shown.emit(line["line_id"], speaker_id)
 
@@ -236,9 +235,9 @@ func _offer_choices(node_id: String) -> bool:
 	for choice: Dictionary in all_choices:
 		var required: String = choice["required_flag"]
 		var hide_flag: String = choice["hide_if_flag"]
-		if not required.is_empty() and not GameState.has_flag(required):
+		if not GameState.check_condition(required):
 			continue
-		if not hide_flag.is_empty() and GameState.has_flag(hide_flag):
+		if not hide_flag.is_empty() and GameState.check_condition(hide_flag):
 			continue
 		_visible_choices.append(choice)
 	if _visible_choices.is_empty():
@@ -312,11 +311,11 @@ func _apply_effects(line: Dictionary) -> void:
 		GameState.set_flag(flag)
 	for clue_id: String in line["add_clue"]:
 		if GameState.add_clue(clue_id):
-			_box.notify_clue_added(String(ContentDB.get_clue(clue_id).get("name", clue_id)))
+			_box.notify_clue_added(GameData.get_clue_name(clue_id))
 			AudioManager.play_ui(AudioManager.SOUND_CLUE_ADDED)
 	for myth_id: String in line["add_myth_entry"]:
-		if GameState.add_myth_entry(myth_id):
-			_box.notify_myth_added(String(ContentDB.get_myth(myth_id).get("title", myth_id)))
+		if GameState.unlock_myth(myth_id):
+			_box.notify_myth_added(GameData.get_myth_title(myth_id))
 			AudioManager.play_ui(AudioManager.SOUND_CLUE_ADDED)
 
 
@@ -336,8 +335,7 @@ func _default_side(speaker_id: String) -> String:
 
 
 func _speaker_name(speaker_id: String) -> String:
-	var speaker := ContentDB.get_speaker(speaker_id)
-	return String(speaker.get("name", speaker_id))
+	return GameData.get_speaker_name(speaker_id)
 
 
 func _visit_key(node_id: String, choice: Dictionary) -> String:
@@ -436,7 +434,7 @@ func _parse(data: Dictionary, path: String) -> Dictionary:
 	var raw_targets := _get_dict(data, "present_clue_targets", "the file", errors)
 	for clue_id: Variant in raw_targets:
 		var target: Variant = raw_targets[clue_id]
-		if not ContentDB.has_clue(clue_id):
+		if not GameData.has_clue(clue_id):
 			errors.append("present_clue_targets uses unknown clue '%s' (add it to data/chN/clues.json)" % clue_id)
 		if typeof(target) == TYPE_STRING and _check_node(target, "present_clue_targets '%s'" % clue_id, known, errors):
 			targets[String(clue_id)] = target
@@ -462,7 +460,7 @@ func _parse(data: Dictionary, path: String) -> Dictionary:
 		var speaker_id: Variant = raw_participants[side]
 		if not SIDES.has(side):
 			errors.append("participants side '%s' must be \"left\" or \"right\"" % side)
-		elif typeof(speaker_id) != TYPE_STRING or not ContentDB.has_speaker(speaker_id):
+		elif typeof(speaker_id) != TYPE_STRING or not GameData.has_speaker(speaker_id):
 			errors.append("participants '%s' must be a speaker ID from data/ui/speakers.json" % side)
 		else:
 			participants[String(side)] = speaker_id
@@ -515,7 +513,7 @@ func _parse_line(raw: Variant, where: String, errors: PackedStringArray) -> Dict
 		errors.append("%s is skipped (it needs line_id, speaker and text)" % where)
 		return {}
 	where = "line '%s'" % line_id
-	if not ContentDB.has_speaker(speaker):
+	if not GameData.has_speaker(speaker):
 		errors.append("%s: unknown speaker '%s' (add it to data/ui/speakers.json)" % [where, speaker])
 	var side := _get_string(data, "side", where, errors, false)
 	if not side.is_empty() and not SIDES.has(side):
@@ -529,11 +527,11 @@ func _parse_line(raw: Variant, where: String, errors: PackedStringArray) -> Dict
 		expression = PortraitFrame.DEFAULT_EXPRESSION
 	var clues := _get_string_list(data, "add_clue", where, errors)
 	for clue_id: String in clues:
-		if not ContentDB.has_clue(clue_id):
+		if not GameData.has_clue(clue_id):
 			errors.append("%s: unknown clue '%s' (add it to data/chN/clues.json)" % [where, clue_id])
 	var myths := _get_string_list(data, "add_myth_entry", where, errors)
 	for myth_id: String in myths:
-		if not ContentDB.has_myth(myth_id):
+		if not GameData.has_myth(myth_id):
 			errors.append("%s: unknown myth entry '%s' (add it to data/chN/myths.json)" % [where, myth_id])
 	return {
 		"line_id": line_id,

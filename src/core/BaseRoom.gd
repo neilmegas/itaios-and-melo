@@ -14,18 +14,24 @@ extends Node2D
 ## - YSortEntities (y-sorted): Itaios, Melo, NPCs and props people can walk behind.
 ## - ForegroundProps: always drawn in front of characters.
 ## - Hotspots: clickable Hotspot areas. They do not draw.
+## - EntryMarkers: EntryMarker spawn points used by SceneRouter ("default" and
+##   one per room you can arrive from).
 ## - Camera2D: follows Itaios, clamped to the background, whole-pixel positions.
-## - SmartCursor: shows what a click will do.
-## - DetectiveScroll: the clue overlay (J), also used to present clues.
+##
+## The cursor, subtitles, satchel, map and Detective Scroll are persistent UI
+## owned by SceneRouter (scenes/ui/GameUI.tscn); the room tells them what is
+## under the mouse.
 ##
 ## Clicking the floor walks Itaios there (and cancels any queued interaction).
-## Clicking a hotspot walks him to its WalkPoint first, then interacts.
-## "send_melo" hotspots send Melo flying instead.
-## A hotspot with a conversation_id starts that conversation when it is reached.
+## Clicking a hotspot walks him to its walk marker first, then the hotspot acts.
+## MELO_REACH hotspots send Melo flying instead.
+## While an item from the satchel is held, clicking a hotspot uses the item on
+## it, and clicking empty space puts the item back.
+## While subtitles are showing, a click skips to the next line instead.
 ## While a conversation or the Detective Scroll is open, the room ignores clicks
-## and the cursor shows the plain arrow.
+## ([method is_world_input_blocked]).
 
-## Emitted when a partner reaches a clicked hotspot and the interaction happens.
+## Emitted when a partner reaches a clicked hotspot, just before it acts.
 ## [param partner] is the Itaios or Melo node that got there.
 signal hotspot_reached(hotspot: Hotspot, partner: Node2D)
 
@@ -60,8 +66,9 @@ var _camera_position: Vector2 = Vector2.ZERO
 @onready var camera: Camera2D = $Camera2D
 @onready var itaios: Itaios = %Itaios
 @onready var melo: Melo = %Melo
-@onready var cursor: SmartCursor = get_node_or_null("%SmartCursor") as SmartCursor
-@onready var scroll: DetectiveScroll = get_node_or_null("%DetectiveScroll") as DetectiveScroll
+@onready var entry_markers: Node = get_node_or_null("EntryMarkers")
+
+var _beat_counters: Dictionary = {}  # line key -> how many beats have played
 
 
 func _ready() -> void:
@@ -73,46 +80,132 @@ func _ready() -> void:
 		if child.has_method("attach_to_room"):
 			child.call("attach_to_room", self)
 	melo.follow(itaios)
+	var entry := SceneRouter.register_room(self)
+	if not entry.is_empty():
+		place_party_at_entry(entry)
+
 	_setup_camera()
+
+
+func _exit_tree() -> void:
+	SceneRouter.unregister_room(self)
 
 
 func _process(delta: float) -> void:
 	_update_camera(delta)
-	_update_cursor()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_world_input_blocked():
-		return
+		return  # the dialogue box or the Scroll reads this click instead
 	if event.is_action_pressed(ACTION_INTERACT):
 		get_viewport().set_input_as_handled()
+		if SceneRouter.is_transitioning():
+			return
+		var ui := SceneRouter.get_ui()
+		if ui != null and ui.subtitles.is_playing():
+			ui.subtitles.skip_line()
+			return
 		click_at(get_global_mouse_position())
 
 
 # --- Public API ---------------------------------------------------------------
 
-## Does what a left-click at [param world_pos] does: walk on the floor, or
-## interact with the hotspot there. Any queued interaction is cancelled first.
+## Does what a left-click at [param world_pos] does: walk on the floor, or go to
+## the hotspot there and interact (using the held satchel item, if any).
+## Any queued interaction is cancelled first.
 func click_at(world_pos: Vector2) -> void:
 	if not is_navigation_ready():
 		return
+	var held_item := _get_held_item()
 	var hotspot := hotspot_at(world_pos)
 	if hotspot == null:
+		if not held_item.is_empty():
+			_put_item_back()  # clicking empty space puts the item back in the satchel
+			return
 		melo.follow(itaios)
 		itaios.walk_to(closest_floor_point(world_pos))  # no callback: cancels a queued one
-	elif hotspot.verb == String(SmartCursor.VERB_SEND_MELO):
+		return
+	_put_item_back()  # the item is "in hand" for this interaction now
+	if hotspot.is_melo_reach():
 		itaios.stop()
-		itaios.face_towards(hotspot.get_melo_point().x)
-		melo.fly_to(hotspot.get_melo_point(), _on_partner_arrived.bind(hotspot, melo))
+		itaios.face_towards(hotspot.get_walk_point().x)
+		melo.fly_to(hotspot.get_walk_point(), _on_partner_arrived.bind(hotspot, melo, held_item))
 	else:
 		melo.follow(itaios)
-		itaios.walk_to(closest_floor_point(hotspot.get_walk_point()), _on_partner_arrived.bind(hotspot, itaios))
+		itaios.walk_to(closest_floor_point(hotspot.get_walk_point()), _on_partner_arrived.bind(hotspot, itaios, held_item))
 
 
-## True while a conversation or an overlay (the Detective Scroll) is open,
-## so clicks must not walk the partners around behind it.
+## True while a conversation or the Detective Scroll is open, so clicks must
+## not walk the partners around behind it.
 func is_world_input_blocked() -> bool:
-	return DialogueManager.is_active() or (scroll != null and scroll.is_open())
+	if DialogueManager.is_active():
+		return true
+	var ui := SceneRouter.get_ui()
+	return ui != null and ui.is_scroll_open()
+
+
+## What a click at [param world_pos] would do, for the cursor:
+## {"verb": StringName, "name": String, "hotspot": Hotspot or null}.
+func describe_point(world_pos: Vector2) -> Dictionary:
+	var hotspot := hotspot_at(world_pos)
+	if hotspot != null:
+		return {"verb": hotspot.get_cursor_verb(), "name": hotspot.display_name, "hotspot": hotspot}
+	var verb := SmartCursor.VERB_WALK if is_on_floor(world_pos) else SmartCursor.VERB_DEFAULT
+	return {"verb": verb, "name": "", "hotspot": null}
+
+
+## Plays the next beat of [param beats] as subtitles over the speakers' heads.
+## Beats cycle per [param key], so clicking again gives the next lines.
+## Lines by anyone but Itaios and Melo appear over [param anchor].
+## [param on_finished] runs after the last line (at once if there are no lines).
+func say_next(key: String, beats: Array, anchor: Node2D = null, on_finished: Callable = Callable()) -> void:
+	var ui := SceneRouter.get_ui()
+	if beats.is_empty() or ui == null:
+		if on_finished.is_valid():
+			on_finished.call()
+		return
+	var index: int = _beat_counters.get(key, 0)
+	_beat_counters[key] = index + 1
+	var beat: Array = beats[index % beats.size()]
+	ui.subtitles.play(beat, {"itaios": itaios, "melo": melo}, anchor, on_finished)
+
+
+## Plays the current chapter's next witty fallback line of [param kind]
+## (GameData.FALLBACK_ITEM_WITH_ITEM or FALLBACK_ITEM_ON_HOTSPOT).
+func say_fallback(kind: String, anchor: Node2D = null, on_finished: Callable = Callable()) -> void:
+	say_next("fallback:" + kind, GameData.get_fallback_beats(GameState.current_chapter, kind), anchor, on_finished)
+
+
+## Sends Melo back to Itaios' side if she is still waiting where she flew to.
+func return_melo() -> void:
+	if melo.mode == Melo.Mode.HOLD:
+		melo.follow(itaios)
+
+
+## The EntryMarker with [param entry_id], or null.
+func find_entry_marker(entry_id: String) -> EntryMarker:
+	if entry_markers == null:
+		return null
+	for child: Node in entry_markers.get_children():
+		var marker := child as EntryMarker
+		if marker != null and marker.get_entry_id() == entry_id:
+			return marker
+	return null
+
+
+## Moves Itaios to the EntryMarker [param entry_id] at once, facing the way it
+## says, with Melo beside him. A missing marker falls back to "default" (with a
+## red error), then to the positions saved in the scene.
+func place_party_at_entry(entry_id: String) -> void:
+	var marker := find_entry_marker(entry_id)
+	if marker == null and entry_id != EntryMarker.DEFAULT_ID:
+		push_error("BaseRoom '%s': no EntryMarker '%s', using '%s'." % [room_id, entry_id, EntryMarker.DEFAULT_ID])
+		marker = find_entry_marker(EntryMarker.DEFAULT_ID)
+	if marker == null:
+		return
+	itaios.teleport_to(marker.global_position, marker.facing_left)
+	melo.place_beside(itaios)
 
 
 ## Character scale for a feet position at [param world_y], from DepthBounds.
@@ -135,7 +228,9 @@ func hotspot_at(world_pos: Vector2) -> Hotspot:
 	var best: Hotspot = null
 	for hit: Dictionary in get_world_2d().direct_space_state.intersect_point(query, 32):
 		var hotspot := hit.get("collider") as Hotspot
-		if hotspot != null and is_ancestor_of(hotspot) and (best == null or hotspot.hover_priority > best.hover_priority):
+		if hotspot == null or not hotspot.is_active() or not is_ancestor_of(hotspot):
+			continue
+		if best == null or hotspot.hover_priority > best.hover_priority:
 			best = hotspot
 	return best
 
@@ -226,30 +321,29 @@ func _clamp_camera(point: Vector2) -> Vector2:
 	)
 
 
-func _update_cursor() -> void:
-	if cursor == null:
+func _on_partner_arrived(hotspot: Hotspot, partner: Node2D, held_item: String) -> void:
+	if not is_instance_valid(hotspot) or not hotspot.is_active():
 		return
-	if is_world_input_blocked():
-		cursor.set_verb(SmartCursor.VERB_DEFAULT)
-		return
-	var mouse := get_global_mouse_position()
-	var hotspot := hotspot_at(mouse)
-	if hotspot != null:
-		cursor.set_verb(StringName(hotspot.verb))
-	elif is_on_floor(mouse):
-		cursor.set_verb(SmartCursor.VERB_WALK)
-	else:
-		cursor.set_verb(SmartCursor.VERB_DEFAULT)
-
-
-func _on_partner_arrived(hotspot: Hotspot, partner: Node2D) -> void:
 	# Equal partners: both turn to the object, whoever got there.
 	itaios.face_towards(hotspot.global_position.x)
 	melo.face_towards(hotspot.global_position.x)
 	if partner == melo:
 		itaios.face_towards(melo.global_position.x)
 	AudioManager.play_ui(AudioManager.SOUND_INTERACT)
-	print("[%s] %s reached '%s' (%s)" % [room_id, partner.name, hotspot.hotspot_id, hotspot.verb])
+	var detail := String(hotspot.get_cursor_verb())
+	if not held_item.is_empty():
+		detail += ", using " + held_item
+	print("[%s] %s reached '%s' (%s)" % [room_id, partner.name, hotspot.hotspot_id, detail])
 	hotspot_reached.emit(hotspot, partner)
-	if not hotspot.conversation_id.is_empty():
-		DialogueManager.start(hotspot.conversation_id)
+	hotspot.interact(self, partner, held_item)
+
+
+func _get_held_item() -> String:
+	var ui := SceneRouter.get_ui()
+	return ui.satchel.get_selected_item() if ui != null else ""
+
+
+func _put_item_back() -> void:
+	var ui := SceneRouter.get_ui()
+	if ui != null:
+		ui.satchel.deselect()

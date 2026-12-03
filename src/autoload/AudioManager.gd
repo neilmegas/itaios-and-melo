@@ -146,8 +146,11 @@ func get_current_music() -> String:
 # --- Sound effects --------------------------------------------------------------
 
 ## Plays a sound effect on the SFX bus. [param pitch] 1.0 = normal.
+## A missing file plays the fallback for its folder or ui_ prefix (AssetLoader AUTO).
 func play_sfx(path: String, pitch: float = 1.0) -> void:
-	_play_on_pool(AssetLoader.load_audio(path, AssetLoader.AudioKind.SFX), pitch)
+	if path.is_empty():
+		return
+	_play_on_pool(AssetLoader.load_audio(path), pitch)
 
 
 ## Plays a UI sound on the SFX bus. If the file is missing and a built-in chime

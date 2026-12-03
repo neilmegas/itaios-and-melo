@@ -2,13 +2,16 @@
 
 Text that belongs to the interface rather than to one chapter. Chapter content stays in `data/chN/`.
 
-- `cursor.json`: SmartCursor hover labels, keyed by verb ID
-  (`walk`, `look`, `pick_up`, `talk`, `use`, `send_melo`, `go_to`; `default` has no label).
+- `cursor.json`: SmartCursor hover labels.
+  - Top-level keys are verb IDs (`walk`, `look`, `pick_up`, `talk`, `use`, `send_melo`, `go_to`; `default` has no label).
+  - `named`: the same verbs with the target's name, for example `"Pick up {name}"`.
+  - `held_item`: labels while an item is held: `alone`, `on` (`"Use {item} on {name}"`), `with` (`"Use {item} with {name}"`).
+- `hud.json`: HUD, Item Satchel and City Map text (`hud`, `satchel`, `city_map` sections; `city_map.regions` names the map regions).
 - `dialogue.json`: DialogueBox text: the Clue button, the "new clue" / "new myth" notes
   (`{name}` and `{title}` are filled in), and the "Aha!" and "Hmm..." banners.
 - `detective_scroll.json`: Detective Scroll title, tab, prompt, buttons and empty-list messages.
-- `speakers.json`: everyone who can speak, keyed by speaker ID: `name` (name plate), `blip`
-  (`itaios`, `melo` or `npc`) and optional `blip_pitch` (1.0 = normal, lower = deeper).
+- `speakers.json`: everyone who can speak in a conversation, keyed by speaker ID: `name` (name plate),
+  `blip` (`itaios`, `melo` or `npc`) and optional `blip_pitch` (1.0 = normal, lower = deeper).
 
 - UTF-8, 2-space indent, no comments, no trailing commas.
 - A missing file or key never crashes the game: the text is simply left empty and a red error is logged.

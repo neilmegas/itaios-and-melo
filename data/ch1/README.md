@@ -1,11 +1,13 @@
 # data/ch1: Chapter 1 content
 
-Expected files (created in the data stage): `items.json`, `combinations.json`, `clues.json`,
-`suspects.json`, `myths.json`, `hints.json`, `inspections.json`, `rooms.json`.
-Conversations go in `dialogue/` (one JSON file per conversation).
+Sample content, to be replaced by the real chapter (schemas in CLAUDE.md section 10):
+- `items.json` (Stage 2): `clay_lump`, `damp_sponge`, `soft_clay`.
+- `combinations.json` (Stage 2): clay + sponge = soft clay, plus the chapter's witty fallback lines.
+- `rooms.json` (Stage 2): the start room, the Pottery Workshop and the Kerameikos Courtyard, their City Map pins, and every hotspot's name, sound and lines.
+- `clues.json` (Stage 3): `{ "clues": [ { "id", "name", "description" } ] }`. Two **test** clues for the Meidias conversation.
+- `myths.json` (Stage 3): `{ "myths": [ { "id", "title", "text" } ] }`. The Panathenaea.
+- `dialogue/` (Stage 3): one JSON file per conversation (see CLAUDE.md section 18).
 
-Written so far (working schemas from Stage 3, see CLAUDE.md sections 10 and 17):
-- `clues.json`: `{ "<clue_id>": { "name", "description" } }`. Two **test** clues for the Stage 3 conversation.
-- `myths.json`: `{ "<myth_id>": { "title", "text" } }`. The Panathenaea.
+Still to come (data stage): `suspects.json`, `hints.json`, `inspections.json`.
 
 See `CLAUDE.md` at the project root for the full contract.

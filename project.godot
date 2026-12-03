@@ -30,6 +30,7 @@ buses/default_bus_layout="res://default_bus_layout.tres"
 GameState="*res://src/autoload/GameState.gd"
 AudioManager="*res://src/autoload/AudioManager.gd"
 DialogueManager="*res://src/autoload/DialogueManager.gd"
+SceneRouter="*res://src/autoload/SceneRouter.gd"
 
 [display]
 
@@ -113,7 +114,8 @@ toggle_fullscreen={
 }
 toggle_debug_console={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":96,"key_label":0,"unicode":96,"echo":false,"script":null)
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194340,"key_label":0,"unicode":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":96,"key_label":0,"unicode":96,"echo":false,"script":null)
 ]
 }
 cursor_left={

@@ -11,9 +11,9 @@ stop and ask.
 
 | | |
 |---|---|
-| Current stage | **Stage 3, Dialogue engine, portraits and Present Clue: complete** (see §15). The proposed Stage 2 was partly folded into Stage 3; SaveManager and SceneRouter are still to do. |
-| Gameplay code | Rooms, movement and cursor (§16). Text-first dialogue with portraits, choices, flags, clues and presenting clues, plus a minimal Detective Scroll with a Clues tab (§17). One test conversation. No items, saves or room changes yet; progress lives in memory until the game closes. |
-| Main scene | `res://scenes/rooms/ch1/ch1_pottery_workshop.tscn`, the walking sandbox, used until `TitleScreen` exists. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
+| Current stage | **Stage 3, Dialogue engine, portraits and Present Clue: complete** (see §15). Stages 2 and 3 were built side by side, then merged. |
+| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus a Detective Scroll with a Clues tab. Two sample rooms and one test conversation. No story chapters or saves yet. |
+| Main scene | `res://scenes/rooms/ch1/ch1_pottery_workshop.tscn`, the sandbox, used until `TitleScreen` exists. Every F5 starts a fresh game (nothing is saved yet). The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
 | Engine target | Godot **4.3** stable (minimum), GL Compatibility renderer |
 
 ---
@@ -90,6 +90,10 @@ All of these are set in `project.godot`:
 | 100 | DebugConsole (debug builds only) |
 | 110 | SmartCursor: always on top (added in Stage 1, owner-approved) |
 
+In use since Stage 2: `HUD` (10), `Subtitles` (20), `ItemSatchel` and `CityMap` (30), SceneRouter's fade (50), `DebugConsole` (100) and `SmartCursor` (110).
+They all live in the persistent `GameUI` scene, which SceneRouter keeps alive across room changes (§17).
+In use since Stage 3: `DialogueBox` (20, owned by the DialogueManager autoload) and `DetectiveScroll` (30, in `GameUI`) (§18).
+
 UI is laid out in 480×270 coordinates. The minimum font size is **8 px at base resolution** (32 px on a 1080p screen). Subtitle size will be adjustable in Settings.
 
 ---
@@ -101,39 +105,45 @@ project.godot              Engine config: display, input, audio bus layout
 default_bus_layout.tres    Audio buses: Master, Music, SFX, Voice
 CLAUDE.md                  This contract
 src/
-  autoload/                Singletons, registered in this order (Project Settings > Globals > Autoload):
-                           GameState.gd       ✔ flags, clues, myth entries (in memory, Stage 3)
-                           AudioManager.gd    ✔ buses, music crossfades, SFX, text blips (Stage 3)
-                           DialogueManager.gd ✔ runs dialogue JSON, owns the DialogueBox (§17)
-                           SaveManager.gd, AchievementManager.gd, SceneRouter.gd   (planned)
+  autoload/                Singletons, registered in this order (src/autoload/README.md):
+                           GameState.gd       ✔ progress, flags, inventory, clues, myths (§17)
+                           AudioManager.gd    ✔ buses, music crossfades, SFX, chimes, text blips (§18)
+                           DialogueManager.gd ✔ runs dialogue JSON, owns the DialogueBox (§18)
+                           SceneRouter.gd     ✔ room changes, fades, the persistent GameUI (always last, §17)
+                           planned: SaveManager (after GameState), AchievementManager (before SceneRouter)
   core/                    Reusable base classes: room, character, hotspot, cursor, mini-game
                            AssetLoader.gd     ✔ zero-crash texture/audio loader
-                           DataLoader.gd      ✔ zero-crash JSON loader (minimal, Stage 1)
-                           ContentDB.gd       ✔ speaker, clue and myth lookups from data/ (Stage 3)
-                           TextFormat.gd      ✔ the [greek] text tag and plain-text helper (Stage 3)
+                           DataLoader.gd      ✔ zero-crash JSON loader
+                           GameData.gd        ✔ read-only content index over data/ (§17, §18)
+                           TextFormat.gd      ✔ the [greek] text tag and plain-text helper (§18)
                            BaseRoom.gd        ✔ room layers, floor, depth, camera, clicks (§16)
                            CharacterSprite.gd ✔ shared character renderer (equal partners)
                            Itaios.gd          ✔ walks on the floor (NavigationAgent2D)
                            Melo.gd            ✔ flies beside Itaios, or anywhere
-                           Npc.gd             ✔ a standing NPC, such as Master Meidias (minimal, Stage 3)
-                           Hotspot.gd         ✔ clickable area (minimal, Stage 1; conversation_id in Stage 3)
+                           Npc.gd             ✔ a standing NPC, such as Master Meidias (minimal, §18)
+                           Hotspot.gd         ✔ clickable area with 8 interaction types (§17)
+                           EntryMarker.gd     ✔ where the partners appear on entering a room
                            Diagnostics.gd     ✔ dev self-test (not gameplay)
-  ui/                      SmartCursor.gd ✔, DialogueBox.gd ✔, DetectiveScroll.gd ✔ (Clues tab only),
-                           PortraitFrame.gd ✔ and PixelUI.gd ✔ (helpers with no scene of their own);
-                           HUD, ItemSatchel, PottersEye, CityMap, Settings, TitleScreen, DebugConsole   (planned)
+  ui/                      GameUI.gd ✔ (persistent UI root), SmartCursor.gd ✔, HUD.gd ✔,
+                           Subtitles.gd ✔, ItemSatchel.gd ✔, CityMap.gd ✔, DebugConsole.gd ✔,
+                           DialogueBox.gd ✔, DetectiveScroll.gd ✔ (Clues tab only)
+                           helpers with no scene: PixelGlyph.gd ✔, PixelUI.gd ✔, PortraitFrame.gd ✔
+                           planned: PottersEye, Settings, TitleScreen
 scenes/
   core/                    Diagnostics.tscn ✔, BaseRoom.tscn ✔, Itaios.tscn ✔, Melo.tscn ✔
-  ui/                      One scene per src/ui script: SmartCursor.tscn ✔, DialogueBox.tscn ✔,
-                           DetectiveScroll.tscn ✔
+  ui/                      One scene per src/ui script: GameUI ✔, SmartCursor ✔, HUD ✔,
+                           Subtitles ✔, ItemSatchel ✔, CityMap ✔, DebugConsole ✔,
+                           DialogueBox ✔, DetectiveScroll ✔
   rooms/ch1/ … ch5/        Room scenes, named by room ID; they inherit BaseRoom.tscn
-                           ch1_pottery_workshop.tscn ✔ (walking sandbox + Stage 3 test conversation)
+                           ch1_pottery_workshop.tscn ✔ (with Master Meidias), ch1_kerameikos_courtyard.tscn ✔
   minigames/               Mini-game scenes
 data/
-  ui/                      Game-wide interface text (added in Stage 1, owner-approved): cursor.json ✔,
-                           dialogue.json ✔, detective_scroll.json ✔, speakers.json ✔ (Stage 3)
+  ui/                      Game-wide interface text: cursor.json ✔ (added in Stage 1, owner-approved),
+                           hud.json ✔ (Stage 2), dialogue.json ✔, detective_scroll.json ✔, speakers.json ✔ (Stage 3)
   ch1/ … ch5/              items.json, combinations.json, clues.json, suspects.json, myths.json,
                            hints.json, inspections.json, rooms.json, dialogue/*.json
-                           ch1 so far: clues.json ✔, myths.json ✔, dialogue/ch1_meidias_test.json ✔ (test)
+                           ch1: items.json ✔, combinations.json ✔, rooms.json ✔ (Stage 2 samples),
+                           clues.json ✔, myths.json ✔, dialogue/ch1_meidias_test.json ✔ (Stage 3 test)
 art/
   backgrounds/ characters/ portraits/ items/ ui/
 audio/
@@ -155,7 +165,12 @@ Empty folders hold a `README.md` describing what goes there, because Git does no
 | Backgrounds | `bg_<chapter>_<room>.png` | `bg_ch1_agora.png` |
 | Character sprites | `<character>/<character>_<anim>.png`. Animations in use: `idle` (everyone), `walk_side` (Itaios), `fly_side` (Melo) | `art/characters/itaios/itaios_walk_side.png` |
 | Cursor icons | `ui_cursor_<verb>.png` | `art/ui/ui_cursor_pick_up.png` |
-| Portraits | `<character>/<character>_<emotion>.png`, emotions as in §17 | `art/portraits/melo/melo_happy.png` |
+| Other UI art | `ui_<element>.png` | `art/ui/ui_hud_map.png`, `art/ui/ui_city_map.png` |
+| Hotspot IDs | `<chapter>_<room short name>_<thing>` | `ch1_workshop_potters_wheel` |
+| Story flags | `<chapter>_<what happened>` | `ch1_took_clay_lump` |
+| Line IDs | `<chapter>_<topic>_<4-digit number>` | `ch1_workshop_owl_0002` |
+| Entry markers | Node name = the room ID the partners come **from**, or `Default` | `EntryMarkers/ch1_kerameikos_courtyard` |
+| Portraits | `<character>/<character>_<emotion>.png`, emotions as in §18 | `art/portraits/melo/melo_happy.png` |
 | Music, SFX, UI sounds | `mus_`, `sfx_`, `ui_` prefix | `mus_ch1_agora.ogg`, `sfx_door_creak.ogg` |
 | Voice lines | `<line_id>.ogg` | `audio/voice/ch1/ch1_agora_0001.ogg` |
 | Input actions, JSON keys, IDs | snake_case | `toggle_satchel`, `"line_id"` |
@@ -246,6 +261,7 @@ AssetLoader.make_fallback_blip(kind) -> AudioStreamWAV
 - Always set the `bus` of every `AudioStreamPlayer`. Never leave sounds on Master.
 - AudioManager (Stage 3) owns the bus names as constants: `AudioManager.BUS_MUSIC`, `BUS_SFX`, `BUS_VOICE`.
 - Dialogue text blips play on **SFX** for now (`AudioManager.TEXT_BLIP_BUS`). Voice acting will use Voice.
+- Room sounds (the interaction tick, `GameUI.play_sound()`) play through `AudioManager` on SFX. Stage 2's `Subtitles` plays hotspot voice clips on Voice with its own player, until AudioManager takes voice over.
 - The volume sliders in Settings will call `AudioManager.set_bus_volume(bus, 0.0–1.0)`. Ducking music under voice is AudioManager's job (planned, with voice acting). No bus effects yet.
 
 ---
@@ -268,17 +284,25 @@ Other keys use the **physical position**. Godot's built-in `ui_*` actions stay a
 | `show_hotspots` (hold) | Tab | | LB |
 | `hint` | H | | D-pad Down |
 | `toggle_fullscreen` | F11, Alt+Enter | | |
-| `toggle_debug_console` | `` ` `` (key left of 1) | | |
+| `toggle_debug_console` | F9, `` ` `` (key left of 1) | | |
 | `cursor_left` / `right` / `up` / `down` | | | Left stick (virtual cursor, planned) |
 
-Note: Alt+Enter also matches `advance_dialogue`'s Enter. The DialogueBox ignores Enter while Alt is held (since Stage 3).
+Note: Alt+Enter also matches `advance_dialogue`'s Enter. The DialogueBox and Subtitles both ignore Enter while Alt is held.
 
-In use since Stage 1: `interact` performs whatever the SmartCursor shows (walk, or the hotspot's verb). `examine` is mapped but not used yet (§13).
+In use:
+- `interact` (Stage 1): performs whatever the SmartCursor shows: walk, the hotspot's verb, use the held item, or pick an item in the satchel. While a line is on screen, a click skips it.
+- `examine` (Stage 2): right-click puts the held item back, or closes the City Map. It does not Look yet (§13).
+- `advance_dialogue`: Space or Enter skips the current line.
+- `pause_menu`: Esc closes the City Map or the DebugConsole (the pause menu itself is planned).
+- `toggle_satchel`: I pins the satchel open or closes it. `toggle_map`: M opens or closes the City Map.
+- `toggle_debug_console`: F9 or `` ` ``, debug builds only.
 
-In use since Stage 3 (§17):
+In use since Stage 3 (§18):
 - `advance_dialogue` and `interact` (left click anywhere, Space, Enter, gamepad A) finish the typing line, or go to the next one.
-- `toggle_scroll` (J) opens the Detective Scroll to read clues. During a suspect conversation's choices it opens it to present a clue.
+- `toggle_scroll` (J) opens the Detective Scroll to read clues while a room is on screen (it closes the City Map first).
+  During a suspect conversation's choices it opens it to present a clue.
 - `pause_menu` (Esc) closes the Scroll. Godot's `ui_up` / `ui_down` / `ui_accept` move between and pick choices.
+- During a conversation, M, I and J (outside the choices) do nothing.
 
 ---
 
@@ -302,27 +326,54 @@ Game-wide files live in `data/ui/`:
 
 | File | Purpose |
 |---|---|
-| `ui/cursor.json` | SmartCursor hover labels, keyed by verb ID (`walk`, `look`, `pick_up`, `talk`, `use`, `send_melo`, `go_to`; `default` stays empty) |
-| `ui/dialogue.json` | DialogueBox text: the Clue button, the "new clue" and "new myth" notes (`{name}` and `{title}` are filled in), and the "Aha!" and "Hmm..." banners |
-| `ui/detective_scroll.json` | Detective Scroll text: title, tab, prompt and button labels, empty-list messages |
-| `ui/speakers.json` | Everyone who can speak, keyed by speaker ID: `name` (name plate), `blip` (`itaios`, `melo` or `npc`) and optional `blip_pitch` (1.0 = normal) |
-
-Working schemas added in Stage 3 (to be locked in the data stage):
-
-| File | Shape |
-|---|---|
-| `chN/clues.json` | `{ "<clue_id>": { "name": "...", "description": "..." } }` |
-| `chN/myths.json` | `{ "<myth_id>": { "title": "...", "text": "..." } }` |
-| `chN/dialogue/<conversation_id>.json` | See §17. The file name must equal `conversation_id`. |
-
-- Text in dialogue, clues and myths may use Godot BBCode (`[b]`, `[i]`, `[color]`) plus the house tag for Greek words:
-  `[greek]agora[/greek]` (blue italics) or `[greek=marketplace]agora[/greek]` (adds a soft "(marketplace)" after it).
+| `ui/cursor.json` | SmartCursor hover labels, keyed by verb ID (`walk`, `look`, `pick_up`, `talk`, `use`, `send_melo`, `go_to`; `default` stays empty). Since Stage 2 also `named` (for example `"Pick up {name}"`) and `held_item` (`"Use {item} on {name}"`, `"Use {item} with {name}"`) templates |
+| `ui/hud.json` | HUD, Item Satchel and City Map text, in `hud`, `satchel` and `city_map` sections (Stage 2) |
+| `ui/dialogue.json` | DialogueBox text: the Clue button, the "new clue" and "new myth" notes (`{name}` and `{title}` are filled in), and the "Aha!" and "Hmm..." banners (Stage 3) |
+| `ui/detective_scroll.json` | Detective Scroll text: title, tab, prompt and button labels, empty-list messages (Stage 3) |
+| `ui/speakers.json` | Everyone who can speak in a conversation, keyed by speaker ID: `name` (name plate), `blip` (`itaios`, `melo` or `npc`) and optional `blip_pitch` (1.0 = normal) (Stage 3) |
 
 - Files are UTF-8 with 2-space indentation. No comments (Godot's JSON parser rejects them) and no trailing commas (Godot 4.3 tolerates them, but standard JSON and Python's `json`, used by `validate_data.py`, do not).
 - Load JSON with `DataLoader.load_dictionary(path)` (§16). A missing or broken file logs one red error and returns `{}`.
 - IDs are lowercase snake_case and **unique across all chapters**. Files refer to each other by ID only.
 - Voice file = `audio/voice/chN/<line_id>.ogg`. Item icon = `art/items/<item_id>.png`.
 - `tools/validate_data.py` (planned) checks syntax, unique IDs, cross-references and asset presence.
+
+**Stage 2 schemas.** These hold the sample content. The data stage may add keys, but should keep these working.
+`GameData` (§17) merges every `data/ch1/` … `data/ch5/` folder; a chapter file that does not exist yet is skipped quietly.
+
+- `items.json`: `{"items": [{"id", "name", "description", "icon"?}]}`. `icon` defaults to the ID, so the icon is `art/items/<id>.png`.
+- `combinations.json`:
+  - `{"combinations": [{"id", "items": [a, b], "result", "consumes"?, "lines"}], "fallback_lines": {...}}`.
+  - The order of the two items does not matter. `consumes` lists which inputs are used up; the default is both.
+  - `fallback_lines` holds the chapter's witty "that doesn't work" lines: `item_with_item` (two items that don't combine) and `item_on_hotspot` (an item used on the wrong object).
+- `rooms.json`:
+  - `{"start_room", "rooms": [{"id", "name", "region", "map_position": [x, y], "unlocked_at_start", "hotspots": [...]}]}`.
+  - `region` is `athens` or `olympus`. `map_position` is where the pin's tip goes on the 480×270 City Map.
+  - Each hotspot entry is `{"id", "name"?, "sfx"?, "lines": {...}}`, with the player-facing text and sounds only. Its behaviour (type, items, flags, door target) is set on the Hotspot node in the room scene (§17).
+  - `sfx` is a file name in `audio/sfx/` without `.ogg`.
+- **Lines and beats.**
+  - A *line* is `{"line_id", "speaker", "text"}`. `speaker` is `itaios`, `melo`, or any other ID such as `owl`; other speakers' text appears over the hotspot.
+  - A *beat* is one line, or an array of lines played in a row.
+  - Every `lines` value is an array of beats. Each click plays the next beat and loops back, so a second click gets a new remark.
+- **Line situations** (the keys of a hotspot's `lines`):
+
+  | Key | Plays when |
+  |---|---|
+  | `default` | A normal click, after the action (pick up, gag and so on) |
+  | `success` | The right item is used on a `USE_TARGET` |
+  | `wrong_item` | Any other item is used on it. If there is no `wrong_item`, the chapter's `item_on_hotspot` fallback plays |
+  | `locked` | Its `required_flag` is not met yet |
+  | `done` | It is clicked again after its `sets_flag` is already set. If there is no `done`, `default` plays |
+
+**Stage 3 schemas.** Same rules: the data stage may add keys, but should keep these working.
+
+- `clues.json`: `{"clues": [{"id", "name", "description"}]}`. Shown in the Detective Scroll.
+- `myths.json`: `{"myths": [{"id", "title", "text"}]}`. Unlocked by conversations; their encyclopedia view is planned.
+- `ui/speakers.json`: `{"<speaker_id>": {"name", "blip", "blip_pitch"?}}`. Every conversation speaker must be listed.
+  Subtitle lines in `rooms.json` may use other speakers (such as `owl`).
+- `dialogue/<conversation_id>.json`: see §18. The file name must equal `conversation_id`.
+- Text in conversations, clues and myths may use Godot BBCode (`[b]`, `[i]`, `[color]`) plus the house tag for Greek words:
+  `[greek]agora[/greek]` (blue italics) or `[greek=marketplace]agora[/greek]` (adds a soft "(marketplace)" after it).
 
 ---
 
@@ -354,8 +405,9 @@ Working schemas added in Stage 3 (to be locked in the data stage):
   - [ ] DebugConsole and Diagnostics are unreachable in the release build.
   - [ ] No red errors in a full playthrough log.
   - [ ] `run/main_scene` points to TitleScreen, not the Stage 1 sandbox.
-  - [ ] The six Stage 1 test hotspots in `ch1_pottery_workshop` are replaced by real, data-driven hotspots.
+  - [ ] The Stage 1–2 sample content (the workshop and courtyard hotspots, the clay, sponge and soft-clay items, the amphora gag and their lines) is replaced by real Chapter 1 content.
   - [ ] The Stage 3 test conversation (`ch1_meidias_test`), its two test clues and the placeholder Master Meidias are replaced by real Chapter 1 content.
+  - [ ] Export with a **release** template, then check that F9 and `` ` `` do nothing (the DebugConsole removes itself when `OS.is_debug_build()` is false).
 
 ---
 
@@ -372,14 +424,19 @@ Working schemas added in Stage 3 (to be locked in the data stage):
 6. **Potter's Eye mechanic.** The input map assumes a toggle on E or RB.
 7. **UI and subtitle font.** Which font, and is a dyslexia-friendly option needed?
 8. **Prop art.** Floor props that characters walk behind (like the workshop's potter's wheel) need their own sprites, but §4 has no folder for them. Proposal: `art/props/<prop_id>.png`, drawn by a small prop node inside `YSortEntities`.
-9. **Right-click.** `examine` is mapped to right-click but unused. Should it Look from where Itaios stands (no walking), or stay unused so the game is truly one-click?
+9. **Right-click.** Since Stage 2, right-click puts a held item back and closes the City Map. Should it also Look at things from where Itaios stands (no walking), or stay that way so the game is truly one-click?
 10. **Cursor size.** Cursor icons are 16×16 art pixels (64 px on a 1080p screen, 128 px on 4K). Keep that size, or draw them smaller (for example 12×12)?
-11. **Stage 2 leftovers.** SaveManager and SceneRouter were never built (Stage 3 delivered GameState and AudioManager early). Build them as the next stage? Until then, flags and clues are forgotten when the game closes.
-12. **Text blips later.** Blips play on the SFX bus now. When voice acting arrives, should lines without a voice file keep their blips, and should Settings offer "voice blips on/off"?
-13. **Partner frame with NPCs.** Itaios and Melo share the left frame in NPC conversations and swap as they speak. Keep this, or show both partners (three frames)?
-14. **Interface chrome.** The dialogue panel, Greek-key border, portrait frames and Scroll are drawn in code (`PixelUI`). Keep them, or have the artist paint 9-slice versions in `art/ui/`?
-15. **Clue pictures.** Clues have no picture folder. Proposal: `art/clues/<clue_id>.png` at 24×24, shown in the Scroll.
-16. **Who is in `speakers.json`.** It holds every speaker, chapter NPCs included, as one cast list. Keep that, or move NPC entries into `data/chN/`?
+11. **Short remarks vs. conversations.** Stage 2 shows hotspot remarks as floating subtitles over the speaker's head (color-coded, auto-advancing, skippable). Proposal: keep that for short remarks and use the DialogueBox, with the two equal portrait frames, only for real conversations. Agree? (The merged Stage 2 + 3 build already works this way: a `TALK` hotspot with a `conversation_id` opens the DialogueBox, everything else uses subtitles.)
+12. **Gag cursor verb.** A `GAG_CLICKPOINT` currently shows **Use** ("Use Giant Amphora"). Keep that, or add a playful verb such as **Poke**, with its own cursor icon?
+13. **`INSPECT_ZOOM`.** It acts like `EXAMINE` until Potter's Eye exists. Should it then open a close-up overlay driven by `inspections.json`?
+14. **Map travel rules.** A room joins the City Map the first time the partners walk into it (or if `unlocked_at_start` is set). Should some rooms unlock only through story flags, and should travel be blocked during certain scenes?
+15. **Debug console key.** F9 (Stage 2 request) and `` ` `` (Stage 0) both open it. Keep both?
+16. **Saving next?** SaveManager is the one planned Stage 2 piece that is still unbuilt, so items, flags, clues and the choices already asked are forgotten when the game closes. Build it as Stage 4?
+17. **Text blips later.** Blips play on the SFX bus now. When voice acting arrives, should lines without a voice file keep their blips, and should Settings offer "voice blips on/off"?
+18. **Partner frame with NPCs.** Itaios and Melo share the left frame in NPC conversations and swap as they speak. Keep this, or show both partners (three frames)?
+19. **Interface chrome.** The dialogue panel, Greek-key border, portrait frames and Scroll are drawn in code (`PixelUI`). Keep them, or have the artist paint 9-slice versions in `art/ui/`?
+20. **Clue pictures.** Clues have no picture folder. Proposal: `art/clues/<clue_id>.png` at 24×24, shown in the Scroll.
+21. **One cast list?** `speakers.json` holds conversation speakers (name plate and blip voice). Subtitle-only speakers such as the owl are not in it, and subtitle colors live in code. Should every speaker live in one cast list (name, blip and subtitle color), and should NPC entries move into `data/chN/`?
 
 ---
 
@@ -494,8 +551,8 @@ At the end of **every** stage:
 
   **Manual test: 3 steps, about 5 minutes. Open the project in Godot 4.3+ and press F5.**
 
-  > Since Stage 3, Master Meidias also stands by the kiln, and the six objects below behave exactly as before.
-  > His conversation is tested in the Stage 3 steps.
+  > Since Stage 2, the cursor also names each object and the street door leads to the courtyard (Stage 2 steps).
+  > Since Stage 3, Master Meidias also stands by the kiln (Stage 3 steps). The six objects still work as below.
 
   1. **The workshop opens.**
      - A warm room: terracotta tiled floor, sandstone walls, a blue sea window, a dolphin fresco, a glowing kiln, an amphora shelf, an owl on a perch and a door to a sunny street.
@@ -524,55 +581,155 @@ At the end of **every** stage:
      - Click the shelf. **Melo flies up** to it while Itaios watches, then the tick plays. Click the floor and she flies back to him.
      - **Cancel test:** click the door, then click the floor before Itaios gets there. He turns to the new spot, and there is **no tick and no Output line** for the door. (Go To does not change rooms yet; that needs SceneRouter.)
 
-- [ ] **Stage 2: Core singletons skeleton** (proposed after Stage 1, never built as its own stage)
-  - The owner went on to Stage 3. Stage 3 delivered two of its pieces early: `GameState` (in memory only) and `AudioManager`.
-  - **Still to do:** `SaveManager`, `SceneRouter` (room changes and fades) and a persistent UI layer. See §13 question 11.
+- [x] **Stage 2: Point-and-click interaction loop, inventory and debug tools** (sample content only)
+  - **Delivered:**
+    - `src/autoload/GameState.gd`: chapter, room, inventory, clues, suspects, myths, flags, unlocked rooms and playtime, with signals (§17).
+    - `src/autoload/SceneRouter.gd`: fade-to-black room changes onto `EntryMarker`s. It also owns the persistent `GameUI`.
+    - `src/core/Hotspot.gd` rewritten: 8 interaction types, walk marker, required item and flag, door target, hide flag, `has_mythic_magic`, and a whole-pixel gag wobble.
+    - `src/core/GameData.gd`: one read-only index over `data/chN/items.json`, `combinations.json`, `rooms.json` and `data/ui/hud.json`.
+    - `src/core/EntryMarker.gd`, and an `EntryMarkers` node in `BaseRoom.tscn`.
+    - UI, all in `scenes/ui/GameUI.tscn`:
+      - `HUD` (map button);
+      - `Subtitles` (spoken lines over heads, voice through AssetLoader);
+      - `ItemSatchel` (bottom bar, select, combine, deselect);
+      - `CityMap` (parchment map, one-click travel);
+      - `DebugConsole` (F9);
+      - `SmartCursor`, now showing names ("Pick up Lump of Clay") and the held item.
+    - `PixelGlyph.gd`: built-in pixel icons used while UI art is missing.
+    - New room `ch1_kerameikos_courtyard`, joined to the workshop by its street door.
+    - Sample data: `data/ch1/items.json` (3 items), `combinations.json` (1 combination plus fallback lines), `rooms.json` (2 rooms, 12 hotspots and their lines), `data/ui/hud.json`.
+    - `project.godot`: the two autoloads, and F9 for the console.
+  - **Choices made in this stage** (please confirm or change):
+    - The UI is persistent (owned by SceneRouter), so the cursor and held item never flicker between rooms. The SmartCursor moved out of `BaseRoom.tscn`.
+    - **Equal partners:** the two sample pickups are split. Itaios picks up the clay, and Melo flies up to fetch the sponge (`MELO_REACH`).
+    - Hotspot remarks appear as floating, color-coded subtitles (Itaios warm orange, Melo leaf green). See §13 Q11.
+    - Walking into a room adds it to the City Map. Map travel uses the room's `Default` entry.
+    - Hotspot behaviour lives on the node in the scene; its name, lines and sound live in `rooms.json`. No player text is in code.
+  - **How it was verified:**
+    - It ran live in the **official Godot 4.3 build** (Linux, GL Compatibility on a virtual display).
+    - A scripted click-through moved the mouse, clicked, pressed keys and took screenshots. **All 74 checks passed**:
+      - cursor labels for every hotspot type, and with a held item;
+      - pick up; Melo's fetch; wrong-item and fallback lines; deselect by right-click and by clicking empty floor;
+      - door fade with the entry marker; map travel; the whole-pixel gag wobble; combining; the wheel's success and `done` lines;
+      - the console's add, flag, clue, room-jump and reset commands; the first subtitle sitting just above Itaios's head.
+    - No red errors and no GDScript warnings (every default warning raised to an error). Both rooms also open in the editor with no errors. Diagnostics still runs.
+    - Bugs it caught and fixed:
+      - clicking the potter's wheel empty-handed marked it "done";
+      - the first wrapped subtitle of a session was measured far too tall and jumped to the top of the screen.
+    - **Not yet tried:** a real mouse on Windows or macOS, a release export (the console should vanish), and gamepads.
+
+  **Manual test: about 10 minutes. Open the project in Godot 4.3+ and press F5.**
+
+  1. **The workshop opens** as in Stage 1, plus a small **map icon** at the top left and a thin terracotta strip (the closed satchel) at the bottom middle. Output shows yellow `AssetLoader: missing …` lines only.
+  2. **Hover the objects.** The cursor now names them:
+
+     | Object | Cursor shows |
+     |---|---|
+     | Fresco | **Look at Dolphin Fresco** |
+     | Clay lump on the bench | **Pick up Lump of Clay** |
+     | Owl | **Talk to Little Owl** |
+     | Potter's wheel | **Use Potter's Wheel** |
+     | Amphora shelf | **Send Melo to Amphora Shelf** |
+     | Street door | **Go to Kerameikos Courtyard** |
+
+  3. **Talk.** Click the owl.
+     - Itaios walks over. Three lines appear one after another above the speakers' heads (Itaios orange, Melo green, the owl white).
+     - Click, or press Space, to skip a line. Click the owl again for a different exchange.
+  4. **Pick up.** Click the clay lump.
+     - It vanishes, a soft blip plays, the satchel slides up showing a `CLAY_LUMP` square, and Itaios comments.
+     - Hover the square: a box shows the item's name and description.
+  5. **Use items.**
+     - Click the clay in the satchel. It sticks to the cursor. Hover the wheel: **Use Lump of Clay on Potter's Wheel**.
+     - Click the wheel. Itaios says *"That won't spin into anything useful."*, and the clay goes back into the satchel.
+     - Take the clay again and click the owl: a funny "that doesn't go there" line.
+     - Take it again and **right-click**: it is put back. Take it again and click empty floor: it is put back, and Itaios does not walk.
+  6. **Door.** Click the street door.
+     - The screen fades to black and back into the **Kerameikos Courtyard**: sky, the Acropolis, a lion fountain, a drying rack, an olive tree and a giant amphora.
+     - The partners appear beside the workshop door on the left.
+  7. **Melo's fetch.** Hover the sponge on the high ledge: **Send Melo to Sponge on the Ledge**. Click it. Melo flies up, the sponge drops into the satchel, she comments and flies back.
+  8. **The gag.** Click the giant amphora.
+     - Itaios taps it, it **hops and wobbles**, a placeholder "boing" plays, and a silly exchange follows.
+     - Click again for the next joke.
+  9. **Combine.** Open the satchel: hover the bottom strip, or press **I**. Click the clay, then click the sponge. They become `SOFT_CLAY`, and the partners comment.
+  10. **City Map.**
+      - Click the map icon (or press **M**). A parchment map of Athens appears, with a Mount Olympus inset and two pins. The gold pin is where you are.
+      - Hover the workshop pin: **Travel to Pottery Workshop**. Click it: the screen fades and you are back in the workshop.
+      - The map's X, Esc or right-click closes it without travelling.
+  11. **Finish the sample puzzle.**
+      - Take the soft clay and click the potter's wheel. Itaios throws a pot, and the clay is used up.
+      - Click the wheel again: Melo says the pot is drying.
+  12. **Debug console.** Press **F9**. A dark panel opens with Rooms, Items, Clues, Flags and State tabs.
+      - **Rooms:** click `ch1_kerameikos_courtyard` to fade there.
+      - **Items:** add `clay_lump` and `soft_clay`, then close with F9. Combine them in the satchel: a witty "those don't go together" line plays.
+      - **Flags:** click `ch1_took_damp_sponge` to switch it off. The sponge reappears on the ledge.
+      - **State → Reset state:** the satchel empties, the room reloads, and the clay and sponge are back.
+      - Type `help` in the command line to list the commands.
+  13. Close the game. The Output panel shows **no red errors**, only yellow `AssetLoader: missing …` lines.
 
 - [x] **Stage 3: Text-first dialogue engine, portraits and "Present Clue"**
+  - Built side by side with Stage 2 (both started from Stage 1), then merged into it. The merge is described below.
   - **Owner decisions made during this stage:**
     - The listening portrait frame may dim, the same way for every character (§6 amended).
-    - Build only what dialogue needs: a minimal `GameState` and a minimal Detective Scroll (Clues tab only).
-      Hiding the Item Satchel is wired up as a group, ready for when the Satchel exists.
-    - No voice-file playback yet. Lines keep their `line_id` so voice acting can be added later.
+    - Build only what dialogue needs: a minimal Detective Scroll (Clues tab only). The Item Satchel and HUD hide during
+      conversations through a group.
+    - No voice-file playback in conversations yet. Lines keep their `line_id` so voice acting can be added later.
   - **Delivered:**
-    - Autoloads `GameState`, `AudioManager` and `DialogueManager`, registered in `project.godot` in that order.
+    - Autoloads `AudioManager` and `DialogueManager`, registered after `GameState` and before `SceneRouter`.
     - `AudioManager`: Music/SFX/Voice bus constants, smooth music crossfades (real tracks loop), a pooled SFX player, soft
       procedural text blips in three voices (`itaios`, `melo`, `npc`), and built-in chimes for "Aha!", "new clue" and
-      "not quite" while their sound files are missing. It now also plays the Stage 1 interaction tick.
-    - `DialogueManager`: strict JSON loading and checking (§17), branching choices with `required_flag` and
+      "not quite" while their sound files are missing. It also plays the interaction tick and `GameUI.play_sound()`.
+    - `DialogueManager`: strict JSON loading and checking (§18), branching choices with `required_flag` and
       `hide_if_flag`, `set_flag` / `add_clue` / `add_myth_entry`, faded "already asked" choices, and Present Clue with
       the "Aha!" chime or a gentle, rotating wrong-clue reaction (no penalty). It hides the `hide_during_dialogue` group
       while talking.
     - `scenes/ui/DialogueBox.tscn` + `src/ui/DialogueBox.gd` (CanvasLayer 20): a parchment panel with a Greek-key border
       across the bottom quarter, two identical `PortraitFrame`s with name plates, typewriter text with punctuation pauses,
       a bouncing "next" arrow, choices, the Clue button, and "new clue" / "Aha!" notes.
-    - `scenes/ui/DetectiveScroll.tscn` + `src/ui/DetectiveScroll.gd` (CanvasLayer 30, instanced by `BaseRoom.tscn`):
+    - `scenes/ui/DetectiveScroll.tscn` + `src/ui/DetectiveScroll.gd` (CanvasLayer 30, part of the persistent `GameUI`):
       a Clues tab to browse (J) or to present a clue from.
-    - `src/core/ContentDB.gd`, `src/core/TextFormat.gd` (the `[greek]` tag), `src/core/Npc.gd`, `src/ui/PixelUI.gd`
+    - `src/core/TextFormat.gd` (the `[greek]` tag), `src/core/Npc.gd`, `src/ui/PortraitFrame.gd` and `src/ui/PixelUI.gd`
       (all interface chrome is drawn in code, pixel-exact).
-    - `Hotspot.conversation_id`, and `BaseRoom` ignores clicks while a conversation or the Scroll is open.
     - Data: `data/ui/dialogue.json`, `detective_scroll.json` and `speakers.json`; `data/ch1/clues.json` (two test clues),
-      `data/ch1/myths.json` (the Panathenaea), and `data/ch1/dialogue/ch1_meidias_test.json`.
-    - In `ch1_pottery_workshop`: the placeholder NPC **Master Meidias** by the kiln, with a Talk hotspot that starts the
+      `data/ch1/myths.json` (the Panathenaea), `data/ch1/dialogue/ch1_meidias_test.json`, and Meidias's hotspot entry in
+      `data/ch1/rooms.json`.
+    - In `ch1_pottery_workshop`: the placeholder NPC **Master Meidias** by the kiln, with a `TALK` hotspot that starts the
       test conversation.
+  - **Merged with Stage 2:**
+    - Stage 2's `GameState` is kept. Conversations use its `set_flag`, `check_condition`, `add_clue` and `unlock_myth`,
+      so a choice's `required_flag` also accepts `!flag`, the same rule as hotspots.
+    - Stage 3's separate content lookup (`ContentDB`) was folded into `GameData`, which now also loads clues, myths and
+      speakers and finds conversation files. `clues.json` and `myths.json` use the same list shape as `items.json` (§10).
+    - `Hotspot` keeps Stage 2's interaction types. A `TALK` hotspot with a `conversation_id` starts the conversation
+      instead of playing subtitles. Using a satchel item on Meidias still plays a subtitle line.
+    - The Detective Scroll moved from `BaseRoom.tscn` into the persistent `GameUI`, next to the City Map. `GameUI` opens it
+      with J, keeps only one of the two open at a time, and hides the satchel while either is open.
+    - When a conversation starts, the HUD and satchel hide, subtitles and the City Map close, and a held item is put back.
+      M, I and J do nothing until it ends.
   - **How it was verified:**
     - It ran live in the **official Godot 4.3 build** (Linux, GL Compatibility on a virtual display), with every default
       GDScript warning raised to an error. There were no red errors. The only yellow lines are AssetLoader's
       missing-file notices.
-    - A scripted run sent real mouse and keyboard events and took screenshots. **All 66 checks passed**, including:
-      - Talk cursor, walking to Meidias, Meidias turning to Itaios, identical frame sizes, speaker bright and listener dimmed.
+    - Before the merge, a scripted run of the conversation passed 66 checks, and a run with bad data and real files
+      passed 23 checks.
+    - After the merge, a scripted run sent real mouse and keyboard events. **All 87 checks passed**, including:
+      - Talk cursor ("Talk to Master Meidias"), walking to Meidias, Meidias turning to Itaios, identical frame sizes,
+        speaker bright and listener dimmed.
       - Gradual typing with blips, click to finish, click to advance, Alt+Enter ignored, Melo taking the left frame.
       - The myth and clue notes, `required_flag` / `hide_if_flag`, faded visited choices, and "first Space only highlights".
       - Two different wrong-clue reactions with no penalty, J and Esc, the right clue jumping to the contradiction, goodbye.
-      - The satchel group hidden and restored, music stopped afterwards, browsing with J, clicking outside to close.
-      - Stage 1 floor walking and the owl still working.
-    - A second run with bad data and real files. **All 23 checks passed**:
-      - Missing file, broken JSON, and a file full of schema mistakes: each mistake was logged once, in red, with the file
-        and line, and nothing crashed.
-      - Overlong lines are reported. Default sides work.
+      - HUD and satchel hidden while talking and shown again afterwards; M, I and J ignored while talking; music stopped.
+      - Browsing with J, clicking outside to close, the satchel hidden while the Scroll is open, and J closing the map.
+      - Stage 2 still working: picking up the clay, the satchel, using an item on Meidias (a subtitle, no conversation),
+        the owl's subtitles, the door to the courtyard, and J opening the same Scroll there.
+    - After the merge, a run with bad data and real files. **All 26 checks passed**:
+      - Missing file, broken JSON, and a conversation full of schema mistakes: each mistake was logged once, in red,
+        with the file and line, and nothing crashed. Overlong lines are reported. Default sides work.
+      - A `clues.json` with a non-text name, an entry without an ID and a duplicate ID: one red error each, with safe
+        fallbacks.
       - A real 2-frame portrait animates and is mirrored on the right. A real music file loops and crossfades. Bus volumes round-trip.
-    - Every scene also runs on its own (F6) with no red errors: DialogueBox, DetectiveScroll, SmartCursor, Diagnostics,
-      BaseRoom, Itaios, Melo and the workshop.
+    - All 15 scenes also run on their own (F6) with no red errors, Stage 2's included: Diagnostics, BaseRoom, Itaios,
+      Melo, GameUI, SmartCursor, HUD, Subtitles, ItemSatchel, CityMap, DebugConsole, DialogueBox, DetectiveScroll, the
+      workshop and the courtyard.
     - **Not yet tried:**
       - Listening by ear. The test machine has no sound card, so blips and chimes were checked by code, not heard.
       - Windows or macOS, gamepads, and Retina screens.
@@ -581,17 +738,18 @@ At the end of **every** stage:
 
   1. **Meet Master Meidias.**
      - A third checkerboard figure labeled `MEIDIAS_IDLE` stands in front of the kiln, on the left.
-     - Hover over him: the cursor says **Talk**.
+     - Hover over him: the cursor says **Talk to Master Meidias**.
   2. **Start the conversation.** Click him.
      - Itaios walks over, Meidias turns to face him, and you hear the tick and a gentle two-note sound. The two notes are
        the stand-in for his music, which is not composed yet.
      - The dialogue box appears across the bottom: warm parchment with a terracotta Greek-key border.
+       The map icon and the satchel strip disappear while you talk.
      - Two **identical frames** with name plates: **Itaios** on the left and **Master Meidias** on the right. They show
        checkerboards such as `MEIDIAS_WORRIED`, because the portrait art is not drawn yet.
      - The text types out letter by letter with soft blips. Meidias's blips are low, Itaios's are in the middle, and
        Melo's are higher and airy.
      - The speaker's frame is bright and bobs while talking. The other frame is a little dimmer.
-     - The mouse is a plain arrow, and clicking does not walk Itaios.
+     - The mouse is a plain arrow, clicking does not walk Itaios, and M and I do nothing.
   3. **Click through the lines.**
      - Left-click anywhere, or press Space or Enter, while a line is typing: the whole line appears at once.
      - Click again for the next line. A small gold arrow bounces when a line has finished.
@@ -616,21 +774,27 @@ At the end of **every** stage:
      - A big gold **"Aha!"** pops up with a rising chime.
      - Itaios and Melo explain the clue together, and Meidias realizes his stamp was copied.
      - Then you are back at the choices.
-  8. **Say goodbye.** Pick **"We'll be back soon!"**. After two lines the box closes, and you can walk again.
+  8. **Say goodbye.** Pick **"We'll be back soon!"**. After two lines the box closes, the map icon and satchel strip
+     come back, and you can walk again.
   9. **Read your clues.** Press **J** away from any conversation.
-     - The Scroll lists both clues, with a **Close** button.
+     - The Scroll lists both clues, with a **Close** button. The satchel strip hides while it is open.
      - J, Esc, Close, or a click outside the Scroll closes it. While it is open, clicks never move Itaios.
+     - Press **M** to open the City Map, then **J**: the map closes and the Scroll opens instead.
   10. **Talk again.** Click Meidias. The conversation starts from the top, and the shard choice stays hidden because the
       game remembers what you found until you quit. Saving comes later.
-  11. **Output panel:** only yellow `AssetLoader: missing …` lines, and **no red**.
+  11. **Stage 2 still works around him.**
+      - Pick up the clay lump, take it from the satchel and click Meidias: he says a line over his head (a subtitle), and
+        no conversation opens.
+      - Walk through the street door to the courtyard and press **J**: the same Scroll, with both clues, opens there too.
+  12. **Output panel:** only yellow `AssetLoader: missing …` lines, and **no red**.
 
   *Optional checks*
 
-  12. **Music crossfade:** put any `.ogg` file at `audio/music/mus_ch1_meidias.ogg`. It fades in when you talk to
+  13. **Music crossfade:** put any `.ogg` file at `audio/music/mus_ch1_meidias.ogg`. It fades in when you talk to
       Meidias and fades out when you say goodbye.
-  13. **Talking portrait:** make a 128×64 PNG named `art/portraits/melo/melo_happy.png`, with a closed mouth on the left
+  14. **Talking portrait:** make a 128×64 PNG named `art/portraits/melo/melo_happy.png`, with a closed mouth on the left
       half and an open mouth on the right half. Melo's happy lines flip between the two halves.
-  14. **Crash-proof data:**
+  15. **Crash-proof data:**
       - In `data/ch1/dialogue/ch1_meidias_test.json`, change one `"expression"` to `"expresion"` and press F5.
         Talking to Meidias logs a red error naming the file, the line and the bad key, and the conversation still plays.
       - Undo the change.
@@ -638,19 +802,18 @@ At the end of **every** stage:
       - Rename it back.
 
 ### Next stage (proposed, waiting for the owner's go-ahead)
-- **Stage 4, Saving and changing rooms (the rest of Stage 2):**
-  - `SaveManager`: save and load GameState (flags, clues, myths, and choices already asked) under `user://saves/`.
-  - `SceneRouter`: fades, and "Go To" hotspots change rooms.
-  - A persistent UI layer: the SmartCursor and the Detective Scroll move there, so they survive room changes.
-    The DialogueBox already lives in DialogueManager.
-  - No story content.
+- **Stage 4, Saving:**
+  - `SaveManager`: GameState's `to_dict()` / `from_dict()`, plus the conversation choices already asked, saved to
+    `user://saves/`.
+  - AudioManager: ducking music under voice, ready for voice acting.
+  - Still no story content until the owner says so.
 
 ---
 
-## 16. Rooms, Characters & Cursor (built in Stage 1)
+## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2 and 3)
 
 **Making a room.** Scene → *New Inherited Scene* from `scenes/core/BaseRoom.tscn`, save it as `scenes/rooms/chN/<room_id>.tscn`, then set:
-- `room_id`. The background loads from `art/backgrounds/bg_<room_id>.png`, or from `background_path` if set.
+- `room_id`. The background loads from `art/backgrounds/bg_<room_id>.png`, or from `background_path` if set. The room also needs an entry in `data/chN/rooms.json` (§10) before doors and the City Map can reach it.
 - `room_size`. This is only used while the background art is missing; real art sets the size itself. Wider than 480 = a scrolling room.
 - `scale_at_top` and `scale_at_bottom` (defaults 0.78 and 1.05).
 
@@ -661,9 +824,9 @@ At the end of **every** stage:
 | `DepthBounds/TopY`, `BottomY` | Put TopY where the floor meets the back wall and BottomY at the front edge of the floor. Only their y matters. |
 | `YSortEntities` | Itaios, Melo, NPCs, and props people can walk behind. Each prop's origin goes at its base on the floor. An NPC is a `Node2D` with `src/core/Npc.gd` and its `npc_id` set, with its origin at the feet (art: `art/characters/<npc_id>/<npc_id>_idle.png`). |
 | `ForegroundProps` | Things always in front of the characters. |
-| `Hotspots` | `Area2D` nodes with `src/core/Hotspot.gd`: set `hotspot_id`, `verb` and optionally `hover_priority` and `conversation_id`; add a collision shape, and optional `WalkPoint` or `MeloPoint` Marker2D children. |
-| `Camera2D`, `SmartCursor` | Nothing; BaseRoom drives them. |
-| `DetectiveScroll` | Nothing; the clue overlay (§17). |
+| `Hotspots` | `Area2D` nodes with `src/core/Hotspot.gd` and a collision shape. Set `hotspot_id` (it must exist in `rooms.json`), `interaction_type` and `walk_marker_offset` (where Itaios stands, or where Melo flies for `MELO_REACH`; the editor draws it as a dashed line and a dot). The other properties are in §17. A `TALK` hotspot with a `conversation_id` starts that conversation (§18). |
+| `EntryMarkers` | One `EntryMarker` per way in. `Default` is used for the City Map, the console and fresh starts; add one named after each neighbouring room ID for its door. Tick `facing_left` to have the partners look left on arrival. |
+| `Camera2D` | Nothing; BaseRoom drives it. (The SmartCursor and the Detective Scroll live in the persistent `GameUI`, §17.) |
 
 **Characters.**
 - `Itaios.walk_to(target_pos, callback)` and `Melo.fly_to(target_pos, callback)`: a new call (or `Itaios.stop()`, or `Melo.follow()`) cancels the previous callback. This is how clicking elsewhere cancels a queued interaction.
@@ -674,22 +837,112 @@ At the end of **every** stage:
 
 **Clicks.** The `interact` action (left click, gamepad A):
 - On the floor: walk there.
-- On a hotspot: walk to its `WalkPoint`, then emit `BaseRoom.hotspot_reached(hotspot, partner)`. If the hotspot has a `conversation_id`, that conversation starts too (§17).
-- On a `send_melo` hotspot: Itaios stops and Melo flies to its `MeloPoint`.
+- On a hotspot: walk to its walk marker, then emit `BaseRoom.hotspot_reached(hotspot, partner)` and run the hotspot's action (§17). A `TALK` hotspot with a `conversation_id` starts that conversation (§18).
+- On a `MELO_REACH` hotspot: Itaios stops and Melo flies to the walk marker. When her lines end, she flies back.
 - Off the floor (walls): walk to the closest floor point.
+- While an item is held: a hotspot gets the item used on it. Anywhere else, the item is put back and nobody walks.
+- While a line is on screen: the click only skips the line.
+- Hidden hotspots (`hide_when_flag`) cannot be hovered or clicked.
 - While a conversation or the Detective Scroll is open, the room ignores clicks and the cursor is the plain arrow (`BaseRoom.is_world_input_blocked()`).
 
 **Built-in fallbacks.**
-- When a cursor icon (`art/ui/ui_cursor_<verb>.png`) or a room background is missing, the file is still requested through AssetLoader, so it appears in `get_missing_assets()`. But the game draws a built-in pixel glyph or the room's blockout instead of the checkerboard, so the sandbox stays readable.
+- When a cursor icon (`art/ui/ui_cursor_<verb>.png`), a UI icon (`ui_hud_map`, `ui_satchel`, `ui_map_pin`, `ui_map_pin_here`, `ui_close`), the map (`ui_city_map`) or a room background is missing, the file is still requested through AssetLoader, so it appears in `get_missing_assets()`. But the game draws a built-in pixel glyph (`PixelGlyph.gd`), the map's parchment blockout or the room's blockout instead of the checkerboard, so the sandbox stays readable.
+- Item icons always show the standard checkerboard placeholder, like character art.
 - Character art always shows the standard checkerboard placeholder.
 
 **Physics layers.** Layer 1 `characters` (Itaios's body). Layer 2 `hotspots` (found by a point query, not by mouse picking).
 
-**Constants that move later.** `BaseRoom.ACTION_INTERACT` (and the action names in DialogueBox and DetectiveScroll) will move to an input singleton once it exists (§11). Stage 3 already moved `SFX_BUS` and the interaction tick into AudioManager (`AudioManager.BUS_SFX`, `AudioManager.SOUND_INTERACT`).
+**Constants that move later.** `BaseRoom.ACTION_INTERACT` (and the action names in GameUI, DialogueBox and DetectiveScroll) will move to an input singleton once it exists (§11). The interaction tick and `GameUI.play_sound()` already play through AudioManager (`AudioManager.SOUND_INTERACT`, `AudioManager.play_sfx()`); the voice player in `Subtitles` moves there with voice acting.
 
 ---
 
-## 17. Dialogue, Portraits & Present Clue (built in Stage 3)
+## 17. Interaction Loop, Satchel, Travel & Debug Tools (built in Stage 2)
+
+**GameState** (autoload, `src/autoload/GameState.gd`). This is the single source of truth, and it is what SaveManager will save.
+- Variables: `current_chapter`, `current_room`, `inventory`, `clues`, `suspects` (suspect ID → notes), `myths`, `flags`, `unlocked_rooms` and `playtime_seconds`.
+- Read the variables freely, but **change them only through its functions**, so the signals fire:
+  - items: `add_item`, `remove_item`, `has_item`;
+  - clues, suspects and myths: `add_clue`, `remove_clue`, `add_suspect_note`, `unlock_myth`;
+  - flags: `set_flag`, `get_flag`, `clear_flag`, `is_flag_set`, `check_condition`;
+  - rooms: `unlock_room`, `is_room_unlocked`;
+  - whole state: `reset`, `to_dict`, `from_dict`.
+- Signals: `inventory_changed`, `item_added`, `item_removed`, `clues_changed`, `suspects_changed`, `myths_changed`, `flags_changed(flag_name, value)`, `room_changed(room_id, previous_room_id)`, `unlocked_rooms_changed` and `state_reset`.
+- Flags are `bool` or `int`. A flag that was never set counts as false or 0. In conditions, `"!flag"` means "not set".
+- `add_item` refuses item IDs that are not in any `items.json`, so typos show up as red errors.
+
+**SceneRouter** (autoload, `src/autoload/SceneRouter.gd`).
+- `go_to_room(room_id, entry_id = "")` fades out (0.35 s), loads `scenes/rooms/<chapter>/<room_id>.tscn`, puts Itaios on the matching `EntryMarker` with Melo beside him, then fades in (0.4 s).
+- A door's entry is the room it leads from. Map and console travel use `Default`. An unknown entry falls back to `Default` with a red error.
+- Clicks and hotkeys are ignored while the screen is dark. `is_transitioning()` tells you when that is.
+- It creates `scenes/ui/GameUI.tscn` once, at start-up, and keeps it alive. The room UI is shown only while a `BaseRoom` is on screen, so Diagnostics keeps the normal mouse.
+- Other functions: `reload_room()`, `go_to_scene(path)`, `get_current_room()`, `get_ui()`. Signals: `room_change_started` and `room_change_finished`.
+
+**GameData** (`src/core/GameData.gd`, static and read-only). It loads and caches the files in §10 for every chapter:
+- items: names, descriptions and icons;
+- rooms: names, map pins, scene paths and the start room;
+- hotspots: names, sounds and lines for each situation;
+- combinations (`find_combination(a, b)`) and fallback lines;
+- voice paths and HUD text;
+- since Stage 3: clue names and descriptions, myth titles and texts, speakers (name plate and blip voice), and
+  `find_conversation_path(conversation_id)` (§18).
+
+It reports duplicate IDs and unknown items as red errors.
+
+**Hotspot** (`src/core/Hotspot.gd`). The cursor verb comes from `interaction_type`:
+
+| `interaction_type` | Cursor | What happens after Itaios (or Melo) arrives |
+|---|---|---|
+| `EXAMINE` | Look | Plays its lines |
+| `PICKUP` | Pick up | Adds `gives_item_id` to the satchel, then plays its lines |
+| `USE_TARGET` | Use | Empty-handed: its lines. With `required_item_id`: `success` lines, uses the item up (`consumes_required_item`) and sets `sets_flag`. With another item: `wrong_item` lines |
+| `TALK` | Talk | With a `conversation_id`: starts that conversation (§18). Without one: plays its lines |
+| `GAG_CLICKPOINT` | Use | Its `linked_visuals` hop and wobble in whole pixels, its `sfx` plays, then a funny line |
+| `MELO_REACH` | Send Melo | **Melo** flies to the walk marker, gives `gives_item_id` if set, plays her lines and flies back |
+| `INSPECT_ZOOM` | Look | Same as `EXAMINE` until Potter's Eye exists (§13) |
+| `DOOR` | Go to | Sets `sets_flag`, then `SceneRouter.go_to_room(target_room_id, target_entry_id)` |
+
+- Other properties:
+  - `display_name`: empty means the name in `rooms.json`, or the target room's name for a door.
+  - `required_flag`: until it is met, the `locked` lines play instead.
+  - `hide_when_flag`: when it is met, the hotspot and its `linked_visuals` disappear. For example, a picked-up clay lump hides on `ch1_took_clay_lump`.
+  - `sets_flag`: set when the action completes.
+  - `linked_visuals`: blockout or prop nodes that belong to it.
+  - `hover_priority`: wins when hotspots overlap.
+  - `has_mythic_magic`: marks hotspots for Melo's Driada Sense (Stage 4).
+- Values are saved by number in scenes, so **only add new interaction types at the end** of the enum.
+
+**Spoken lines (`Subtitles`, layer 20).**
+- `BaseRoom.say_next(key, beats, anchor)` plays the next beat for that key.
+- Each line appears above its speaker's head. Itaios's lines are warm orange, Melo's leaf green, everyone else's white. Lines wrap at 190 px.
+- A line stays for at least 2 s, or longer for long text or the voice clip. A click, Space or Enter skips it.
+- Voice comes from `audio/voice/chN/<line_id>.ogg` through AssetLoader. A missing clip plays the chirp and the text still shows (§7, rule 4).
+
+**ItemSatchel (layer 30).**
+- A slim terracotta-and-parchment bar at the bottom middle. It slides up when the mouse touches its lip and when an item arrives. Press I (or click the bag icon) to pin it open.
+- Ten 24×24 slots, with scroll arrows if there are more items. Hovering a slot shows the item's name and description.
+- Left-click an item to hold it on the cursor. Click it again, click an empty slot, or right-click to put it back.
+- Click a held item onto another item to combine them (`combinations.json`), or hear a fallback line if they don't combine.
+
+**CityMap (layer 30).**
+- Opens with the top-left map button or M. It shows one pin per unlocked room at its `map_position`; the gold pin is the current room.
+- Clicking a pin travels there. The X, Esc or right-click closes it.
+- The map art is `art/ui/ui_city_map.png` (480×270). Until it exists, the scene's parchment blockout of Athens and the Mount Olympus inset is shown.
+
+**DebugConsole (layer 100, debug builds only).**
+- F9 or `` ` `` toggles it; Esc closes it.
+- Tabs: Rooms (jump anywhere, unlock all, open Diagnostics), Items, Clues, Flags (toggle; numbers count up) and State (reset, print).
+- The command line accepts `room <id>`, `item <id>`, `drop <id>`, `clue <id>`, `unclue <id>`, `flag <name> [true|false|number]`, `unflag <name>`, `unlock <id|all>`, `reset`, `state` and `help`.
+- In a release build it deletes itself on start.
+
+**SmartCursor additions.**
+- Labels are built from `cursor.json` templates, for example "Pick up Lump of Clay" or "Use Lump of Clay on Potter's Wheel".
+- While an item is held, its icon replaces the cursor icon.
+- `GameUI` decides each frame whether the cursor describes a UI button, a satchel item or the room. During a
+  conversation, or while the Detective Scroll is open, it is the plain arrow.
+
+---
+
+## 18. Dialogue, Portraits & Present Clue (built in Stage 3)
 
 **How the pieces fit.**
 
@@ -698,12 +951,14 @@ At the end of **every** stage:
 | `DialogueManager` (autoload) | Loads and checks a conversation, decides what is said next, applies flags, clues and myths. Owns the DialogueBox. |
 | `DialogueBox` (CanvasLayer 20) | Draws the panel, both portrait frames, typing text, choices and notes. Reads clicks and keys. |
 | `PortraitFrame` | One portrait with its name plate. The box has two (left and right), both this same script. |
-| `DetectiveScroll` (CanvasLayer 30) | The Clues tab. Browse with J, or pick a clue to present. One per room, from `BaseRoom.tscn`. |
-| `GameState` (autoload) | Remembers flags, clues and myth entries (in memory until SaveManager exists). |
+| `DetectiveScroll` (CanvasLayer 30) | The Clues tab. Browse with J, or pick a clue to present. One for the whole game, in the persistent `GameUI` (§17). |
+| `GameState` (autoload, §17) | Remembers flags, clues and myths (`set_flag`, `add_clue`, `unlock_myth`); in memory until SaveManager exists. |
 | `AudioManager` (autoload) | Text blips, chimes and conversation music. |
-| `ContentDB` | Looks up speaker names, clue names and myth titles in `data/`. |
+| `GameData` (§17) | Looks up speaker names and blips, clue names and myth titles, and finds conversation files. |
 
-**Starting a conversation.** Give a hotspot a `conversation_id` (Itaios walks there first), or call
+Short remarks from hotspots stay as subtitles (§17). The DialogueBox is for real conversations.
+
+**Starting a conversation.** Give a `TALK` hotspot a `conversation_id` (Itaios walks there first), or call
 `DialogueManager.start("<conversation_id>")`. The file is `data/chN/dialogue/<conversation_id>.json`.
 
 **The JSON schema.** Unknown keys, wrong types, unknown speakers, clues, myths or nodes, and bad sides or expressions
@@ -734,8 +989,8 @@ are all reported as red errors that name the file and line. Broken lines are ski
 |---|---|---|
 | `label` | yes | Plain text (tags are removed). |
 | `next_node` | yes | A node ID, or `"end"` to close the conversation. |
-| `required_flag` | no | Show only once this flag is set (`""` = always). |
-| `hide_if_flag` | no | Hide once this flag is set (for example, after a question has been answered). |
+| `required_flag` | no | Show only while this condition holds: a flag name, or `!flag` for "not set" (`""` = always). Same rule as hotspots (§17). |
+| `hide_if_flag` | no | Hide while this condition holds (for example, once a question has been answered). |
 
 **Flow.** After a node's last line, the conversation goes to its first match in this list:
 1. its choices (if any are visible);
@@ -772,5 +1027,6 @@ Choices already picked are drawn in faded ink.
 - `audio/sfx/ui_aha.ogg`, `ui_clue_added.ogg` and `ui_wrong_clue.ogg` are loaded through AssetLoader. While a file is
   missing, a built-in chime plays instead, and the file is still listed in `get_missing_assets()`.
 
-**Hiding other UI.** Any node in the `hide_during_dialogue` group (the Item Satchel and HUD, when they exist) is hidden
-while a conversation is open and shown again afterwards.
+**Hiding other UI.** Any node in the `hide_during_dialogue` group is hidden while a conversation is open and shown
+again afterwards. `GameUI` puts the HUD and the Item Satchel in it. When a conversation starts, `GameUI` also stops
+subtitles, closes the City Map and puts a held item back, and it ignores M, I and J until the conversation ends.

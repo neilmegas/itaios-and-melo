@@ -4,14 +4,15 @@ extends CanvasLayer
 ##
 ## MINIMAL Stage 3 version: only the Clues tab. Other tabs (suspects, myths,
 ## the case so far) come in a later stage.
-## - Browse: press J (toggle_scroll) outside a conversation to read your clues.
-##   J or Esc closes it.
+## - Browse: press J (toggle_scroll) in a room, outside a conversation, to read
+##   your clues (GameUI opens it). J, Esc, Close or a click outside closes it.
 ## - Present: during a suspect conversation, the dialogue box's Clue button opens
 ##   it with [method open_for_presenting]. Pick a clue and press Present, or Back.
 ##
-## Clue names and descriptions come from data/chN/clues.json (ContentDB), the
+## Clue names and descriptions come from data/chN/clues.json (GameData), the
 ## scroll's own interface text from data/ui/detective_scroll.json.
-## BaseRoom.tscn has one, so every room has it. DialogueManager finds it by [constant GROUP].
+## It lives in the persistent GameUI (SceneRouter), which opens it with J while a
+## room is on screen. DialogueManager finds it by [constant GROUP].
 
 ## Emitted when the scroll opens.
 signal opened
@@ -80,10 +81,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if mode == Mode.CLOSED:
-		if event.is_action_pressed(ACTION_TOGGLE) and not DialogueManager.is_active():
-			get_viewport().set_input_as_handled()
-			open_to_browse()
-		return
+		return  # GameUI opens it with J
 	if event.is_action_pressed(ACTION_TOGGLE) or event.is_action_pressed(ACTION_CLOSE):
 		get_viewport().set_input_as_handled()
 		close()
@@ -172,13 +170,13 @@ func _build_list() -> void:
 	for button: Button in _clue_buttons:
 		button.queue_free()
 	_clue_buttons.clear()
-	for clue_id: String in GameState.get_clues():
+	for clue_id: String in GameState.clues:
 		var button := Button.new()
 		PixelUI.style_text_button(button, FONT_SIZE)
 		button.toggle_mode = true
 		button.button_group = _button_group
 		button.clip_text = true
-		button.text = TextFormat.to_plain(String(ContentDB.get_clue(clue_id).get("name", clue_id)))
+		button.text = TextFormat.to_plain(GameData.get_clue_name(clue_id))
 		button.set_meta(&"clue_id", clue_id)
 		button.add_theme_stylebox_override("pressed", PixelUI.make_box(PixelUI.GOLD, PixelUI.INK))
 		button.toggled.connect(_on_clue_toggled.bind(clue_id))
@@ -226,10 +224,9 @@ func _update_details() -> void:
 	if _selected.is_empty():
 		_details.text = _ui_text["pick_a_clue"]
 		return
-	var clue := ContentDB.get_clue(_selected)
 	_details.text = "[b]%s[/b]\n%s" % [
-		TextFormat.to_bbcode(String(clue.get("name", _selected))),
-		TextFormat.to_bbcode(String(clue.get("description", ""))),
+		TextFormat.to_bbcode(GameData.get_clue_name(_selected)),
+		TextFormat.to_bbcode(GameData.get_clue_description(_selected)),
 	]
 
 

@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "id": "clay_lump",
+      "name": "Lump of Clay",
+      "description": "A fist-sized lump of Kerameikos clay. Much too dry to shape on its own."
+    },
+    {
+      "id": "damp_sponge",
+      "name": "Damp Sponge",
+      "description": "A sea sponge from the courtyard fountain. Squishy, soggy and very useful to a potter."
+    },
+    {
+      "id": "soft_clay",
+      "name": "Soft Clay",
+      "description": "Smooth, soft clay, ready for the potter's wheel. It would keep a perfect print of anything pressed into it."
+    }
+  ]
+}

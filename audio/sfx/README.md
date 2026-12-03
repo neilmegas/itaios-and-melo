@@ -1,16 +1,18 @@
 # audio/sfx
 
 - OGG Vorbis (WAV is fine for very short clicks). Naming: `sfx_<name>.ogg`; UI sounds `ui_<name>.ogg`.
-- Plays on the **SFX** bus. A missing sound plays a soft fallback blip.
+- Plays on the **SFX** bus through `AudioManager`. A missing sound plays a soft fallback blip, or a built-in chime (below).
 
-UI sounds in use (played by `AudioManager`):
+Requested so far (all missing for now):
 
 | File | Plays when | While missing |
 |---|---|---|
-| `ui_interact.ogg` | A partner reaches a clicked object | Fallback tick |
-| `ui_clue_added.ogg` | A new clue or myth is found | Built-in sparkle |
-| `ui_aha.ogg` | The right clue is presented | Built-in rising "Aha!" chime |
-| `ui_wrong_clue.ogg` | A clue that does not fit is presented | Built-in gentle "bwoop bwoop" |
+| `ui_interact.ogg` | A partner reaches a clicked hotspot (Stage 1) | Fallback tick |
+| `ui_item_get.ogg` | An item drops into the satchel, or two items combine (Stage 2) | Fallback tick |
+| `sfx_amphora_boing.ogg` | The giant amphora gag in the courtyard (Stage 2, named by `"sfx"` in `data/ch1/rooms.json`) | Fallback plip |
+| `ui_clue_added.ogg` | A new clue or myth is found in a conversation (Stage 3) | Built-in sparkle |
+| `ui_aha.ogg` | The right clue is presented (Stage 3) | Built-in rising "Aha!" chime |
+| `ui_wrong_clue.ogg` | A clue that does not fit is presented (Stage 3) | Built-in gentle "bwoop bwoop" |
 
 Dialogue text blips are generated in code and need no files.
 

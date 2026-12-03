@@ -1,10 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/core/BaseRoom.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://scenes/core/Itaios.tscn" id="2_itaios"]
 [ext_resource type="PackedScene" path="res://scenes/core/Melo.tscn" id="3_melo"]
-[ext_resource type="PackedScene" path="res://scenes/ui/SmartCursor.tscn" id="4_cursor"]
-[ext_resource type="PackedScene" path="res://scenes/ui/DetectiveScroll.tscn" id="5_scroll"]
+[ext_resource type="Script" path="res://src/core/EntryMarker.gd" id="4_entry"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
 outlines = Array[PackedVector2Array]([PackedVector2Array(16, 156, 464, 156, 472, 264, 8, 264)])
@@ -42,11 +41,12 @@ position = Vector2(210, 217)
 
 [node name="Hotspots" type="Node2D" parent="."]
 
+[node name="EntryMarkers" type="Node2D" parent="."]
+
+[node name="Default" type="Marker2D" parent="EntryMarkers"]
+position = Vector2(240, 220)
+script = ExtResource("4_entry")
+entry_id = "default"
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(240, 135)
-
-[node name="SmartCursor" parent="." instance=ExtResource("4_cursor")]
-unique_name_in_owner = true
-
-[node name="DetectiveScroll" parent="." instance=ExtResource("5_scroll")]
-unique_name_in_owner = true

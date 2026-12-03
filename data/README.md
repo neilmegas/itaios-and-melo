@@ -1,6 +1,6 @@
 # data: all game content as JSON (one folder per chapter)
 
-`ui/` holds game-wide interface text: cursor labels, dialogue box and Detective Scroll text, and the speaker list.
+`ui/` holds game-wide interface text: cursor labels, HUD/satchel/map text, dialogue box and Detective Scroll text, and the speaker list.
 
 Each `chN/` folder holds `items.json`, `combinations.json`, `clues.json`, `suspects.json`,
 `myths.json`, `hints.json`, `inspections.json`, `rooms.json` and `dialogue/*.json`.
