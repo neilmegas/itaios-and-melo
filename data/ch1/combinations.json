@@ -1,0 +1,31 @@
+{
+  "combinations": [
+    {
+      "id": "ch1_combine_soft_clay",
+      "items": ["clay_lump", "damp_sponge"],
+      "result": "soft_clay",
+      "consumes": ["clay_lump", "damp_sponge"],
+      "lines": [
+        [
+          {"line_id": "ch1_combine_soft_clay_0001", "speaker": "itaios", "text": "Squeeze the damp sponge over the clay..."},
+          {"line_id": "ch1_combine_soft_clay_0002", "speaker": "melo", "text": "...and squish, squish, squish! Now it's soft enough to shape."}
+        ]
+      ]
+    }
+  ],
+  "fallback_lines": {
+    "item_with_item": [
+      {"line_id": "ch1_fallback_combine_0001", "speaker": "itaios", "text": "Those two don't go together. Like owls and swimming."},
+      {"line_id": "ch1_fallback_combine_0002", "speaker": "melo", "text": "I tried to imagine that. Now my head hurts."},
+      [
+        {"line_id": "ch1_fallback_combine_0003", "speaker": "itaios", "text": "What if I just stick them together?"},
+        {"line_id": "ch1_fallback_combine_0004", "speaker": "melo", "text": "Then you'd have a sticky mess, not a clue."}
+      ]
+    ],
+    "item_on_hotspot": [
+      {"line_id": "ch1_fallback_use_0001", "speaker": "itaios", "text": "I don't think that goes there."},
+      {"line_id": "ch1_fallback_use_0002", "speaker": "melo", "text": "Nice try. But no."},
+      {"line_id": "ch1_fallback_use_0003", "speaker": "itaios", "text": "Hmm. Nope. Not even a little bit."}
+    ]
+  }
+}

@@ -86,6 +86,21 @@ func stop() -> void:
 	_set_state(State.IDLE)
 
 
+## Puts him at [param world_pos] at once (no walking), facing left or right.
+## Cancels any walk and its callback. Used when he enters a room.
+func teleport_to(world_pos: Vector2, face_left: bool) -> void:
+	stop()
+	global_position = world_pos
+	_set_facing(face_left)
+	_update_depth()
+	_visual.snap_to_pixels()
+
+
+## The point just above his head, where his subtitles appear.
+func get_head_position() -> Vector2:
+	return global_position.round() - Vector2(0.0, _visual.get_top_offset())
+
+
 ## True while he still has a callback waiting for him to arrive.
 func has_queued_interaction() -> bool:
 	return _callback.is_valid()

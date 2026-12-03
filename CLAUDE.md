@@ -11,9 +11,9 @@ stop and ask.
 
 | | |
 |---|---|
-| Current stage | **Stage 1, Core walking sandbox: complete** (see §15) |
-| Gameplay code | Room, movement and cursor foundation only (§16). No story, items, dialogue, saves or room changes yet. |
-| Main scene | `res://scenes/rooms/ch1/ch1_pottery_workshop.tscn`, the walking sandbox, used until `TitleScreen` exists. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
+| Current stage | **Stage 2, Point-and-click interaction loop, inventory & debug tools: complete** (see §15) |
+| Gameplay code | Rooms, movement and cursor (§16), plus the interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Two sample rooms with sample content. No story chapters, conversations (DialogueBox), saves, audio manager or Detective Scroll yet. |
+| Main scene | `res://scenes/rooms/ch1/ch1_pottery_workshop.tscn`, the sandbox, used until `TitleScreen` exists. Every F5 starts a fresh game (nothing is saved yet). The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
 | Engine target | Godot **4.3** stable (minimum), GL Compatibility renderer |
 
 ---
@@ -90,6 +90,9 @@ All of these are set in `project.godot`:
 | 100 | DebugConsole (debug builds only) |
 | 110 | SmartCursor: always on top (added in Stage 1, owner-approved) |
 
+In use since Stage 2: `HUD` (10), `Subtitles` (20), `ItemSatchel` and `CityMap` (30), SceneRouter's fade (50), `DebugConsole` (100) and `SmartCursor` (110).
+They all live in the persistent `GameUI` scene, which SceneRouter keeps alive across room changes (§17).
+
 UI is laid out in 480×270 coordinates. The minimum font size is **8 px at base resolution** (32 px on a 1080p screen). Subtitle size will be adjustable in Settings.
 
 ---
@@ -101,29 +104,38 @@ project.godot              Engine config: display, input, audio bus layout
 default_bus_layout.tres    Audio buses: Master, Music, SFX, Voice
 CLAUDE.md                  This contract
 src/
-  autoload/                Singletons: GameState.gd, AudioManager.gd, DialogueManager.gd,
-                           SceneRouter.gd, SaveManager.gd, AchievementManager.gd   (planned)
+  autoload/                Singletons, registered in this order (src/autoload/README.md):
+                           GameState.gd ✔, SceneRouter.gd ✔ (always last)
+                           planned, between them: SaveManager, AudioManager, DialogueManager,
+                           AchievementManager
   core/                    Reusable base classes: room, character, hotspot, cursor, mini-game
                            AssetLoader.gd     ✔ zero-crash texture/audio loader
-                           DataLoader.gd      ✔ zero-crash JSON loader (minimal, Stage 1)
+                           DataLoader.gd      ✔ zero-crash JSON loader
+                           GameData.gd        ✔ read-only content index over data/ (§17)
                            BaseRoom.gd        ✔ room layers, floor, depth, camera, clicks (§16)
                            CharacterSprite.gd ✔ shared character renderer (equal partners)
                            Itaios.gd          ✔ walks on the floor (NavigationAgent2D)
                            Melo.gd            ✔ flies beside Itaios, or anywhere
-                           Hotspot.gd         ✔ clickable area (minimal, Stage 1)
+                           Hotspot.gd         ✔ clickable area with 8 interaction types (§17)
+                           EntryMarker.gd     ✔ where the partners appear on entering a room
                            Diagnostics.gd     ✔ dev self-test (not gameplay)
-  ui/                      SmartCursor.gd ✔; HUD, ItemSatchel, DialogueBox, DetectiveScroll,
-                           PottersEye, CityMap, Settings, TitleScreen, DebugConsole   (planned)
+  ui/                      GameUI.gd ✔ (persistent UI root), SmartCursor.gd ✔, HUD.gd ✔,
+                           Subtitles.gd ✔, ItemSatchel.gd ✔, CityMap.gd ✔, DebugConsole.gd ✔,
+                           PixelGlyph.gd ✔ (built-in fallback icons)
+                           planned: DialogueBox, DetectiveScroll, PottersEye, Settings, TitleScreen
 scenes/
   core/                    Diagnostics.tscn ✔, BaseRoom.tscn ✔, Itaios.tscn ✔, Melo.tscn ✔
-  ui/                      One scene per src/ui script: SmartCursor.tscn ✔
+  ui/                      One scene per src/ui script: GameUI ✔, SmartCursor ✔, HUD ✔,
+                           Subtitles ✔, ItemSatchel ✔, CityMap ✔, DebugConsole ✔
   rooms/ch1/ … ch5/        Room scenes, named by room ID; they inherit BaseRoom.tscn
-                           ch1_pottery_workshop.tscn ✔ (walking sandbox)
+                           ch1_pottery_workshop.tscn ✔, ch1_kerameikos_courtyard.tscn ✔ (samples)
   minigames/               Mini-game scenes
 data/
-  ui/                      Game-wide interface text: cursor.json ✔ (added in Stage 1, owner-approved)
+  ui/                      Game-wide interface text: cursor.json ✔ (added in Stage 1, owner-approved),
+                           hud.json ✔ (Stage 2)
   ch1/ … ch5/              items.json, combinations.json, clues.json, suspects.json, myths.json,
                            hints.json, inspections.json, rooms.json, dialogue/*.json
+                           ch1: items.json ✔, combinations.json ✔, rooms.json ✔ (Stage 2 samples)
 art/
   backgrounds/ characters/ portraits/ items/ ui/
 audio/
@@ -145,6 +157,11 @@ Empty folders hold a `README.md` describing what goes there, because Git does no
 | Backgrounds | `bg_<chapter>_<room>.png` | `bg_ch1_agora.png` |
 | Character sprites | `<character>/<character>_<anim>.png`. Animations in use: `idle`, `walk_side` (Itaios), `fly_side` (Melo) | `art/characters/itaios/itaios_walk_side.png` |
 | Cursor icons | `ui_cursor_<verb>.png` | `art/ui/ui_cursor_pick_up.png` |
+| Other UI art | `ui_<element>.png` | `art/ui/ui_hud_map.png`, `art/ui/ui_city_map.png` |
+| Hotspot IDs | `<chapter>_<room short name>_<thing>` | `ch1_workshop_potters_wheel` |
+| Story flags | `<chapter>_<what happened>` | `ch1_took_clay_lump` |
+| Line IDs | `<chapter>_<topic>_<4-digit number>` | `ch1_workshop_owl_0002` |
+| Entry markers | Node name = the room ID the partners come **from**, or `Default` | `EntryMarkers/ch1_kerameikos_courtyard` |
 | Portraits | `<character>/<character>_<emotion>.png` | `art/portraits/melo/melo_happy.png` |
 | Music, SFX, UI sounds | `mus_`, `sfx_`, `ui_` prefix | `mus_ch1_agora.ogg`, `sfx_door_creak.ogg` |
 | Voice lines | `<line_id>.ogg` | `audio/voice/ch1/ch1_agora_0001.ogg` |
@@ -252,12 +269,18 @@ Other keys use the **physical position**. Godot's built-in `ui_*` actions stay a
 | `show_hotspots` (hold) | Tab | | LB |
 | `hint` | H | | D-pad Down |
 | `toggle_fullscreen` | F11, Alt+Enter | | |
-| `toggle_debug_console` | `` ` `` (key left of 1) | | |
+| `toggle_debug_console` | F9, `` ` `` (key left of 1) | | |
 | `cursor_left` / `right` / `up` / `down` | | | Left stick (virtual cursor, planned) |
 
-Note: Alt+Enter also matches `advance_dialogue`'s Enter. DialogueBox must ignore Enter while Alt is held.
+Note: Alt+Enter also matches `advance_dialogue`'s Enter. DialogueBox (and Subtitles, already) must ignore Enter while Alt is held.
 
-In use since Stage 1: `interact` performs whatever the SmartCursor shows (walk, or the hotspot's verb). `examine` is mapped but not used yet (§13).
+In use:
+- `interact` (Stage 1): performs whatever the SmartCursor shows: walk, the hotspot's verb, use the held item, or pick an item in the satchel. While a line is on screen, a click skips it.
+- `examine` (Stage 2): right-click puts the held item back, or closes the City Map. It does not Look yet (§13).
+- `advance_dialogue`: Space or Enter skips the current line.
+- `pause_menu`: Esc closes the City Map or the DebugConsole (the pause menu itself is planned).
+- `toggle_satchel`: I pins the satchel open or closes it. `toggle_map`: M opens or closes the City Map.
+- `toggle_debug_console`: F9 or `` ` ``, debug builds only.
 
 ---
 
@@ -281,13 +304,41 @@ Game-wide files live in `data/ui/`:
 
 | File | Purpose |
 |---|---|
-| `ui/cursor.json` | SmartCursor hover labels, keyed by verb ID (`walk`, `look`, `pick_up`, `talk`, `use`, `send_melo`, `go_to`; `default` stays empty) |
+| `ui/cursor.json` | SmartCursor hover labels, keyed by verb ID (`walk`, `look`, `pick_up`, `talk`, `use`, `send_melo`, `go_to`; `default` stays empty). Since Stage 2 also `named` (for example `"Pick up {name}"`) and `held_item` (`"Use {item} on {name}"`, `"Use {item} with {name}"`) templates |
+| `ui/hud.json` | HUD, Item Satchel and City Map text, in `hud`, `satchel` and `city_map` sections (Stage 2) |
 
 - Files are UTF-8 with 2-space indentation. No comments (Godot's JSON parser rejects them) and no trailing commas (Godot 4.3 tolerates them, but standard JSON and Python's `json`, used by `validate_data.py`, do not).
 - Load JSON with `DataLoader.load_dictionary(path)` (§16). A missing or broken file logs one red error and returns `{}`.
 - IDs are lowercase snake_case and **unique across all chapters**. Files refer to each other by ID only.
 - Voice file = `audio/voice/chN/<line_id>.ogg`. Item icon = `art/items/<item_id>.png`.
 - `tools/validate_data.py` (planned) checks syntax, unique IDs, cross-references and asset presence.
+
+**Stage 2 schemas.** These hold the sample content. The data stage may add keys, but should keep these working.
+`GameData` (§17) merges every `data/ch1/` … `data/ch5/` folder; a chapter file that does not exist yet is skipped quietly.
+
+- `items.json`: `{"items": [{"id", "name", "description", "icon"?}]}`. `icon` defaults to the ID, so the icon is `art/items/<id>.png`.
+- `combinations.json`:
+  - `{"combinations": [{"id", "items": [a, b], "result", "consumes"?, "lines"}], "fallback_lines": {...}}`.
+  - The order of the two items does not matter. `consumes` lists which inputs are used up; the default is both.
+  - `fallback_lines` holds the chapter's witty "that doesn't work" lines: `item_with_item` (two items that don't combine) and `item_on_hotspot` (an item used on the wrong object).
+- `rooms.json`:
+  - `{"start_room", "rooms": [{"id", "name", "region", "map_position": [x, y], "unlocked_at_start", "hotspots": [...]}]}`.
+  - `region` is `athens` or `olympus`. `map_position` is where the pin's tip goes on the 480×270 City Map.
+  - Each hotspot entry is `{"id", "name"?, "sfx"?, "lines": {...}}`, with the player-facing text and sounds only. Its behaviour (type, items, flags, door target) is set on the Hotspot node in the room scene (§17).
+  - `sfx` is a file name in `audio/sfx/` without `.ogg`.
+- **Lines and beats.**
+  - A *line* is `{"line_id", "speaker", "text"}`. `speaker` is `itaios`, `melo`, or any other ID such as `owl`; other speakers' text appears over the hotspot.
+  - A *beat* is one line, or an array of lines played in a row.
+  - Every `lines` value is an array of beats. Each click plays the next beat and loops back, so a second click gets a new remark.
+- **Line situations** (the keys of a hotspot's `lines`):
+
+  | Key | Plays when |
+  |---|---|
+  | `default` | A normal click, after the action (pick up, gag and so on) |
+  | `success` | The right item is used on a `USE_TARGET` |
+  | `wrong_item` | Any other item is used on it. If there is no `wrong_item`, the chapter's `item_on_hotspot` fallback plays |
+  | `locked` | Its `required_flag` is not met yet |
+  | `done` | It is clicked again after its `sets_flag` is already set. If there is no `done`, `default` plays |
 
 ---
 
@@ -319,7 +370,8 @@ Game-wide files live in `data/ui/`:
   - [ ] DebugConsole and Diagnostics are unreachable in the release build.
   - [ ] No red errors in a full playthrough log.
   - [ ] `run/main_scene` points to TitleScreen, not the Stage 1 sandbox.
-  - [ ] The six Stage 1 test hotspots in `ch1_pottery_workshop` are replaced by real, data-driven hotspots.
+  - [ ] The Stage 1–2 sample content (the workshop and courtyard hotspots, the clay, sponge and soft-clay items, the amphora gag and their lines) is replaced by real Chapter 1 content.
+  - [ ] Export with a **release** template, then check that F9 and `` ` `` do nothing (the DebugConsole removes itself when `OS.is_debug_build()` is false).
 
 ---
 
@@ -336,8 +388,13 @@ Game-wide files live in `data/ui/`:
 6. **Potter's Eye mechanic.** The input map assumes a toggle on E or RB.
 7. **UI and subtitle font.** Which font, and is a dyslexia-friendly option needed?
 8. **Prop art.** Floor props that characters walk behind (like the workshop's potter's wheel) need their own sprites, but §4 has no folder for them. Proposal: `art/props/<prop_id>.png`, drawn by a small prop node inside `YSortEntities`.
-9. **Right-click.** `examine` is mapped to right-click but unused. Should it Look from where Itaios stands (no walking), or stay unused so the game is truly one-click?
+9. **Right-click.** Since Stage 2, right-click puts a held item back and closes the City Map. Should it also Look at things from where Itaios stands (no walking), or stay that way so the game is truly one-click?
 10. **Cursor size.** Cursor icons are 16×16 art pixels (64 px on a 1080p screen, 128 px on 4K). Keep that size, or draw them smaller (for example 12×12)?
+11. **Short remarks vs. conversations.** Stage 2 shows hotspot remarks as floating subtitles over the speaker's head (color-coded, auto-advancing, skippable). Proposal: keep that for short remarks and use the planned DialogueBox, with the two equal portrait frames, only for real conversations. Agree?
+12. **Gag cursor verb.** A `GAG_CLICKPOINT` currently shows **Use** ("Use Giant Amphora"). Keep that, or add a playful verb such as **Poke**, with its own cursor icon?
+13. **`INSPECT_ZOOM`.** It acts like `EXAMINE` until Potter's Eye exists. Should it then open a close-up overlay driven by `inspections.json`?
+14. **Map travel rules.** A room joins the City Map the first time the partners walk into it (or if `unlocked_at_start` is set). Should some rooms unlock only through story flags, and should travel be blocked during certain scenes?
+15. **Debug console key.** F9 (Stage 2 request) and `` ` `` (Stage 0) both open it. Keep both?
 
 ---
 
@@ -479,18 +536,104 @@ At the end of **every** stage:
      - Click the shelf. **Melo flies up** to it while Itaios watches, then the tick plays. Click the floor and she flies back to him.
      - **Cancel test:** click the door, then click the floor before Itaios gets there. He turns to the new spot, and there is **no tick and no Output line** for the door. (Go To does not change rooms yet; that needs SceneRouter.)
 
+- [x] **Stage 2: Point-and-click interaction loop, inventory and debug tools** (sample content only)
+  - **Delivered:**
+    - `src/autoload/GameState.gd`: chapter, room, inventory, clues, suspects, myths, flags, unlocked rooms and playtime, with signals (§17).
+    - `src/autoload/SceneRouter.gd`: fade-to-black room changes onto `EntryMarker`s. It also owns the persistent `GameUI`.
+    - `src/core/Hotspot.gd` rewritten: 8 interaction types, walk marker, required item and flag, door target, hide flag, `has_mythic_magic`, and a whole-pixel gag wobble.
+    - `src/core/GameData.gd`: one read-only index over `data/chN/items.json`, `combinations.json`, `rooms.json` and `data/ui/hud.json`.
+    - `src/core/EntryMarker.gd`, and an `EntryMarkers` node in `BaseRoom.tscn`.
+    - UI, all in `scenes/ui/GameUI.tscn`:
+      - `HUD` (map button);
+      - `Subtitles` (spoken lines over heads, voice through AssetLoader);
+      - `ItemSatchel` (bottom bar, select, combine, deselect);
+      - `CityMap` (parchment map, one-click travel);
+      - `DebugConsole` (F9);
+      - `SmartCursor`, now showing names ("Pick up Lump of Clay") and the held item.
+    - `PixelGlyph.gd`: built-in pixel icons used while UI art is missing.
+    - New room `ch1_kerameikos_courtyard`, joined to the workshop by its street door.
+    - Sample data: `data/ch1/items.json` (3 items), `combinations.json` (1 combination plus fallback lines), `rooms.json` (2 rooms, 12 hotspots and their lines), `data/ui/hud.json`.
+    - `project.godot`: the two autoloads, and F9 for the console.
+  - **Choices made in this stage** (please confirm or change):
+    - The UI is persistent (owned by SceneRouter), so the cursor and held item never flicker between rooms. The SmartCursor moved out of `BaseRoom.tscn`.
+    - **Equal partners:** the two sample pickups are split. Itaios picks up the clay, and Melo flies up to fetch the sponge (`MELO_REACH`).
+    - Hotspot remarks appear as floating, color-coded subtitles (Itaios warm orange, Melo leaf green). See §13 Q11.
+    - Walking into a room adds it to the City Map. Map travel uses the room's `Default` entry.
+    - Hotspot behaviour lives on the node in the scene; its name, lines and sound live in `rooms.json`. No player text is in code.
+  - **How it was verified:**
+    - It ran live in the **official Godot 4.3 build** (Linux, GL Compatibility on a virtual display).
+    - A scripted click-through moved the mouse, clicked, pressed keys and took screenshots. **All 74 checks passed**:
+      - cursor labels for every hotspot type, and with a held item;
+      - pick up; Melo's fetch; wrong-item and fallback lines; deselect by right-click and by clicking empty floor;
+      - door fade with the entry marker; map travel; the whole-pixel gag wobble; combining; the wheel's success and `done` lines;
+      - the console's add, flag, clue, room-jump and reset commands; the first subtitle sitting just above Itaios's head.
+    - No red errors and no GDScript warnings (every default warning raised to an error). Both rooms also open in the editor with no errors. Diagnostics still runs.
+    - Bugs it caught and fixed:
+      - clicking the potter's wheel empty-handed marked it "done";
+      - the first wrapped subtitle of a session was measured far too tall and jumped to the top of the screen.
+    - **Not yet tried:** a real mouse on Windows or macOS, a release export (the console should vanish), and gamepads.
+
+  **Manual test: about 10 minutes. Open the project in Godot 4.3+ and press F5.**
+
+  1. **The workshop opens** as in Stage 1, plus a small **map icon** at the top left and a thin terracotta strip (the closed satchel) at the bottom middle. Output shows yellow `AssetLoader: missing …` lines only.
+  2. **Hover the objects.** The cursor now names them:
+
+     | Object | Cursor shows |
+     |---|---|
+     | Fresco | **Look at Dolphin Fresco** |
+     | Clay lump on the bench | **Pick up Lump of Clay** |
+     | Owl | **Talk to Little Owl** |
+     | Potter's wheel | **Use Potter's Wheel** |
+     | Amphora shelf | **Send Melo to Amphora Shelf** |
+     | Street door | **Go to Kerameikos Courtyard** |
+
+  3. **Talk.** Click the owl.
+     - Itaios walks over. Three lines appear one after another above the speakers' heads (Itaios orange, Melo green, the owl white).
+     - Click, or press Space, to skip a line. Click the owl again for a different exchange.
+  4. **Pick up.** Click the clay lump.
+     - It vanishes, a soft blip plays, the satchel slides up showing a `CLAY_LUMP` square, and Itaios comments.
+     - Hover the square: a box shows the item's name and description.
+  5. **Use items.**
+     - Click the clay in the satchel. It sticks to the cursor. Hover the wheel: **Use Lump of Clay on Potter's Wheel**.
+     - Click the wheel. Itaios says *"That won't spin into anything useful."*, and the clay goes back into the satchel.
+     - Take the clay again and click the owl: a funny "that doesn't go there" line.
+     - Take it again and **right-click**: it is put back. Take it again and click empty floor: it is put back, and Itaios does not walk.
+  6. **Door.** Click the street door.
+     - The screen fades to black and back into the **Kerameikos Courtyard**: sky, the Acropolis, a lion fountain, a drying rack, an olive tree and a giant amphora.
+     - The partners appear beside the workshop door on the left.
+  7. **Melo's fetch.** Hover the sponge on the high ledge: **Send Melo to Sponge on the Ledge**. Click it. Melo flies up, the sponge drops into the satchel, she comments and flies back.
+  8. **The gag.** Click the giant amphora.
+     - Itaios taps it, it **hops and wobbles**, a placeholder "boing" plays, and a silly exchange follows.
+     - Click again for the next joke.
+  9. **Combine.** Open the satchel: hover the bottom strip, or press **I**. Click the clay, then click the sponge. They become `SOFT_CLAY`, and the partners comment.
+  10. **City Map.**
+      - Click the map icon (or press **M**). A parchment map of Athens appears, with a Mount Olympus inset and two pins. The gold pin is where you are.
+      - Hover the workshop pin: **Travel to Pottery Workshop**. Click it: the screen fades and you are back in the workshop.
+      - The map's X, Esc or right-click closes it without travelling.
+  11. **Finish the sample puzzle.**
+      - Take the soft clay and click the potter's wheel. Itaios throws a pot, and the clay is used up.
+      - Click the wheel again: Melo says the pot is drying.
+  12. **Debug console.** Press **F9**. A dark panel opens with Rooms, Items, Clues, Flags and State tabs.
+      - **Rooms:** click `ch1_kerameikos_courtyard` to fade there.
+      - **Items:** add `clay_lump` and `soft_clay`, then close with F9. Combine them in the satchel: a witty "those don't go together" line plays.
+      - **Flags:** click `ch1_took_damp_sponge` to switch it off. The sponge reappears on the ledge.
+      - **State → Reset state:** the satchel empties, the room reloads, and the clay and sponge are back.
+      - Type `help` in the command line to list the commands.
+  13. Close the game. The Output panel shows **no red errors**, only yellow `AssetLoader: missing …` lines.
+
 ### Next stage (proposed, waiting for the owner's go-ahead)
-- **Stage 2, Core singletons skeleton:**
-  - `GameState`, `SaveManager`, `AudioManager` (using AssetLoader) and `SceneRouter` (fades), registered as autoloads in the order shown in `src/autoload/README.md`.
-  - SceneRouter would let "Go To" hotspots change rooms, and the SmartCursor would move to a persistent UI layer.
-  - No story content.
+- **Stage 3, Conversations, audio and saving:**
+  - `DialogueManager` + `DialogueBox`, with the two equal portrait frames, for conversations in `data/chN/dialogue/*.json`.
+  - `AudioManager`: music, voice ducking, and taking over the UI sounds.
+  - `SaveManager`: GameState's `to_dict()` / `from_dict()` saved to `user://saves/`.
+  - Still no story content until the owner says so.
 
 ---
 
-## 16. Rooms, Characters & Cursor (built in Stage 1)
+## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stage 2)
 
 **Making a room.** Scene → *New Inherited Scene* from `scenes/core/BaseRoom.tscn`, save it as `scenes/rooms/chN/<room_id>.tscn`, then set:
-- `room_id`. The background loads from `art/backgrounds/bg_<room_id>.png`, or from `background_path` if set.
+- `room_id`. The background loads from `art/backgrounds/bg_<room_id>.png`, or from `background_path` if set. The room also needs an entry in `data/chN/rooms.json` (§10) before doors and the City Map can reach it.
 - `room_size`. This is only used while the background art is missing; real art sets the size itself. Wider than 480 = a scrolling room.
 - `scale_at_top` and `scale_at_bottom` (defaults 0.78 and 1.05).
 
@@ -501,8 +644,9 @@ At the end of **every** stage:
 | `DepthBounds/TopY`, `BottomY` | Put TopY where the floor meets the back wall and BottomY at the front edge of the floor. Only their y matters. |
 | `YSortEntities` | Itaios, Melo, NPCs, and props people can walk behind. Each prop's origin goes at its base on the floor. |
 | `ForegroundProps` | Things always in front of the characters. |
-| `Hotspots` | `Area2D` nodes with `src/core/Hotspot.gd`: set `hotspot_id`, `verb` and optionally `hover_priority`; add a collision shape, and optional `WalkPoint` or `MeloPoint` Marker2D children. |
-| `Camera2D`, `SmartCursor` | Nothing; BaseRoom drives them. |
+| `Hotspots` | `Area2D` nodes with `src/core/Hotspot.gd` and a collision shape. Set `hotspot_id` (it must exist in `rooms.json`), `interaction_type` and `walk_marker_offset` (where Itaios stands, or where Melo flies for `MELO_REACH`; the editor draws it as a dashed line and a dot). The other properties are in §17. |
+| `EntryMarkers` | One `EntryMarker` per way in. `Default` is used for the City Map, the console and fresh starts; add one named after each neighbouring room ID for its door. Tick `facing_left` to have the partners look left on arrival. |
+| `Camera2D` | Nothing; BaseRoom drives it. (The SmartCursor now lives in the persistent `GameUI`, §17.) |
 
 **Characters.**
 - `Itaios.walk_to(target_pos, callback)` and `Melo.fly_to(target_pos, callback)`: a new call (or `Itaios.stop()`, or `Melo.follow()`) cancels the previous callback. This is how clicking elsewhere cancels a queued interaction.
@@ -513,14 +657,101 @@ At the end of **every** stage:
 
 **Clicks.** The `interact` action (left click, gamepad A):
 - On the floor: walk there.
-- On a hotspot: walk to its `WalkPoint`, then emit `BaseRoom.hotspot_reached(hotspot, partner)`.
-- On a `send_melo` hotspot: Itaios stops and Melo flies to its `MeloPoint`.
+- On a hotspot: walk to its walk marker, then emit `BaseRoom.hotspot_reached(hotspot, partner)` and run the hotspot's action (§17).
+- On a `MELO_REACH` hotspot: Itaios stops and Melo flies to the walk marker. When her lines end, she flies back.
 - Off the floor (walls): walk to the closest floor point.
+- While an item is held: a hotspot gets the item used on it. Anywhere else, the item is put back and nobody walks.
+- While a line is on screen: the click only skips the line.
+- Hidden hotspots (`hide_when_flag`) cannot be hovered or clicked.
 
 **Built-in fallbacks.**
-- When a cursor icon (`art/ui/ui_cursor_<verb>.png`) or a room background is missing, the file is still requested through AssetLoader, so it appears in `get_missing_assets()`. But the game draws a built-in pixel glyph or the room's blockout instead of the checkerboard, so the sandbox stays readable.
+- When a cursor icon (`art/ui/ui_cursor_<verb>.png`), a UI icon (`ui_hud_map`, `ui_satchel`, `ui_map_pin`, `ui_map_pin_here`, `ui_close`), the map (`ui_city_map`) or a room background is missing, the file is still requested through AssetLoader, so it appears in `get_missing_assets()`. But the game draws a built-in pixel glyph (`PixelGlyph.gd`), the map's parchment blockout or the room's blockout instead of the checkerboard, so the sandbox stays readable.
+- Item icons always show the standard checkerboard placeholder, like character art.
 - Character art always shows the standard checkerboard placeholder.
 
 **Physics layers.** Layer 1 `characters` (Itaios's body). Layer 2 `hotspots` (found by a point query, not by mouse picking).
 
-**Constants that move later.** `BaseRoom.ACTION_INTERACT` and `BaseRoom.SFX_BUS` will move to their owning singletons once those exist (§11). The interaction tick (`audio/sfx/ui_interact.ogg`) will move to AudioManager.
+**Constants that move later.** `BaseRoom.ACTION_INTERACT` and `BaseRoom.SFX_BUS` will move to their owning singletons once those exist (§11). The interaction tick (`audio/sfx/ui_interact.ogg`), `GameUI.play_sound()` and the voice player in `Subtitles` will move to AudioManager.
+
+---
+
+## 17. Interaction Loop, Satchel, Travel & Debug Tools (built in Stage 2)
+
+**GameState** (autoload, `src/autoload/GameState.gd`). This is the single source of truth, and it is what SaveManager will save.
+- Variables: `current_chapter`, `current_room`, `inventory`, `clues`, `suspects` (suspect ID → notes), `myths`, `flags`, `unlocked_rooms` and `playtime_seconds`.
+- Read the variables freely, but **change them only through its functions**, so the signals fire:
+  - items: `add_item`, `remove_item`, `has_item`;
+  - clues, suspects and myths: `add_clue`, `remove_clue`, `add_suspect_note`, `unlock_myth`;
+  - flags: `set_flag`, `get_flag`, `clear_flag`, `is_flag_set`, `check_condition`;
+  - rooms: `unlock_room`, `is_room_unlocked`;
+  - whole state: `reset`, `to_dict`, `from_dict`.
+- Signals: `inventory_changed`, `item_added`, `item_removed`, `clues_changed`, `suspects_changed`, `myths_changed`, `flags_changed(flag_name, value)`, `room_changed(room_id, previous_room_id)`, `unlocked_rooms_changed` and `state_reset`.
+- Flags are `bool` or `int`. A flag that was never set counts as false or 0. In conditions, `"!flag"` means "not set".
+- `add_item` refuses item IDs that are not in any `items.json`, so typos show up as red errors.
+
+**SceneRouter** (autoload, `src/autoload/SceneRouter.gd`).
+- `go_to_room(room_id, entry_id = "")` fades out (0.35 s), loads `scenes/rooms/<chapter>/<room_id>.tscn`, puts Itaios on the matching `EntryMarker` with Melo beside him, then fades in (0.4 s).
+- A door's entry is the room it leads from. Map and console travel use `Default`. An unknown entry falls back to `Default` with a red error.
+- Clicks and hotkeys are ignored while the screen is dark. `is_transitioning()` tells you when that is.
+- It creates `scenes/ui/GameUI.tscn` once, at start-up, and keeps it alive. The room UI is shown only while a `BaseRoom` is on screen, so Diagnostics keeps the normal mouse.
+- Other functions: `reload_room()`, `go_to_scene(path)`, `get_current_room()`, `get_ui()`. Signals: `room_change_started` and `room_change_finished`.
+
+**GameData** (`src/core/GameData.gd`, static and read-only). It loads and caches the files in §10 for every chapter:
+- items: names, descriptions and icons;
+- rooms: names, map pins, scene paths and the start room;
+- hotspots: names, sounds and lines for each situation;
+- combinations (`find_combination(a, b)`) and fallback lines;
+- voice paths and HUD text.
+
+It reports duplicate IDs and unknown items as red errors.
+
+**Hotspot** (`src/core/Hotspot.gd`). The cursor verb comes from `interaction_type`:
+
+| `interaction_type` | Cursor | What happens after Itaios (or Melo) arrives |
+|---|---|---|
+| `EXAMINE` | Look | Plays its lines |
+| `PICKUP` | Pick up | Adds `gives_item_id` to the satchel, then plays its lines |
+| `USE_TARGET` | Use | Empty-handed: its lines. With `required_item_id`: `success` lines, uses the item up (`consumes_required_item`) and sets `sets_flag`. With another item: `wrong_item` lines |
+| `TALK` | Talk | Plays its lines (conversations move to DialogueManager later) |
+| `GAG_CLICKPOINT` | Use | Its `linked_visuals` hop and wobble in whole pixels, its `sfx` plays, then a funny line |
+| `MELO_REACH` | Send Melo | **Melo** flies to the walk marker, gives `gives_item_id` if set, plays her lines and flies back |
+| `INSPECT_ZOOM` | Look | Same as `EXAMINE` until Potter's Eye exists (§13) |
+| `DOOR` | Go to | Sets `sets_flag`, then `SceneRouter.go_to_room(target_room_id, target_entry_id)` |
+
+- Other properties:
+  - `display_name`: empty means the name in `rooms.json`, or the target room's name for a door.
+  - `required_flag`: until it is met, the `locked` lines play instead.
+  - `hide_when_flag`: when it is met, the hotspot and its `linked_visuals` disappear. For example, a picked-up clay lump hides on `ch1_took_clay_lump`.
+  - `sets_flag`: set when the action completes.
+  - `linked_visuals`: blockout or prop nodes that belong to it.
+  - `hover_priority`: wins when hotspots overlap.
+  - `has_mythic_magic`: marks hotspots for Melo's Driada Sense (Stage 4).
+- Values are saved by number in scenes, so **only add new interaction types at the end** of the enum.
+
+**Spoken lines (`Subtitles`, layer 20).**
+- `BaseRoom.say_next(key, beats, anchor)` plays the next beat for that key.
+- Each line appears above its speaker's head. Itaios's lines are warm orange, Melo's leaf green, everyone else's white. Lines wrap at 190 px.
+- A line stays for at least 2 s, or longer for long text or the voice clip. A click, Space or Enter skips it.
+- Voice comes from `audio/voice/chN/<line_id>.ogg` through AssetLoader. A missing clip plays the chirp and the text still shows (§7, rule 4).
+
+**ItemSatchel (layer 30).**
+- A slim terracotta-and-parchment bar at the bottom middle. It slides up when the mouse touches its lip and when an item arrives. Press I (or click the bag icon) to pin it open.
+- Ten 24×24 slots, with scroll arrows if there are more items. Hovering a slot shows the item's name and description.
+- Left-click an item to hold it on the cursor. Click it again, click an empty slot, or right-click to put it back.
+- Click a held item onto another item to combine them (`combinations.json`), or hear a fallback line if they don't combine.
+
+**CityMap (layer 30).**
+- Opens with the top-left map button or M. It shows one pin per unlocked room at its `map_position`; the gold pin is the current room.
+- Clicking a pin travels there. The X, Esc or right-click closes it.
+- The map art is `art/ui/ui_city_map.png` (480×270). Until it exists, the scene's parchment blockout of Athens and the Mount Olympus inset is shown.
+
+**DebugConsole (layer 100, debug builds only).**
+- F9 or `` ` `` toggles it; Esc closes it.
+- Tabs: Rooms (jump anywhere, unlock all, open Diagnostics), Items, Clues, Flags (toggle; numbers count up) and State (reset, print).
+- The command line accepts `room <id>`, `item <id>`, `drop <id>`, `clue <id>`, `unclue <id>`, `flag <name> [true|false|number]`, `unflag <name>`, `unlock <id|all>`, `reset`, `state` and `help`.
+- In a release build it deletes itself on start.
+
+**SmartCursor additions.**
+- Labels are built from `cursor.json` templates, for example "Pick up Lump of Clay" or "Use Lump of Clay on Potter's Wheel".
+- While an item is held, its icon replaces the cursor icon.
+- `GameUI` decides each frame whether the cursor describes a UI button, a satchel item or the room.
