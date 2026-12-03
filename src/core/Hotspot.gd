@@ -10,6 +10,7 @@ extends Area2D
 ##   Without it she flies to the hotspot's origin.
 ## Give it a CollisionShape2D or CollisionPolygon2D child for its clickable area,
 ## and put the hotspot's origin on the object's centre (both partners turn to face it).
+## Set [member conversation_id] to start a conversation when it is reached.
 ##
 ## Data IDs, names, Look text, inspections and item use are added by a later stage.
 
@@ -24,6 +25,9 @@ const MELO_POINT_NODE := "MeloPoint"
 @export_enum("look", "pick_up", "talk", "use", "send_melo", "go_to") var verb: String = "look"
 ## When hotspots overlap, the highest hover_priority wins.
 @export var hover_priority: int = 0
+## Conversation to start when a partner reaches this hotspot (the file
+## data/chN/dialogue/<conversation_id>.json). Empty = none.
+@export var conversation_id: String = ""
 
 
 func _ready() -> void:

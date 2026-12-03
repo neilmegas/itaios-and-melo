@@ -1,0 +1,10 @@
+{
+  "clue_backwards_stamp": {
+    "name": "Backwards Kiln-Stamp",
+    "description": "A broken piece of a prize amphora, found by the kiln. Its potter's stamp prints [b]backwards[/b]. A real stamp is carved back-to-front so its print reads the right way, so this one came from a copy carved by someone who is not a potter."
+  },
+  "clue_dust_ring": {
+    "name": "Ring in the Dust",
+    "description": "A clean ring in the dust on the top shelf, just where the prize amphora stood. Someone moved it very recently."
+  }
+}

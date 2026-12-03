@@ -1,0 +1,10 @@
+{
+  "title": "Detective Scroll",
+  "tab_clues": "Clues",
+  "present_prompt": "Which clue will you show?",
+  "present_button": "Present",
+  "back_button": "Back",
+  "close_button": "Close",
+  "no_clues": "No clues yet. Look around and ask questions!",
+  "pick_a_clue": "Pick a clue to read about it."
+}

@@ -16,10 +16,14 @@ extends Node2D
 ## - Hotspots: clickable Hotspot areas. They do not draw.
 ## - Camera2D: follows Itaios, clamped to the background, whole-pixel positions.
 ## - SmartCursor: shows what a click will do.
+## - DetectiveScroll: the clue overlay (J), also used to present clues.
 ##
 ## Clicking the floor walks Itaios there (and cancels any queued interaction).
 ## Clicking a hotspot walks him to its WalkPoint first, then interacts.
 ## "send_melo" hotspots send Melo flying instead.
+## A hotspot with a conversation_id starts that conversation when it is reached.
+## While a conversation or the Detective Scroll is open, the room ignores clicks
+## and the cursor shows the plain arrow.
 
 ## Emitted when a partner reaches a clicked hotspot and the interaction happens.
 ## [param partner] is the Itaios or Melo node that got there.
@@ -27,10 +31,6 @@ signal hotspot_reached(hotspot: Hotspot, partner: Node2D)
 
 ## Input action names (CLAUDE.md section 9). They move to an input singleton later.
 const ACTION_INTERACT := &"interact"
-## Audio bus for room sounds (CLAUDE.md section 8). AudioManager will own this later.
-const SFX_BUS := &"SFX"
-## Short confirmation sound when a partner reaches a hotspot.
-const INTERACT_SOUND := "res://audio/sfx/ui_interact.ogg"
 const BACKGROUND_PATH := "res://art/backgrounds/bg_%s.png"
 const BLOCKOUT_GROUP := &"blockout"
 ## A click within this many pixels of the walkable floor counts as "on the floor".
@@ -51,7 +51,6 @@ const FLOOR_PICK_DISTANCE := 1.5
 @export_range(0.0, 30.0, 0.5) var camera_follow_speed: float = 6.0
 
 var _camera_position: Vector2 = Vector2.ZERO
-var _interact_player: AudioStreamPlayer
 
 @onready var background: Sprite2D = $Background
 @onready var walkable_area: NavigationRegion2D = $WalkableArea
@@ -62,6 +61,7 @@ var _interact_player: AudioStreamPlayer
 @onready var itaios: Itaios = %Itaios
 @onready var melo: Melo = %Melo
 @onready var cursor: SmartCursor = get_node_or_null("%SmartCursor") as SmartCursor
+@onready var scroll: DetectiveScroll = get_node_or_null("%DetectiveScroll") as DetectiveScroll
 
 
 func _ready() -> void:
@@ -73,13 +73,6 @@ func _ready() -> void:
 		if child.has_method("attach_to_room"):
 			child.call("attach_to_room", self)
 	melo.follow(itaios)
-
-	_interact_player = AudioStreamPlayer.new()
-	_interact_player.name = "InteractSound"
-	_interact_player.bus = SFX_BUS
-	_interact_player.stream = AssetLoader.load_audio(INTERACT_SOUND, AssetLoader.AudioKind.UI)
-	add_child(_interact_player)
-
 	_setup_camera()
 
 
@@ -89,6 +82,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_world_input_blocked():
+		return
 	if event.is_action_pressed(ACTION_INTERACT):
 		get_viewport().set_input_as_handled()
 		click_at(get_global_mouse_position())
@@ -112,6 +107,12 @@ func click_at(world_pos: Vector2) -> void:
 	else:
 		melo.follow(itaios)
 		itaios.walk_to(closest_floor_point(hotspot.get_walk_point()), _on_partner_arrived.bind(hotspot, itaios))
+
+
+## True while a conversation or an overlay (the Detective Scroll) is open,
+## so clicks must not walk the partners around behind it.
+func is_world_input_blocked() -> bool:
+	return DialogueManager.is_active() or (scroll != null and scroll.is_open())
 
 
 ## Character scale for a feet position at [param world_y], from DepthBounds.
@@ -228,6 +229,9 @@ func _clamp_camera(point: Vector2) -> Vector2:
 func _update_cursor() -> void:
 	if cursor == null:
 		return
+	if is_world_input_blocked():
+		cursor.set_verb(SmartCursor.VERB_DEFAULT)
+		return
 	var mouse := get_global_mouse_position()
 	var hotspot := hotspot_at(mouse)
 	if hotspot != null:
@@ -244,6 +248,8 @@ func _on_partner_arrived(hotspot: Hotspot, partner: Node2D) -> void:
 	melo.face_towards(hotspot.global_position.x)
 	if partner == melo:
 		itaios.face_towards(melo.global_position.x)
-	_interact_player.play()
+	AudioManager.play_ui(AudioManager.SOUND_INTERACT)
 	print("[%s] %s reached '%s' (%s)" % [room_id, partner.name, hotspot.hotspot_id, hotspot.verb])
 	hotspot_reached.emit(hotspot, partner)
+	if not hotspot.conversation_id.is_empty():
+		DialogueManager.start(hotspot.conversation_id)

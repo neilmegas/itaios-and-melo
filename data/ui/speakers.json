@@ -1,0 +1,17 @@
+{
+  "itaios": {
+    "name": "Itaios",
+    "blip": "itaios",
+    "blip_pitch": 1.0
+  },
+  "melo": {
+    "name": "Melo",
+    "blip": "melo",
+    "blip_pitch": 1.0
+  },
+  "meidias": {
+    "name": "Master Meidias",
+    "blip": "npc",
+    "blip_pitch": 0.9
+  }
+}

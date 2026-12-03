@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/core/BaseRoom.tscn" id="1_base"]
 [ext_resource type="Script" path="res://src/core/Hotspot.gd" id="2_hotspot"]
+[ext_resource type="Script" path="res://src/core/Npc.gd" id="3_npc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fresco"]
 size = Vector2(84, 60)
@@ -20,6 +21,9 @@ size = Vector2(100, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_streetdoor"]
 size = Vector2(60, 108)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_meidias"]
+size = Vector2(34, 56)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_workshop"]
 outlines = Array[PackedVector2Array]([PackedVector2Array(12, 152, 572, 152, 572, 146, 620, 146, 620, 152, 630, 152, 636, 266, 4, 266)])
@@ -385,6 +389,11 @@ vertices = PackedVector2Array(308, 199, 340, 199, 340, 210, 308, 210)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
+[node name="MeidiasFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(72, 176, 96, 176, 96, 188, 72, 188)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
 [node name="TopY" parent="DepthBounds"]
 position = Vector2(320, 152)
 
@@ -396,6 +405,11 @@ position = Vector2(250, 226)
 
 [node name="Melo" parent="YSortEntities"]
 position = Vector2(222, 223)
+
+[node name="Meidias" type="Node2D" parent="YSortEntities"]
+position = Vector2(84, 184)
+script = ExtResource("3_npc")
+npc_id = "meidias"
 
 [node name="PottersWheel" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(324, 206)
@@ -568,3 +582,20 @@ shape = SubResource("RectangleShape2D_streetdoor")
 
 [node name="WalkPoint" type="Marker2D" parent="Hotspots/StreetDoor"]
 position = Vector2(0, 54)
+
+[node name="Meidias" type="Area2D" parent="Hotspots"]
+position = Vector2(84, 156)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hotspot")
+hotspot_id = "ch1_workshop_meidias"
+verb = "talk"
+hover_priority = 2
+conversation_id = "ch1_meidias_test"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/Meidias"]
+shape = SubResource("RectangleShape2D_meidias")
+
+[node name="WalkPoint" type="Marker2D" parent="Hotspots/Meidias"]
+position = Vector2(42, 36)

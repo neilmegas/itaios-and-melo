@@ -17,5 +17,6 @@ Animations used now:
 | `itaios/itaios_walk_side.png` | Itaios walks |
 | `melo/melo_idle.png` | Melo hovers in place (the game adds the up-down bob) |
 | `melo/melo_fly_side.png` | Melo flies somewhere |
+| `<npc_id>/<npc_id>_idle.png` | An NPC stands in a room (for example `meidias/meidias_idle.png`) |
 
 See `CLAUDE.md` at the project root for the full contract.
