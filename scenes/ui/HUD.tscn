@@ -12,3 +12,49 @@ offset_top = 5.0
 offset_right = 21.0
 offset_bottom = 19.0
 focus_mode = 0
+
+[node name="ScrollButton" type="TextureButton" parent="."]
+offset_left = 24.0
+offset_top = 5.0
+offset_right = 38.0
+offset_bottom = 18.0
+focus_mode = 0
+
+[node name="ScrollBadge" type="Label" parent="."]
+visible = false
+offset_left = 34.0
+offset_top = 2.0
+offset_right = 42.0
+offset_bottom = 12.0
+mouse_filter = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="MeloButton" type="TextureButton" parent="."]
+offset_left = 459.0
+offset_top = 5.0
+offset_right = 475.0
+offset_bottom = 17.0
+focus_mode = 0
+
+[node name="HintPips" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 461.0
+offset_top = 19.0
+offset_right = 473.0
+offset_bottom = 23.0
+mouse_filter = 2
+
+[node name="Toast" type="PanelContainer" parent="."]
+visible = false
+offset_left = 160.0
+offset_top = 5.0
+offset_right = 320.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Toast"]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1

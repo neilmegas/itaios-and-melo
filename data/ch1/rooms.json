@@ -77,8 +77,26 @@
           "name": "Amphora Shelf",
           "lines": {
             "default": [
+              [
+                {"line_id": "ch1_workshop_shelf_0003", "speaker": "melo", "text": "Ooh, what's this? A purple thread, caught on a nail right where the prize amphora stood!"},
+                {"line_id": "ch1_workshop_shelf_0004", "speaker": "itaios", "text": "Purple? Nobody in this dusty workshop wears purple. Good find, Melo!"}
+              ]
+            ],
+            "done": [
               {"line_id": "ch1_workshop_shelf_0001", "speaker": "melo", "text": "Dusty jars, an old fig and one very surprised spider. Sorry, Mr. Spider!"},
               {"line_id": "ch1_workshop_shelf_0002", "speaker": "melo", "text": "Still just jars up here. The spider waved at me, though."}
+            ]
+          }
+        },
+        {
+          "id": "ch1_workshop_broken_amphora",
+          "name": "Broken Amphora",
+          "lines": {
+            "default": [
+              {"line_id": "ch1_workshop_broken_0001", "speaker": "itaios", "text": "Poor amphora. Let's take a closer look."}
+            ],
+            "wrong_item": [
+              {"line_id": "ch1_workshop_broken_0002", "speaker": "melo", "text": "I don't think that will glue it back together."}
             ]
           }
         },

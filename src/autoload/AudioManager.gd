@@ -32,6 +32,12 @@ const SOUND_INTERACT := "res://audio/sfx/ui_interact.ogg"
 const SOUND_AHA := "res://audio/sfx/ui_aha.ogg"
 const SOUND_CLUE_ADDED := "res://audio/sfx/ui_clue_added.ogg"
 const SOUND_WRONG_CLUE := "res://audio/sfx/ui_wrong_clue.ogg"
+## Stage 4: Melo's toolkit and the Potter's Eye.
+const SOUND_HINT := "res://audio/sfx/ui_hint.ogg"
+const SOUND_DRIADA_SENSE := "res://audio/sfx/ui_driada_sense.ogg"
+const SOUND_MYTHIC_MAGIC := "res://audio/sfx/ui_mythic_magic.ogg"
+const SOUND_SPARKLE := "res://audio/sfx/ui_sparkle.ogg"
+const SOUND_POTTERS_EYE := "res://audio/sfx/ui_potters_eye.ogg"
 
 ## Text blip voices. Every speaker uses one of these (data/ui/speakers.json).
 const BLIP_ITAIOS := &"itaios"
@@ -75,6 +81,34 @@ const _BUILTIN_CHIMES := {
 	"res://audio/sfx/ui_wrong_clue.ogg": [  # gentle, playful "bwoop bwoop"
 		[0.00, 440.0, 415.3, 0.14, 0.30],
 		[0.16, 349.23, 329.63, 0.24, 0.30],
+	],
+	"res://audio/sfx/ui_hint.ogg": [  # Melo's friendly "ting-ting": E5 then A5
+		[0.00, 659.25, 698.46, 0.16, 0.15],
+		[0.09, 880.0, 880.0, 0.26, 0.10],
+	],
+	"res://audio/sfx/ui_driada_sense.ogg": [  # an airy rising swirl of leaves
+		[0.00, 392.0, 523.25, 0.40, 0.08],
+		[0.10, 587.33, 783.99, 0.42, 0.08],
+		[0.22, 880.0, 1174.66, 0.46, 0.05],
+	],
+	"res://audio/sfx/ui_mythic_magic.ogg": [  # shimmering E-major chime with a slow beat
+		[0.00, 329.63, 329.63, 0.95, 0.35],
+		[0.00, 659.25, 659.25, 0.50, 0.15],
+		[0.00, 665.0, 665.0, 0.50, 0.15],
+		[0.10, 830.61, 830.61, 0.55, 0.12],
+		[0.10, 837.0, 837.0, 0.55, 0.12],
+		[0.20, 987.77, 987.77, 0.60, 0.10],
+		[0.30, 1318.51, 1318.51, 0.70, 0.05],
+		[0.30, 1327.0, 1327.0, 0.70, 0.05],
+	],
+	"res://audio/sfx/ui_sparkle.ogg": [  # three tiny high twinkles
+		[0.00, 1318.51, 1318.51, 0.12, 0.10],
+		[0.06, 1760.0, 1760.0, 0.16, 0.08],
+		[0.12, 2093.0, 2093.0, 0.24, 0.05],
+	],
+	"res://audio/sfx/ui_potters_eye.ogg": [  # a bright glint of the golden glass
+		[0.00, 880.0, 1318.51, 0.22, 0.20],
+		[0.08, 1318.51, 1760.0, 0.30, 0.10],
 	],
 }
 const _CHIME_VOLUME := 0.17

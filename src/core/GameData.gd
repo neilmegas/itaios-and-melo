@@ -2,9 +2,10 @@ class_name GameData
 extends RefCounted
 ## Read-only game content from data/, merged across chapters and cached.
 ##
-## Loads data/chN/items.json, combinations.json, rooms.json, clues.json and
-## myths.json for every chapter folder, plus data/ui/hud.json and
-## data/ui/speakers.json, and finds dialogue files in data/chN/dialogue/.
+## Loads data/chN/items.json, combinations.json, rooms.json, clues.json,
+## myths.json, suspects.json, inspections.json and hints.json for every chapter
+## folder, plus data/ui/hud.json and data/ui/speakers.json, and finds dialogue
+## files in data/chN/dialogue/.
 ## A chapter whose files are not written yet is skipped quietly. A broken file logs one red
 ## error and its content is left out (never a crash, CLAUDE.md section 7 rule 6).
 ##
@@ -24,6 +25,10 @@ const SPEAKERS_PATH := "res://data/ui/speakers.json"
 const DIALOGUE_PATH := "res://data/%s/dialogue/%s.json"
 const ROOM_SCENE_PATH := "res://scenes/rooms/%s/%s.tscn"
 const ITEM_ICON_PATH := "res://art/items/%s.png"
+## Clue pictures share the item folder and canvas (24x24): art/items/<clue_id>.png.
+const CLUE_ICON_PATH := "res://art/items/%s.png"
+## Potter's Eye close-up art: art/backgrounds/insp_<inspection_id>.png.
+const INSPECTION_IMAGE_PATH := "res://art/backgrounds/insp_%s.png"
 const SFX_PATH := "res://audio/sfx/%s.ogg"
 const VOICE_PATH := "res://audio/voice/%s/%s.ogg"
 
@@ -38,6 +43,16 @@ const LINES_DONE := "done"  ## the hotspot's sets_flag was already set (repeat v
 const FALLBACK_ITEM_WITH_ITEM := "item_with_item"
 const FALLBACK_ITEM_ON_HOTSPOT := "item_on_hotspot"
 
+## Myth entry kinds ("kind" in myths.json).
+const MYTH_KIND_MYTH := "myth"
+const MYTH_KIND_HISTORY := "history"
+const MYTH_KINDS: PackedStringArray = [MYTH_KIND_MYTH, MYTH_KIND_HISTORY]
+## Melo's line sets in hints.json.
+const HINT_LINES_ALL_DONE := "all_done"  ## every objective is solved
+const DRIADA_LINES_MAGIC := "magic"  ## Driada Sense found real mythic magic
+## Hint tiers: 1 playful nudge, 2 mythology clue, 3 clear next step.
+const HINT_TIER_COUNT := 3
+
 static var _loaded: bool = false
 static var _items: Dictionary = {}  # item_id -> {id, name, description, icon_path, chapter}
 static var _item_order: Array[String] = []
@@ -51,6 +66,12 @@ static var _clue_order: Array[String] = []
 static var _myths: Dictionary = {}  # myth_id -> {id, title, text, chapter}
 static var _myth_order: Array[String] = []
 static var _speakers: Dictionary = {}  # speaker_id -> {name, blip, blip_pitch}
+static var _suspects: Dictionary = {}  # suspect_id -> {id, name, role, alibi, portrait, appears_when, notes, chapter}
+static var _suspect_order: Array[String] = []
+static var _inspections: Dictionary = {}  # inspection_id -> {id, title, image_path, sets_flag, intro, complete, details, chapter}
+static var _inspection_order: Array[String] = []
+static var _clue_inspections: Dictionary = {}  # clue_id -> inspection_id whose detail gives it
+static var _hints: Dictionary = {}  # chapter -> {objectives: Array[Dictionary], all_done: beats, driada: {key: beats}}
 static var _start_room: String = ""
 static var _ui_text: Dictionary = {}
 
@@ -221,6 +242,27 @@ static func get_clue_description(clue_id: String) -> String:
 	return String(clue.get("description", ""))
 
 
+## The clue's short, one-line summary for the Scroll's list ("" if none).
+static func get_clue_summary(clue_id: String) -> String:
+	_ensure_loaded()
+	var clue: Dictionary = _clues.get(clue_id, {})
+	return String(clue.get("summary", ""))
+
+
+## The clue's picture, art/items/<icon>.png (a placeholder while it is missing).
+static func get_clue_icon(clue_id: String) -> Texture2D:
+	_ensure_loaded()
+	var clue: Dictionary = _clues.get(clue_id, {})
+	return AssetLoader.load_texture(String(clue.get("icon_path", CLUE_ICON_PATH % clue_id)))
+
+
+## The Potter's Eye inspection one of whose details gives [param clue_id], or ""
+## (the Scroll's "Examine Again" button reopens it).
+static func get_clue_inspection(clue_id: String) -> String:
+	_ensure_loaded()
+	return String(_clue_inspections.get(clue_id, ""))
+
+
 ## True if [param myth_id] is defined in some myths.json.
 static func has_myth(myth_id: String) -> bool:
 	_ensure_loaded()
@@ -245,6 +287,91 @@ static func get_myth_text(myth_id: String) -> String:
 	_ensure_loaded()
 	var myth: Dictionary = _myths.get(myth_id, {})
 	return String(myth.get("text", ""))
+
+
+## "myth" (a story about the gods and heroes) or "history" (real Classical Athens).
+static func get_myth_kind(myth_id: String) -> String:
+	_ensure_loaded()
+	var myth: Dictionary = _myths.get(myth_id, {})
+	return String(myth.get("kind", MYTH_KIND_MYTH))
+
+
+# --- Suspects -------------------------------------------------------------------
+
+## True if [param suspect_id] is defined in some suspects.json.
+static func has_suspect(suspect_id: String) -> bool:
+	_ensure_loaded()
+	return _suspects.has(suspect_id)
+
+
+## Every suspect ID, in file order (chapter 1 first).
+static func get_suspect_ids() -> Array[String]:
+	_ensure_loaded()
+	return _suspect_order.duplicate()
+
+
+## The suspect's record, or {} if unknown. Keys: id, name, role, alibi,
+## portrait (a portrait character ID), appears_when (a flag condition, "" = only
+## when GameState unlocks them), notes (Array of {id, text, required_flag}).
+static func get_suspect(suspect_id: String) -> Dictionary:
+	_ensure_loaded()
+	return _suspects.get(suspect_id, {})
+
+
+# --- Potter's Eye inspections ---------------------------------------------------
+
+## True if [param inspection_id] is defined in some inspections.json.
+static func has_inspection(inspection_id: String) -> bool:
+	_ensure_loaded()
+	return _inspections.has(inspection_id)
+
+
+## Every inspection ID, in file order.
+static func get_inspection_ids() -> Array[String]:
+	_ensure_loaded()
+	return _inspection_order.duplicate()
+
+
+## The inspection's record, or {} if unknown. Keys: id, title, image_path,
+## sets_flag, intro (beats), complete (beats), details (Array of {id, label,
+## center: Vector2 and radius: float, both 0-1 of the image width/height,
+## clue, myth, sets_flag, beats}).
+static func get_inspection(inspection_id: String) -> Dictionary:
+	_ensure_loaded()
+	return _inspections.get(inspection_id, {})
+
+
+# --- Melo's hints and Driada Sense ----------------------------------------------
+
+## The hint objectives of [param chapter] in file order: Array of {id,
+## available_when, done_when (both PackedStringArray of flag conditions), tiers
+## (Array of up to 3 beats)}. [] if the chapter has no hints.json.
+static func get_hint_objectives(chapter: String) -> Array:
+	_ensure_loaded()
+	var chapter_hints: Dictionary = _hints.get(chapter, {})
+	return chapter_hints.get("objectives", [])
+
+
+## Melo's beats for "all done" ([constant HINT_LINES_ALL_DONE]) in [param chapter],
+## falling back to chapter 1's. [] if none.
+static func get_hint_beats(chapter: String, key: String) -> Array:
+	return _chapter_beats(chapter, "lines", key)
+
+
+## Melo's Driada Sense beats ([constant DRIADA_LINES_MAGIC]) in [param chapter],
+## falling back to chapter 1's. [] if none.
+static func get_driada_beats(chapter: String, key: String) -> Array:
+	return _chapter_beats(chapter, "driada", key)
+
+
+static func _chapter_beats(chapter: String, section: String, key: String) -> Array:
+	_ensure_loaded()
+	for each: String in [chapter, CHAPTERS[0]]:
+		var chapter_hints: Dictionary = _hints.get(each, {})
+		var lines: Dictionary = chapter_hints.get(section, {})
+		if lines.has(key):
+			return lines[key]
+	return []
 
 
 ## True if [param speaker_id] is in data/ui/speakers.json.
@@ -341,6 +468,12 @@ static func _ensure_loaded() -> void:
 	_myths.clear()
 	_myth_order.clear()
 	_speakers.clear()
+	_suspects.clear()
+	_suspect_order.clear()
+	_inspections.clear()
+	_inspection_order.clear()
+	_clue_inspections.clear()
+	_hints.clear()
 	_start_room = ""
 	for chapter: String in CHAPTERS:
 		_load_items(chapter)
@@ -348,6 +481,10 @@ static func _ensure_loaded() -> void:
 		_load_combinations(chapter)
 		_load_clues(chapter)
 		_load_myths(chapter)
+		_load_suspects(chapter)
+		_load_hints(chapter)
+	for chapter: String in CHAPTERS:
+		_load_inspections(chapter)  # after every chapter's clues and myths
 	_ui_text = DataLoader.load_dictionary(UI_TEXT_PATH)
 	_load_speakers()
 	_check_references()
@@ -460,7 +597,9 @@ static func _load_clues(chapter: String) -> void:
 			"id": clue_id,
 			"chapter": chapter,
 			"name": _text(entry, "name", clue_id, path),
+			"summary": _text(entry, "summary", "", path),
 			"description": _text(entry, "description", "", path),
+			"icon_path": CLUE_ICON_PATH % _text(entry, "icon", clue_id, path),
 		}
 		_clue_order.append(clue_id)
 
@@ -472,13 +611,188 @@ static func _load_myths(chapter: String) -> void:
 		if _myths.has(myth_id):
 			_error("%s: myth '%s' is defined twice." % [path, myth_id])
 			continue
+		var kind := _text(entry, "kind", MYTH_KIND_MYTH, path)
+		if not MYTH_KINDS.has(kind):
+			_error("%s: myth '%s' has kind '%s'; use one of: %s." % [path, myth_id, kind, ", ".join(MYTH_KINDS)])
+			kind = MYTH_KIND_MYTH
 		_myths[myth_id] = {
 			"id": myth_id,
 			"chapter": chapter,
 			"title": _text(entry, "title", myth_id, path),
+			"kind": kind,
 			"text": _text(entry, "text", "", path),
 		}
 		_myth_order.append(myth_id)
+
+
+static func _load_suspects(chapter: String) -> void:
+	var path := DATA_PATH % [chapter, "suspects"]
+	for entry: Dictionary in _records(DataLoader.load_optional_dictionary(path), "suspects", path):
+		var suspect_id := String(entry["id"])
+		if _suspects.has(suspect_id):
+			_error("%s: suspect '%s' is defined twice." % [path, suspect_id])
+			continue
+		var where := "%s (suspect %s)" % [path, suspect_id]
+		var notes: Array[Dictionary] = []
+		var note_ids: Dictionary = {}
+		for note: Dictionary in _records(entry, "notes", where):
+			var note_id := String(note["id"])
+			if note_ids.has(note_id):
+				_error("%s: note '%s' is listed twice." % [where, note_id])
+				continue
+			note_ids[note_id] = true
+			notes.append({
+				"id": note_id,
+				"text": _text(note, "text", "", where),
+				"required_flag": _text(note, "required_flag", "", where),
+			})
+		_suspects[suspect_id] = {
+			"id": suspect_id,
+			"chapter": chapter,
+			"name": _text(entry, "name", suspect_id, where),
+			"role": _text(entry, "role", "", where),
+			"alibi": _text(entry, "alibi", "", where),
+			"portrait": _text(entry, "portrait", suspect_id, where),
+			"appears_when": _text(entry, "appears_when", "", where),
+			"notes": notes,
+		}
+		_suspect_order.append(suspect_id)
+
+
+static func _load_inspections(chapter: String) -> void:
+	var path := DATA_PATH % [chapter, "inspections"]
+	for entry: Dictionary in _records(DataLoader.load_optional_dictionary(path), "inspections", path):
+		var inspection_id := String(entry["id"])
+		if _inspections.has(inspection_id):
+			_error("%s: inspection '%s' is defined twice." % [path, inspection_id])
+			continue
+		var where := "%s (inspection %s)" % [path, inspection_id]
+		var details: Array[Dictionary] = []
+		var detail_ids: Dictionary = {}
+		for raw: Dictionary in _records(entry, "details", where):
+			var detail := _parse_detail(raw, where)
+			if detail.is_empty():
+				continue
+			if detail_ids.has(detail["id"]):
+				_error("%s: detail '%s' is listed twice." % [where, detail["id"]])
+				continue
+			detail_ids[detail["id"]] = true
+			details.append(detail)
+			var clue_id: String = detail["clue"]
+			if not clue_id.is_empty() and not _clue_inspections.has(clue_id):
+				_clue_inspections[clue_id] = inspection_id
+		if details.is_empty():
+			_error("%s: an inspection needs at least one entry in \"details\"." % where)
+		var image := _text(entry, "image", "", where)
+		_inspections[inspection_id] = {
+			"id": inspection_id,
+			"chapter": chapter,
+			"title": _text(entry, "title", inspection_id, where),
+			"image_path": image if not image.is_empty() else INSPECTION_IMAGE_PATH % inspection_id,
+			"sets_flag": _text(entry, "sets_flag", "", where),
+			"intro": _parse_beats(entry.get("intro_lines", []), where + " intro_lines"),
+			"complete": _parse_beats(entry.get("complete_lines", []), where + " complete_lines"),
+			"details": details,
+		}
+		_inspection_order.append(inspection_id)
+
+
+## One Potter's Eye detail: {id, label, center, radius, clue, myth, sets_flag, beats},
+## or {} (with a red error) if its zone is unusable.
+static func _parse_detail(raw: Dictionary, where: String) -> Dictionary:
+	var detail_id := String(raw["id"])
+	var here := "%s detail '%s'" % [where, detail_id]
+	var numbers: Dictionary = {}
+	for key: String in ["x", "y", "radius"]:
+		var value: Variant = raw.get(key)
+		if typeof(value) != TYPE_FLOAT and typeof(value) != TYPE_INT:
+			_error("%s: \"%s\" must be a number from 0 to 1." % [here, key])
+			return {}
+		numbers[key] = float(value)
+	if numbers["x"] < 0.0 or numbers["x"] > 1.0 or numbers["y"] < 0.0 or numbers["y"] > 1.0:
+		_error("%s: \"x\" and \"y\" must be between 0 and 1 (fractions of the picture)." % here)
+		return {}
+	if numbers["radius"] <= 0.0 or numbers["radius"] > 0.5:
+		_error("%s: \"radius\" must be more than 0 and at most 0.5 (a fraction of the picture's width)." % here)
+		return {}
+	var clue_id := _text(raw, "clue", "", here)
+	if not clue_id.is_empty() and not _clues.has(clue_id):
+		_error("%s: unknown clue '%s' (add it to data/chN/clues.json)." % [here, clue_id])
+		clue_id = ""
+	var myth_id := _text(raw, "myth", "", here)
+	if not myth_id.is_empty() and not _myths.has(myth_id):
+		_error("%s: unknown myth '%s' (add it to data/chN/myths.json)." % [here, myth_id])
+		myth_id = ""
+	return {
+		"id": detail_id,
+		"label": _text(raw, "label", detail_id, here),
+		"center": Vector2(numbers["x"], numbers["y"]),
+		"radius": numbers["radius"],
+		"clue": clue_id,
+		"myth": myth_id,
+		"sets_flag": _text(raw, "sets_flag", "", here),
+		"beats": _parse_beats(raw.get("lines", []), here + " lines"),
+	}
+
+
+static func _load_hints(chapter: String) -> void:
+	var path := DATA_PATH % [chapter, "hints"]
+	var data := DataLoader.load_optional_dictionary(path)
+	if data.is_empty():
+		return
+	var objectives: Array[Dictionary] = []
+	var seen: Dictionary = {}
+	for entry: Dictionary in _records(data, "objectives", path):
+		var objective_id := String(entry["id"])
+		var where := "%s (objective %s)" % [path, objective_id]
+		if seen.has(objective_id):
+			_error("%s: objective '%s' is listed twice." % [path, objective_id])
+			continue
+		seen[objective_id] = true
+		var done_when := _conditions(entry.get("done_when"), where, "done_when")
+		if done_when.is_empty():
+			_error("%s: needs \"done_when\" (the flag that means it is solved)." % where)
+			continue
+		var tiers := _parse_beats(entry.get("tiers", []), where + " tiers")
+		if tiers.size() != HINT_TIER_COUNT:
+			_error("%s: needs exactly %d \"tiers\" (nudge, myth clue, next step); it has %d." % [where, HINT_TIER_COUNT, tiers.size()])
+			if tiers.is_empty():
+				continue
+		objectives.append({
+			"id": objective_id,
+			"available_when": _conditions(entry.get("available_when", ""), where, "available_when"),
+			"done_when": done_when,
+			"tiers": tiers,
+		})
+	var lines: Dictionary = {}
+	if data.has(HINT_LINES_ALL_DONE):
+		lines[HINT_LINES_ALL_DONE] = _parse_beats(data[HINT_LINES_ALL_DONE], path + " " + HINT_LINES_ALL_DONE)
+	var driada: Dictionary = {}
+	var raw_driada: Variant = data.get("driada_sense", {})
+	if typeof(raw_driada) == TYPE_DICTIONARY:
+		for key: Variant in raw_driada:
+			driada[String(key)] = _parse_beats(raw_driada[key], "%s driada_sense.%s" % [path, key])
+	else:
+		_error("%s: \"driada_sense\" must be an object { ... }." % path)
+	_hints[chapter] = {"objectives": objectives, "lines": lines, "driada": driada}
+
+
+## A condition value from hints.json: one flag condition, or a list of them that
+## must all hold. Returned as a list ("" and [] give an empty list).
+static func _conditions(value: Variant, where: String, key: String) -> PackedStringArray:
+	var result := PackedStringArray()
+	if typeof(value) == TYPE_STRING:
+		if not String(value).strip_edges().is_empty():
+			result.append(String(value).strip_edges())
+	elif typeof(value) == TYPE_ARRAY:
+		for each: Variant in value:
+			if typeof(each) == TYPE_STRING and not String(each).strip_edges().is_empty():
+				result.append(String(each).strip_edges())
+			else:
+				_error("%s: every entry of \"%s\" must be a flag name." % [where, key])
+	elif value != null:
+		_error("%s: \"%s\" must be a flag name or a list of flag names." % [where, key])
+	return result
 
 
 ## data/ui/speakers.json: { "<speaker_id>": { "name", "blip", "blip_pitch" } }.

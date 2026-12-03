@@ -1,0 +1,82 @@
+{
+  "objectives": [
+    {
+      "id": "ch1_hint_meet_meidias",
+      "done_when": "ch1_met_meidias",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_meidias_0001", "speaker": "melo", "text": "Somebody by the kiln looks like he's having a VERY bad morning..."}
+        ],
+        [
+          {"line_id": "ch1_hint_meidias_0002", "speaker": "melo", "text": "Even clever Odysseus asked people questions before every adventure."},
+          {"line_id": "ch1_hint_meidias_0003", "speaker": "itaios", "text": "So a good detective starts by asking."}
+        ],
+        [
+          {"line_id": "ch1_hint_meidias_0004", "speaker": "melo", "text": "Let's click on Master Meidias, by the kiln, and talk to him."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_top_shelf",
+      "available_when": "ch1_met_meidias",
+      "done_when": "ch1_found_purple_thread",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_shelf_0001", "speaker": "melo", "text": "The prize amphora stood somewhere high. Somewhere only wings can reach..."}
+        ],
+        [
+          {"line_id": "ch1_hint_shelf_0002", "speaker": "melo", "text": "Hermes had winged sandals to zip up high. I have real wings, you know!"}
+        ],
+        [
+          {"line_id": "ch1_hint_shelf_0003", "speaker": "melo", "text": "Click the Amphora Shelf on the wall, and I'll fly up and look around."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_broken_amphora",
+      "done_when": "ch1_inspected_broken_amphora",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_amphora_0001", "speaker": "itaios", "text": "Broken pots can tell stories, if you look closely enough."}
+        ],
+        [
+          {"line_id": "ch1_hint_amphora_0002", "speaker": "melo", "text": "Athena, goddess of crafts, would say: look closer! Every crack has a tale."}
+        ],
+        [
+          {"line_id": "ch1_hint_amphora_0003", "speaker": "melo", "text": "Click the broken amphora on the floor, then click the odd little details on it."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_sense_magic",
+      "done_when": "ch1_sensed_mythic_magic",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_magic_0001", "speaker": "melo", "text": "Something out in the courtyard feels... sparkly. Do you feel it too?"}
+        ],
+        [
+          {"line_id": "ch1_hint_magic_0002", "speaker": "melo", "text": "Dryads can feel the magic of the gods, the way you feel the sun on your face."}
+        ],
+        [
+          {"line_id": "ch1_hint_magic_0003", "speaker": "melo", "text": "Let's go to the courtyard. Then press Space, or right-click my button, and I'll use my Driada Sense."}
+        ]
+      ]
+    }
+  ],
+  "all_done": [
+    [
+      {"line_id": "ch1_hint_done_0001", "speaker": "melo", "text": "We've followed every lead we have for now."},
+      {"line_id": "ch1_hint_done_0002", "speaker": "itaios", "text": "Great detective work, partner!"}
+    ]
+  ],
+  "driada_sense": {
+    "magic": [
+      [
+        {"line_id": "ch1_driada_magic_0001", "speaker": "melo", "text": "Ooh! My wings are tingling! That's real magic!"}
+      ],
+      [
+        {"line_id": "ch1_driada_magic_0002", "speaker": "melo", "text": "Tingle, tingle! A god has been meddling here!"}
+      ]
+    ]
+  }
+}

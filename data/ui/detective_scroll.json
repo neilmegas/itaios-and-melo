@@ -1,10 +1,22 @@
 {
   "title": "Detective Scroll",
   "tab_clues": "Clues",
+  "tab_suspects": "Suspects",
+  "tab_myths": "Myth & History",
   "present_prompt": "Which clue will you show?",
   "present_button": "Present",
+  "examine_button": "Examine Again",
   "back_button": "Back",
   "close_button": "Close",
   "no_clues": "No clues yet. Look around and ask questions!",
-  "pick_a_clue": "Pick a clue to read about it."
+  "pick_a_clue": "Pick a clue to read about it.",
+  "no_suspects": "No suspects yet. Every good mystery has a few!",
+  "pick_a_suspect": "Pick someone to read about them.",
+  "role_label": "Who",
+  "alibi_label": "Alibi",
+  "notes_label": "Our notes",
+  "no_myths": "No stories yet. Myths and history unlock as you explore Athens.",
+  "pick_a_myth": "Pick an entry to read it.",
+  "kind_myth": "Myth",
+  "kind_history": "History"
 }

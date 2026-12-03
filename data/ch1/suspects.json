@@ -1,0 +1,50 @@
+{
+  "suspects": [
+    {
+      "id": "meidias",
+      "name": "Master Meidias",
+      "role": "Master potter of the Kerameikos. It is his prize amphora that vanished.",
+      "alibi": "Says he went to the agora to buy bread at dawn.",
+      "appears_when": "ch1_met_meidias",
+      "notes": [
+        {
+          "id": "meidias_note_stamp_belt",
+          "text": "Says his kiln-stamp never leaves his belt."
+        },
+        {
+          "id": "meidias_note_backwards_stamp",
+          "text": "But a [b]backwards[/b] copy of his stamp turned up by the kiln!",
+          "required_flag": "saw_backwards_stamp"
+        },
+        {
+          "id": "meidias_note_copied",
+          "text": "He was truly shocked to see the copy. Someone else made it.",
+          "required_flag": "found_fake_stamp"
+        },
+        {
+          "id": "meidias_note_purple",
+          "text": "Purple thread on his shelf, but Meidias only ever wears plain brown wool.",
+          "required_flag": "ch1_found_purple_thread"
+        }
+      ]
+    },
+    {
+      "id": "eris",
+      "name": "Eris",
+      "role": "Goddess of quarrels and mischief, from the old stories.",
+      "alibi": "Nobody has seen her. Gods hardly ever explain themselves!",
+      "appears_when": "ch1_found_golden_apple",
+      "notes": [
+        {
+          "id": "eris_note_apple",
+          "text": "A golden apple was painted on the broken amphora. That is Eris's favourite trick."
+        },
+        {
+          "id": "eris_note_magic",
+          "text": "Melo's wings tingled at the giant amphora in the courtyard: [b]real magic[/b], not a mortal's trick!",
+          "required_flag": "ch1_sensed_mythic_magic"
+        }
+      ]
+    }
+  ]
+}

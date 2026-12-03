@@ -1,0 +1,58 @@
+{
+  "inspections": [
+    {
+      "id": "ch1_broken_amphora",
+      "title": "Broken Amphora",
+      "sets_flag": "ch1_inspected_broken_amphora",
+      "intro_lines": [
+        [
+          {"line_id": "ch1_insp_amphora_0001", "speaker": "itaios", "text": "Potter's Eye! Every pot tells a story, if you look closely."},
+          {"line_id": "ch1_insp_amphora_0002", "speaker": "melo", "text": "Let's find anything that looks odd."}
+        ],
+        [
+          {"line_id": "ch1_insp_amphora_0003", "speaker": "melo", "text": "Back for another look? Good idea."}
+        ]
+      ],
+      "complete_lines": [
+        [
+          {"line_id": "ch1_insp_amphora_0004", "speaker": "itaios", "text": "That's everything this amphora can tell us."},
+          {"line_id": "ch1_insp_amphora_0005", "speaker": "melo", "text": "Both clues are safe in our Detective Scroll."}
+        ]
+      ],
+      "details": [
+        {
+          "id": "fresh_break",
+          "label": "Fresh break",
+          "x": 0.5,
+          "y": 0.8,
+          "radius": 0.12,
+          "clue": "clue_fresh_break",
+          "myth": "hist_kerameikos_potters",
+          "sets_flag": "ch1_saw_fresh_break",
+          "lines": [
+            [
+              {"line_id": "ch1_insp_amphora_0006", "speaker": "itaios", "text": "Look at the broken edges: bright orange, with no dust at all."},
+              {"line_id": "ch1_insp_amphora_0007", "speaker": "melo", "text": "So it broke this morning, just when the prize amphora vanished!"}
+            ]
+          ]
+        },
+        {
+          "id": "golden_apple",
+          "label": "Golden apple mark",
+          "x": 0.69,
+          "y": 0.38,
+          "radius": 0.05,
+          "clue": "clue_golden_apple",
+          "myth": "myth_apple_of_discord",
+          "sets_flag": "ch1_found_golden_apple",
+          "lines": [
+            [
+              {"line_id": "ch1_insp_amphora_0008", "speaker": "melo", "text": "Under the handle! A teeny golden apple."},
+              {"line_id": "ch1_insp_amphora_0009", "speaker": "itaios", "text": "Master never paints apples. And in the old stories, a golden apple means Eris..."}
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

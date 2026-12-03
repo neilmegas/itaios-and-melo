@@ -1,0 +1,11 @@
+{
+  "title": "Potter's Eye: {title}",
+  "checklist_title": "Clues to find",
+  "unknown_detail": "Something odd...",
+  "found_count": "Found {found} of {total}",
+  "help": "Move the golden glass over the picture and click anything odd.",
+  "all_found": "All found!",
+  "close_button": "Close",
+  "clue_added": "New clue in the Scroll: {name}",
+  "myth_added": "New story in the Scroll: {title}"
+}
