@@ -4,7 +4,9 @@ extends RefCounted
 ##
 ## LOCKED RULE (CLAUDE.md section 7): all art and audio MUST be loaded through
 ## this class. If a file is missing, unreadable, or the wrong type, a clean
-## labeled placeholder texture or a soft fallback blip is returned instead.
+## placeholder texture or a soft fallback blip is returned instead. Character
+## sheets and cursor icons get procedural pixel art from [PlaceholderArt];
+## everything else gets a labeled checkerboard.
 ## [method load_texture] and [method load_audio] never return null and never crash.
 ##
 ## Examples:
@@ -30,7 +32,7 @@ const AUDIO_EXTENSIONS := ["ogg", "wav", "mp3"]
 ## Default placeholder canvas per art folder (see the art canvas table in CLAUDE.md).
 const DEFAULT_SIZES := {
 	"res://art/backgrounds/": Vector2i(480, 270),
-	"res://art/characters/": Vector2i(48, 64),
+	"res://art/characters/": Vector2i(48, 64),  # one cell; itaios/melo get full procedural sheets
 	"res://art/portraits/": Vector2i(64, 64),
 	"res://art/items/": Vector2i(24, 24),
 	"res://art/ui/": Vector2i(16, 16),
@@ -81,7 +83,13 @@ static func load_texture(path: String, placeholder_size: Vector2i = Vector2i.ZER
 	var size := _placeholder_size_for(path, placeholder_size)
 	var key := "%s|%dx%d" % [path, size.x, size.y]
 	if not _placeholder_cache.has(key):
-		_placeholder_cache[key] = make_placeholder_texture(_label_for(path), size, path)
+		# Known art (character sheets, cursor icons) gets a clean procedural
+		# stand-in; everything else gets the labeled checkerboard.
+		var procedural := PlaceholderArt.make_for_path(path)
+		if procedural != null:
+			_placeholder_cache[key] = ImageTexture.create_from_image(procedural)
+		else:
+			_placeholder_cache[key] = make_placeholder_texture(_label_for(path), size, path)
 	var placeholder: ImageTexture = _placeholder_cache[key]
 	return placeholder
 

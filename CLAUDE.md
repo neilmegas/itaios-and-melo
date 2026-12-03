@@ -11,9 +11,10 @@ stop and ask.
 
 | | |
 |---|---|
-| Current stage | **Stage 0, Foundation: complete** (see §15) |
-| Gameplay code | None yet. Do not write any until a stage asks for it. |
-| Main scene | `res://scenes/core/Diagnostics.tscn`, a developer self-test, used until `TitleScreen` exists |
+| Current stage | **Stage 1, Core Walking Sandbox: complete** (see §16) |
+| Gameplay code | Room, movement and cursor foundation only. No story content yet. |
+| Main scene | `res://scenes/rooms/ch1/ch1_pottery_workshop.tscn`, the walking sandbox, used until `TitleScreen` exists |
+| Self-test | Open `scenes/core/Diagnostics.tscn` and press **F6** (Run Current Scene) |
 | Engine target | Godot **4.3** stable (minimum), GL Compatibility renderer |
 
 ---
@@ -41,9 +42,9 @@ stop and ask.
    - Binary files go in `art/` and `audio/`.
    - Player-facing text never appears in `.gd` files. Developer-only tools such as Diagnostics and DebugConsole are the one exception.
 4. **Itaios and Melo are equal partners** (§6).
-5. **Pixel-perfect world.** The game renders at 480x270 with Nearest filtering and integer scaling (§3).
+5. **Pixel-perfect world.** The game renders at 480x270 with Nearest filtering and integer scaling (§3). Character depth scaling is the one owner-approved exception (§3, §11).
 6. **Every scene must open and run with `art/` and `audio/` completely empty.**
-7. **Stage discipline.** Do only what the current stage asks. End every stage by updating §15 with test steps a non-coder can follow by pressing F5.
+7. **Stage discipline.** Do only what the current stage asks. End every stage by updating §16 with test steps a non-coder can follow by pressing F5.
 8. **Kid-safe content.** Myths are retold for ages 8–12: no gore, no frightening jump-scares, and gentle stakes.
 
 ---
@@ -71,7 +72,8 @@ All of these are set in `project.godot`:
 
 **Pixel rules for world code:**
 - Sprite, character and camera positions are whole pixels. Base classes round them.
-- Never rotate or scale pixel art by non-integer amounts. Flipping is fine.
+- Never rotate pixel art or scale it by non-integer amounts. Flipping is fine.
+- **Exception, approved by the owner in Stage 1: depth scaling.** Characters shrink toward the back wall and grow toward the front (default 0.78 → 1.05, §11). The scale is rounded to steps of 1/64, so the sprite changes size by whole pixels instead of shimmering. Scaled sprites cannot be perfectly pixel-aligned; that is the accepted trade-off.
 - Imported PNGs use Godot's default 2D import: Lossless, no mipmaps. Never use VRAM compression on pixel art.
 
 **CanvasLayer order (LOCKED).** UI is always on its own `CanvasLayer`, never inside the world.
@@ -85,6 +87,7 @@ All of these are set in `project.godot`:
 | 40 | Menus: TitleScreen, Pause, Settings |
 | 50 | Scene-transition fades |
 | 100 | DebugConsole (debug builds only) |
+| 120 | SmartCursor (always on top) |
 
 UI is laid out in 480×270 coordinates. The minimum font size is **8 px at base resolution** (32 px on a 1080p screen). Subtitle size will be adjustable in Settings.
 
@@ -100,16 +103,24 @@ src/
   autoload/                Singletons: GameState.gd, AudioManager.gd, DialogueManager.gd,
                            SceneRouter.gd, SaveManager.gd, AchievementManager.gd   (planned)
   core/                    Reusable base classes: room, character, hotspot, cursor, mini-game
-                           AssetLoader.gd   ✔ zero-crash texture/audio loader
-                           Diagnostics.gd   ✔ dev self-test (not gameplay)
-  ui/                      HUD, ItemSatchel, DialogueBox, DetectiveScroll, PottersEye,
-                           CityMap, Settings, TitleScreen, DebugConsole   (planned)
+                           AssetLoader.gd     ✔ zero-crash texture/audio loader
+                           PlaceholderArt.gd  ✔ procedural stand-in sprites and cursor icons
+                           DataLoader.gd      ✔ zero-crash JSON loader
+                           BaseRoom.gd        ✔ room layers, walking, depth, camera, clicks
+                           Itaios.gd          ✔ walking partner (CharacterBody2D + navigation)
+                           Melo.gd            ✔ flying partner (damped spring, fly_to)
+                           CharacterVisual.gd ✔ shared sprite sheet, animation, facing, depth, shadow
+                           Hotspot.gd         ✔ clickable area with a verb (minimal, Stage 1)
+                           Diagnostics.gd     ✔ dev self-test (not gameplay)
+  ui/                      SmartCursor.gd ✔; HUD, ItemSatchel, DialogueBox, DetectiveScroll,
+                           PottersEye, CityMap, Settings, TitleScreen, DebugConsole   (planned)
 scenes/
-  core/                    Diagnostics.tscn ✔; base Room / Character / Hotspot scenes later
-  ui/                      One scene per src/ui script
-  rooms/ch1/ … ch5/        Room scenes, named by room ID
+  core/                    BaseRoom.tscn ✔, Itaios.tscn ✔, Melo.tscn ✔, Diagnostics.tscn ✔
+  ui/                      SmartCursor.tscn ✔; one scene per src/ui script
+  rooms/ch1/ … ch5/        Room scenes, named by room ID (ch1_pottery_workshop.tscn ✔)
   minigames/               Mini-game scenes
 data/
+  ui_text.json             Global UI text (cursor labels) ✔
   ch1/ … ch5/              items.json, combinations.json, clues.json, suspects.json, myths.json,
                            hints.json, inspections.json, rooms.json, dialogue/*.json
 art/
@@ -131,7 +142,8 @@ Empty folders hold a `README.md` describing what goes there, because Git does no
 | Scripts and the scenes that pair with them | PascalCase, same name | `src/ui/DialogueBox.gd` ↔ `scenes/ui/DialogueBox.tscn` |
 | Content identified by a data ID | lowercase snake_case = the ID | `scenes/rooms/ch1/ch1_agora.tscn`, `art/items/clay_shard.png` |
 | Backgrounds | `bg_<chapter>_<room>.png` | `bg_ch1_agora.png` |
-| Character sprites | `<character>/<character>_<anim>.png` | `art/characters/itaios/itaios_walk_side.png` |
+| Character sprite sheets | `<character>.png` (one sheet per character, §6) | `art/characters/itaios.png` |
+| Cursor icons | `ui_cursor_<verb>.png` | `art/ui/ui_cursor_send_melo.png` |
 | Portraits | `<character>/<character>_<emotion>.png` | `art/portraits/melo/melo_happy.png` |
 | Music, SFX, UI sounds | `mus_`, `sfx_`, `ui_` prefix | `mus_ch1_agora.ogg`, `sfx_door_creak.ogg` |
 | Voice lines | `<line_id>.ogg` | `audio/voice/ch1/ch1_agora_0001.ogg` |
@@ -156,10 +168,20 @@ Empty folders hold a `README.md` describing what goes there, because Git does no
 | Folder | Canvas |
 |---|---|
 | `art/backgrounds/` | 480×270 (scrolling rooms are wider; height stays 270) |
-| `art/characters/` | 48×64 per frame |
+| `art/characters/` | 48×64 cells in one sheet per character (layout below) |
 | `art/portraits/` | 64×64 |
 | `art/items/` | 24×24 |
 | `art/ui/` | 16×16 grid |
+
+**Character sheet layout (LOCKED from Stage 1):**
+- One file per character: `art/characters/<id>.png` (`itaios.png`, `melo.png`, later NPCs).
+- A grid of **48×64 cells, 8 columns**:
+  - Row 0: idle, 4 frames.
+  - Row 1: walk (Itaios) or fly (Melo), 8 frames.
+  - Later rows are reserved (talk, reach, walk toward and away) and will be added in the stage that needs them.
+- Art faces **right**; code flips it for left.
+- The point that touches the ground is **x = 24, row 62** of each cell. For Melo, row 62 is the spot on the ground Melo hovers above; the code adds the hover height and a gentle bob.
+- A sheet of any other size still works: the code divides it into 48×64 cells, so a single 48×64 picture becomes a 1-frame character.
 
 ---
 
@@ -193,6 +215,7 @@ AssetLoader.make_fallback_blip(kind) -> AudioStreamWAV
   AUTO picks the kind from the folder or a `ui_` prefix.
 - **Logging:** a yellow warning is printed once per path, and the path is added to `get_missing_assets()`.
 - **Alternate formats:** the loader tries other extensions automatically: `.png` → `.webp`, and `.ogg` → `.wav` → `.mp3`.
+- **Procedural stand-ins:** the two character sheets (`itaios.png`, `melo.png`) and the cursor icons (`ui_cursor_<verb>.png`) get clean pixel art drawn in code by `PlaceholderArt.gd` instead of a checkerboard. They animate like real sheets.
 
 **Rules:**
 1. Never use `load()`, `preload()` or `ResourceLoader.load()` directly for anything in `art/` or `audio/`. A `preload` of a missing file is a parse error that breaks the whole script.
@@ -200,8 +223,8 @@ AssetLoader.make_fallback_blip(kind) -> AudioStreamWAV
 3. Check existence with `ResourceLoader.exists()`, never `FileAccess.file_exists()`. Exported builds remap imported files, so `file_exists` returns false for real assets.
 4. A missing voice line plays the chirp and the subtitle still shows. Dialogue advances on player input or a timer, never only when the voice finishes.
 5. Call AssetLoader from the main thread only (for now).
-6. The same principle applies to data. When the data loader is built, missing or malformed JSON must log an error and fall back to safe empty defaults, never crash.
-7. **Release builds must report zero missing assets** (§12 release checklist).
+6. The same principle applies to data. `DataLoader.load_json()` and `DataLoader.get_text()` handle missing JSON (yellow warning) and malformed JSON (red error with the line number) by returning the caller's fallback, never crashing.
+7. **Release builds must report zero missing assets** (§13 release checklist).
 
 ---
 
@@ -262,6 +285,8 @@ The purposes below are working assumptions. Each file's exact schema is locked i
 | `rooms.json` | Rooms, exits, hotspots, City Map info |
 | `dialogue/*.json` | One conversation per file; every line has `line_id`, `speaker`, `text` |
 
+Global (not per chapter): `data/ui_text.json` holds short UI text. Its `"cursor"` section has the hover labels (`walk`, `look`, `pick_up`, `talk`, `use`, `send_melo`, `go_to`). A missing entry falls back to the verb's own name, so `"pick_up"` shows as "Pick Up".
+
 - Files are UTF-8 with 2-space indentation. No comments and no trailing commas, because Godot's JSON parser rejects both.
 - IDs are lowercase snake_case and **unique across all chapters**. Files refer to each other by ID only.
 - Voice file = `audio/voice/chN/<line_id>.ogg`. Item icon = `art/items/<item_id>.png`.
@@ -269,7 +294,52 @@ The purposes below are working assumptions. Each file's exact schema is locked i
 
 ---
 
-## 11. GDScript Standards
+## 11. Rooms & Movement (LOCKED from Stage 1)
+
+**Making a new room:**
+1. **Scene → New Inherited Scene**, pick `scenes/core/BaseRoom.tscn`, and save it as `scenes/rooms/chN/<room_id>.tscn`.
+2. On the root node, set `background_path` (`res://art/backgrounds/bg_<chapter>_<room>.png`) and `room_size`, which is used until the art exists. Optionally adjust `back_scale` and `front_scale` (default 0.78 and 1.05) and `walk_margin`.
+3. Fill in the layers:
+
+| Layer | What goes in it |
+|---|---|
+| `Background` | Nothing to do: the texture comes from `background_path` through AssetLoader. |
+| `Blockout` | Placeholder `Polygon2D` shapes. Hidden automatically once the real background art exists. |
+| `Hotspots` | One `Polygon2D` per clickable thing, with `Hotspot.gd` attached and a `Marker2D` child named `InteractionSpot`. |
+| `WalkableArea/Floor` | A `Polygon2D` outlining the floor. |
+| `WalkableArea/Obstacles` | One `Polygon2D` per footprint to walk around. |
+| `DepthBounds/TopY`, `BottomY` | Markers at the back-wall line and the front edge of the floor. |
+| `YSortEntities` | Itaios and Melo (already there) plus standing props. A prop's origin is where it touches the floor. |
+| `ForegroundProps` | Anything always drawn in front of the characters. |
+| `Camera2D` | Nothing to do: it follows Itaios and is clamped to the background. |
+
+The navigation mesh is **baked automatically when the room starts**, from Floor minus Obstacles. Never bake it by hand. Floor and Obstacles are hidden while playing; switch on `show_walkable_debug` (or **Debug → Visible Navigation**) to see them.
+
+**Movement rules:**
+- **Itaios:** `walk_to(target, on_arrived)` walks along the floor. Every interaction walks to the hotspot's `InteractionSpot` first, then runs `on_arrived`. Any new command (`walk_to` or `stop`) cancels the queued `on_arrived`.
+- **Melo:**
+  - Follows beside and slightly behind Itaios on a critically damped spring, bobbing gently.
+  - `fly_to(target, on_arrived)` flies straight there, ignoring the floor, so Melo can reach high shelves and ledges.
+  - `rejoin()` returns Melo to Itaios and cancels Melo's queued callback.
+- **Depth:** scale = `back_scale` at TopY up to `front_scale` at BottomY, by feet position, clamped and rounded to 1/64. Walking speed scales with it.
+- **Draw order:** Y-sorting uses the feet position. Melo's sorting and scale use the point Melo hovers above.
+- **Pixel snapping:** characters draw at whole pixels (CharacterVisual), and the camera position is rounded.
+
+**Cursor verbs** (SmartCursor; one left click does what the cursor shows):
+
+| Cursor | Shown over | A click… |
+|---|---|---|
+| `walk` | walkable floor | walks Itaios there and cancels anything queued |
+| plain pointer | nothing in particular | walks Itaios to the nearest floor point |
+| `look`, `pick_up`, `talk`, `use` | a Hotspot with that verb | walks Itaios to its spot, turns to face it, then activates it |
+| `send_melo` | a `send_melo` Hotspot | stops Itaios, who looks at it while Melo flies there |
+| `go_to` | an exit Hotspot | walks Itaios to the exit (changing rooms comes with SceneRouter) |
+
+In Stage 1, an activated hotspot only flashes and prints `[room] verb -> id` in the Output panel. Real responses (descriptions, items, dialogue) arrive with the data stage.
+
+---
+
+## 12. GDScript Standards
 
 - **Static typing everywhere:** `var count: int`, `func f(x: float) -> void`, and typed loop variables (`for id: String in ids`).
 - **Indentation and docs:** tabs for indentation (Godot default), and `##` doc comments on every public function.
@@ -281,7 +351,7 @@ The purposes below are working assumptions. Each file's exact schema is locked i
 
 ---
 
-## 12. Platform, Export & Release Notes
+## 13. Platform, Export & Release Notes
 
 - **Targets:** Windows x86_64 and macOS universal (Intel + Apple Silicon), sold on Steam and Epic.
 - **Export presets:** not created yet. When they are:
@@ -299,7 +369,7 @@ The purposes below are working assumptions. Each file's exact schema is locked i
 
 ---
 
-## 13. Open Questions (owner decision needed)
+## 14. Open Questions (owner decision needed)
 
 1. **Steam and Epic achievements and cloud.** The platform SDKs need a GDExtension (for example GodotSteam or EOS), which conflicts with "zero third-party plugins". Options:
    - (a) Local-only achievements.
@@ -311,20 +381,22 @@ The purposes below are working assumptions. Each file's exact schema is locked i
 5. **First-launch display.** Fullscreen or windowed? Should there be an optional "fill screen" (non-integer) mode for 720p screens and the Steam Deck?
 6. **Potter's Eye mechanic.** The input map assumes a toggle on E or RB.
 7. **UI and subtitle font.** Which font, and is a dyslexia-friendly option needed?
+8. **Editor preview of characters.** Itaios and Melo are drawn at runtime, so the editor's 2D view shows only their position, not the sprite. Should a later stage add an editor-only preview?
+9. **Running.** Many adventure games let a double-click make the character run or skip the walk. Do you want that?
 
 ---
 
-## 14. Stage Discipline (LOCKED)
+## 15. Stage Discipline (LOCKED)
 
 At the end of **every** stage:
-1. Tick the stage in §15 and list what was delivered.
+1. Tick the stage in §16 and list what was delivered.
 2. Write **exact manual test steps a non-coder can follow** (open Godot, press F5, see or hear X).
-3. Update §0 Current Status, and §13 if new questions came up.
+3. Update §0 Current Status, and §14 if new questions came up.
 4. Never start the next stage's work early.
 
 ---
 
-## 15. Completed Stages
+## 16. Completed Stages
 
 - [x] **Stage 0: Foundation** (project setup only, no gameplay)
   - **Delivered:**
@@ -355,11 +427,11 @@ At the end of **every** stage:
      - `toggle_satchel`, `toggle_scroll`, `toggle_map`, `potters_eye`, `show_hotspots`, `hint`
      - `toggle_fullscreen`, `toggle_debug_console`, `cursor_left`, `cursor_right`, `cursor_up`, `cursor_down`
 
-  *Run it (press F5)*
+  *Run it (since Stage 1, F5 opens the workshop: open `scenes/core/Diagnostics.tscn` and press **F6**)*
 
   8. A window opens showing the **Stage 0 Diagnostics** screen:
      - A colorful checkerboard background labeled **MISSING BG_DIAGNOSTICS**.
-     - On the left, two same-size figures side by side labeled **ITAIOS_IDLE** and **MELO_IDLE**. The Melo one gently bobs up and down.
+     - On the left, same-size placeholder figures of Itaios (brown hair, linen tunic) and Melo (green leaf wings). The Melo one gently bobs up and down.
      - On the right, three small item squares.
      - At the bottom, **two identical portrait frames** (ITAIOS_NEUTRAL on the left, MELO_NEUTRAL on the right) with a dialogue panel between them.
   9. The text at the top left shows:
@@ -389,10 +461,55 @@ At the end of **every** stage:
 
   *Optional crash-proof check*
 
-  16. Copy any PNG into `art/backgrounds/` and rename it `bg_diagnostics.png`. Click back into Godot, then press F5. Your image replaces the checkerboard.
-  17. Delete the file and press F5 again. The placeholder comes back, and nothing crashes.
+  16. Copy any PNG into `art/backgrounds/` and rename it `bg_diagnostics.png`. Click back into Godot, then run Diagnostics again (F6). Your image replaces the checkerboard.
+  17. Delete the file and run it again. The placeholder comes back, and nothing crashes.
+
+- [x] **Stage 1: Core Walking Sandbox & Equal-Partner Movement**
+  - **Delivered:**
+    - `BaseRoom` (scene and script) with the layers in §11: runtime-baked walkable floor, depth scaling 0.78 → 1.05, Y-sorting, foreground layer, clamped follow camera, click-to-walk and cancelling queued actions.
+    - `Itaios`: CharacterBody2D plus NavigationAgent2D, smooth start and stop, facing flip, idle/walk state machine, `walk_to(target, callback)`.
+    - `Melo`: damped-spring follow, hover bob, facing flip, depth scaling, `fly_to(target, callback)` that ignores the floor.
+    - `SmartCursor`: pixel icons and labels for Walk, Look, Pick Up, Talk, Use, Send Melo and Go To, with labels read from `data/ui_text.json`.
+    - `ch1_pottery_workshop`: a sunlit, 640-pixel-wide blockout room with seven test hotspots (one or more per verb). It is now the main scene.
+    - Supporting pieces:
+      - `CharacterVisual` (shared character drawing).
+      - `PlaceholderArt` (procedural Itaios and Melo sheets and cursor icons).
+      - A minimal `Hotspot`.
+      - `DataLoader` (crash-proof JSON).
+  - **How it was verified:**
+    - Read-through against the Godot 4.3 API, with every engine call checked against the 4.3 binary.
+    - Python ports rendered the placeholder sprites and the room layout.
+    - An automated check of every scene file's node paths and resource references.
+    - **The project has still not been run in the Godot editor.**
+
+  **3-step F5 test (about 3 minutes):**
+
+  1. **Walk and depth.**
+     - Press **F5**. The sunlit pottery workshop opens: blue shutters, amphorae on shelves, a glowing kiln and a doorway to the street. Itaios (brown hair, linen tunic, clay-smudged apron) stands on the tiled floor with Melo (honey-blonde curls, olive-leaf wings) floating beside.
+     - Click around the floor (the cursor shows footprints and **Walk**). Itaios walks there, steering around the pottery wheel and the big jar. Itaios gets **smaller near the back wall and bigger near the front**, and turns to face the walking direction.
+     - Melo floats along beside and slightly behind, gently bobbing.
+     - Walk to the far right: the camera slides along and stops at the room's edge.
+  2. **Smart cursor and walking to the spot first.**
+     - Move the mouse over things. The icon and label change:
+
+       | Over | Label |
+       |---|---|
+       | Window | **Look** |
+       | Pottery wheel | **Look** |
+       | Clay shard on the floor | **Pick Up** |
+       | Cat | **Talk** |
+       | Kiln | **Use** |
+       | Doorway | **Go To** |
+       | Top shelf | **Send Melo** |
+
+     - Click the **kiln**: Itaios first walks to the front of it, then turns to face it, and the kiln flashes.
+     - Click the **cat**, then click the floor before Itaios gets there. Itaios changes course and the cat **does not** flash, because the queued action was cancelled.
+  3. **Melo flies, and nothing crashes.**
+     - Click the **top shelf** (Send Melo). Itaios stops and looks while Melo flies straight up to the shelf, ignoring the floor, settles lower and hovers there. The shelf flashes.
+     - Click the floor: Melo flies back to Itaios.
+     - Press **F8** to stop. The **Output** panel shows `[ch1_pottery_workshop] …` lines for each interaction and yellow `AssetLoader: missing …` warnings (expected: the art does not exist yet), and **no red errors**.
 
 ### Next stage (proposed, waiting for the owner's go-ahead)
-- **Stage 1, Core singletons skeleton:**
-  - `GameState`, `SaveManager`, `AudioManager` (using AssetLoader) and `SceneRouter` (fades), registered as autoloads in the order shown in `src/autoload/README.md`.
+- **Stage 2, Core singletons skeleton:**
+  - `GameState`, `SaveManager`, `AudioManager` (using AssetLoader) and `SceneRouter` (room changes with fades, so `go_to` exits work), registered as autoloads in the order shown in `src/autoload/README.md`.
   - No story content.

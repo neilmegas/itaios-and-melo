@@ -14,10 +14,12 @@ extends Node2D
 ## (player-facing text must live in data/, see CLAUDE.md).
 
 ## None of these files exist yet, on purpose. Each one should appear as a
-## placeholder, or as real art once a file with that name is added.
+## placeholder (procedural sprites for the two character sheets, labeled
+## checkerboards for the rest), or as real art once a file with that name is added.
 const BACKGROUND := "res://art/backgrounds/bg_diagnostics.png"
-const ITAIOS_STANDEE := "res://art/characters/itaios/itaios_idle.png"
-const MELO_STANDEE := "res://art/characters/melo/melo_idle.png"
+const ITAIOS_STANDEE := "res://art/characters/itaios.png"
+const MELO_STANDEE := "res://art/characters/melo.png"
+const CHARACTER_FRAME := Vector2(48, 64)
 const ITAIOS_PORTRAIT := "res://art/portraits/itaios/itaios_neutral.png"
 const MELO_PORTRAIT := "res://art/portraits/melo/melo_neutral.png"
 const ITEM_ICONS := [
@@ -111,13 +113,22 @@ func _build_world() -> void:
 
 	# Equal partners: same 48x64 canvas, side by side, left of the background's
 	# centred label so it stays readable. Melo floats a little higher.
-	_add_sprite("Itaios", ITAIOS_STANDEE, Vector2(64, 128))
+	_show_first_frame(_add_sprite("Itaios", ITAIOS_STANDEE, Vector2(64, 128)))
 	_melo = _add_sprite("Melo", MELO_STANDEE, Vector2(120, 124))
+	_show_first_frame(_melo)
 	_melo_base_y = _melo.position.y
 
 	# 24x24 item icons on the right side.
 	for i in ITEM_ICONS.size():
 		_add_sprite("Item%d" % i, ITEM_ICONS[i], Vector2(356 + i * 32, 134))
+
+
+## Character art is a sprite sheet of 48x64 cells; show just the first idle frame.
+func _show_first_frame(sprite: Sprite2D) -> void:
+	var size := sprite.texture.get_size()
+	sprite.hframes = maxi(1, floori(size.x / CHARACTER_FRAME.x))
+	sprite.vframes = maxi(1, floori(size.y / CHARACTER_FRAME.y))
+	sprite.frame = 0
 
 
 func _add_sprite(node_name: String, path: String, at: Vector2) -> Sprite2D:

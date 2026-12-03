@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "cursor": {
+    "walk": "Walk",
+    "look": "Look",
+    "pick_up": "Pick Up",
+    "talk": "Talk",
+    "use": "Use",
+    "send_melo": "Send Melo",
+    "go_to": "Go To"
+  }
+}
