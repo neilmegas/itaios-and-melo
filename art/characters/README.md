@@ -3,6 +3,19 @@
 - One subfolder per character: `itaios/`, `melo/`, then `<npc_id>/`.
 - Default frame canvas: **48x64 px**, identical for Itaios and Melo (they are equal partners).
 - Animations are horizontal strips, with frames left to right: `<character>_<animation>.png`, for example `itaios/itaios_walk_side.png`.
+  The frame count is the strip width divided by 48.
+- Draw every frame **facing right**. The game flips it for left.
+- The character's feet touch the **bottom-centre** of the frame (that point sits on the floor).
+- Do not draw a floor shadow; the game adds one.
 - PNG with transparency, exact pixel grid.
+
+Animations used now:
+
+| File | Plays when |
+|---|---|
+| `itaios/itaios_idle.png` | Itaios stands still |
+| `itaios/itaios_walk_side.png` | Itaios walks |
+| `melo/melo_idle.png` | Melo hovers in place (the game adds the up-down bob) |
+| `melo/melo_fly_side.png` | Melo flies somewhere |
 
 See `CLAUDE.md` at the project root for the full contract.

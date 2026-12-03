@@ -1,6 +1,9 @@
-# src/ui: UI scripts (planned, not written yet)
+# src/ui: UI scripts
 
-`HUD.gd`, `ItemSatchel.gd`, `DialogueBox.gd`, `DetectiveScroll.gd`, `PottersEye.gd`,
+Written:
+- `SmartCursor.gd`: the contextual mouse cursor (icon + short label), on CanvasLayer 110.
+
+Planned: `HUD.gd`, `ItemSatchel.gd`, `DialogueBox.gd`, `DetectiveScroll.gd`, `PottersEye.gd`,
 `CityMap.gd`, `Settings.gd`, `TitleScreen.gd`, `DebugConsole.gd`.
 
 Each script pairs with a scene of the same name in `scenes/ui/`. UI runs on its own
