@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/core/BaseRoom.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/core/Itaios.tscn" id="2_itaios"]
+[ext_resource type="PackedScene" path="res://scenes/core/Melo.tscn" id="3_melo"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_runtime"]
+
+[node name="BaseRoom" type="Node2D"]
+script = ExtResource("1_room")
+
+[node name="Background" type="Sprite2D" parent="."]
+centered = false
+
+[node name="Blockout" type="Node2D" parent="."]
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+[node name="WalkableArea" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_runtime")
+
+[node name="Floor" type="Polygon2D" parent="WalkableArea"]
+color = Color(0.3, 0.9, 0.45, 0.3)
+polygon = PackedVector2Array(16, 160, 464, 160, 472, 262, 8, 262)
+
+[node name="Obstacles" type="Node2D" parent="WalkableArea"]
+
+[node name="DepthBounds" type="Node2D" parent="."]
+
+[node name="TopY" type="Marker2D" parent="DepthBounds"]
+position = Vector2(240, 160)
+
+[node name="BottomY" type="Marker2D" parent="DepthBounds"]
+position = Vector2(240, 262)
+
+[node name="YSortEntities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Itaios" parent="YSortEntities" instance=ExtResource("2_itaios")]
+position = Vector2(200, 230)
+
+[node name="Melo" parent="YSortEntities" instance=ExtResource("3_melo")]
+position = Vector2(174, 225)
+
+[node name="ForegroundProps" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(240, 135)
