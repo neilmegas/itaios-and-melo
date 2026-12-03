@@ -1,0 +1,173 @@
+{
+  "start_room": "ch1_pottery_workshop",
+  "rooms": [
+    {
+      "id": "ch1_pottery_workshop",
+      "name": "Pottery Workshop",
+      "region": "athens",
+      "map_position": [170, 128],
+      "unlocked_at_start": true,
+      "hotspots": [
+        {
+          "id": "ch1_workshop_fresco",
+          "name": "Dolphin Fresco",
+          "lines": {
+            "default": [
+              {"line_id": "ch1_workshop_fresco_0001", "speaker": "itaios", "text": "My master painted these dolphins. He says they bring the kiln good luck."},
+              {"line_id": "ch1_workshop_fresco_0002", "speaker": "melo", "text": "They look like they're laughing. Dolphins always look like they know a secret."}
+            ]
+          }
+        },
+        {
+          "id": "ch1_workshop_clay_lump",
+          "name": "Lump of Clay",
+          "lines": {
+            "default": [
+              {"line_id": "ch1_workshop_clay_lump_0001", "speaker": "itaios", "text": "Good Kerameikos clay. A bit too dry to shape, though."}
+            ]
+          }
+        },
+        {
+          "id": "ch1_workshop_owl",
+          "name": "Little Owl",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_workshop_owl_0001", "speaker": "itaios", "text": "Good morning, little owl!"},
+                {"line_id": "ch1_workshop_owl_0002", "speaker": "owl", "text": "Hoo."},
+                {"line_id": "ch1_workshop_owl_0003", "speaker": "melo", "text": "She says good morning. I think. My Owl is a little rusty."}
+              ],
+              [
+                {"line_id": "ch1_workshop_owl_0004", "speaker": "melo", "text": "Owls are Athena's birds, you know. They notice everything."},
+                {"line_id": "ch1_workshop_owl_0005", "speaker": "itaios", "text": "Then she'd make a great detective."},
+                {"line_id": "ch1_workshop_owl_0006", "speaker": "owl", "text": "Hoo!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_workshop_potters_wheel",
+          "name": "Potter's Wheel",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_workshop_wheel_0001", "speaker": "itaios", "text": "Master's wheel. I can't throw a pot without some soft clay."},
+                {"line_id": "ch1_workshop_wheel_0002", "speaker": "melo", "text": "Throw a pot? Isn't that how pots get broken?"},
+                {"line_id": "ch1_workshop_wheel_0003", "speaker": "itaios", "text": "Throwing means shaping it on the wheel, silly!"}
+              ]
+            ],
+            "success": [
+              [
+                {"line_id": "ch1_workshop_wheel_0004", "speaker": "itaios", "text": "Kick the wheel, wet hands, gentle thumbs..."},
+                {"line_id": "ch1_workshop_wheel_0005", "speaker": "melo", "text": "A pot! A tiny, slightly wobbly pot!"},
+                {"line_id": "ch1_workshop_wheel_0006", "speaker": "itaios", "text": "Our very first pot. It's perfect."}
+              ]
+            ],
+            "done": [
+              {"line_id": "ch1_workshop_wheel_0007", "speaker": "melo", "text": "Our little pot is drying nicely."},
+              {"line_id": "ch1_workshop_wheel_0008", "speaker": "itaios", "text": "Master is going to be so surprised."}
+            ],
+            "wrong_item": [
+              {"line_id": "ch1_workshop_wheel_0009", "speaker": "itaios", "text": "That won't spin into anything useful."}
+            ]
+          }
+        },
+        {
+          "id": "ch1_workshop_amphora_shelf",
+          "name": "Amphora Shelf",
+          "lines": {
+            "default": [
+              {"line_id": "ch1_workshop_shelf_0001", "speaker": "melo", "text": "Dusty jars, an old fig and one very surprised spider. Sorry, Mr. Spider!"},
+              {"line_id": "ch1_workshop_shelf_0002", "speaker": "melo", "text": "Still just jars up here. The spider waved at me, though."}
+            ]
+          }
+        },
+        {
+          "id": "ch1_workshop_street_door"
+        }
+      ]
+    },
+    {
+      "id": "ch1_kerameikos_courtyard",
+      "name": "Kerameikos Courtyard",
+      "region": "athens",
+      "map_position": [96, 96],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch1_courtyard_workshop_door"
+        },
+        {
+          "id": "ch1_courtyard_fountain",
+          "name": "Lion Fountain",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_courtyard_fountain_0001", "speaker": "melo", "text": "Cool, sparkly fountain water. Dryads love fountains."},
+                {"line_id": "ch1_courtyard_fountain_0002", "speaker": "itaios", "text": "Potters love them too. Clay is nothing without water."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_courtyard_sponge_ledge",
+          "name": "Sponge on the Ledge",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_courtyard_sponge_0001", "speaker": "melo", "text": "A sea sponge, drying in the sun. Still lovely and damp!"},
+                {"line_id": "ch1_courtyard_sponge_0002", "speaker": "itaios", "text": "Good thinking, Melo. I'd never have reached that."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_courtyard_giant_amphora",
+          "name": "Giant Amphora",
+          "sfx": "sfx_amphora_boing",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_courtyard_amphora_0001", "speaker": "itaios", "text": "Tap, tap..."},
+                {"line_id": "ch1_courtyard_amphora_0002", "speaker": "amphora", "text": "BONNNNG!"},
+                {"line_id": "ch1_courtyard_amphora_0003", "speaker": "melo", "text": "Shh! You'll wake up the whole Kerameikos!"}
+              ],
+              [
+                {"line_id": "ch1_courtyard_amphora_0004", "speaker": "itaios", "text": "Hello? Is anybody in there?"},
+                {"line_id": "ch1_courtyard_amphora_0005", "speaker": "amphora", "text": "...in there... in there..."},
+                {"line_id": "ch1_courtyard_amphora_0006", "speaker": "melo", "text": "Your echo is very polite."}
+              ],
+              [
+                {"line_id": "ch1_courtyard_amphora_0007", "speaker": "melo", "text": "Itaios, please stop poking the pottery."},
+                {"line_id": "ch1_courtyard_amphora_0008", "speaker": "itaios", "text": "It started it."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_courtyard_drying_rack",
+          "name": "Drying Rack",
+          "lines": {
+            "default": [
+              {"line_id": "ch1_courtyard_rack_0001", "speaker": "itaios", "text": "Pots drying in the sun before they go into the kiln."},
+              {"line_id": "ch1_courtyard_rack_0002", "speaker": "melo", "text": "Line them up, dry them out, bake them hot!"}
+            ]
+          }
+        },
+        {
+          "id": "ch1_courtyard_olive_tree",
+          "name": "Olive Tree",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_courtyard_olive_0001", "speaker": "melo", "text": "Hello, cousin!"},
+                {"line_id": "ch1_courtyard_olive_0002", "speaker": "itaios", "text": "You're related to a tree?"},
+                {"line_id": "ch1_courtyard_olive_0003", "speaker": "melo", "text": "Every Dryad is related to a tree. This one is my favourite cousin."}
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

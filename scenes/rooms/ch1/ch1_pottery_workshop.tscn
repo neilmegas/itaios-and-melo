@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/core/BaseRoom.tscn" id="1_base"]
 [ext_resource type="Script" path="res://src/core/Hotspot.gd" id="2_hotspot"]
+[ext_resource type="Script" path="res://src/core/EntryMarker.gd" id="3_entry"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fresco"]
 size = Vector2(84, 60)
@@ -485,13 +486,11 @@ collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_fresco"
-verb = "look"
+interaction_type = 0
+walk_marker_offset = Vector2(0, 100)
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Fresco"]
 shape = SubResource("RectangleShape2D_fresco")
-
-[node name="WalkPoint" type="Marker2D" parent="Hotspots/Fresco"]
-position = Vector2(0, 100)
 
 [node name="ClayLump" type="Area2D" parent="Hotspots"]
 position = Vector2(452, 120)
@@ -500,14 +499,16 @@ collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_clay_lump"
-verb = "pick_up"
+interaction_type = 1
+walk_marker_offset = Vector2(0, 52)
+gives_item_id = "clay_lump"
+sets_flag = "ch1_took_clay_lump"
+hide_when_flag = "ch1_took_clay_lump"
+linked_visuals = Array[NodePath]([NodePath("../../Background/Blockout/ClayLump"), NodePath("../../Background/Blockout/ClayLumpShine")])
 hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/ClayLump"]
 shape = SubResource("RectangleShape2D_claylump")
-
-[node name="WalkPoint" type="Marker2D" parent="Hotspots/ClayLump"]
-position = Vector2(0, 52)
 
 [node name="Owl" type="Area2D" parent="Hotspots"]
 position = Vector2(537, 65)
@@ -516,13 +517,11 @@ collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_owl"
-verb = "talk"
+interaction_type = 3
+walk_marker_offset = Vector2(-1, 105)
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Owl"]
 shape = SubResource("RectangleShape2D_owl")
-
-[node name="WalkPoint" type="Marker2D" parent="Hotspots/Owl"]
-position = Vector2(-1, 105)
 
 [node name="PottersWheel" type="Area2D" parent="Hotspots"]
 position = Vector2(324, 191)
@@ -531,13 +530,13 @@ collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_potters_wheel"
-verb = "use"
+interaction_type = 2
+walk_marker_offset = Vector2(-30, 21)
+required_item_id = "soft_clay"
+sets_flag = "ch1_threw_first_pot"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/PottersWheel"]
 shape = SubResource("RectangleShape2D_potterswheel")
-
-[node name="WalkPoint" type="Marker2D" parent="Hotspots/PottersWheel"]
-position = Vector2(-30, 21)
 
 [node name="AmphoraShelf" type="Area2D" parent="Hotspots"]
 position = Vector2(258, 58)
@@ -546,13 +545,11 @@ collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_amphora_shelf"
-verb = "send_melo"
+interaction_type = 5
+walk_marker_offset = Vector2(0, 16)
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/AmphoraShelf"]
 shape = SubResource("RectangleShape2D_amphorashelf")
-
-[node name="MeloPoint" type="Marker2D" parent="Hotspots/AmphoraShelf"]
-position = Vector2(0, 16)
 
 [node name="StreetDoor" type="Area2D" parent="Hotspots"]
 position = Vector2(596, 98)
@@ -561,10 +558,17 @@ collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_street_door"
-verb = "go_to"
+interaction_type = 7
+walk_marker_offset = Vector2(0, 54)
+target_room_id = "ch1_kerameikos_courtyard"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/StreetDoor"]
 shape = SubResource("RectangleShape2D_streetdoor")
 
-[node name="WalkPoint" type="Marker2D" parent="Hotspots/StreetDoor"]
-position = Vector2(0, 54)
+[node name="Default" parent="EntryMarkers"]
+position = Vector2(250, 226)
+
+[node name="ch1_kerameikos_courtyard" type="Marker2D" parent="EntryMarkers"]
+position = Vector2(592, 170)
+script = ExtResource("3_entry")
+facing_left = true

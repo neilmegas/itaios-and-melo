@@ -5,7 +5,7 @@ extends RefCounted
 ## A missing or malformed file logs one red error and returns a safe empty
 ## default. It never returns null and never crashes.
 ## The full data layer (schemas, cross-references, validation) is planned for
-## the data stage. Stage 1 only needs [method load_dictionary].
+## the data stage. GameData builds Stage 2's content lookups on top of this.
 ##
 ## JSON files are not imported resources, so FileAccess is correct here
 ## (unlike art and audio, which must use ResourceLoader.exists()).
@@ -33,6 +33,16 @@ static func load_dictionary(path: String) -> Dictionary:
 		return {}
 	var data: Dictionary = json.data
 	return data
+
+
+## Like [method load_dictionary], but a file that does not exist is not an
+## error: it quietly returns {}. Use it for files that are allowed to be absent,
+## such as a chapter whose content has not been written yet.
+## A file that exists but is broken still logs one red error.
+static func load_optional_dictionary(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	return load_dictionary(path)
 
 
 static func _report(path: String, reason: String) -> void:

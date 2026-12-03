@@ -6,5 +6,19 @@
   "talk": "Talk",
   "use": "Use",
   "send_melo": "Send Melo",
-  "go_to": "Go To"
+  "go_to": "Go To",
+  "named": {
+    "default": "{name}",
+    "look": "Look at {name}",
+    "pick_up": "Pick up {name}",
+    "talk": "Talk to {name}",
+    "use": "Use {name}",
+    "send_melo": "Send Melo to {name}",
+    "go_to": "Go to {name}"
+  },
+  "held_item": {
+    "alone": "{item}",
+    "on": "Use {item} on {name}",
+    "with": "Use {item} with {name}"
+  }
 }

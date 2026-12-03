@@ -41,6 +41,7 @@ var _frame_counts: Dictionary = {}  # animation name -> int
 var _animation: String = ""
 var _frame_time: float = 0.0
 var _step_bob: int = 0
+var _texture_height: int = 0
 
 static var _shadow_cache: Dictionary = {}  # "WxH" -> ImageTexture
 
@@ -91,6 +92,7 @@ func play(animation: String) -> void:
 	_body.hframes = frames
 	_body.frame = 0
 	var frame_width := floori(float(texture.get_width()) / float(frames))
+	_texture_height = texture.get_height()
 	_body.offset = Vector2(-(frame_width >> 1), -texture.get_height())
 	_update_body_position()
 
@@ -110,6 +112,13 @@ func set_depth_scale(depth_scale: float) -> void:
 	var height := float(maxi(frame_size.y, 1))
 	var snapped_scale := maxf(roundf(depth_scale * height) / height, 1.0 / height)
 	scale = Vector2(snapped_scale, snapped_scale)
+
+
+## How far above the feet the top of the art is drawn, in world pixels
+## (art height plus hover height, times the depth scale).
+func get_top_offset() -> float:
+	var height := _texture_height if _texture_height > 0 else frame_size.y
+	return float(height + elevation) * scale.y
 
 
 ## Moves this node so the character's anchor lands on a whole pixel,

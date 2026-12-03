@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/ui/Subtitles.gd" id="1_subtitles"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_line"]
+font_size = 8
+font_color = Color(1, 1, 1, 1)
+outline_size = 2
+outline_color = Color(0.164706, 0.101961, 0.0705882, 1)
+
+[node name="Subtitles" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_subtitles")
+
+[node name="Line" type="Label" parent="."]
+visible = false
+offset_right = 1.0
+offset_bottom = 12.0
+mouse_filter = 2
+label_settings = SubResource("LabelSettings_line")
+horizontal_alignment = 1

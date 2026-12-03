@@ -1,0 +1,25 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://src/ui/GameUI.gd" id="1_gameui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Subtitles.tscn" id="3_subtitles"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ItemSatchel.tscn" id="4_satchel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CityMap.tscn" id="5_map"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DebugConsole.tscn" id="6_console"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SmartCursor.tscn" id="7_cursor"]
+
+[node name="GameUI" type="Node"]
+script = ExtResource("1_gameui")
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="Subtitles" parent="." instance=ExtResource("3_subtitles")]
+
+[node name="ItemSatchel" parent="." instance=ExtResource("4_satchel")]
+
+[node name="CityMap" parent="." instance=ExtResource("5_map")]
+
+[node name="DebugConsole" parent="." instance=ExtResource("6_console")]
+
+[node name="SmartCursor" parent="." instance=ExtResource("7_cursor")]
+start_active = false

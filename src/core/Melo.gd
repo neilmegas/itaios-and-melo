@@ -90,6 +90,25 @@ func fly_to(target_pos: Vector2, callback: Callable = Callable()) -> void:
 	mode = Mode.FLY_TO
 
 
+## Appears beside [param new_partner] at once (no flying), facing the same
+## way, then follows them. Used when the partners enter a room.
+func place_beside(new_partner: Node2D) -> void:
+	follow(new_partner)
+	var partner_faces_left := "facing_left" in new_partner and bool(new_partner.get("facing_left"))
+	_side = 1.0 if partner_faces_left else -1.0
+	_side_timer = 0.0
+	global_position = _follow_target(0.0)
+	velocity = Vector2.ZERO
+	_set_facing(partner_faces_left)
+	_update_depth()
+	_visual.snap_to_pixels()
+
+
+## The point just above her head, where her subtitles appear.
+func get_head_position() -> Vector2:
+	return global_position.round() - Vector2(0.0, _visual.get_top_offset())
+
+
 ## Turns to face the given world x position.
 func face_towards(world_x: float) -> void:
 	var dx := world_x - global_position.x

@@ -1,0 +1,19 @@
+{
+  "hud": {
+    "map_button": "City Map"
+  },
+  "satchel": {
+    "button": "Satchel",
+    "empty": "The satchel is empty. Pick things up to fill it!"
+  },
+  "city_map": {
+    "title": "Map of Athens",
+    "close": "Close",
+    "travel": "Travel to {name}",
+    "you_are_here": "{name} (you are here)",
+    "regions": {
+      "athens": "Athens",
+      "olympus": "Mount Olympus"
+    }
+  }
+}
