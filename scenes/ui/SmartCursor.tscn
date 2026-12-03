@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/ui/SmartCursor.gd" id="1_cursor"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cursor"]
+font_size = 8
+font_color = Color(1, 0.964706, 0.878431, 1)
+outline_size = 2
+outline_color = Color(0.164706, 0.101961, 0.0705882, 1)
+
+[node name="SmartCursor" type="CanvasLayer"]
+layer = 110
+script = ExtResource("1_cursor")
+
+[node name="Icon" type="Sprite2D" parent="."]
+centered = false
+
+[node name="Label" type="Label" parent="."]
+offset_right = 1.0
+offset_bottom = 12.0
+mouse_filter = 2
+label_settings = SubResource("LabelSettings_cursor")
