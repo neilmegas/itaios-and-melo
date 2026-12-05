@@ -1,0 +1,34 @@
+{
+  "myths": [
+    {
+      "id": "myth_panathenaea",
+      "title": "The Panathenaea",
+      "kind": "history",
+      "text": "Every summer, Athens threw a giant birthday party for its goddess Athena. A grand parade climbed the Acropolis, and every fourth year it carried a brand-new robe, a [greek=robe]peplos[/greek], for her statue. There were races, music and contests, and the winners took home beautiful painted amphorae full of olive oil from Athena's own sacred olive trees."
+    },
+    {
+      "id": "myth_apple_of_discord",
+      "title": "The Apple of Discord",
+      "kind": "myth",
+      "text": "Eris, the goddess of quarrels, was not invited to a great wedding feast on Mount Olympus. So she rolled a shining [b]golden apple[/b] into the party, with three words on it: \"For the fairest.\" Hera, Athena and Aphrodite each said the apple was meant for her, and the squabble grew so big that people told stories about it for thousands of years. Ever since, a quarrel over something small is called an \"apple of discord\"."
+    },
+    {
+      "id": "hist_kerameikos_potters",
+      "title": "The Potters of the Kerameikos",
+      "kind": "history",
+      "text": "The [greek=potters' quarter]Kerameikos[/greek] was the busy neighbourhood of Athens where potters lived and worked. Our word \"ceramic\" comes from its name! Potters shaped wet clay on a wheel, painted it with a special slip that turned shiny black in the kiln, and fired it very, very hot. Athenian pots were so beautiful that ships carried them all around the Mediterranean Sea."
+    },
+    {
+      "id": "myth_dryads",
+      "title": "Dryads and Their Trees",
+      "kind": "myth",
+      "text": "In the old Greek stories, [greek=tree nymphs]Dryads[/greek] are nature spirits who live in trees and look after them. A Dryad's life is bound to her tree: when the tree is happy and healthy, so is she. The olive tree was Athena's special gift to the people of Athens, so olive Dryads like Melo are proud to call the city home."
+    },
+    {
+      "id": "hist_mending_pots",
+      "title": "Mending Broken Pots",
+      "kind": "history",
+      "text": "Pottery was precious in ancient Athens, so a broken pot was not always thrown away. Menders drilled tiny holes on each side of a crack and held the pieces together with clamps of lead. Some mended pots from ancient Greece still sit in museums today, with their old repairs plain to see!"
+    }
+  ]
+}

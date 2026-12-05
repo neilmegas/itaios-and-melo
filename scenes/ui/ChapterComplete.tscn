@@ -1,0 +1,125 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/ui/ChapterComplete.gd" id="1_complete"]
+[ext_resource type="Script" path="res://src/ui/PortraitFrame.gd" id="2_portrait"]
+
+[node name="ChapterComplete" type="CanvasLayer"]
+layer = 40
+visible = false
+script = ExtResource("1_complete")
+
+[node name="Dim" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0470588, 0.054902, 0.117647, 0.8)
+
+[node name="Scroll" type="TextureRect" parent="Dim"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 90.0
+offset_top = 22.0
+offset_right = 390.0
+offset_bottom = 248.0
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Dim"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 104.0
+offset_top = 40.0
+offset_right = 376.0
+offset_bottom = 57.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChapterTitle" type="Label" parent="Dim"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 104.0
+offset_top = 58.0
+offset_right = 376.0
+offset_bottom = 71.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeftPortrait" type="Control" parent="Dim"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 106.0
+offset_top = 78.0
+offset_right = 174.0
+offset_bottom = 158.0
+script = ExtResource("2_portrait")
+
+[node name="RightPortrait" type="Control" parent="Dim"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 306.0
+offset_top = 78.0
+offset_right = 374.0
+offset_bottom = 158.0
+script = ExtResource("2_portrait")
+mirror_art = true
+
+[node name="Clues" type="Label" parent="Dim"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 96.0
+offset_right = 304.0
+offset_bottom = 108.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Myths" type="Label" parent="Dim"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 112.0
+offset_right = 304.0
+offset_bottom = 124.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="Dim"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 128.0
+offset_right = 304.0
+offset_bottom = 140.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next" type="Label" parent="Dim"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 108.0
+offset_top = 164.0
+offset_right = 372.0
+offset_bottom = 192.0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="KeepButton" type="Button" parent="Dim"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 146.0
+offset_top = 202.0
+offset_right = 236.0
+offset_bottom = 217.0
+
+[node name="AgainButton" type="Button" parent="Dim"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 244.0
+offset_top = 202.0
+offset_right = 334.0
+offset_bottom = 217.0

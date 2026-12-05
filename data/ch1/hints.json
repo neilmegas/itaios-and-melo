@@ -1,0 +1,212 @@
+{
+  "objectives": [
+    {
+      "id": "ch1_hint_meet_meidias",
+      "done_when": "ch1_met_meidias",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_meidias_0001", "speaker": "melo", "text": "Somebody by the kiln looks like he's having a VERY bad morning..."}
+        ],
+        [
+          {"line_id": "ch1_hint_meidias_0002", "speaker": "melo", "text": "Even clever Odysseus asked people questions before every adventure."},
+          {"line_id": "ch1_hint_meidias_0003", "speaker": "itaios", "text": "So a good detective starts by asking."}
+        ],
+        [
+          {"line_id": "ch1_hint_meidias_0004", "speaker": "melo", "text": "Let's click on Master Meidias, by the kiln, and talk to him."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_top_shelf",
+      "available_when": ["ch1_met_meidias"],
+      "done_when": "ch1_found_purple_thread",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_shelf_0001", "speaker": "melo", "text": "The prize amphora stood somewhere high. Somewhere only wings can reach..."}
+        ],
+        [
+          {"line_id": "ch1_hint_shelf_0002", "speaker": "melo", "text": "Hermes had winged sandals to zip up high. I have real wings, you know!"}
+        ],
+        [
+          {"line_id": "ch1_hint_shelf_0003", "speaker": "melo", "text": "Click the Amphora Shelf on the wall, and I'll fly up and look around."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_broken_amphora",
+      "available_when": ["ch1_met_meidias", "!ch1_vase_rebuilt"],
+      "done_when": "ch1_inspected_broken_amphora",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_amphora_0001", "speaker": "itaios", "text": "Broken pots can tell stories, if you look closely enough."}
+        ],
+        [
+          {"line_id": "ch1_hint_amphora_0002", "speaker": "melo", "text": "Athena, goddess of crafts, would say: look closer! Every crack has a tale."}
+        ],
+        [
+          {"line_id": "ch1_hint_amphora_0003", "speaker": "melo", "text": "Click the broken amphora on the floor, then click the odd little details on it."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_borrow_stamp",
+      "available_when": ["ch1_met_meidias"],
+      "done_when": "ch1_got_kiln_stamp",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_stamp_0001", "speaker": "itaios", "text": "That shard by the kiln has Master's stamp on it. Or does it?"}
+        ],
+        [
+          {"line_id": "ch1_hint_stamp_0002", "speaker": "melo", "text": "In the old stories, a hero proves who he is with a sign only he has. A potter's sign is his stamp!"}
+        ],
+        [
+          {"line_id": "ch1_hint_stamp_0003", "speaker": "melo", "text": "Let's ask Master Meidias if we may borrow his kiln-stamp."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_olive_memory",
+      "available_when": ["ch1_got_kiln_stamp"],
+      "done_when": "ch1_saw_origin_flashback",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_olive_0001", "speaker": "itaios", "text": "Master said his clay tub is out in the courtyard, under the old olive tree."}
+        ],
+        [
+          {"line_id": "ch1_hint_olive_0002", "speaker": "melo", "text": "Athena gave Athens its very first olive tree. Olive trees are VERY special to me..."}
+        ],
+        [
+          {"line_id": "ch1_hint_olive_0003", "speaker": "melo", "text": "Let's go to the courtyard and click the old olive tree."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_red_clay",
+      "available_when": ["ch1_saw_origin_flashback"],
+      "done_when": "ch1_took_red_clay",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_clay_0001", "speaker": "itaios", "text": "To make a test print, we need something soft to press the stamp into."}
+        ],
+        [
+          {"line_id": "ch1_hint_clay_0002", "speaker": "melo", "text": "Prometheus shaped the first people out of clay, they say. Clay remembers every touch!"}
+        ],
+        [
+          {"line_id": "ch1_hint_clay_0003", "speaker": "melo", "text": "Click the clay tub under the olive tree to take some red clay."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_test_print",
+      "available_when": ["ch1_took_red_clay"],
+      "done_when": "ch1_made_test_print",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_print_0001", "speaker": "itaios", "text": "We have Master's real stamp, and we have soft red clay..."}
+        ],
+        [
+          {"line_id": "ch1_hint_print_0002", "speaker": "melo", "text": "A seal pressed into soft clay leaves its sign. Greeks have sealed things that way for ages!"}
+        ],
+        [
+          {"line_id": "ch1_hint_print_0003", "speaker": "melo", "text": "Open the satchel, click the kiln-stamp, then click the red clay to make a test print."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_forged_shard",
+      "available_when": ["ch1_made_test_print"],
+      "done_when": "ch1_inspected_forged_shard",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_shard_0001", "speaker": "itaios", "text": "Now we have a real print. What could we compare it with?"}
+        ],
+        [
+          {"line_id": "ch1_hint_shard_0002", "speaker": "melo", "text": "Narcissus stared at his reflection in a pool, and it looked back the wrong way round!"}
+        ],
+        [
+          {"line_id": "ch1_hint_shard_0003", "speaker": "melo", "text": "Click the stamped shard by the kiln and find everything odd about it."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_sense_magic",
+      "available_when": ["ch1_met_meidias"],
+      "done_when": "ch1_sensed_mythic_magic",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_magic_0001", "speaker": "melo", "text": "Something out in the courtyard feels... sparkly. Do you feel it too?"}
+        ],
+        [
+          {"line_id": "ch1_hint_magic_0002", "speaker": "melo", "text": "Dryads can feel the magic of the gods, the way you feel the sun on your face."}
+        ],
+        [
+          {"line_id": "ch1_hint_magic_0003", "speaker": "melo", "text": "Let's go to the courtyard. Then press Tab, or right-click my button, and I'll use my Driada Sense."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_amphora_mouth",
+      "available_when": ["ch1_sensed_mythic_magic"],
+      "done_when": "ch1_found_painted_shards",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_mouth_0001", "speaker": "melo", "text": "My wings are STILL tingling. Something is up at the top of that giant amphora!"}
+        ],
+        [
+          {"line_id": "ch1_hint_mouth_0002", "speaker": "melo", "text": "Pandora's jar held a big secret too. Let's hope this one holds a nicer surprise!"}
+        ],
+        [
+          {"line_id": "ch1_hint_mouth_0003", "speaker": "melo", "text": "Click the sparkly top of the giant amphora, and I'll fly up and peek inside."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_rebuild",
+      "available_when": ["ch1_found_painted_shards"],
+      "done_when": "ch1_vase_rebuilt",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_rebuild_0001", "speaker": "itaios", "text": "These painted shards look like the missing pieces of something..."}
+        ],
+        [
+          {"line_id": "ch1_hint_rebuild_0002", "speaker": "melo", "text": "Potters in Athens mended broken pots with tiny clamps. Every piece has its place!"}
+        ],
+        [
+          {"line_id": "ch1_hint_rebuild_0003", "speaker": "melo", "text": "Take the painted shards from the satchel and use them on the broken amphora in the workshop."}
+        ]
+      ]
+    },
+    {
+      "id": "ch1_hint_show_meidias",
+      "available_when": ["ch1_vase_rebuilt"],
+      "done_when": "ch1_case_solved",
+      "tiers": [
+        [
+          {"line_id": "ch1_hint_proof_0001", "speaker": "itaios", "text": "We've worked it all out. Now Master Meidias needs to hear it!"}
+        ],
+        [
+          {"line_id": "ch1_hint_proof_0002", "speaker": "melo", "text": "Athena always wins a quarrel with proof, not shouting. Let's show our best clues!"}
+        ],
+        [
+          {"line_id": "ch1_hint_proof_0003", "speaker": "melo", "text": "Talk to Master Meidias. Click Clue and show him the Mended Decoy, then the Backwards Kiln-Stamp."}
+        ]
+      ]
+    }
+  ],
+  "all_done": [
+    [
+      {"line_id": "ch1_hint_done_0001", "speaker": "melo", "text": "The case is solved, partner! There's nothing left to find in this chapter."},
+      {"line_id": "ch1_hint_done_0002", "speaker": "itaios", "text": "But you can still look around. Who knows what else we'll spot?"}
+    ]
+  ],
+  "driada_sense": {
+    "magic": [
+      [
+        {"line_id": "ch1_driada_magic_0001", "speaker": "melo", "text": "Ooh! My wings are tingling! That's real magic!"}
+      ],
+      [
+        {"line_id": "ch1_driada_magic_0002", "speaker": "melo", "text": "Tingle, tingle! A god has been meddling here!"}
+      ]
+    ]
+  }
+}

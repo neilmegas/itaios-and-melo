@@ -1,0 +1,9 @@
+{
+  "help_button": "Ask Melo for Help",
+  "rotate_on": "Turn pieces: On",
+  "rotate_off": "Turn pieces: Off",
+  "leave_button": "Leave",
+  "continue_button": "Continue",
+  "progress": "Pieces: {placed} of {total}",
+  "all_done": "All mended!"
+}

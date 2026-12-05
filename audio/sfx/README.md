@@ -1,11 +1,29 @@
 # audio/sfx
 
 - OGG Vorbis (WAV is fine for very short clicks). Naming: `sfx_<name>.ogg`; UI sounds `ui_<name>.ogg`.
-- Plays on the **SFX** bus. A missing sound plays a soft fallback blip.
+- Plays on the **SFX** bus through `AudioManager`. A missing sound plays a soft fallback blip, or a built-in chime (below).
 
-Requested so far (all missing, so they play the fallback blip):
-- `ui_interact.ogg`: soft tick when a partner reaches a hotspot (Stage 1).
-- `ui_item_get.ogg`: an item drops into the satchel, or two items combine (Stage 2).
-- `sfx_amphora_boing.ogg`: the giant amphora gag in the courtyard (Stage 2, named by `"sfx"` in `data/ch1/rooms.json`).
+Requested so far (all missing for now):
+
+| File | Plays when | While missing |
+|---|---|---|
+| `ui_interact.ogg` | A partner reaches a clicked hotspot (Stage 1) | Fallback tick |
+| `ui_item_get.ogg` | An item drops into the satchel, or two items combine (Stage 2) | Fallback tick |
+| `sfx_amphora_boing.ogg` | The giant amphora gag in the courtyard (Stage 2, named by `"sfx"` in `data/ch1/rooms.json`) | Fallback plip |
+| `ui_clue_added.ogg` | A new clue or myth is found in a conversation (Stage 3) | Built-in sparkle |
+| `ui_aha.ogg` | The right clue is presented (Stage 3) | Built-in rising "Aha!" chime |
+| `ui_wrong_clue.ogg` | A clue that does not fit is presented (Stage 3) | Built-in gentle "bwoop bwoop" |
+| `ui_hint.ogg` | Melo gives a hint, or helps in a mini-game (Stage 4) | Built-in chime |
+| `ui_driada_sense.ogg` | Driada Sense starts (Stage 4) | Built-in chime |
+| `ui_mythic_magic.ogg` | Driada Sense finds real magic (Stage 4) | Built-in shimmer |
+| `ui_sparkle.ogg` | Sparkles: Send Melo, a Potter's Eye detail (Stage 4) | Built-in sparkle |
+| `ui_potters_eye.ogg` | A Potter's Eye close-up opens (Stage 4) | Built-in chime |
+| `ui_flashback.ogg` | A storybook flashback opens (Stage 5) | Built-in harp-like chime |
+| `ui_page_turn.ogg` | A flashback turns to its next panel (Stage 5) | Built-in soft swish |
+| `sfx_piece_lift.ogg` | A mini-game shard is picked up or turned (Stage 5) | Built-in tick |
+| `sfx_clay_clink.ogg` | A shard clicks into its spot (Stage 5) | Built-in clay clink |
+| `ui_chapter_complete.ogg` | The "Chapter complete!" banner (Stage 5) | Built-in fanfare |
+
+Dialogue text blips are generated in code and need no files.
 
 See `CLAUDE.md` at the project root for the full contract.

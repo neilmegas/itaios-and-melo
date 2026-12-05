@@ -7,6 +7,7 @@
   "use": "Use",
   "send_melo": "Send Melo",
   "go_to": "Go To",
+  "inspect": "Inspect",
   "named": {
     "default": "{name}",
     "look": "Look at {name}",
@@ -14,7 +15,8 @@
     "talk": "Talk to {name}",
     "use": "Use {name}",
     "send_melo": "Send Melo to {name}",
-    "go_to": "Go to {name}"
+    "go_to": "Go to {name}",
+    "inspect": "Inspect {name}"
   },
   "held_item": {
     "alone": "{item}",

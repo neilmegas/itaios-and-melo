@@ -1,0 +1,110 @@
+{
+  "inspections": [
+    {
+      "id": "ch1_broken_amphora",
+      "title": "Broken Amphora",
+      "sets_flag": "ch1_inspected_broken_amphora",
+      "intro_lines": [
+        [
+          {"line_id": "ch1_insp_amphora_0001", "speaker": "itaios", "text": "Potter's Eye! Every pot tells a story, if you look closely."},
+          {"line_id": "ch1_insp_amphora_0002", "speaker": "melo", "text": "Let's find anything that looks odd."}
+        ],
+        [
+          {"line_id": "ch1_insp_amphora_0003", "speaker": "melo", "text": "Back for another look? Good idea."}
+        ]
+      ],
+      "complete_lines": [
+        [
+          {"line_id": "ch1_insp_amphora_0004", "speaker": "itaios", "text": "That's everything this amphora can tell us."},
+          {"line_id": "ch1_insp_amphora_0005", "speaker": "melo", "text": "Both clues are safe in our Detective Scroll."}
+        ]
+      ],
+      "details": [
+        {
+          "id": "fresh_break",
+          "label": "Fresh break",
+          "x": 0.5,
+          "y": 0.8,
+          "radius": 0.12,
+          "clue": "clue_fresh_break",
+          "myth": "hist_kerameikos_potters",
+          "sets_flag": "ch1_saw_fresh_break",
+          "lines": [
+            [
+              {"line_id": "ch1_insp_amphora_0006", "speaker": "itaios", "text": "Look at the broken edges: clean and bright, with no dust at all."},
+              {"line_id": "ch1_insp_amphora_0007", "speaker": "melo", "text": "So it broke this morning, just when the prize amphora vanished!"}
+            ]
+          ]
+        },
+        {
+          "id": "golden_apple",
+          "label": "Golden apple mark",
+          "x": 0.69,
+          "y": 0.38,
+          "radius": 0.05,
+          "clue": "clue_golden_apple",
+          "myth": "myth_apple_of_discord",
+          "sets_flag": "ch1_found_golden_apple",
+          "lines": [
+            [
+              {"line_id": "ch1_insp_amphora_0008", "speaker": "melo", "text": "Under the handle! A teeny golden apple."},
+              {"line_id": "ch1_insp_amphora_0009", "speaker": "itaios", "text": "Master never paints apples. And in the old stories, a golden apple means Eris..."}
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch1_forged_shard",
+      "title": "Stamped Shard",
+      "sets_flag": "ch1_inspected_forged_shard",
+      "intro_lines": [
+        [
+          {"line_id": "ch1_insp_shard_0001", "speaker": "itaios", "text": "Potter's Eye! Let's hold our test print right next to this shard."},
+          {"line_id": "ch1_insp_shard_0002", "speaker": "melo", "text": "Look for anything that's different!"}
+        ],
+        [
+          {"line_id": "ch1_insp_shard_0003", "speaker": "melo", "text": "Back to the stamped shard? Let's look again."}
+        ]
+      ],
+      "complete_lines": [
+        [
+          {"line_id": "ch1_insp_shard_0004", "speaker": "itaios", "text": "A backwards stamp and pale clay. This shard is full of tricks!"},
+          {"line_id": "ch1_insp_shard_0005", "speaker": "melo", "text": "Both clues are safe in our Detective Scroll."}
+        ]
+      ],
+      "details": [
+        {
+          "id": "backwards_stamp",
+          "label": "Backwards stamp",
+          "x": 0.45,
+          "y": 0.45,
+          "radius": 0.11,
+          "clue": "clue_backwards_stamp",
+          "sets_flag": "ch1_saw_backwards_stamp",
+          "lines": [
+            [
+              {"line_id": "ch1_insp_shard_0006", "speaker": "itaios", "text": "Our test print reads the right way round. But this stamp is [b]backwards[/b]!"},
+              {"line_id": "ch1_insp_shard_0007", "speaker": "melo", "text": "A real stamp is carved back-to-front. So this was printed with a copy, made by someone who isn't a potter!"}
+            ]
+          ]
+        },
+        {
+          "id": "pale_clay",
+          "label": "Pale clay",
+          "x": 0.81,
+          "y": 0.66,
+          "radius": 0.08,
+          "clue": "clue_pale_clay",
+          "sets_flag": "ch1_saw_pale_clay",
+          "lines": [
+            [
+              {"line_id": "ch1_insp_shard_0008", "speaker": "melo", "text": "Look at the broken edge. The clay inside is pale, almost white!"},
+              {"line_id": "ch1_insp_shard_0009", "speaker": "itaios", "text": "Master only uses red Kerameikos clay. This shard was never his!"}
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

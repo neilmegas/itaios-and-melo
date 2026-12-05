@@ -1,0 +1,63 @@
+{
+  "minigames": [
+    {
+      "id": "ch1_vase_reconstruction",
+      "scene": "VaseReconstructionMiniGame",
+      "title": "Mend the Broken Amphora",
+      "instructions": "Drag the shards onto the outline!",
+      "sets_flag": "ch1_vase_rebuilt",
+      "consumes_item": "painted_shards",
+      "follow_up_conversation": "ch1_vase_mended",
+      "settings": {
+        "snap_tolerance": 16,
+        "magnet_radius": 30,
+        "rotation_default": false,
+        "row_splits": [1, 2, 2, 2]
+      },
+      "lines": {
+        "intro": [
+          [
+            {"line_id": "ch1_mg_vase_0001", "speaker": "itaios", "text": "Every piece has its place. Let's mend this amphora!"},
+            {"line_id": "ch1_mg_vase_0002", "speaker": "melo", "text": "Drag a shard near its spot on the outline, and it'll click in by itself."}
+          ]
+        ],
+        "resume": [
+          [
+            {"line_id": "ch1_mg_vase_0003", "speaker": "melo", "text": "Welcome back! The pieces waited for us."}
+          ]
+        ],
+        "snap": [
+          [
+            {"line_id": "ch1_mg_vase_0004", "speaker": "itaios", "text": "Click! A perfect fit."}
+          ],
+          [
+            {"line_id": "ch1_mg_vase_0005", "speaker": "melo", "text": "Ooh, that one was tricky!"}
+          ],
+          [
+            {"line_id": "ch1_mg_vase_0006", "speaker": "itaios", "text": "Look, the painted band is coming together."}
+          ],
+          [
+            {"line_id": "ch1_mg_vase_0007", "speaker": "melo", "text": "We're getting good at this!"}
+          ]
+        ],
+        "help": [
+          [
+            {"line_id": "ch1_mg_vase_0008", "speaker": "melo", "text": "Here, let me help! Whoosh... right where it belongs."}
+          ],
+          [
+            {"line_id": "ch1_mg_vase_0009", "speaker": "melo", "text": "A little Dryad breeze, and... there!"}
+          ],
+          [
+            {"line_id": "ch1_mg_vase_0010", "speaker": "melo", "text": "Teamwork! This one goes just here."}
+          ]
+        ],
+        "complete": [
+          [
+            {"line_id": "ch1_mg_vase_0011", "speaker": "itaios", "text": "Done! Every last shard."},
+            {"line_id": "ch1_mg_vase_0012", "speaker": "melo", "text": "Wait... that isn't Master's prize amphora at all!"}
+          ]
+        ]
+      }
+    }
+  ]
+}

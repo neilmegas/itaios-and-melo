@@ -1,0 +1,17 @@
+{
+  "conversation_id": "ch1_vase_mended",
+  "participants": {
+    "left": "itaios",
+    "right": "melo"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch1_vase_mended_0001", "speaker": "itaios", "expression": "surprised", "text": "Melo, look at the clay where the shards meet. It's pale, almost white!"},
+      {"line_id": "ch1_vase_mended_0002", "speaker": "melo", "expression": "surprised", "text": "And the painted band! A golden apple, and letters: [greek=for the fairest]kallisti[/greek].", "add_clue": "clue_golden_apple", "set_flag": "ch1_found_golden_apple"},
+      {"line_id": "ch1_vase_mended_0003", "speaker": "itaios", "expression": "thinking", "text": "In the old story, Eris wrote that word on her golden apple, to start a great quarrel among the goddesses.", "add_myth_entry": "myth_apple_of_discord"},
+      {"line_id": "ch1_vase_mended_0004", "speaker": "melo", "expression": "thinking", "text": "So this isn't Master's prize amphora at all. It's a decoy, smashed on purpose!", "add_clue": "clue_whole_decoy"},
+      {"line_id": "ch1_vase_mended_0005", "speaker": "itaios", "expression": "happy", "text": "Mending pots is an old Athenian trick. Every piece fit perfectly!", "add_myth_entry": "hist_mending_pots"},
+      {"line_id": "ch1_vase_mended_0006", "speaker": "melo", "expression": "happy", "text": "Let's show Master Meidias what we've found. Partner, I think we're close!"}
+    ]
+  }
+}

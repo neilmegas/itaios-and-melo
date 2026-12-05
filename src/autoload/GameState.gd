@@ -2,8 +2,9 @@ extends Node
 ## GameState (autoload): the single source of truth for the player's progress.
 ##
 ## Everything a save file will hold lives here: where the partners are, what is
-## in the shared satchel, which clues, suspect notes and myths are unlocked,
-## story flags, which rooms the City Map can travel to, and playtime.
+## in the shared satchel, which clues, suspect notes and myths are unlocked (and
+## which myths have been read), the details found with the Potter's Eye, story
+## flags, which rooms the City Map can travel to, and playtime.
 ##
 ## Read the variables freely, but change them ONLY through the functions below,
 ## so the matching signal always fires and the UI stays in sync.
@@ -24,8 +25,10 @@ signal item_removed(item_id: String)
 signal clues_changed()
 ## Emitted after any change to [member suspects].
 signal suspects_changed()
-## Emitted after any change to [member myths].
+## Emitted after any change to [member myths] or [member read_myths].
 signal myths_changed()
+## Emitted after any change to [member found_details] (Potter's Eye, Stage 4).
+signal details_changed()
 ## Emitted when a flag changes. After a reset or load, [param flag_name] is ""
 ## (meaning "many flags changed") and [param value] is null.
 signal flags_changed(flag_name: String, value: Variant)
@@ -53,6 +56,11 @@ var clues: Array[String] = []
 var suspects: Dictionary = {}
 ## Unlocked myth encyclopedia entry IDs.
 var myths: Array[String] = []
+## Myth entries the player has opened in the Detective Scroll. Unlocked entries
+## that are not in here show the "unread" badge.
+var read_myths: Array[String] = []
+## Potter's Eye details found so far: inspection_id -> Array of detail IDs.
+var found_details: Dictionary = {}
 ## Story flags: flag name -> bool or int.
 var flags: Dictionary = {}
 ## Room IDs the City Map can fast-travel to.
@@ -150,12 +158,75 @@ func has_suspect_note(suspect_id: String, note_id: String = "") -> bool:
 
 
 ## Unlocks a myth encyclopedia entry. Returns false if it was already unlocked.
+## A newly unlocked entry is unread until [method mark_myth_read].
 func unlock_myth(myth_id: String) -> bool:
 	if myth_id.is_empty() or myths.has(myth_id):
 		return false
 	myths.append(myth_id)
 	myths_changed.emit()
 	return true
+
+
+## Locks a myth entry again (for testing). Returns false if it was not unlocked.
+func lock_myth(myth_id: String) -> bool:
+	if not myths.has(myth_id):
+		return false
+	myths.erase(myth_id)
+	read_myths.erase(myth_id)
+	myths_changed.emit()
+	return true
+
+
+## Marks an unlocked myth entry as read (the Scroll's unread badge goes away).
+## Returns false if it is not unlocked or was already read.
+func mark_myth_read(myth_id: String) -> bool:
+	if not myths.has(myth_id) or read_myths.has(myth_id):
+		return false
+	read_myths.append(myth_id)
+	myths_changed.emit()
+	return true
+
+
+## True if [param myth_id] is unlocked and has not been opened in the Scroll yet.
+func is_myth_unread(myth_id: String) -> bool:
+	return myths.has(myth_id) and not read_myths.has(myth_id)
+
+
+## How many unlocked myth entries are still unread.
+func get_unread_myth_count() -> int:
+	var count := 0
+	for myth_id: String in myths:
+		if not read_myths.has(myth_id):
+			count += 1
+	return count
+
+
+# --- Potter's Eye ---------------------------------------------------------------
+
+## Records that [param detail_id] of inspection [param inspection_id] was found.
+## Returns false if it was already found or an ID is empty.
+func mark_detail_found(inspection_id: String, detail_id: String) -> bool:
+	if inspection_id.is_empty() or detail_id.is_empty():
+		return false
+	if not found_details.has(inspection_id):
+		found_details[inspection_id] = []
+	var found: Array = found_details[inspection_id]
+	if found.has(detail_id):
+		return false
+	found.append(detail_id)
+	details_changed.emit()
+	return true
+
+
+## True if [param detail_id] of [param inspection_id] has been found.
+func is_detail_found(inspection_id: String, detail_id: String) -> bool:
+	return found_details.has(inspection_id) and (found_details[inspection_id] as Array).has(detail_id)
+
+
+## Forgets every found detail of [param inspection_id] (for testing).
+func clear_found_details(inspection_id: String) -> void:
+	if found_details.erase(inspection_id):
+		details_changed.emit()
 
 
 # --- Flags --------------------------------------------------------------------
@@ -208,6 +279,15 @@ func check_condition(condition: String) -> bool:
 	return is_flag_set(text)
 
 
+## Tests a list of conditions (see [method check_condition]): true only if every
+## one holds. An empty list is always true.
+func check_all_conditions(conditions: PackedStringArray) -> bool:
+	for condition: String in conditions:
+		if not check_condition(condition):
+			return false
+	return true
+
+
 # --- Rooms --------------------------------------------------------------------
 
 ## Records that the partners are now in [param room_id]. Also unlocks it on the
@@ -247,6 +327,8 @@ func reset() -> void:
 	clues.clear()
 	suspects.clear()
 	myths.clear()
+	read_myths.clear()
+	found_details.clear()
 	flags.clear()
 	unlocked_rooms = GameData.get_starting_unlocked_rooms()
 	if not current_room.is_empty() and not unlocked_rooms.has(current_room):
@@ -265,6 +347,8 @@ func to_dict() -> Dictionary:
 		"clues": clues.duplicate(),
 		"suspects": suspects.duplicate(true),
 		"myths": myths.duplicate(),
+		"read_myths": read_myths.duplicate(),
+		"found_details": found_details.duplicate(true),
 		"flags": flags.duplicate(),
 		"unlocked_rooms": unlocked_rooms.duplicate(),
 		"playtime_seconds": playtime_seconds,
@@ -279,7 +363,13 @@ func from_dict(data: Dictionary) -> void:
 	inventory = _string_list(data.get("inventory"))
 	clues = _string_list(data.get("clues"))
 	myths = _string_list(data.get("myths"))
+	read_myths = _string_list(data.get("read_myths"))
 	unlocked_rooms = _string_list(data.get("unlocked_rooms"))
+	found_details.clear()
+	var raw_details: Variant = data.get("found_details", {})
+	if typeof(raw_details) == TYPE_DICTIONARY:
+		for inspection_id: Variant in raw_details:
+			found_details[String(inspection_id)] = Array(_string_list(raw_details[inspection_id]))
 	suspects.clear()
 	var raw_suspects: Variant = data.get("suspects", {})
 	if typeof(raw_suspects) == TYPE_DICTIONARY:
@@ -303,6 +393,7 @@ func _emit_everything() -> void:
 	clues_changed.emit()
 	suspects_changed.emit()
 	myths_changed.emit()
+	details_changed.emit()
 	flags_changed.emit("", null)
 	unlocked_rooms_changed.emit()
 	state_reset.emit()

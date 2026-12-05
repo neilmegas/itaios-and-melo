@@ -9,13 +9,14 @@ extends CanvasLayer
 ##
 ## Tabs: Rooms (jump anywhere), Items (add/remove), Clues (add/remove), Flags
 ## (inspect, toggle, add), State (reset, unlock rooms, print). The command line
-## at the bottom accepts the same actions as text; type "help".
+## at the bottom accepts the same actions as text, plus the Stage 4 tools
+## (myth, suspect, inspect, hint, sense); type "help".
 
 const ACTION_TOGGLE := &"toggle_debug_console"
 const ACTION_CLOSE := &"pause_menu"
 const DIAGNOSTICS_SCENE := "res://scenes/core/Diagnostics.tscn"
 const OUTPUT_LINES := 3
-const HELP_TEXT := "room <id> | item <id> | drop <id> | clue <id> | unclue <id> | flag <name> [true|false|number] | unflag <name> | unlock <id|all> | reset | state | help"
+const HELP_TEXT := "room <id> | item <id> | drop <id> | clue <id> | unclue <id> | flag <name> [true|false|number] | unflag <name> | unlock <id|all> | myth <id> | unmyth <id> | suspect <id> | inspect <id> | uninspect <id> | hint | sense | flashback <id> | minigame <id|solve> | chapter | reset | state | help"
 
 const COLOR_PANEL := Color(0.07, 0.08, 0.13, 0.94)
 const COLOR_BUTTON := Color(0.17, 0.2, 0.3)
@@ -49,7 +50,7 @@ func _ready() -> void:
 	_panel.visible = false
 	for state_signal: Signal in [
 		GameState.inventory_changed, GameState.clues_changed, GameState.unlocked_rooms_changed,
-		GameState.state_reset, GameState.suspects_changed, GameState.myths_changed,
+		GameState.state_reset, GameState.suspects_changed, GameState.myths_changed, GameState.details_changed,
 	]:
 		state_signal.connect(_mark_dirty)
 	GameState.flags_changed.connect(func(_flag: String, _value: Variant) -> void: _mark_dirty())
@@ -130,6 +131,35 @@ func run_command(text: String) -> String:
 			reply = "Flag %s cleared." % argument
 		"unlock":
 			reply = _unlock(argument)
+		"myth":
+			reply = _unlock_myth(argument)
+		"unmyth":
+			reply = "Myth %s locked again." % argument if GameState.lock_myth(argument) else "Myth '%s' was not unlocked." % argument
+		"suspect":
+			if not GameData.has_suspect(argument):
+				reply = "No suspect '%s'. Suspects: %s" % [argument, ", ".join(GameData.get_suspect_ids())]
+			else:
+				GameState.add_suspect_note(argument)
+				reply = "Suspect %s is in the Scroll." % argument
+		"inspect":
+			reply = _open_inspection(argument)
+		"uninspect":
+			GameState.clear_found_details(argument)
+			reply = "Every detail of %s is hidden again." % argument
+		"hint":
+			reply = _give_hint()
+		"sense":
+			var ui := SceneRouter.get_ui()
+			close()
+			reply = "Driada Sense!" if ui != null and ui.use_driada_sense() else "Driada Sense cannot start right now."
+		"flashback":
+			reply = _open_flashback(argument)
+		"minigame":
+			reply = _minigame_command(argument)
+		"chapter":
+			var ui := SceneRouter.get_ui()
+			close()
+			reply = "Chapter banner shown." if ui != null and ui.show_chapter_complete() else "The chapter banner cannot show right now."
 		"reset":
 			reply = _reset_state()
 		"state":
@@ -187,6 +217,63 @@ func _unlock(argument: String) -> String:
 	return "%s unlocked on the City Map." % argument
 
 
+func _unlock_myth(myth_id: String) -> String:
+	if not GameData.has_myth(myth_id):
+		return "No myth '%s'. Myths: %s" % [myth_id, ", ".join(GameData.get_myth_ids())]
+	return "Myth %s unlocked (unread)." % myth_id if GameState.unlock_myth(myth_id) else "Myth '%s' is already unlocked." % myth_id
+
+
+func _open_inspection(inspection_id: String) -> String:
+	if not GameData.has_inspection(inspection_id):
+		return "No inspection '%s'. Inspections: %s" % [inspection_id, ", ".join(GameData.get_inspection_ids())]
+	var ui := SceneRouter.get_ui()
+	close()
+	if ui == null or not ui.open_potters_eye(inspection_id):
+		return "Potter's Eye cannot open right now (no room, or a conversation is running)."
+	return "Potter's Eye: %s." % inspection_id
+
+
+func _open_flashback(flashback_id: String) -> String:
+	if not GameData.has_flashback(flashback_id):
+		return "No flashback '%s'. Flashbacks: %s" % [flashback_id, ", ".join(GameData.get_flashback_ids())]
+	var ui := SceneRouter.get_ui()
+	close()
+	if ui == null or not ui.open_flashback(flashback_id):
+		return "The flashback cannot open right now (no room, or something else is open)."
+	return "Flashback: %s." % flashback_id
+
+
+## "minigame <id>" opens one; "minigame solve" finishes the open one at once.
+func _minigame_command(argument: String) -> String:
+	var ui := SceneRouter.get_ui()
+	if ui == null:
+		return "No game UI."
+	if argument == "solve":
+		var game: MiniGame = ui.minigames.get_game()
+		if game == null:
+			return "No mini-game is open."
+		game.solve_instantly()
+		close()
+		return "Mini-game %s solved." % game.minigame_id
+	if not GameData.has_minigame(argument):
+		return "No mini-game '%s'. Mini-games: %s" % [argument, ", ".join(GameData.get_minigame_ids())]
+	close()
+	if not ui.open_minigame(argument):
+		return "The mini-game cannot open right now (no room, or something else is open)."
+	return "Mini-game: %s." % argument
+
+
+func _give_hint() -> String:
+	var ui := SceneRouter.get_ui()
+	if ui == null:
+		return "No game UI."
+	var objective := String(ui.hints.get_current_objective().get("id", "(all done)"))
+	var tier := ui.hints.get_next_tier() + 1
+	close()
+	ui.request_hint()
+	return "Hint for %s, tier %d." % [objective, tier]
+
+
 func _reset_state() -> String:
 	GameState.reset()
 	if SceneRouter.reload_room():
@@ -233,9 +320,14 @@ func _refresh() -> void:
 		_flags_box.add_child(row)
 
 	var state := GameState.to_dict()
-	_state_label.text = "Satchel: %s\nClues: %s\nSuspects: %s\nMyths: %s\nMap rooms: %s" % [
+	var ui := SceneRouter.get_ui()
+	var hint_text := "-"
+	if ui != null and ui.hints != null:
+		hint_text = "%s (next tier %d)" % [String(ui.hints.get_current_objective().get("id", "all done")), ui.hints.get_next_tier() + 1]
+	_state_label.text = "Satchel: %s\nClues: %s\nSuspects: %s\nMyths: %s (unread: %d)\nPotter's Eye found: %s\nHint objective: %s\nMap rooms: %s" % [
 		_join(state["inventory"]), _join(state["clues"]), str(state["suspects"]),
-		_join(state["myths"]), _join(state["unlocked_rooms"]),
+		_join(state["myths"]), GameState.get_unread_myth_count(), str(state["found_details"]), hint_text,
+		_join(state["unlocked_rooms"]),
 	]
 
 
@@ -250,7 +342,7 @@ func _known_flag_names() -> Array[String]:
 			var hotspot := node as Hotspot
 			if hotspot == null:
 				continue
-			for flag_text: String in [hotspot.required_flag, hotspot.hide_when_flag, hotspot.sets_flag]:
+			for flag_text: String in [hotspot.required_flag, hotspot.hide_when_flag, hotspot.sets_flag, hotspot.magic_sensed_flag]:
 				var flag_name := flag_text.strip_edges().trim_prefix("!").strip_edges()
 				if not flag_name.is_empty() and not names.has(flag_name):
 					names.append(flag_name)

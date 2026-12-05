@@ -28,6 +28,8 @@ buses/default_bus_layout="res://default_bus_layout.tres"
 [autoload]
 
 GameState="*res://src/autoload/GameState.gd"
+AudioManager="*res://src/autoload/AudioManager.gd"
+DialogueManager="*res://src/autoload/DialogueManager.gd"
 SceneRouter="*res://src/autoload/SceneRouter.gd"
 
 [display]

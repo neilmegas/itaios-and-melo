@@ -4,4 +4,6 @@
 - Looping is set in code by `AudioManager` (or in the file's Import settings).
 - Plays on the **Music** bus. A missing track plays a gentle two-note fallback blip.
 
+Tracks in use: `mus_ch1_meidias.ogg` (crossfades in during the Stage 3 test conversation with Master Meidias).
+
 See `CLAUDE.md` at the project root for the full contract.

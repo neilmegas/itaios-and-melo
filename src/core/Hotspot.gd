@@ -11,11 +11,18 @@ extends Area2D
 ## | EXAMINE          | Look      | Plays its lines                                  |
 ## | PICKUP           | Pick Up   | Gives gives_item_id, plays its lines             |
 ## | USE_TARGET       | Use       | With required_item_id held: "success" lines      |
-## | TALK             | Talk      | Plays its lines (DialogueManager comes later)    |
+## | TALK             | Talk      | Starts conversation_id, or plays its lines       |
 ## | GAG_CLICKPOINT   | Use       | Hops and wobbles linked_visuals + funny lines    |
-## | MELO_REACH       | Send Melo | Melo flies there; can give gives_item_id too     |
-## | INSPECT_ZOOM     | Look      | Like EXAMINE until Potter's Eye exists           |
+## | MELO_REACH       | Send Melo | Melo flies there, sparkles, gives an item/clue   |
+## |                  |           | or starts conversation_id                        |
+## | INSPECT_ZOOM     | Inspect   | Opens Potter's Eye on inspection_id              |
 ## | DOOR             | Go To     | SceneRouter fades to target_room_id              |
+##
+## Any type can also give a clue (gives_clue_id). has_mythic_magic marks real
+## magic for Melo's Driada Sense (BaseRoom.use_driada_sense).
+## Stage 5: any type but DOOR can also play a storybook flashback after its lines
+## (flashback_id), or open a mini-game (minigame_id) on a click, or when its
+## required_item_id is used on it.
 ##
 ## Using a held satchel item on any hotspot that does not want it plays its
 ## "wrong_item" lines, or the chapter's witty fallback lines.
@@ -41,7 +48,7 @@ const CURSOR_VERBS := {
 	InteractionType.TALK: SmartCursor.VERB_TALK,
 	InteractionType.GAG_CLICKPOINT: SmartCursor.VERB_USE,
 	InteractionType.MELO_REACH: SmartCursor.VERB_SEND_MELO,
-	InteractionType.INSPECT_ZOOM: SmartCursor.VERB_LOOK,
+	InteractionType.INSPECT_ZOOM: SmartCursor.VERB_INSPECT,
 	InteractionType.DOOR: SmartCursor.VERB_GO_TO,
 }
 ## The gag animation: whole-pixel offsets played in order (a hop, then a wobble).
@@ -82,12 +89,33 @@ const _MARKER_COLOR_MELO := Color(0.6, 0.85, 0.3)
 ## The hotspot (and its linked_visuals) disappears while this flag is set.
 ## Start with "!" to hide it UNTIL the flag is set. Empty = never hidden.
 @export var hide_when_flag: String = ""
-## Hidden mythic magic for Melo's Driada Sense (Stage 4). Not used yet.
+## TALK: the conversation to start on arrival (data/chN/dialogue/<id>.json,
+## run by DialogueManager). Empty = play this hotspot's lines as subtitles.
+@export var conversation_id: String = ""
+## Real mythic magic (Eris's meddling, not a mortal fake). Melo's Driada Sense
+## outlines it in purple and gold, plays the magic chime and Melo's bark, and
+## sets magic_sensed_flag.
 @export var has_mythic_magic: bool = false
+## INSPECT_ZOOM: the Potter's Eye close-up to open (data/chN/inspections.json).
+## Empty = it acts like EXAMINE.
+@export var inspection_id: String = ""
+## A storybook flashback (data/chN/flashbacks.json) that opens after this
+## hotspot's lines, until it has been watched. After that the "done" lines play
+## (if there are any). Any type except DOOR. (Stage 5)
+@export var flashback_id: String = ""
+## A mini-game (data/chN/minigames.json). With a required_item_id, using that
+## item here opens it; without one, a normal click does. Any type except DOOR.
+## (Stage 5)
+@export var minigame_id: String = ""
 
 @export_group("More")
 ## PICKUP or MELO_REACH: the item put in the satchel.
 @export var gives_item_id: String = ""
+## A clue (data/chN/clues.json) recorded in the Detective Scroll the first time
+## the action succeeds, with a "new clue" note. Any type except DOOR.
+@export var gives_clue_id: String = ""
+## Flag set when Melo's Driada Sense finds this hotspot's mythic magic.
+@export var magic_sensed_flag: String = ""
 ## Flag set to true after a successful interaction (a pickup, the right item, a
 ## door...). With hide_when_flag set to the same flag, a pickup vanishes once taken.
 ## Once set, the "done" lines play instead of "default" (if the hotspot has any).
@@ -105,7 +133,6 @@ const _MARKER_COLOR_MELO := Color(0.6, 0.85, 0.3)
 var _active: bool = true
 var _visual_bases: Dictionary = {}  # Node2D -> its resting position
 var _gag_tween: Tween
-var _inspect_note_shown: bool = false
 
 
 func _ready() -> void:
@@ -121,6 +148,16 @@ func _ready() -> void:
 		display_name = _name_from_data()
 	if not hotspot_id.is_empty() and not GameData.has_hotspot(hotspot_id):
 		push_error("Hotspot '%s' (%s) has no entry in any data/chN/rooms.json." % [hotspot_id, get_path()])
+	if not inspection_id.is_empty() and not GameData.has_inspection(inspection_id):
+		push_error("Hotspot '%s': inspection_id '%s' is not in any data/chN/inspections.json." % [hotspot_id, inspection_id])
+	if not gives_clue_id.is_empty() and not GameData.has_clue(gives_clue_id):
+		push_error("Hotspot '%s': gives_clue_id '%s' is not in any data/chN/clues.json." % [hotspot_id, gives_clue_id])
+	if not flashback_id.is_empty() and not GameData.has_flashback(flashback_id):
+		push_error("Hotspot '%s': flashback_id '%s' is not in any data/chN/flashbacks.json." % [hotspot_id, flashback_id])
+	if not minigame_id.is_empty() and not GameData.has_minigame(minigame_id):
+		push_error("Hotspot '%s': minigame_id '%s' is not in any data/chN/minigames.json." % [hotspot_id, minigame_id])
+	if not required_item_id.is_empty() and not GameData.has_item(required_item_id):
+		push_error("Hotspot '%s': required_item_id '%s' is not in any data/chN/items.json." % [hotspot_id, required_item_id])
 	GameState.flags_changed.connect(_on_flags_changed)
 	refresh_state()
 
@@ -140,6 +177,11 @@ func is_active() -> bool:
 ## True if Melo, not Itaios, goes to this hotspot.
 func is_melo_reach() -> bool:
 	return interaction_type == InteractionType.MELO_REACH
+
+
+## True for an INSPECT_ZOOM that opens a Potter's Eye close-up.
+func opens_potters_eye() -> bool:
+	return interaction_type == InteractionType.INSPECT_ZOOM and GameData.has_inspection(inspection_id)
 
 
 ## Where Itaios walks to (or Melo flies to), in world coordinates.
@@ -191,6 +233,15 @@ func play_gag() -> void:
 	_gag_tween.tween_callback(_apply_gag_offset.bind(Vector2i.ZERO))
 
 
+## Called by Driada Sense when it finds this hotspot's mythic magic: sets
+## magic_sensed_flag. Returns true the first time.
+func mark_magic_sensed() -> bool:
+	if magic_sensed_flag.is_empty() or GameState.is_flag_set(magic_sensed_flag):
+		return false
+	GameState.set_flag(magic_sensed_flag, true)
+	return true
+
+
 ## Re-checks hide_when_flag. Runs by itself whenever a flag changes.
 func refresh_state() -> void:
 	var gone := not hide_when_flag.strip_edges().is_empty() and GameState.check_condition(hide_when_flag)
@@ -202,6 +253,18 @@ func refresh_state() -> void:
 
 func _do_action(room: BaseRoom, finished: Callable) -> void:
 	var already_done := not sets_flag.is_empty() and GameState.is_flag_set(sets_flag)
+	if _opens_minigame_on_click():
+		_give_clue()
+		_mark_done()
+		if finished.is_valid():
+			finished.call()
+		var minigame_ui := SceneRouter.get_ui()
+		if minigame_ui != null:
+			minigame_ui.open_minigame(minigame_id)
+		return
+	var plays_flashback := _has_unseen_flashback()
+	if not flashback_id.is_empty() and GameData.is_flashback_seen(flashback_id):
+		already_done = true
 	match interaction_type:
 		InteractionType.DOOR:
 			if target_room_id.is_empty():
@@ -211,31 +274,70 @@ func _do_action(room: BaseRoom, finished: Callable) -> void:
 			var entry := target_entry_id if not target_entry_id.is_empty() else room.room_id
 			SceneRouter.go_to_room(target_room_id, entry)
 			return
-		InteractionType.PICKUP, InteractionType.MELO_REACH:
+		InteractionType.TALK:
+			if not conversation_id.is_empty():
+				_give_clue()
+				_mark_done()
+				if finished.is_valid():
+					finished.call()
+				DialogueManager.start(conversation_id)
+				return
+		InteractionType.MELO_REACH:
+			room.celebrate_melo()  # a little flutter and a burst of sparkles
 			if not gives_item_id.is_empty() and GameState.add_item(gives_item_id):
+				_play_sound(ITEM_GET_SOUND)
+			if not conversation_id.is_empty():
+				_give_clue()
+				_mark_done()
+				room.return_melo()
+				DialogueManager.start(conversation_id)
+				return
+		InteractionType.PICKUP:
+			# Once its sets_flag is set, a pickup that is still there gives nothing more.
+			if not already_done and not gives_item_id.is_empty() and GameState.add_item(gives_item_id):
 				_play_sound(ITEM_GET_SOUND)
 		InteractionType.GAG_CLICKPOINT:
 			play_gag()
 			_play_sound(GameData.get_hotspot_sfx_path(hotspot_id))
 		InteractionType.INSPECT_ZOOM:
-			if not _inspect_note_shown:
-				_inspect_note_shown = true
-				print("Hotspot '%s': INSPECT_ZOOM acts like EXAMINE until Potter's Eye is built." % hotspot_id)
+			var ui := SceneRouter.get_ui()
+			if opens_potters_eye() and ui != null:
+				_give_clue()
+				_mark_done()
+				if finished.is_valid():
+					finished.call()
+				ui.open_potters_eye(inspection_id)
+				return
 	if not _waits_for_item():
+		_give_clue()
 		_mark_done()  # a USE_TARGET is only done once its item is used on it
 	var situation := GameData.LINES_DEFAULT
 	if already_done and not GameData.get_hotspot_beats(hotspot_id, GameData.LINES_DONE).is_empty():
 		situation = GameData.LINES_DONE
-	_say(room, situation, finished)
+	if plays_flashback:
+		_say(room, situation, _open_flashback.bind(finished))
+	else:
+		_say(room, situation, finished)
 
 
 func _use_item(room: BaseRoom, item_id: String, finished: Callable) -> void:
+	if not minigame_id.is_empty() and item_id == required_item_id and interaction_type != InteractionType.DOOR:
+		if not GameState.check_condition(required_flag):
+			_say(room, GameData.LINES_LOCKED, finished)
+			return
+		if finished.is_valid():
+			finished.call()
+		var ui := SceneRouter.get_ui()
+		if ui != null:
+			ui.open_minigame(minigame_id)
+		return
 	if interaction_type == InteractionType.USE_TARGET and item_id == required_item_id:
 		if not GameState.check_condition(required_flag):
 			_say(room, GameData.LINES_LOCKED, finished)
 			return
 		if consumes_required_item:
 			GameState.remove_item(item_id)
+		_give_clue()
 		_mark_done()
 		_say(room, GameData.LINES_SUCCESS, finished)
 		return
@@ -256,9 +358,40 @@ func _waits_for_item() -> bool:
 	return interaction_type == InteractionType.USE_TARGET and not required_item_id.is_empty()
 
 
+## True if a normal click opens this hotspot's mini-game (it has no required item).
+func _opens_minigame_on_click() -> bool:
+	return not minigame_id.is_empty() and required_item_id.is_empty() and interaction_type != InteractionType.DOOR
+
+
+## True if this hotspot's flashback should play after its lines (not watched yet).
+func _has_unseen_flashback() -> bool:
+	return not flashback_id.is_empty() and interaction_type != InteractionType.DOOR \
+		and GameData.has_flashback(flashback_id) and not GameData.is_flashback_seen(flashback_id)
+
+
+## After the lead-in lines: opens the flashback, then lets the partner go.
+func _open_flashback(finished: Callable) -> void:
+	if finished.is_valid():
+		finished.call()
+	var ui := SceneRouter.get_ui()
+	if ui != null and is_inside_tree():
+		ui.open_flashback(flashback_id)
+
+
 func _mark_done() -> void:
 	if not sets_flag.is_empty():
 		GameState.set_flag(sets_flag, true)
+
+
+## Records gives_clue_id (once), with GameUI's "new clue" note and sound.
+func _give_clue() -> void:
+	if gives_clue_id.is_empty() or GameState.has_clue(gives_clue_id):
+		return
+	var ui := SceneRouter.get_ui()
+	if ui != null:
+		ui.award_clue(gives_clue_id)
+	else:
+		GameState.add_clue(gives_clue_id)
 
 
 func _play_sound(path: String) -> void:

@@ -1,0 +1,222 @@
+class_name PixelUI
+extends RefCounted
+## Shared look for the game's interface chrome: warm parchment, Greek-key
+## borders, portrait frames, name plates and buttons. Everything is built in code
+## at exact pixel sizes, so it stays sharp at every integer scale and needs no
+## art files (it is UI chrome, not art; painted versions can replace it later).
+##
+## Every panel that uses these functions looks the same, which is how the two
+## partners' portrait frames are guaranteed to be identical (CLAUDE.md section 6).
+
+const INK := Color("2a1a12")
+const PARCHMENT := Color("f3e3c0")
+const PARCHMENT_LIGHT := Color("faefd6")
+const PARCHMENT_SHADE := Color("e2c995")
+const PARCHMENT_SPECK := Color("e9d4a9")
+const TERRACOTTA := Color("b5542d")
+const TERRACOTTA_DARK := Color("7e3519")
+const GOLD := Color("d9a441")
+const CREAM := Color("fff6e0")
+const OLIVE := Color("6e8b3d")
+const WOOD := Color("8a5a2e")
+const WOOD_LIGHT := Color("b98a52")
+const PORTRAIT_BACKDROP := Color("ecd2a2")
+## Ink used for faded text, such as conversation choices already picked.
+const INK_FADED := Color("8a7258")
+
+## One repeat of the Greek-key (meander) band: 6 px wide, 8 px tall.
+## "#" = key colour, "." = band background.
+const MEANDER: PackedStringArray = [
+	"######",
+	"......",
+	"#####.",
+	"#...#.",
+	"#.#.#.",
+	"#.###.",
+	"#.....",
+	"######",
+]
+## Small "more to read" arrow shown when a line has finished typing.
+const NEXT_ARROW: PackedStringArray = [
+	"kkkkkkk",
+	"kyyyyyk",
+	".kyyyk.",
+	"..kyk..",
+	"...k...",
+]
+
+static var _cache: Dictionary = {}  # key -> ImageTexture
+
+
+## Height in pixels of a Greek-key band.
+static func meander_height() -> int:
+	return MEANDER.size()
+
+
+## Parchment panel with a Greek-key band along the top and bottom edges and a
+## thin ink-and-terracotta border down the sides.
+static func make_panel(size: Vector2i) -> ImageTexture:
+	var key := "panel|%dx%d" % [size.x, size.y]
+	if _cache.has(key):
+		var cached: ImageTexture = _cache[key]
+		return cached
+	var width := maxi(size.x, 8)
+	var height := maxi(size.y, meander_height() * 2 + 4)
+	var image := Image.create(width, height, false, Image.FORMAT_RGBA8)
+	_fill_parchment(image, Rect2i(0, 0, width, height))
+	var band := meander_height()
+	_draw_meander(image, Rect2i(0, 1, width, band))
+	_draw_meander(image, Rect2i(0, height - 1 - band, width, band))
+	image.fill_rect(Rect2i(0, 1 + band, width, 1), PARCHMENT_SHADE)  # soft shadow under the top band
+	image.fill_rect(Rect2i(1, 0, 1, height), TERRACOTTA)
+	image.fill_rect(Rect2i(width - 2, 0, 1, height), TERRACOTTA)
+	_draw_outline(image, INK)
+	return _store(key, image)
+
+
+## A paper scroll: a parchment sheet with a wooden rod across the top and bottom.
+## The rods stick out [param rod_overhang] pixels on each side.
+static func make_scroll(size: Vector2i, rod_overhang: int = 5) -> ImageTexture:
+	var key := "scroll|%dx%d|%d" % [size.x, size.y, rod_overhang]
+	if _cache.has(key):
+		var cached: ImageTexture = _cache[key]
+		return cached
+	var width := maxi(size.x, rod_overhang * 2 + 16)
+	var height := maxi(size.y, 40)
+	var rod := 7
+	var image := Image.create(width, height, false, Image.FORMAT_RGBA8)
+	image.fill(Color(0, 0, 0, 0))
+	var sheet := Rect2i(rod_overhang, rod - 2, width - rod_overhang * 2, height - (rod - 2) * 2)
+	_fill_parchment(image, sheet)
+	var band := meander_height()
+	_draw_meander(image, Rect2i(sheet.position.x, sheet.position.y + 3, sheet.size.x, band))
+	_draw_meander(image, Rect2i(sheet.position.x, sheet.end.y - 3 - band, sheet.size.x, band))
+	image.fill_rect(Rect2i(sheet.position.x, sheet.position.y, 1, sheet.size.y), INK)
+	image.fill_rect(Rect2i(sheet.end.x - 1, sheet.position.y, 1, sheet.size.y), INK)
+	image.fill_rect(Rect2i(sheet.position.x + 1, sheet.position.y, 1, sheet.size.y), TERRACOTTA)
+	image.fill_rect(Rect2i(sheet.end.x - 2, sheet.position.y, 1, sheet.size.y), TERRACOTTA)
+	_draw_rod(image, 0, width, rod)
+	_draw_rod(image, height - rod, width, rod)
+	return _store(key, image)
+
+
+## The frame behind a portrait: 2 px border (ink, then gold) around a warm
+## backdrop of [param inner] size. Corners are notched for a softer pixel look.
+static func make_portrait_frame(inner: Vector2i) -> ImageTexture:
+	var key := "frame|%dx%d" % [inner.x, inner.y]
+	if _cache.has(key):
+		var cached: ImageTexture = _cache[key]
+		return cached
+	var width := inner.x + 4
+	var height := inner.y + 4
+	var image := Image.create(width, height, false, Image.FORMAT_RGBA8)
+	image.fill(INK)
+	image.fill_rect(Rect2i(1, 1, width - 2, height - 2), GOLD)
+	image.fill_rect(Rect2i(2, 2, inner.x, inner.y), PORTRAIT_BACKDROP)
+	image.fill_rect(Rect2i(2, 2 + inner.y - (inner.y >> 2), inner.x, inner.y >> 2), PARCHMENT_SHADE)  # floor tint
+	for corner: Vector2i in [Vector2i(0, 0), Vector2i(width - 1, 0), Vector2i(0, height - 1), Vector2i(width - 1, height - 1)]:
+		image.set_pixelv(corner, Color(0, 0, 0, 0))
+	return _store(key, image)
+
+
+## The bouncing arrow that says "click to continue".
+static func make_next_arrow() -> ImageTexture:
+	var key := "next_arrow"
+	if _cache.has(key):
+		var cached: ImageTexture = _cache[key]
+		return cached
+	var palette := {"k": INK, "y": GOLD}
+	var image := Image.create(NEXT_ARROW[0].length(), NEXT_ARROW.size(), false, Image.FORMAT_RGBA8)
+	image.fill(Color(0, 0, 0, 0))
+	for y in NEXT_ARROW.size():
+		for x in NEXT_ARROW[y].length():
+			var symbol := NEXT_ARROW[y][x]
+			if palette.has(symbol):
+				image.set_pixel(x, y, palette[symbol])
+	return _store(key, image)
+
+
+## Flat pixel box: [param fill] background, 1 px [param border] (alpha 0 = none),
+## and the given content margins (left, top, right, bottom).
+static func make_box(fill: Color, border: Color, margins: Vector4i = Vector4i(3, 1, 3, 1)) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.bg_color = fill
+	box.draw_center = fill.a > 0.0
+	box.anti_aliasing = false
+	if border.a > 0.0:
+		box.border_color = border
+		box.set_border_width_all(1)
+	box.content_margin_left = margins.x
+	box.content_margin_top = margins.y
+	box.content_margin_right = margins.z
+	box.content_margin_bottom = margins.w
+	return box
+
+
+## Gives [param button] the parchment look: plain ink text, a soft highlight on
+## hover and keyboard focus, and [param font_size] text.
+static func style_text_button(button: Button, font_size: int, accent: bool = false) -> void:
+	var normal := make_box(GOLD if accent else Color(0, 0, 0, 0), INK if accent else Color(0, 0, 0, 0))
+	var hover := make_box(CREAM if accent else PARCHMENT_SHADE, INK if accent else Color(0, 0, 0, 0))
+	var focus := make_box(Color(0, 0, 0, 0), TERRACOTTA)
+	var pressed := make_box(PARCHMENT_SHADE if accent else GOLD, INK if accent else Color(0, 0, 0, 0))
+	var disabled := make_box(PARCHMENT_SHADE if accent else Color(0, 0, 0, 0), INK_FADED if accent else Color(0, 0, 0, 0))
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("hover_pressed", pressed)
+	button.add_theme_stylebox_override("focus", focus)
+	button.add_theme_stylebox_override("disabled", disabled)
+	button.add_theme_font_size_override("font_size", font_size)
+	for color_name: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		button.add_theme_color_override(color_name, INK if color_name == "font_color" or accent else TERRACOTTA_DARK)
+	button.add_theme_color_override("font_disabled_color", INK_FADED)
+	button.focus_mode = Control.FOCUS_ALL
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT if not accent else HORIZONTAL_ALIGNMENT_CENTER
+	button.mouse_default_cursor_shape = Control.CURSOR_ARROW
+
+
+# --- Internals ------------------------------------------------------------------
+
+static func _fill_parchment(image: Image, rect: Rect2i) -> void:
+	image.fill_rect(rect, PARCHMENT)
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			# Sparse, fixed "paper fibre" specks (the same every run).
+			if absi((x * 73856093) ^ (y * 19349663)) % 41 == 0:
+				image.set_pixel(x, y, PARCHMENT_SPECK)
+
+
+static func _draw_meander(image: Image, rect: Rect2i) -> void:
+	var period := MEANDER[0].length()
+	for row in mini(rect.size.y, MEANDER.size()):
+		var pattern := MEANDER[row]
+		for x in rect.size.x:
+			var color := TERRACOTTA if pattern[x % period] == "#" else PARCHMENT_LIGHT
+			image.set_pixel(rect.position.x + x, rect.position.y + row, color)
+
+
+static func _draw_rod(image: Image, top: int, width: int, height: int) -> void:
+	image.fill_rect(Rect2i(1, top, width - 2, height), INK)
+	image.fill_rect(Rect2i(2, top + 1, width - 4, height - 2), WOOD)
+	image.fill_rect(Rect2i(2, top + 1, width - 4, 1), WOOD_LIGHT)
+	for knob_x: int in [1, width - 4]:  # gold end caps
+		image.fill_rect(Rect2i(knob_x, top, 3, height), INK)
+		image.fill_rect(Rect2i(knob_x + 1, top + 1, 1, height - 2), GOLD)
+	for corner: Vector2i in [Vector2i(1, top), Vector2i(width - 2, top), Vector2i(1, top + height - 1), Vector2i(width - 2, top + height - 1)]:
+		image.set_pixelv(corner, Color(0, 0, 0, 0))
+
+
+static func _draw_outline(image: Image, color: Color) -> void:
+	var width := image.get_width()
+	var height := image.get_height()
+	image.fill_rect(Rect2i(0, 0, width, 1), color)
+	image.fill_rect(Rect2i(0, height - 1, width, 1), color)
+	image.fill_rect(Rect2i(0, 0, 1, height), color)
+	image.fill_rect(Rect2i(width - 1, 0, 1, height), color)
+
+
+static func _store(key: String, image: Image) -> ImageTexture:
+	var texture := ImageTexture.create_from_image(image)
+	_cache[key] = texture
+	return texture

@@ -1,0 +1,7 @@
+{
+  "present_clue_button": "Clue",
+  "clue_added": "New clue in the Scroll: {name}",
+  "myth_added": "New myth discovered: {title}",
+  "aha": "Aha!",
+  "wrong_clue": "Hmm..."
+}

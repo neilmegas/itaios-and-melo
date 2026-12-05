@@ -15,6 +15,9 @@ extends CanvasLayer
 ## - While an item is held, the item's icon replaces the verb icon.
 ## - Icons come from art/ui/ui_cursor_<verb>.png through AssetLoader. Click point:
 ##   the top-left pixel for "default" (an arrow), the centre for every verb.
+## - VERB_INSPECT is the glowing golden magnifying glass used by Potter's Eye (and
+##   INSPECT_ZOOM hotspots). Its click point is the middle of the lens, and the
+##   built-in glyph glows on and off.
 ## - If an icon file is missing, it is still reported to AssetLoader's missing list,
 ##   but a built-in pixel glyph is drawn instead of the checkerboard placeholder,
 ##   so the cursor stays readable and its click point stays obvious.
@@ -27,8 +30,9 @@ const VERB_TALK := &"talk"
 const VERB_USE := &"use"
 const VERB_SEND_MELO := &"send_melo"
 const VERB_GO_TO := &"go_to"
+const VERB_INSPECT := &"inspect"
 const VERBS: Array[StringName] = [
-	VERB_DEFAULT, VERB_WALK, VERB_LOOK, VERB_PICK_UP, VERB_TALK, VERB_USE, VERB_SEND_MELO, VERB_GO_TO,
+	VERB_DEFAULT, VERB_WALK, VERB_LOOK, VERB_PICK_UP, VERB_TALK, VERB_USE, VERB_SEND_MELO, VERB_GO_TO, VERB_INSPECT,
 ]
 
 ## What the cursor is pointing at, for [method show_target].
@@ -43,6 +47,13 @@ const ICON_PATH := "res://art/ui/ui_cursor_%s.png"
 const ICON_SIZE := Vector2i(16, 16)
 ## Gap in pixels between the icon and its label.
 const LABEL_GAP := 2.0
+## Seconds between the magnifier glyph's glow turning on and off.
+const GLOW_SECONDS := 0.4
+const GLOW_COLOR := Color(1.0, 0.92, 0.55, 0.55)
+## Where the click lands inside a built-in glyph, when it is not the glyph's centre.
+const _GLYPH_CLICK_POINTS := {
+	&"inspect": Vector2i(4, 4),  # the middle of the lens
+}
 
 ## Built-in fallback icons, drawn as pixel bitmaps. A 1px outline is added
 ## automatically. "." = clear, w = cream, b = Aegean blue, k = ink,
@@ -153,6 +164,21 @@ const _GLYPHS := {
 		"......yy...",
 		"......y....",
 	],
+	&"inspect": [
+		"..yyyyy......",
+		".ywwsssy.....",
+		"ywwsssssy....",
+		"ywssssssy....",
+		"ysssssssy....",
+		"ysssssssy....",
+		"ysssssssy....",
+		".ysssssyd....",
+		"..yyyyyddd...",
+		"........ddd..",
+		".........ddd.",
+		"..........ddd",
+		"...........dd",
+	],
 }
 
 ## Shows the cursor (and hides the system mouse) as soon as it is ready.
@@ -174,6 +200,9 @@ var _labels: Dictionary = {}  # verb -> String
 var _named: Dictionary = {}  # verb -> "Look at {name}"
 var _held_templates: Dictionary = {}  # "alone" / "on" / "with" -> template
 var _held_icon: Texture2D
+var _glow_icons: Dictionary = {}  # verb -> Texture2D drawn on the glow beats
+var _glow_time: float = 0.0
+var _glowing: bool = false
 var _click_point: Vector2 = Vector2.ZERO
 var _active: bool = false
 var _inside_window: bool = true
@@ -197,7 +226,8 @@ func _exit_tree() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_update_glow(delta)
 	var mouse := get_viewport().get_mouse_position()
 	_icon.position = mouse - _click_point - Vector2(0.5, 0.5)
 	if _label.visible:
@@ -261,7 +291,7 @@ func _apply_verb() -> void:
 		_icon.texture = _held_icon
 		_click_point = (_held_icon.get_size() * 0.5).floor()
 	else:
-		_icon.texture = _icons[verb]
+		_icon.texture = _glow_icons[verb] if _glowing and _glow_icons.has(verb) else _icons[verb]
 		_click_point = _click_points.get(verb, Vector2.ZERO)
 	var text := _compose_label()
 	_label.text = text
@@ -284,6 +314,18 @@ func _compose_label() -> String:
 		return _labels.get(verb, "")
 	var template: String = _named.get(verb, "")
 	return template.format({"name": target_name}) if not template.is_empty() else String(_labels.get(verb, ""))
+
+
+## Swaps a glowing verb's icon on and off every GLOW_SECONDS.
+func _update_glow(delta: float) -> void:
+	if not _glow_icons.has(verb) or _held_icon != null:
+		_glowing = false
+		return
+	_glow_time += delta
+	var glowing := fmod(_glow_time, GLOW_SECONDS * 2.0) < GLOW_SECONDS
+	if glowing != _glowing:
+		_glowing = glowing
+		_icon.texture = _glow_icons[verb] if _glowing else _icons[verb]
 
 
 ## Puts the label to the right of the icon, or to the left near the screen edge.
@@ -339,15 +381,45 @@ func _load_icon(for_verb: StringName) -> void:
 
 
 ## Builds a fallback icon from [constant _GLYPHS] with a 1px outline around it.
+## The magnifier also gets a second, glowing version (one pixel bigger all round,
+## so both versions share a click point).
 func _make_glyph_icon(for_verb: StringName) -> void:
 	var rows: Array = _GLYPHS[for_verb]
 	var glyph_height := rows.size()
 	var glyph_width := String(rows[0]).length()
-	_icons[for_verb] = PixelGlyph.make_texture(rows)
+	var texture := PixelGlyph.make_texture(rows)
+	var padding := 0
+	if for_verb == VERB_INSPECT:
+		padding = 1
+		_glow_icons[for_verb] = _make_glow(texture, GLOW_COLOR)
+		texture = _make_glow(texture, Color(0, 0, 0, 0))
+	_icons[for_verb] = texture
 	if for_verb == VERB_DEFAULT:
 		_click_points[for_verb] = Vector2(1, 1)  # the arrow's tip
+	elif _GLYPH_CLICK_POINTS.has(for_verb):
+		var point: Vector2i = _GLYPH_CLICK_POINTS[for_verb]
+		_click_points[for_verb] = Vector2(1 + padding + point.x, 1 + padding + point.y)
 	else:
 		_click_points[for_verb] = Vector2(1 + (glyph_width >> 1), 1 + (glyph_height >> 1))
+
+
+## A copy of [param texture] one pixel bigger on every side, with a soft
+## [param color] halo around its shape (alpha 0 = no halo, just the padding).
+static func _make_glow(texture: Texture2D, color: Color) -> ImageTexture:
+	var source := texture.get_image()
+	var image := Image.create(source.get_width() + 2, source.get_height() + 2, false, Image.FORMAT_RGBA8)
+	image.fill(Color(0, 0, 0, 0))
+	if color.a > 0.0:
+		for y in source.get_height():
+			for x in source.get_width():
+				if source.get_pixel(x, y).a <= 0.0:
+					continue
+				for step: Vector2i in [Vector2i(0, 1), Vector2i(2, 1), Vector2i(1, 0), Vector2i(1, 2)]:
+					var target := Vector2i(x, y) + step
+					if image.get_pixelv(target).a <= 0.0:
+						image.set_pixelv(target, color)
+	image.blend_rect(source, Rect2i(Vector2i.ZERO, source.get_size()), Vector2i.ONE)
+	return ImageTexture.create_from_image(image)
 
 
 func _on_mouse_entered_window() -> void:

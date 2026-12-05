@@ -18,8 +18,9 @@ extends Node2D
 ##   one per room you can arrive from).
 ## - Camera2D: follows Itaios, clamped to the background, whole-pixel positions.
 ##
-## The cursor, subtitles, satchel and map are persistent UI owned by SceneRouter
-## (scenes/ui/GameUI.tscn); the room tells them what is under the mouse.
+## The cursor, subtitles, satchel, map and Detective Scroll are persistent UI
+## owned by SceneRouter (scenes/ui/GameUI.tscn); the room tells them what is
+## under the mouse.
 ##
 ## Clicking the floor walks Itaios there (and cancels any queued interaction).
 ## Clicking a hotspot walks him to its walk marker first, then the hotspot acts.
@@ -27,17 +28,22 @@ extends Node2D
 ## While an item from the satchel is held, clicking a hotspot uses the item on
 ## it, and clicking empty space puts the item back.
 ## While subtitles are showing, a click skips to the next line instead.
+## While a conversation, the Detective Scroll or Potter's Eye is open, the room
+## ignores clicks ([method is_world_input_blocked]).
+##
+## Melo's toolkit (Stage 4): [method use_driada_sense] sends out her olive-leaf
+## ring, [method celebrate_melo] is her flutter and sparkles when she reaches
+## something, and [method say_beat] plays her hints.
 
 ## Emitted when a partner reaches a clicked hotspot, just before it acts.
 ## [param partner] is the Itaios or Melo node that got there.
 signal hotspot_reached(hotspot: Hotspot, partner: Node2D)
+## Emitted when Driada Sense starts. [param found_magic] is true if any hotspot
+## here has mythic magic.
+signal driada_sense_started(found_magic: bool)
 
 ## Input action names (CLAUDE.md section 9). They move to an input singleton later.
 const ACTION_INTERACT := &"interact"
-## Audio bus for room sounds (CLAUDE.md section 8). AudioManager will own this later.
-const SFX_BUS := &"SFX"
-## Short confirmation sound when a partner reaches a hotspot.
-const INTERACT_SOUND := "res://audio/sfx/ui_interact.ogg"
 const BACKGROUND_PATH := "res://art/backgrounds/bg_%s.png"
 const BLOCKOUT_GROUP := &"blockout"
 ## A click within this many pixels of the walkable floor counts as "on the floor".
@@ -58,7 +64,6 @@ const FLOOR_PICK_DISTANCE := 1.5
 @export_range(0.0, 30.0, 0.5) var camera_follow_speed: float = 6.0
 
 var _camera_position: Vector2 = Vector2.ZERO
-var _interact_player: AudioStreamPlayer
 
 @onready var background: Sprite2D = $Background
 @onready var walkable_area: NavigationRegion2D = $WalkableArea
@@ -71,6 +76,7 @@ var _interact_player: AudioStreamPlayer
 @onready var entry_markers: Node = get_node_or_null("EntryMarkers")
 
 var _beat_counters: Dictionary = {}  # line key -> how many beats have played
+var _driada_sense: DriadaSense
 
 
 func _ready() -> void:
@@ -86,12 +92,6 @@ func _ready() -> void:
 	if not entry.is_empty():
 		place_party_at_entry(entry)
 
-	_interact_player = AudioStreamPlayer.new()
-	_interact_player.name = "InteractSound"
-	_interact_player.bus = SFX_BUS
-	_interact_player.stream = AssetLoader.load_audio(INTERACT_SOUND, AssetLoader.AudioKind.UI)
-	add_child(_interact_player)
-
 	_setup_camera()
 
 
@@ -104,6 +104,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_world_input_blocked():
+		return  # the dialogue box or the Scroll reads this click instead
 	if event.is_action_pressed(ACTION_INTERACT):
 		get_viewport().set_input_as_handled()
 		if SceneRouter.is_transitioning():
@@ -142,6 +144,15 @@ func click_at(world_pos: Vector2) -> void:
 		itaios.walk_to(closest_floor_point(hotspot.get_walk_point()), _on_partner_arrived.bind(hotspot, itaios, held_item))
 
 
+## True while a conversation, the Detective Scroll or Potter's Eye is open, so
+## clicks must not walk the partners around behind it.
+func is_world_input_blocked() -> bool:
+	if DialogueManager.is_active():
+		return true
+	var ui := SceneRouter.get_ui()
+	return ui != null and ui.is_modal_open()
+
+
 ## What a click at [param world_pos] would do, for the cursor:
 ## {"verb": StringName, "name": String, "hotspot": Hotspot or null}.
 func describe_point(world_pos: Vector2) -> Dictionary:
@@ -166,6 +177,71 @@ func say_next(key: String, beats: Array, anchor: Node2D = null, on_finished: Cal
 	_beat_counters[key] = index + 1
 	var beat: Array = beats[index % beats.size()]
 	ui.subtitles.play(beat, {"itaios": itaios, "melo": melo}, anchor, on_finished)
+
+
+## Plays one [param beat] (a list of lines) as subtitles, for example one of
+## Melo's hints. Lines by anyone but Itaios and Melo appear over [param anchor].
+func say_beat(beat: Array, anchor: Node2D = null, on_finished: Callable = Callable()) -> void:
+	var ui := SceneRouter.get_ui()
+	if beat.is_empty() or ui == null:
+		if on_finished.is_valid():
+			on_finished.call()
+		return
+	ui.subtitles.play(beat, {"itaios": itaios, "melo": melo}, anchor, on_finished)
+
+
+## A burst of twinkling pixel stars at [param world_pos] in this room
+## (SparkleBurst.GOLD, or SparkleBurst.MAGIC for purple and gold).
+func spawn_sparkles(world_pos: Vector2, palette: Array[Color] = SparkleBurst.GOLD) -> SparkleBurst:
+	return SparkleBurst.spawn(self, world_pos, palette)
+
+
+## Melo's happy flutter with a burst of sparkles and a sparkle sound (when she
+## reaches a MELO_REACH hotspot).
+func celebrate_melo() -> void:
+	melo.flutter()
+	spawn_sparkles(melo.get_body_center())
+	AudioManager.play_ui(AudioManager.SOUND_SPARKLE)
+
+
+## Every Hotspot in this room (hidden ones included).
+func get_hotspots() -> Array[Hotspot]:
+	var result: Array[Hotspot] = []
+	for node: Node in find_children("*", "Area2D", true, false):
+		var hotspot := node as Hotspot
+		if hotspot != null:
+			result.append(hotspot)
+	return result
+
+
+## Melo's Driada Sense: a golden olive-leaf ring grows out from her and every
+## interactive hotspot here twinkles with an outline for DriadaSense.DURATION
+## seconds. If any of them has mythic magic it glows purple and gold, the magic
+## chime plays, Melo says her "real magic" bark, and that hotspot's
+## magic_sensed_flag is set. Returns null (and does nothing) while one is running.
+func use_driada_sense() -> DriadaSense:
+	if is_instance_valid(_driada_sense):
+		return null
+	var active: Array[Hotspot] = []
+	for hotspot: Hotspot in get_hotspots():
+		if hotspot.is_active():
+			active.append(hotspot)
+	_driada_sense = DriadaSense.new()
+	_driada_sense.name = "DriadaSense"
+	_driada_sense.setup(melo.get_body_center(), active)
+	_driada_sense.magic_revealed.connect(_on_magic_revealed)
+	add_child(_driada_sense)
+	melo.flutter()
+	AudioManager.play_ui(AudioManager.SOUND_DRIADA_SENSE)
+	var found_magic := _driada_sense.found_magic()
+	print("[%s] Driada Sense: %d hotspots, mythic magic: %s" % [room_id, _driada_sense.get_target_count(), found_magic])
+	driada_sense_started.emit(found_magic)
+	return _driada_sense
+
+
+## True while Driada Sense is on screen.
+func is_driada_sense_active() -> bool:
+	return is_instance_valid(_driada_sense)
 
 
 ## Plays the current chapter's next witty fallback line of [param kind]
@@ -326,13 +402,30 @@ func _on_partner_arrived(hotspot: Hotspot, partner: Node2D, held_item: String) -
 	melo.face_towards(hotspot.global_position.x)
 	if partner == melo:
 		itaios.face_towards(melo.global_position.x)
-	_interact_player.play()
+	AudioManager.play_ui(AudioManager.SOUND_INTERACT)
 	var detail := String(hotspot.get_cursor_verb())
 	if not held_item.is_empty():
 		detail += ", using " + held_item
 	print("[%s] %s reached '%s' (%s)" % [room_id, partner.name, hotspot.hotspot_id, detail])
 	hotspot_reached.emit(hotspot, partner)
 	hotspot.interact(self, partner, held_item)
+
+
+## The first time Driada Sense reaches a magic hotspot: the purple-gold chime,
+## a magic sparkle burst and Melo's bark. Later magic hotspots in the same
+## sense only twinkle.
+func _on_magic_revealed(hotspot: Hotspot) -> void:
+	if not is_instance_valid(_driada_sense) or _driada_sense.has_meta(&"magic_announced"):
+		return
+	if SceneRouter.is_transitioning() or is_world_input_blocked():
+		return  # leaving the room, or something else has the stage: no bark
+	_driada_sense.set_meta(&"magic_announced", true)
+	AudioManager.play_ui(AudioManager.SOUND_MYTHIC_MAGIC)
+	spawn_sparkles(melo.get_body_center(), SparkleBurst.MAGIC)
+	melo.face_towards(hotspot.global_position.x)
+	hotspot.mark_magic_sensed()
+	var beats := GameData.get_driada_beats(GameState.current_chapter, GameData.DRIADA_LINES_MAGIC)
+	say_next("driada:" + GameData.DRIADA_LINES_MAGIC, beats, hotspot)
 
 
 func _get_held_item() -> String:

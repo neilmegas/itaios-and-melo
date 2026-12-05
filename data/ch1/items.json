@@ -14,6 +14,26 @@
       "id": "soft_clay",
       "name": "Soft Clay",
       "description": "Smooth, soft clay, ready for the potter's wheel. It would keep a perfect print of anything pressed into it."
+    },
+    {
+      "id": "kiln_stamp",
+      "name": "Master's Kiln-Stamp",
+      "description": "Master Meidias's own clay stamp, carved back-to-front so its print reads the right way. He lent it to us to compare."
+    },
+    {
+      "id": "red_clay",
+      "name": "Red Clay",
+      "description": "A soft lump of rich red Kerameikos clay from the tub under the olive tree. Perfect for pressing a print into."
+    },
+    {
+      "id": "test_print",
+      "name": "Test Print",
+      "description": "Red clay with Master's real kiln-stamp pressed into it. It reads the right way round, just as a real print should."
+    },
+    {
+      "id": "painted_shards",
+      "name": "Painted Shards",
+      "description": "A bundle of painted shards Melo found inside the giant amphora, wrapped in purple cloth. Missing pieces of the broken amphora?"
     }
   ]
 }

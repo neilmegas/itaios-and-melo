@@ -23,6 +23,9 @@ const ANIM_FLY := "fly_side"
 const MOVING_SPEED := 14.0
 ## How close (px) counts as "arrived" for fly_to.
 const ARRIVE_DISTANCE := 0.75
+## The happy flutter ([method flutter]): how long it lasts and how high she hops.
+const FLUTTER_SECONDS := 0.45
+const FLUTTER_HEIGHT := 4
 
 ## Whole pixels her body floats above her anchor and shadow.
 @export_range(0, 64) var hover_height: int = 12
@@ -57,6 +60,7 @@ var _callback: Callable = Callable()
 var _time: float = 0.0
 var _side: float = -1.0  # -1 = on the partner's left, +1 = on the right
 var _side_timer: float = 0.0
+var _flutter_left: float = 0.0
 
 @onready var _visual: CharacterSprite = $Visual
 
@@ -104,6 +108,17 @@ func place_beside(new_partner: Node2D) -> void:
 	_visual.snap_to_pixels()
 
 
+## A quick happy hop in whole pixels (used when she reaches something).
+func flutter() -> void:
+	_flutter_left = FLUTTER_SECONDS
+
+
+## The middle of her body in world coordinates (where her sparkles and her
+## Driada Sense ring start).
+func get_body_center() -> Vector2:
+	return global_position.round() - Vector2(0.0, roundf(_visual.get_top_offset() * 0.55))
+
+
 ## The point just above her head, where her subtitles appear.
 func get_head_position() -> Vector2:
 	return global_position.round() - Vector2(0.0, _visual.get_top_offset())
@@ -136,7 +151,11 @@ func _process(delta: float) -> void:
 	elif mode == Mode.FOLLOW and partner != null and "facing_left" in partner:
 		_set_facing(bool(partner.get("facing_left")))
 
-	_visual.elevation = hover_height + roundi(sin(_time * bob_speed) * float(bob_amplitude))
+	var hop := 0
+	if _flutter_left > 0.0:
+		_flutter_left = maxf(_flutter_left - delta, 0.0)
+		hop = roundi(sin((1.0 - _flutter_left / FLUTTER_SECONDS) * PI) * float(FLUTTER_HEIGHT))
+	_visual.elevation = hover_height + hop + roundi(sin(_time * bob_speed) * float(bob_amplitude))
 	_update_depth()
 	_visual.snap_to_pixels()
 

@@ -1,0 +1,121 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/minigames/VaseReconstructionMiniGame.gd" id="1_vase"]
+[ext_resource type="Script" path="res://src/ui/RemarkStrip.gd" id="2_remarks"]
+
+[node name="VaseReconstructionMiniGame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vase")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0705882, 0.0901961, 0.160784, 1)
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 196.0
+offset_bottom = 16.0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Progress" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 196.0
+offset_top = 3.0
+offset_right = 306.0
+offset_bottom = 16.0
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Instructions" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 316.0
+offset_top = 3.0
+offset_right = 472.0
+offset_bottom = 16.0
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="BoardFrame" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 18.0
+offset_right = 308.0
+offset_bottom = 216.0
+mouse_filter = 2
+
+[node name="TrayFrame" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 314.0
+offset_top = 18.0
+offset_right = 472.0
+offset_bottom = 216.0
+mouse_filter = 2
+
+[node name="PlayArea" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 18.0
+offset_right = 472.0
+offset_bottom = 216.0
+
+[node name="Remarks" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 222.0
+offset_right = 328.0
+offset_bottom = 266.0
+script = ExtResource("2_remarks")
+
+[node name="HelpButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 336.0
+offset_top = 221.0
+offset_right = 472.0
+offset_bottom = 235.0
+
+[node name="RotateButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 336.0
+offset_top = 238.0
+offset_right = 472.0
+offset_bottom = 251.0
+
+[node name="LeaveButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 336.0
+offset_top = 254.0
+offset_right = 402.0
+offset_bottom = 267.0
+
+[node name="ContinueButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 406.0
+offset_top = 254.0
+offset_right = 472.0
+offset_bottom = 267.0
