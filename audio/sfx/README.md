@@ -20,12 +20,14 @@ Requested so far (all missing for now):
 | `ui_potters_eye.ogg` | A Potter's Eye close-up opens (Stage 4) | Built-in chime |
 | `ui_flashback.ogg` | A storybook flashback opens (Stage 5) | Built-in harp-like chime |
 | `ui_page_turn.ogg` | A flashback turns to its next panel (Stage 5) | Built-in soft swish |
-| `sfx_piece_lift.ogg` | A mini-game shard is picked up or turned (Stage 5) | Built-in tick |
-| `sfx_clay_clink.ogg` | A shard clicks into its spot (Stage 5) | Built-in clay clink |
+| `sfx_piece_lift.ogg` | A mini-game shard is picked up or turned (Stage 5), or a pipe tile turns (Stage 8) | Built-in tick |
+| `sfx_clay_clink.ogg` | A shard clicks into its spot (Stage 5), or the echo reaches a pipe further on (Stage 8) | Built-in clay clink |
 | `ui_chapter_complete.ogg` | The "Chapter complete!" banner (Stage 5) | Built-in fanfare |
 | `ui_achievement.ogg` | The "Achievement unlocked!" card (Stage 6) | Built-in warm chime |
 | `ui_menu_select.ogg` | A title-screen or Settings button is chosen, or Settings opens (Stage 6) | Built-in soft tick |
 | `ui_menu_back.ogg` | A menu closes or goes back (Stage 6) | Built-in lower tick |
+| `sfx_amphora_burp.ogg`, `sfx_amphora_tones.ogg`, `sfx_incense_puff.ogg`, `sfx_goat_bleat.ogg` | Chapter 1's gags (Stage 7, named by `"sfx"` in `data/ch1/rooms.json`) | Fallback plip |
+| `sfx_silver_clink.ogg`, `sfx_dog_bark.ogg`, `sfx_water_splash.ogg`, `sfx_water_drip.ogg` | Chapter 2's gags: the silver sack, Argos, the lion spout, the klepsydra (Stage 8, `data/ch2/rooms.json`) | Fallback plip |
 
 Dialogue text blips are generated in code and need no files.
 

@@ -139,7 +139,11 @@ func _rebuild_pins() -> void:
 	for child: Node in _pins.get_children():
 		_pins.remove_child(child)
 		child.queue_free()
+	var chapter := GameState.current_chapter
 	for room_id: String in GameData.get_room_ids():
+		# Stage 8: only the current chapter's rooms (each chapter is its own case).
+		if not chapter.is_empty() and GameData.get_room_chapter(room_id) != chapter:
+			continue
 		if GameState.is_room_unlocked(room_id):
 			_add_pin(room_id)
 

@@ -1,0 +1,61 @@
+{
+  "conversation_id": "ch2_kallias",
+  "conditional_starts": [
+    {"required_flag": "ch2_met_kallias", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "kallias"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch2_kallias_0001", "speaker": "kallias", "expression": "worried", "text": "[greek=no]Ochi[/greek], [greek]ochi[/greek], [greek]ochi[/greek]! Ruined! Disaster! The [greek]Archons[/greek] will have my head—and Hermes himself is laughing at me from the square!", "pronunciation_notes": {"Hermes": "ER-mees", "Archons": "AR-khohns"}},
+      {"line_id": "ch2_kallias_0002", "speaker": "itaios", "expression": "worried", "text": "[greek=good morning]Kalimera[/greek], Citizen Kallias! We heard you shouting from the square—did something really vanish right off your anvil?", "pronunciation_notes": {"Kallias": "KAH-lee-ahs"}},
+      {"line_id": "ch2_kallias_0003", "speaker": "melo", "text": "And take a breath—that statue outside isn't really Hermes. So tell us what's missing!", "pronunciation_notes": {"Hermes": "ER-mees"}},
+      {"line_id": "ch2_kallias_0004", "speaker": "kallias", "expression": "suspicious", "text": "A potter's apprentice and a talking [greek=tree nymph]Driada[/greek]? Well... the Guard is busy calming the crowd outside, so I suppose any help is better than none.", "set_flag": "ch2_met_kallias"}
+    ],
+    "menu": [],
+    "theft": [],
+    "stolen": [
+      {"line_id": "ch2_kallias_0005", "speaker": "kallias", "expression": "worried", "text": "The [b]Official Silver Owl Coin Stamp[/b]! The heavy bronze die we use to strike Athens' famous [greek]tetradrachms[/greek]—our four-[greek]drachma[/greek] silver coins! Look, take one of these finished coins so you see what I mean.", "add_item": "item_silver_coin"},
+      {"line_id": "ch2_kallias_0006", "speaker": "itaios", "expression": "surprised", "text": "Whoa, look how sharp it is, Melo! Athena's profile on the front, and her sacred owl with an olive sprig and the letters Alpha-Theta-Epsilon—short for [b]Athenaion[/b] (of the Athenians)—on the back!", "add_myth_entry": "myth_owl_coins", "pronunciation_notes": {"Athenaion": "ah-thee-NEH-ohn"}},
+      {"line_id": "ch2_kallias_0007", "speaker": "melo", "expression": "surprised", "text": "Wait a minute, Itaios! First Meidias's [b]owl amphora[/b], now the [b]owl coin stamp[/b]?! Someone is collecting Athena's owl symbols!", "set_flag": "ch2_asked_kallias_stolen"}
+    ],
+    "how": [
+      {"line_id": "ch2_kallias_0008", "speaker": "kallias", "expression": "worried", "text": "I was right here sorting silver blanks! The second that marble [greek]Herma[/greek] boomed outside, I stepped to the doorway for—I swear—ten seconds!", "pronunciation_notes": {"Herma": "ER-mah"}},
+      {"line_id": "ch2_kallias_0009", "speaker": "kallias", "expression": "worried", "text": "When I turned around, the bronze stamp was gone off the anvil! No footprints, no open back door—how could a mortal move that fast?!"},
+      {"line_id": "ch2_kallias_0010", "speaker": "itaios", "expression": "thinking", "text": "They didn't have to move fast if they were already waiting right outside the door for the distraction..."}
+    ],
+    "drain": [
+      {"line_id": "ch2_kallias_0011", "speaker": "itaios", "expression": "thinking", "text": "Hey, Kallias—what's this clay pipe running under your cooling trough?", "pronunciation_notes": {"Kallias": "KAH-lee-ahs"}},
+      {"line_id": "ch2_kallias_0012", "speaker": "kallias", "text": "Oh, just the old Agora terracotta water-lines! We use cool water from the [b]Public Fountain House[/b] to quench hot bronze tongs.", "set_flag": "ch2_heard_about_philon", "pronunciation_notes": {"Agora": "ah-goh-RAH"}},
+      {"line_id": "ch2_kallias_0013", "speaker": "kallias", "text": "Those ancient clay pipes snake right underneath the [greek]Herma[/greek], the Mint, and the [b]Bouleuterion[/b] (Council House).", "pronunciation_notes": {"Herma": "ER-mah", "Bouleuterion": "voo-lef-TEH-ree-ohn"}},
+      {"line_id": "ch2_kallias_0014", "speaker": "kallias", "text": "If you want to know how they connect, ask [b]Philon[/b] over at the [b]Stoa Poikile[/b]—he collects old city blueprints!", "pronunciation_notes": {"Philon": "FEE-lohn", "Stoa Poikile": "stoh-AH poy-KEE-leh"}}
+    ],
+    "silver": [
+      {"line_id": "ch2_kallias_0015", "speaker": "itaios", "expression": "thinking", "text": "I've always wondered—where does all this silver come from?"},
+      {"line_id": "ch2_kallias_0016", "speaker": "kallias", "expression": "happy", "text": "Straight from Athens' famous silver mines at [b]Laurion[/b]!", "pronunciation_notes": {"Laurion": "lav-REE-ohn"}},
+      {"line_id": "ch2_kallias_0017", "speaker": "kallias", "expression": "happy", "text": "We weigh pure silver into flat round blanks, warm them in the furnace, set them between two carved bronze stamps, and [i]CLANG[/i]—one mighty hammer blow turns blank metal into money trusted from Egypt to Italy!"}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "About the theft...", "next_node": "theft"},
+      {"label": "Where does that water-drain in the floor lead?", "next_node": "drain"},
+      {"label": "How do you actually make Athenian silver coins?", "next_node": "silver"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ],
+    "theft": [
+      {"label": "What exactly was stolen?", "next_node": "stolen"},
+      {"label": "How did the thief get past you?", "next_node": "how"},
+      {"label": "Back to the case.", "next_node": "menu"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "drain": "menu",
+    "silver": "menu",
+    "stolen": "theft",
+    "how": "theft"
+  }
+}

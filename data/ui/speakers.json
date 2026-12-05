@@ -33,5 +33,40 @@
     "name": "Sarpedon",
     "blip": "npc",
     "blip_pitch": 1.1
+  },
+  "eleni": {
+    "name": "Eleni",
+    "blip": "npc",
+    "blip_pitch": 1.2
+  },
+  "kallias": {
+    "name": "Kallias",
+    "blip": "npc",
+    "blip_pitch": 1.05
+  },
+  "philon": {
+    "name": "Philon",
+    "blip": "npc",
+    "blip_pitch": 0.95
+  },
+  "argos": {
+    "name": "Argos",
+    "blip": "npc",
+    "blip_pitch": 1.4
+  },
+  "kleon": {
+    "name": "Kleon",
+    "blip": "npc",
+    "blip_pitch": 0.7
+  },
+  "herma": {
+    "name": "The Herma",
+    "blip": "npc",
+    "blip_pitch": 0.6
+  },
+  "shoppers": {
+    "name": "Shoppers",
+    "blip": "npc",
+    "blip_pitch": 1.15
   }
 }

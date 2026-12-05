@@ -114,6 +114,13 @@ static func get_item_description(item_id: String) -> String:
 	return String(item.get("description", ""))
 
 
+## The chapter folder ("ch1"...) the item is defined in, or "" if unknown.
+static func get_item_chapter(item_id: String) -> String:
+	_ensure_loaded()
+	var item: Dictionary = _items.get(item_id, {})
+	return String(item.get("chapter", ""))
+
+
 ## The item's icon, art/items/<icon>.png (a placeholder while it is missing).
 static func get_item_icon(item_id: String) -> Texture2D:
 	_ensure_loaded()
@@ -414,11 +421,17 @@ static func find_minigame_for_scene(scene_path: String) -> String:
 	return ""
 
 
-## data/chN/chapter.json: {id, number, title, complete_flag}, or {} if the
-## chapter has none.
+## data/chN/chapter.json: {id, number, title, complete_flag, first_room}, or {}
+## if the chapter has none. first_room (Stage 8) is "" when the file names none.
 static func get_chapter_info(chapter: String) -> Dictionary:
 	_ensure_loaded()
 	return _chapters.get(chapter, {})
+
+
+## The chapter after [param chapter] ("ch1" -> "ch2"), or "" for the last one.
+static func get_next_chapter(chapter: String) -> String:
+	var index := CHAPTERS.find(chapter)
+	return CHAPTERS[index + 1] if index >= 0 and index + 1 < CHAPTERS.size() else ""
 
 
 ## The clue IDs defined in [param chapter]'s clues.json, in file order.
@@ -992,7 +1005,7 @@ static func _load_minigames(chapter: String) -> void:
 		}
 
 
-## data/chN/chapter.json: {"id", "number", "title", "complete_flag"}.
+## data/chN/chapter.json: {"id", "number", "title", "complete_flag", "first_room"?}.
 static func _load_chapter_info(chapter: String) -> void:
 	var path := DATA_PATH % [chapter, CHAPTER_INFO_FILE]
 	var data := DataLoader.load_optional_dictionary(path)
@@ -1010,6 +1023,7 @@ static func _load_chapter_info(chapter: String) -> void:
 		"number": int(number),
 		"title": _text(data, "title", chapter, path),
 		"complete_flag": complete_flag,
+		"first_room": _text(data, "first_room", "", path),  # Stage 8: where the chapter starts ("" if not set)
 	}
 
 
@@ -1127,6 +1141,10 @@ static func _check_references() -> void:
 				_error("combinations.json: '%s' uses unknown item '%s'." % [combination["id"], item_id])
 	if not _start_room.is_empty() and not _rooms.has(_start_room):
 		_error("rooms.json: start_room '%s' is not a room." % _start_room)
+	for chapter: String in _chapters:
+		var first_room := String(_chapters[chapter]["first_room"])
+		if not first_room.is_empty() and not _rooms.has(first_room):
+			_error("chapter.json (%s): first_room '%s' is not a room." % [chapter, first_room])
 
 
 static func _error(message: String) -> void:

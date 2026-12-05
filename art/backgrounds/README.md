@@ -15,6 +15,12 @@
   Until they exist, each room shows its blockout. Props that appear, vanish or wobble (the satchel, the apron, the
   clay on the wheel, the wobbly amphora, the chicken decoy, the goat, the incense burner) are separate y-sorted
   nodes, so they will need their own sprites (CLAUDE.md §13 Q8).
+- Chapter 2 rooms (Stage 8): `bg_ch2_agora_square.png` (640x270, it scrolls), `bg_ch2_mint.png`,
+  `bg_ch2_stoa_poikile.png`, `bg_ch2_fountain_house.png`, `bg_ch2_bouleuterion.png`, and the close-up
+  `insp_inspect_herma_base.png` (256x192: the Herma's marble base with a fresh red clay seam near the bottom middle,
+  where the hidden spot is; CLAUDE.md §13 Q46). The scroll-weight on the ledge, the grate's bars, the pipes in the pit,
+  the Herma, Argos and the klepsydra are separate nodes, so they will need their own sprites (§13 Q8). The Agora Pipe
+  mini-game is drawn in code and needs no picture.
 - A missing file shows up in game as a labeled checkerboard placeholder. The game never crashes.
 
 See `CLAUDE.md` at the project root for the full contract.

@@ -19,4 +19,7 @@ Animations used now:
 | `melo/melo_fly_side.png` | Melo flies somewhere |
 | `<npc_id>/<npc_id>_idle.png` | An NPC stands in a room (for example `meidias/meidias_idle.png`) |
 
+NPCs who stand in rooms so far: Chapter 1 `mother`, `meidias`, `hector`, `exekias`, `sarpedon`; Chapter 2 (Stage 8)
+`eleni`, `kallias`, `philon`, `kleon`.
+
 See `CLAUDE.md` at the project root for the full contract.

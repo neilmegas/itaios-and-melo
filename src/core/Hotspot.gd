@@ -23,7 +23,7 @@ extends Area2D
 ## Driada Sense (BaseRoom.use_driada_sense).
 ## Stage 5: any type but DOOR can also play a storybook flashback after its lines
 ## (flashback_id), or open a mini-game (minigame_id) on a click, or when its
-## required_item_id is used on it.
+## required_item_id is used on it (Stage 8: see minigame_id for "success" lines).
 ## Stage 7: an EXAMINE with a conversation_id starts that conversation, like a
 ## TALK. Using a satchel item on a TALK or EXAMINE hotspot whose conversation has
 ## an "item_starts" entry for that item starts the conversation there (a trade).
@@ -112,7 +112,9 @@ const _MARKER_COLOR_MELO := Color(0.6, 0.85, 0.3)
 @export var flashback_id: String = ""
 ## A mini-game (data/chN/minigames.json). With a required_item_id, using that
 ## item here opens it; without one, a normal click does. Any type except DOOR.
-## (Stage 5)
+## (Stage 5) Since Stage 8, with a sets_flag and "success" lines too: the first
+## use says those lines before the mini-game opens, and once sets_flag is set a
+## normal click reopens the mini-game until it is solved.
 @export var minigame_id: String = ""
 
 @export_group("More")
@@ -282,13 +284,16 @@ func refresh_state() -> void:
 	var gone := not hide_when_flag.strip_edges().is_empty() and GameState.check_condition(hide_when_flag)
 	_active = not gone
 	collision_layer = 0 if gone else 1 << (COLLISION_LAYER - 1)
+	# A linked blockout prop also stays hidden once the room has real art (Stage 8).
+	var room := owner as BaseRoom
+	var blockout_shown := room == null or room.is_blockout_shown()
 	for node: Node2D in _visual_bases:
-		node.visible = not gone
+		node.visible = not gone and (blockout_shown or not node.is_in_group(BaseRoom.BLOCKOUT_GROUP))
 
 
 func _do_action(room: BaseRoom, finished: Callable) -> void:
 	var already_done := not sets_flag.is_empty() and GameState.is_flag_set(sets_flag)
-	if _opens_minigame_on_click():
+	if _opens_minigame_on_click() or _reopens_minigame(already_done):
 		_give_clue()
 		_mark_done()
 		if finished.is_valid():
@@ -361,11 +366,17 @@ func _use_item(room: BaseRoom, item_id: String, finished: Callable) -> void:
 		if not GameState.check_condition(required_flag):
 			_say(room, GameData.LINES_LOCKED, finished)
 			return
-		if finished.is_valid():
-			finished.call()
-		var ui := SceneRouter.get_ui()
-		if ui != null:
-			ui.open_minigame(minigame_id)
+		# Stage 8: the first time, a hotspot with "success" lines and a sets_flag
+		# says them (using the item up if consumes_required_item) before it opens.
+		if _says_success_before_minigame():
+			if consumes_required_item:
+				GameState.remove_item(item_id)
+			_give_clue()
+			_mark_done()
+			SaveManager.notify_puzzle_solved("use " + hotspot_id)
+			_say(room, GameData.LINES_SUCCESS, _open_minigame.bind(finished))
+			return
+		_open_minigame(finished)
 		return
 	if _starts_conversation_with(item_id):
 		if finished.is_valid():
@@ -413,6 +424,36 @@ func _waits_for_item() -> bool:
 ## True if a normal click opens this hotspot's mini-game (it has no required item).
 func _opens_minigame_on_click() -> bool:
 	return not minigame_id.is_empty() and required_item_id.is_empty() and interaction_type != InteractionType.DOOR
+
+
+## Stage 8: true for a hotspot whose required item opens its mini-game, once its
+## sets_flag is set (the item was used on it) and the mini-game is not solved yet:
+## a plain click then reopens the mini-game, so the item is not needed again.
+## A hotspot without a sets_flag (Chapter 1's workbench) never does this.
+func _reopens_minigame(already_done: bool) -> bool:
+	if not already_done or minigame_id.is_empty() or required_item_id.is_empty():
+		return false
+	if interaction_type == InteractionType.DOOR:
+		return false
+	var solved_flag := String(GameData.get_minigame(minigame_id).get("sets_flag", ""))
+	return solved_flag.is_empty() or not GameState.is_flag_set(solved_flag)
+
+
+## Stage 8: true the first time the required item is used on a mini-game hotspot
+## that has "success" lines and a sets_flag (not set yet).
+func _says_success_before_minigame() -> bool:
+	if sets_flag.is_empty() or GameState.is_flag_set(sets_flag):
+		return false
+	return not GameData.get_hotspot_beats(hotspot_id, GameData.LINES_SUCCESS).is_empty()
+
+
+## Lets the partner go, then opens this hotspot's mini-game.
+func _open_minigame(finished: Callable) -> void:
+	if finished.is_valid():
+		finished.call()
+	var ui := SceneRouter.get_ui()
+	if ui != null and is_inside_tree():
+		ui.open_minigame(minigame_id)
 
 
 ## True if this hotspot's flashback should play after its lines (not watched yet).

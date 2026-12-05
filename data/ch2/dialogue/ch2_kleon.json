@@ -1,0 +1,91 @@
+{
+  "conversation_id": "ch2_kleon",
+  "conditional_starts": [
+    {"required_flag": "ch2_complete", "node": "after_case"},
+    {"required_flag": "ch2_met_kleon", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "kleon"
+  },
+  "present_clue_targets": {
+    "clue_kleon_ostrakon": [
+      {"required_flag": "!ch2_complete", "node": "confession"}
+    ]
+  },
+  "wrong_clue_nodes": ["wrong_clue_1", "wrong_clue_2"],
+  "nodes": {
+    "start": [
+      {"line_id": "ch2_kleon_0001", "speaker": "kleon", "expression": "happy", "text": "CITIZENS OF ATHENS! HEAR MY VOICE! SHALL WE LET THE PIGEONS RULE THE AGORA?! [greek=NO]OCHI[/greek]!", "set_flag": "ch2_met_kleon", "direction": "booming rehearsal", "pronunciation_notes": {"Agora": "ah-goh-RAH"}},
+      {"line_id": "ch2_kleon_0002", "speaker": "melo", "expression": "surprised", "text": "Whoa! Turn the volume down, Kleon! You don't even [i]need[/i] a clay echo-pipe—they can hear you all the way in [b]Aegina[/b]!", "pronunciation_notes": {"Kleon": "KLEH-ohn", "Aegina": "eh-YEE-nah"}},
+      {"line_id": "ch2_kleon_0003", "speaker": "kleon", "expression": "suspicious", "text": "Ahem! A true Athenian orator must project to the back row! Wait—what are a boy and a [greek=tree nymph]Driada[/greek] doing inside the [b]Bouleuterion[/b]?", "pronunciation_notes": {"Bouleuterion": "voo-lef-TEH-ree-ohn"}},
+      {"line_id": "ch2_kleon_0004", "speaker": "kleon", "expression": "suspicious", "text": "Politics in Athens is strictly for [b]free adult male citizens[/b]—not boys, not girls, not foreigners! You can't vote, you can't sit on the Council, and you certainly can't interrupt my rehearsal!"},
+      {"line_id": "ch2_kleon_0005", "speaker": "melo", "expression": "happy", "text": "Relax, loudmouth—we're not here to pass a law. Good thing catching thieves doesn't require a beard!"}
+    ],
+    "after_case": [
+      {"line_id": "ch2_kleon_0006", "speaker": "kleon", "expression": "worried", "text": "Shh! Keep your voice down!"}
+    ],
+    "menu": [],
+    "council": [],
+    "demokratia": [
+      {"line_id": "ch2_kleon_0007", "speaker": "itaios", "expression": "thinking", "text": "We hear everyone in the Agora talking about [greek=democracy]demokratia[/greek]—what does the word actually mean?", "pronunciation_notes": {"Agora": "ah-goh-RAH"}},
+      {"line_id": "ch2_kleon_0008", "speaker": "kleon", "expression": "happy", "text": "It comes from two mighty Greek words: [greek=the people]demos[/greek] and [greek=power]kratos[/greek]! Instead of obeying a single king, Athenian citizens gather to debate and vote directly on laws, festivals, and trade!", "add_myth_entry": "myth_demokratia"},
+      {"line_id": "ch2_kleon_0009", "speaker": "kleon", "expression": "happy", "text": "Of course, as I just told you, only free adult male citizens get a vote—ancient Athens still has strict rules about who counts as a citizen!"}
+    ],
+    "bouleuterion": [
+      {"line_id": "ch2_kleon_0010", "speaker": "itaios", "expression": "surprised", "text": "Is this really where the Council of Five Hundred meets?"},
+      {"line_id": "ch2_kleon_0011", "speaker": "kleon", "expression": "happy", "text": "Indeed! Five hundred ordinary Athenian citizens—chosen by lottery, not just the wealthy—gather right on these benches to prepare laws for the Assembly!"}
+    ],
+    "klepsydra": [
+      {"line_id": "ch2_kleon_0012", "speaker": "itaios", "expression": "happy", "text": "Hey, look at that clay vessel with the tiny spout dripping into the bowl below! That's a [greek=water-clock]klepsydra[/greek], right?"},
+      {"line_id": "ch2_kleon_0013", "speaker": "kleon", "expression": "worried", "text": "Yes! The council's cruelest invention! When a citizen gives a speech, the water starts dripping—the second the jar runs dry, your turn to talk is over! Barely enough time to clear my throat!"},
+      {"line_id": "ch2_kleon_0014", "speaker": "melo", "expression": "happy", "text": "Honestly, Itaios might need one of those for his pottery lectures."}
+    ],
+    "herma": [
+      {"line_id": "ch2_kleon_0015", "speaker": "kleon", "expression": "suspicious", "text": "Utter nonsense! Some mischief of Hermes, no doubt! I certainly never crawled near any dusty underground pipes—my tunic is spotless!", "set_flag": "ch2_asked_kleon_herma", "pronunciation_notes": {"Hermes": "ER-mees"}},
+      {"line_id": "ch2_kleon_0016", "speaker": "melo", "expression": "suspicious", "text": "Spotless tunic, huh? Open the [b]Clue[/b] button and show him what we fished out of the Fountain House pipe!"}
+    ],
+    "confession": [
+      {"line_id": "ch2_kleon_0017", "speaker": "itaios", "expression": "suspicious", "text": "Then how did this [greek=voting shard]ostrakon[/greek] with your name scratched across the back end up wedged right behind the dry speaking-pipe in the Fountain House?"},
+      {"line_id": "ch2_kleon_0018", "speaker": "kleon", "expression": "worried", "text": "Shh! Keep your voice down! Alright—fine! Last week I discovered that old dry terracotta pipe runs straight from beneath this bench out to the [greek]Herma[/greek].", "set_flag": "ch2_kleon_confessed", "pronunciation_notes": {"Herma": "ER-mah"}},
+      {"line_id": "ch2_kleon_0019", "speaker": "kleon", "expression": "worried", "text": "I tested it [i]once[/i] to practice my echo—just once!—and dropped my shard!"},
+      {"line_id": "ch2_kleon_0020", "speaker": "melo", "expression": "suspicious", "text": "So it wasn't you shouting riddles at the Mint this morning?"},
+      {"line_id": "ch2_kleon_0021", "speaker": "kleon", "expression": "surprised", "text": "[greek=no]Ochi[/greek]! By Zeus, I swear it!"},
+      {"line_id": "ch2_kleon_0022", "speaker": "kleon", "expression": "surprised", "text": "In fact, when I walked in here early this morning, I saw a [b]tall stranger in a dark cloak[/b] ducking out that side doorway carrying something heavy wrapped in linen—"},
+      {"line_id": "ch2_kleon_0023", "speaker": "kleon", "expression": "surprised", "text": "and muttering about the [b]sundial at the Philosophers' Grove[/b]!"},
+      {"line_id": "ch2_kleon_0024", "speaker": "itaios", "expression": "thinking", "text": "A heavy bronze object—Kallias's [b]Silver Owl Coin Stamp[/b]!", "pronunciation_notes": {"Kallias": "KAH-lee-ahs"}},
+      {"line_id": "ch2_kleon_0025", "speaker": "itaios", "expression": "thinking", "text": "Look at the pattern, Melo: first Meidias's [b]Owl Amphora[/b], now the [b]Owl Coin Stamp[/b]... both left smudges of rare blue-green chalk, and both had the touch of an immortal god or goddess of strife!"},
+      {"line_id": "ch2_kleon_0026", "speaker": "melo", "expression": "happy", "text": "Well, at least the [greek]Herma[/greek] is finally quiet, Kallias knows Hermes didn't curse the Mint, and we finally know where our cloaked thief is headed!", "pronunciation_notes": {"Herma": "ER-mah", "Hermes": "ER-mees", "Kallias": "KAH-lee-ahs"}},
+      {"line_id": "ch2_kleon_0027", "speaker": "itaios", "expression": "happy", "text": "Remember what Sarpedon and Philon said—only thinkers up at the [b]Philosophers' Grove & Observatory[/b] use blue-green slate chalk and star charts. Ready to climb the hill, Melo?", "pronunciation_notes": {"Philon": "FEE-lohn", "Sarpedon": "sar-peh-THOHN"}},
+      {"line_id": "ch2_kleon_0028", "speaker": "melo", "expression": "happy", "text": "An olive grove full of eccentric philosophers and a mysterious thief? Wouldn't miss it for all the honey in Hymettus! [greek=let's go]Pame[/greek]!", "set_flag": "ch2_complete", "pronunciation_notes": {"Hymettus": "ee-MEE-tohs"}}
+    ],
+    "wrong_clue_1": [
+      {"line_id": "ch2_kleon_0029", "speaker": "kleon", "expression": "suspicious", "text": "Bah! Is that supposed to rattle a true Athenian orator? Next!"}
+    ],
+    "wrong_clue_2": [
+      {"line_id": "ch2_kleon_0030", "speaker": "kleon", "expression": "suspicious", "text": "Hmph! My tunic is still spotless, and that proves nothing!"}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "Do you know anything about the 'talking' Herma in the square?", "next_node": "herma"},
+      {"label": "About the Council...", "next_node": "council"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ],
+    "council": [
+      {"label": "What does demokratia actually mean?", "next_node": "demokratia"},
+      {"label": "What happens inside the Bouleuterion?", "next_node": "bouleuterion"},
+      {"label": "What is that dripping clay jar on the stand?", "next_node": "klepsydra"},
+      {"label": "Back to the case.", "next_node": "menu"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "after_case": "menu",
+    "herma": "menu",
+    "demokratia": "council",
+    "bouleuterion": "council",
+    "klepsydra": "council",
+    "confession": "end"
+  }
+}

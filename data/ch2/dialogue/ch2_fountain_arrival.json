@@ -1,0 +1,13 @@
+{
+  "conversation_id": "ch2_fountain_arrival",
+  "participants": {
+    "left": "itaios",
+    "right": "melo"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch2_fountain_arrival_0001", "speaker": "itaios", "expression": "surprised", "text": "Look—right where Philon's red lines cross! That iron inspection grate leads straight into the dry terracotta pipe tunnel beneath the [greek]Agora[/greek]!", "set_flag": "ch2_fountain_arrived", "pronunciation_notes": {"Agora": "ah-goh-RAH", "Philon": "FEE-lohn"}},
+      {"line_id": "ch2_fountain_arrival_0002", "speaker": "melo", "expression": "worried", "text": "Ugh! Rusted shut tighter than a clam shell. Even [i]I[/i] can't squeeze through those tiny bars."}
+    ]
+  }
+}

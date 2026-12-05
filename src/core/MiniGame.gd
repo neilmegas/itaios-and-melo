@@ -29,7 +29,7 @@ const UI_TEXT_PATH := "res://data/ui/minigames.json"
 ## Keys every mini-game may use from data/ui/minigames.json.
 const UI_TEXT_KEYS: PackedStringArray = [
 	"help_button", "rotate_on", "rotate_off", "leave_button", "continue_button",
-	"progress", "all_done",
+	"progress", "all_done", "pipes_progress", "pipes_done",
 ]
 
 static var _ui_text: Dictionary = {}

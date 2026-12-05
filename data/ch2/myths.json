@@ -1,0 +1,34 @@
+{
+  "myths": [
+    {
+      "id": "myth_agora",
+      "title": "The Athenian Agora & Hermai",
+      "kind": "history",
+      "text": "The Agora was the bustling heart of Athens—part marketplace, part town square, and part civic center. Stone pillars called Hermai topped with Hermes's head guarded entrances and crossroads to bring travelers and merchants good luck."
+    },
+    {
+      "id": "myth_owl_coins",
+      "title": "Athenian Silver Owl Coins",
+      "kind": "history",
+      "text": "Struck from pure silver mined at Laurion, Athenian owl tetradrachms were trusted across the entire Mediterranean. They featured Athena on one side and her owl, an olive sprig, and 'ΑΘΕ'—short for Athenaion (of the Athenians)—on the other."
+    },
+    {
+      "id": "myth_argos",
+      "title": "Argos, Odysseus's Faithful Hound",
+      "kind": "myth",
+      "text": "In Homer's Odyssey, Odysseus's loyal dog Argos waited twenty long years for his master to return to Ithaca, recognizing him instantly even in disguise."
+    },
+    {
+      "id": "myth_aqueduct",
+      "title": "Terracotta Aqueducts of Athens",
+      "kind": "history",
+      "text": "Classical Athens carried fresh spring water miles from Mount Hymettus through underground networks of fitted terracotta clay pipes feeding public fountain houses."
+    },
+    {
+      "id": "myth_demokratia",
+      "title": "Demokratia, Bouleuterion & Ostraka",
+      "kind": "history",
+      "text": "Demokratia means 'power of the people' (demos + kratos). In Athens, 500 citizens chosen by lot met in the Bouleuterion, timed speeches with a klepsydra (water-clock), and voted on broken pottery shards (ostraka)—though only free adult male citizens could participate."
+    }
+  ]
+}

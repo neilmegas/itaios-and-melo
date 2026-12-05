@@ -6,5 +6,8 @@
   `soft_clay.png`, `kiln_stamp.png`, `real_impression.png`, `scroll_scrap.png`, `shard_bag.png`.
 - Clue pictures for the Detective Scroll (24x24, named after the clue ID): `clue_backwards_stamp.png`,
   `clue_eris_tingle.png`, `clue_chalk_scroll.png`, `clue_cloaked_buyer.png`, `clue_decoy_vase.png`.
+- Requested by Chapter 2 (Stage 8): `olive_oil.png`, `silver_coin.png`, `scroll_weight.png`, `pipe_blueprint.png`,
+  and the clue pictures `clue_hollow_herma.png`, `clue_mint_chalk.png`, `clue_echo_pebble.png`,
+  `clue_kleon_ostrakon.png`.
 
 See `CLAUDE.md` at the project root for the full contract.

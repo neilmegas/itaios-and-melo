@@ -9,4 +9,8 @@
 - Draw every portrait **facing right**. The right-hand dialogue frame mirrors it so both speakers face the middle.
 - Every character needs `_neutral` at minimum. Any missing emotion falls back to a labeled placeholder.
 
+Speakers so far (`data/ui/speakers.json`): `itaios`, `melo`; Chapter 1 `mother`, `meidias`, `hector`, `exekias`,
+`sarpedon`; Chapter 2 (Stage 8) `eleni`, `kallias`, `philon`, `kleon`, `argos` (the dog), `herma` (the marble statue)
+and `shoppers` (the fleeing crowd).
+
 See `CLAUDE.md` at the project root for the full contract.

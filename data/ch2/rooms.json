@@ -1,0 +1,259 @@
+{
+  "rooms": [
+    {
+      "id": "ch2_agora_square",
+      "name": "Agora Square & Herma",
+      "region": "athens",
+      "map_position": [214, 150],
+      "unlocked_at_start": true,
+      "hotspots": [
+        {
+          "id": "ch2_agora_herma",
+          "name": "Marble Herma",
+          "lines": {}
+        },
+        {
+          "id": "ch2_agora_eleni",
+          "name": "Eleni",
+          "lines": {}
+        },
+        {
+          "id": "ch2_agora_door_mint",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch2_agora_door_mint_0001", "speaker": "melo", "text": "The Mint? That's where Athens makes its silver coins. Let's figure out this shouting statue first!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch2_agora_door_stoa",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch2_agora_door_stoa_0001", "speaker": "melo", "text": "The Stoa Poikile can wait—something strange is going on right here in the [greek]Agora[/greek]!", "pronunciation_notes": {"Agora": "ah-goh-RAH", "Stoa Poikile": "stoh-AH poy-KEE-leh"}}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch2_agora_door_fountain",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch2_agora_door_fountain_0001", "speaker": "itaios", "text": "The Fountain House? Not yet, Melo—we don't even know where to look over there."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch2_agora_door_bouleuterion",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch2_agora_door_bouleuterion_0001", "speaker": "itaios", "text": "That's the [b]Bouleuterion[/b] (Council House). We can't just barge in on the Council without a very good reason!", "pronunciation_notes": {"Bouleuterion": "voo-lef-TEH-ree-ohn"}}
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch2_mint",
+      "name": "Athenian Mint",
+      "region": "athens",
+      "map_position": [272, 162],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch2_mint_kallias",
+          "name": "Kallias",
+          "lines": {}
+        },
+        {
+          "id": "ch2_mint_anvil",
+          "name": "Empty Bronze Anvil",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch2_mint_anvil_0001", "speaker": "itaios", "text": "Look right beside the anvil, Melo—a faint dusty smudge of [b]blue-green mineral chalk[/b]! The exact same rare chalk from the Festival Pavilion rafters!"},
+                {"line_id": "ch2_mint_anvil_0002", "speaker": "melo", "text": "Same cloaked thief, confirmed! [greek=let's go]Pame[/greek] find [b]Philon[/b] in the [b]Stoa Poikile[/b] and get that pipe blueprint!", "pronunciation_notes": {"Philon": "FEE-lohn", "Stoa Poikile": "stoh-AH poy-KEE-leh"}}
+              ]
+            ],
+            "locked": [
+              [
+                {"line_id": "ch2_mint_anvil_0003", "speaker": "itaios", "text": "That's where the stamp vanished. Let's hear the whole story from Kallias first.", "pronunciation_notes": {"Kallias": "KAH-lee-ahs"}}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch2_mint_silver_sack",
+          "name": "Heavy Sack of Silver Blanks",
+          "sfx": "sfx_silver_clink",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch2_mint_silver_sack_0001", "speaker": "melo", "text": "[greek]Opa![/greek] Okay... maybe silver is slightly heavier than olive leaves."},
+                {"line_id": "ch2_mint_silver_sack_0002", "speaker": "itaios", "text": "Nice try, mighty [greek=tree nymph]Driada[/greek]."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch2_mint_door_agora",
+          "lines": {}
+        }
+      ]
+    },
+    {
+      "id": "ch2_stoa_poikile",
+      "name": "Stoa Poikile",
+      "region": "athens",
+      "map_position": [198, 120],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch2_stoa_philon",
+          "name": "Philon",
+          "lines": {}
+        },
+        {
+          "id": "ch2_stoa_ledge",
+          "name": "High Marble Ledge",
+          "lines": {}
+        },
+        {
+          "id": "ch2_stoa_argos",
+          "name": "Argos",
+          "sfx": "sfx_dog_bark",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch2_stoa_argos_0001", "speaker": "itaios", "text": "Good boy, Argos! You know, Melo, in [i]The Odyssey[/i], Odysseus's dog Argos waited twenty whole years just to wag his tail one last time when Odysseus finally came home.", "pronunciation_notes": {"Argos": "AR-gohs"}},
+                {"line_id": "ch2_stoa_argos_0002", "speaker": "melo", "text": "Okay, fine—I forgive him for trying to nibble my wing."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch2_stoa_door_agora",
+          "lines": {}
+        }
+      ]
+    },
+    {
+      "id": "ch2_fountain_house",
+      "name": "Public Fountain House",
+      "region": "athens",
+      "map_position": [238, 192],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch2_fountain_grate",
+          "name": "Rusted Iron Grate",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch2_fountain_grate_0001", "speaker": "melo", "text": "Ugh! Rusted shut tighter than a clam shell. Even [i]I[/i] can't squeeze through those tiny bars."}
+              ]
+            ],
+            "success": [
+              [
+                {"line_id": "ch2_fountain_grate_0002", "speaker": "itaios", "text": "Good thing Eleni said her olive oil is great for squeaky hinges! Let's drizzle a little from the [greek=oil flask]lekythos[/greek] right onto the iron pins...", "pronunciation_notes": {"Eleni": "eh-LEH-nee"}},
+                {"line_id": "ch2_fountain_grate_0003", "speaker": "melo", "text": "[greek]Opa![/greek] Smooth as butter! Whoa—look inside there, Itaios. It's a whole maze of dry clay pipes, and some of the elbow joints are twisted every which way!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch2_fountain_pipe_elbow",
+          "name": "Clay Pipe Elbow",
+          "lines": {
+            "sensed": [
+              [
+                {"line_id": "ch2_fountain_pipe_elbow_0001", "speaker": "melo", "text": "Wait—hold on! My wings are tingling [i]again[/i]! That same giggly, chaotic [b]real magic[/b] is sitting right inside that clay elbow!"}
+              ]
+            ],
+            "locked": [
+              [
+                {"line_id": "ch2_fountain_pipe_elbow_0002", "speaker": "melo", "text": "That clay elbow is giving me goosebumps... Let me use my Driada Sense first!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch2_fountain_hydria",
+          "name": "Painted Clay Hydria",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch2_fountain_hydria_0001", "speaker": "itaios", "text": "Look at the three handles on that [greek=water jug]hydria[/greek], Melo! Two on the sides for lifting it full onto your head, and one in the back for pouring—Athenians meet here every morning just to fill their jars and swap news!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch2_fountain_lion_spout",
+          "name": "Lion-Head Water Spout",
+          "sfx": "sfx_water_splash",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch2_fountain_lion_spout_0001", "speaker": "melo", "text": "Hey! Watch it—it's hot out here!"},
+                {"line_id": "ch2_fountain_lion_spout_0002", "speaker": "itaios", "text": "Hey! No fair splashing the detective!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch2_fountain_door_agora",
+          "lines": {}
+        }
+      ]
+    },
+    {
+      "id": "ch2_bouleuterion",
+      "name": "Bouleuterion (Council House)",
+      "region": "athens",
+      "map_position": [156, 146],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch2_boule_kleon",
+          "name": "Kleon",
+          "lines": {}
+        },
+        {
+          "id": "ch2_boule_ostraka",
+          "name": "Basket of Ostraka",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch2_boule_ostraka_0001", "speaker": "itaios", "text": "In Athens, citizens scratch a name onto a broken piece of pottery—an [greek]ostrakon[/greek]—to vote! If enough people write the same politician's name during an [greek=exile vote]ostrakismos[/greek], that person has to leave the city for ten years!"},
+                {"line_id": "ch2_boule_ostraka_0002", "speaker": "melo", "text": "Suddenly I see why Kleon is so nervous about his shard.", "pronunciation_notes": {"Kleon": "KLEH-ohn"}}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch2_boule_klepsydra",
+          "name": "Klepsydra",
+          "sfx": "sfx_water_drip",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch2_boule_klepsydra_0001", "speaker": "melo", "text": "[greek]Opa![/greek] Whoops—looks like your speech time is [i]definitely[/i] up!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch2_boule_door_agora",
+          "lines": {}
+        }
+      ]
+    }
+  ]
+}

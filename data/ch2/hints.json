@@ -1,0 +1,121 @@
+{
+  "objectives": [
+    {
+      "id": "ch2_obj_herma_base",
+      "done_when": "ch2_inspected_herma_base",
+      "tiers": [
+        [
+          {"line_id": "ch2_hint_0001", "speaker": "melo", "text": "That marble Herma keeps repeating the exact same words—let's check its base closely!", "pronunciation_notes": {"Herma": "ER-mah"}}
+        ],
+        [
+          {"line_id": "ch2_hint_0002", "speaker": "melo", "text": "Use your Potter's Eye on the bottom of the Herma in Agora Square.", "pronunciation_notes": {"Agora": "ah-goh-RAH", "Herma": "ER-mah"}}
+        ],
+        [
+          {"line_id": "ch2_hint_0003", "speaker": "itaios", "text": "Click the base of the Herma in Agora Square to zoom in and inspect the fresh clay mortar.", "pronunciation_notes": {"Agora": "ah-goh-RAH", "Herma": "ER-mah"}}
+        ]
+      ]
+    },
+    {
+      "id": "ch2_obj_kallias",
+      "done_when": "ch2_heard_about_philon",
+      "tiers": [
+        [
+          {"line_id": "ch2_hint_0004", "speaker": "melo", "text": "Did you hear Kallias shouting? Something priceless vanished from the Mint!", "pronunciation_notes": {"Kallias": "KAH-lee-ahs"}}
+        ],
+        [
+          {"line_id": "ch2_hint_0005", "speaker": "itaios", "text": "Kallias works right above those old pipes. He might know where they lead.", "pronunciation_notes": {"Kallias": "KAH-lee-ahs"}}
+        ],
+        [
+          {"line_id": "ch2_hint_0006", "speaker": "melo", "text": "Go into the Athenian Mint, talk to Kallias, and ask where the water-drain in the floor leads.", "pronunciation_notes": {"Kallias": "KAH-lee-ahs"}}
+        ]
+      ]
+    },
+    {
+      "id": "ch2_obj_blueprint",
+      "done_when": "ch2_has_pipe_blueprint",
+      "tiers": [
+        [
+          {"line_id": "ch2_hint_0007", "speaker": "itaios", "text": "Kallias mentioned an old map of the Agora's terracotta pipes—who collects blueprints in the Stoa Poikile?", "pronunciation_notes": {"Agora": "ah-goh-RAH", "Kallias": "KAH-lee-ahs", "Stoa Poikile": "stoh-AH poy-KEE-leh"}}
+        ],
+        [
+          {"line_id": "ch2_hint_0008", "speaker": "melo", "text": "Philon won't lend his map until we rescue his bronze scroll-weight from the high marble ledge Argos tossed it onto.", "pronunciation_notes": {"Philon": "FEE-lohn", "Argos": "AR-gohs"}}
+        ],
+        [
+          {"line_id": "ch2_hint_0009", "speaker": "itaios", "text": "Go to the Stoa Poikile, talk to Philon, and use Send Melo on the high marble ledge to retrieve his scroll-weight.", "pronunciation_notes": {"Philon": "FEE-lohn", "Stoa Poikile": "stoh-AH poy-KEE-leh"}}
+        ]
+      ]
+    },
+    {
+      "id": "ch2_obj_pipes",
+      "done_when": "ch2_pipes_solved",
+      "tiers": [
+        [
+          {"line_id": "ch2_hint_0010", "speaker": "itaios", "text": "Philon's blueprint points straight to the iron grate at the Public Fountain House—but it's rusted shut!", "pronunciation_notes": {"Philon": "FEE-lohn"}}
+        ],
+        [
+          {"line_id": "ch2_hint_0011", "speaker": "melo", "text": "Eleni at the Agora olive stall offered olive oil that's great for squeaky hinges.", "pronunciation_notes": {"Agora": "ah-goh-RAH", "Eleni": "eh-LEH-nee"}}
+        ],
+        [
+          {"line_id": "ch2_hint_0012", "speaker": "melo", "text": "Ask Eleni for her Olive Oil Flask, use it on the rusted iron grate at the Public Fountain House, and solve the 5x6 pipe puzzle.", "pronunciation_notes": {"Eleni": "eh-LEH-nee"}}
+        ]
+      ]
+    },
+    {
+      "id": "ch2_obj_sense",
+      "done_when": "ch2_sensed_echo_magic",
+      "tiers": [
+        [
+          {"line_id": "ch2_hint_0013", "speaker": "melo", "text": "Something about that clay pipe elbow feels... giggly."}
+        ],
+        [
+          {"line_id": "ch2_hint_0014", "speaker": "itaios", "text": "If a god or goddess meddled with these pipes, a [greek=tree nymph]Driada[/greek] would feel it."}
+        ],
+        [
+          {"line_id": "ch2_hint_0015", "speaker": "melo", "text": "In the Public Fountain House, press Tab to use my Driada Sense on the clay pipe elbow."}
+        ]
+      ]
+    },
+    {
+      "id": "ch2_obj_pebble",
+      "done_when": "ch2_found_ostrakon",
+      "tiers": [
+        [
+          {"line_id": "ch2_hint_0016", "speaker": "melo", "text": "Something tickly is still stuck inside that pipe..."}
+        ],
+        [
+          {"line_id": "ch2_hint_0017", "speaker": "itaios", "text": "Small, tight places are Melo's department."}
+        ],
+        [
+          {"line_id": "ch2_hint_0018", "speaker": "melo", "text": "Click the clay pipe elbow in the Fountain House to send me in!"}
+        ]
+      ]
+    },
+    {
+      "id": "ch2_obj_kleon",
+      "done_when": "ch2_complete",
+      "tiers": [
+        [
+          {"line_id": "ch2_hint_0019", "speaker": "itaios", "text": "We found a clay voting shard scratched with 'KLEON' behind the pipe—where do Athenian council speakers practice?", "pronunciation_notes": {"Kleon": "KLEH-ohn"}}
+        ],
+        [
+          {"line_id": "ch2_hint_0020", "speaker": "melo", "text": "Visit Kleon in the Bouleuterion and click the Clue button during conversation.", "pronunciation_notes": {"Kleon": "KLEH-ohn", "Bouleuterion": "voo-lef-TEH-ree-ohn"}}
+        ],
+        [
+          {"line_id": "ch2_hint_0021", "speaker": "melo", "text": "Talk to Kleon in the Bouleuterion, click 'Present Clue', and show him Kleon's Council Ostrakon.", "pronunciation_notes": {"Kleon": "KLEH-ohn", "Bouleuterion": "voo-lef-TEH-ree-ohn"}}
+        ]
+      ]
+    }
+  ],
+  "all_done": [
+    [
+      {"line_id": "ch2_hint_0022", "speaker": "melo", "text": "An olive grove full of eccentric philosophers and a mysterious thief? Wouldn't miss it for all the honey in Hymettus! [greek=let's go]Pame[/greek]!", "pronunciation_notes": {"Hymettus": "ee-MEE-tohs"}}
+    ]
+  ],
+  "driada_sense": {
+    "magic": [
+      [
+        {"line_id": "ch2_hint_0023", "speaker": "melo", "text": "My wings are still tingling! That giggly, chaotic magic was hiding right inside that pipe..."}
+      ]
+    ]
+  }
+}

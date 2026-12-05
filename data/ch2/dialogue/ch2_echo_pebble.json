@@ -1,0 +1,23 @@
+{
+  "conversation_id": "ch2_echo_pebble",
+  "conditional_starts": [
+    {"required_flag": "ch2_found_ostrakon", "node": "empty"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "melo"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch2_echo_pebble_0001", "speaker": "melo", "expression": "surprised", "text": "Look what was wedged inside the pipe! A [b]Glowing Echo-Pebble[/b]! The second I pulled it out, the [greek]Herma[/greek] went totally quiet!", "set_flag": "ch2_herma_silenced", "add_clue": "clue_echo_pebble", "pronunciation_notes": {"Herma": "ER-mah"}},
+      {"line_id": "ch2_echo_pebble_0002", "speaker": "itaios", "expression": "thinking", "text": "Whoa... so a mortal thief rigged the clay pipe as a quick distraction—"},
+      {"line_id": "ch2_echo_pebble_0003", "speaker": "itaios", "expression": "thinking", "text": "and then an [b]actual god or goddess of chaos[/b] dropped this enchanted Echo-Pebble inside so the statue would keep stirring up panic long after the thief ran off!"},
+      {"line_id": "ch2_echo_pebble_0004", "speaker": "melo", "expression": "suspicious", "text": "Whatever immortal spirit of strife is meddling in Athens, they're feeding off the chaos like it's a feast. Wait—there's something else wedged right behind the pipe!"},
+      {"line_id": "ch2_echo_pebble_0005", "speaker": "itaios", "expression": "surprised", "text": "An [greek=voting shard]ostrakon[/greek] from the Council House! Look at the name scratched across the back in big angry letters: [b]'KLEON'[/b]!", "set_flag": "ch2_found_ostrakon", "add_clue": "clue_kleon_ostrakon", "pronunciation_notes": {"Kleon": "KLEH-ohn"}},
+      {"line_id": "ch2_echo_pebble_0006", "speaker": "melo", "expression": "happy", "text": "The loudest politician in Athens? Looks like it's time to crash the [b]Bouleuterion[/b] (Council House)! [greek=let's go]Pame[/greek]!", "pronunciation_notes": {"Bouleuterion": "voo-lef-TEH-ree-ohn"}}
+    ],
+    "empty": [
+      {"line_id": "ch2_echo_pebble_0007", "speaker": "melo", "text": "Nothing else in that pipe now but a very quiet echo."}
+    ]
+  }
+}

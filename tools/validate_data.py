@@ -61,8 +61,9 @@ SIMPLE_LINE_KEYS = {"line_id", "speaker", "text"} | VOICE_NOTE_KEYS
 UI_TEXT_KEYS = {
     "flashback.json": ["title", "help", "skip_button"],
     "minigames.json": ["help_button", "rotate_on", "rotate_off", "leave_button", "continue_button",
-                       "progress", "all_done"],
-    "chapter_complete.json": ["heading", "clues", "myths", "time", "next", "keep_exploring", "play_again"],
+                       "progress", "all_done", "pipes_progress", "pipes_done"],
+    "chapter_complete.json": ["heading", "clues", "myths", "time", "next", "next_ready", "next_chapter",
+                              "keep_exploring", "play_again"],
     "settings.json": ["title", "sound_heading", "master_volume", "music_volume", "sfx_volume", "volume_value",
                       "reading_heading", "text_speed", "text_speed_slow", "text_speed_normal", "text_speed_instant",
                       "readable_font", "readable_off", "readable_on", "preview", "display_heading", "window_mode",
@@ -665,8 +666,17 @@ def load_chapter(path: Path, data: object, chapter: str) -> None:
     if not isinstance(data, dict):
         R.error(where, "must be an object")
         return
-    check_keys(data, {"id", "number", "title", "complete_flag", "pronunciation_guide"}, where, error=True)
+    check_keys(data, {"id", "number", "title", "complete_flag", "first_room", "pronunciation_guide"}, where, error=True)
     check_pronunciation(data.get("pronunciation_guide"), where, "pronunciation_guide")
+    # Stage 8: the room the chapter starts in (the previous chapter's banner leads there).
+    first_room = data.get("first_room")
+    if first_room is not None:
+        if not is_text(first_room):
+            R.error(where, "\"first_room\" must be a room ID (text)")
+        else:
+            I.ref("room", first_room, where + " first_room")
+            if first_room in I.room_chapters and I.room_chapters[first_room] != chapter:
+                R.error(where, "\"first_room\" '%s' belongs to %s, not %s" % (first_room, I.room_chapters[first_room], chapter))
     if data.get("id") != chapter:
         R.error(where, "\"id\" must be '%s'" % chapter)
     if data.get("number") != int(chapter[2:]):

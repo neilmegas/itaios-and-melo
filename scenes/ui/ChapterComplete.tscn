@@ -123,3 +123,12 @@ offset_left = 244.0
 offset_top = 202.0
 offset_right = 334.0
 offset_bottom = 217.0
+
+[node name="NextButton" type="Button" parent="Dim"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 195.0
+offset_top = 202.0
+offset_right = 285.0
+offset_bottom = 217.0

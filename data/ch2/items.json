@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "item_olive_oil",
+      "name": "Eleni's Olive Oil Flask",
+      "description": "A small lekythos of golden Athenian olive oil—good for lamps and rusted iron hinges.",
+      "icon": "olive_oil"
+    },
+    {
+      "id": "item_silver_coin",
+      "name": "Athenian Silver Owl Coin",
+      "description": "A gleaming silver tetradrachm stamped with Athena's owl and 'ΑΘΕ' (Athenaion — of the Athenians).",
+      "icon": "silver_coin"
+    },
+    {
+      "id": "item_scroll_weight",
+      "name": "Philon's Bronze Scroll-Weight",
+      "description": "Rescued from the high marble ledge after playful Argos tossed it up there.",
+      "icon": "scroll_weight"
+    },
+    {
+      "id": "item_pipe_blueprint",
+      "name": "Old Agora Pipe Blueprint",
+      "description": "A 40-year-old papyrus map showing the terracotta water and acoustic pipes beneath the Agora.",
+      "icon": "pipe_blueprint"
+    }
+  ]
+}

@@ -77,6 +77,7 @@ const FLOOR_PICK_DISTANCE := 1.5
 @export var arrival_condition: String = ""
 
 var _camera_position: Vector2 = Vector2.ZERO
+var _blockout_shown: bool = true
 
 @onready var background: Sprite2D = $Background
 @onready var walkable_area: NavigationRegion2D = $WalkableArea
@@ -369,6 +370,21 @@ func _setup_background() -> void:
 			has_blockout = true
 	if has_blockout and not has_art:
 		background.self_modulate.a = 0.0  # hide the checkerboard, keep the blockout
+	_blockout_shown = not has_art
+	# The loop above shows every blockout prop, including ones a hotspot has
+	# hidden (an item already picked up, a prop that appears later), so the
+	# hotspots hide theirs again. (Stage 8)
+	var hotspot_parent := get_node_or_null("Hotspots")
+	if hotspot_parent != null:
+		for child: Node in hotspot_parent.get_children():
+			if child is Hotspot:
+				(child as Hotspot).refresh_state()
+
+
+## True while the room shows its blockout geometry (its background art is
+## missing). Hotspots use it so a linked blockout prop never shows over real art.
+func is_blockout_shown() -> bool:
+	return _blockout_shown
 
 
 func _bake_walkable_area() -> void:

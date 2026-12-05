@@ -1,0 +1,22 @@
+{
+  "inspections": [
+    {
+      "id": "inspect_herma_base",
+      "title": "Base of the Marble Herma",
+      "intro_lines": [
+        [
+          {"line_id": "ch2_insp_herma_base_0001", "speaker": "itaios", "text": "Potter's Eye time! Let's take a close look at the bottom of this [greek]Herma[/greek].", "pronunciation_notes": {"Herma": "ER-mah"}}
+        ]
+      ],
+      "details": [
+        {"id": "hs_herma_mortar", "label": "Fresh Clay Mortar", "x": 0.48, "y": 0.72, "radius": 0.12, "clue": "clue_hollow_herma", "sets_flag": "ch2_inspected_herma_base", "lines": [[{"line_id": "ch2_insp_herma_base_0002", "speaker": "itaios", "text": "Aha! Look right along the bottom seam of the [greek]Herma[/greek], Melo—fresh reddish clay mortar! Someone chipped a small tunnel underneath the base and patched it back up!", "pronunciation_notes": {"Herma": "ER-mah"}}, {"line_id": "ch2_insp_herma_base_0003", "speaker": "melo", "text": "And listen to that echo! Somebody hid a [b]hollow pipe[/b] inside Hermes's pillar!", "pronunciation_notes": {"Hermes": "ER-mees"}}]]}
+      ],
+      "complete_lines": [
+        [
+          {"line_id": "ch2_insp_herma_base_0004", "speaker": "kallias", "text": "Someone—anyone! The owl stamp! It vanished right off my anvil!", "direction": "shouting from the Mint doorway"},
+          {"line_id": "ch2_insp_herma_base_0005", "speaker": "itaios", "text": "Wait... did he just say [i]owl stamp[/i]? Let's go see if he's okay!"}
+        ]
+      ]
+    }
+  ]
+}
