@@ -236,6 +236,7 @@ func use_driada_sense() -> DriadaSense:
 	var found_magic := _driada_sense.found_magic()
 	print("[%s] Driada Sense: %d hotspots, mythic magic: %s" % [room_id, _driada_sense.get_target_count(), found_magic])
 	driada_sense_started.emit(found_magic)
+	AchievementManager.record(AchievementManager.STAT_DRIADA_SENSE_USED)
 	return _driada_sense
 
 
@@ -408,6 +409,8 @@ func _on_partner_arrived(hotspot: Hotspot, partner: Node2D, held_item: String) -
 		detail += ", using " + held_item
 	print("[%s] %s reached '%s' (%s)" % [room_id, partner.name, hotspot.hotspot_id, detail])
 	hotspot_reached.emit(hotspot, partner)
+	if hotspot.interaction_type != Hotspot.InteractionType.DOOR:
+		AchievementManager.record(AchievementManager.STAT_HOTSPOTS_USED, hotspot.hotspot_id)  # each thing once
 	hotspot.interact(self, partner, held_item)
 
 
@@ -424,6 +427,7 @@ func _on_magic_revealed(hotspot: Hotspot) -> void:
 	spawn_sparkles(melo.get_body_center(), SparkleBurst.MAGIC)
 	melo.face_towards(hotspot.global_position.x)
 	hotspot.mark_magic_sensed()
+	AchievementManager.record(AchievementManager.STAT_MYTHIC_MAGIC_SENSED, hotspot.hotspot_id)
 	var beats := GameData.get_driada_beats(GameState.current_chapter, GameData.DRIADA_LINES_MAGIC)
 	say_next("driada:" + GameData.DRIADA_LINES_MAGIC, beats, hotspot)
 

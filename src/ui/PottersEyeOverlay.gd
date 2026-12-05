@@ -129,6 +129,7 @@ func _ready() -> void:
 	for font_name: String in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size"]:
 		_remark_text.add_theme_font_size_override(font_name, REMARK_FONT_SIZE)
 	_remark_text.add_theme_color_override("default_color", PixelUI.INK)
+	GameFonts.register(_remark_text)  # Settings > Readable font
 	_check_texture = PixelGlyph.make_texture(CHECK_GLYPH)
 	_box_texture = PixelGlyph.make_texture(BOX_GLYPH, {"p": PixelUI.PARCHMENT_LIGHT})
 	_area.gui_input.connect(_on_picture_gui_input)
@@ -324,6 +325,8 @@ func _find_detail(detail: Dictionary) -> void:
 		var complete_flag := String(_inspection.get("sets_flag", ""))
 		if not complete_flag.is_empty():
 			GameState.set_flag(complete_flag, true)
+		AchievementManager.record(AchievementManager.STAT_INSPECTIONS_COMPLETED, _inspection_id)
+		SaveManager.notify_puzzle_solved("inspection " + _inspection_id)
 		var complete: Array = _inspection.get("complete", [])
 		if not complete.is_empty():
 			beat = beat.duplicate()
@@ -379,7 +382,8 @@ func _next_line() -> void:
 		color.to_html(false), GameData.get_speaker_name(speaker), TextFormat.to_bbcode(text),
 	]
 	_remark.visible = true
-	_line_left = maxf(Subtitles.MIN_SECONDS, Subtitles.EXTRA_SECONDS + Subtitles.SECONDS_PER_CHARACTER * text.length())
+	_line_left = maxf(Subtitles.MIN_SECONDS, Subtitles.EXTRA_SECONDS + Subtitles.SECONDS_PER_CHARACTER * text.length()) \
+		* SaveManager.get_reading_time_scale()
 	_play_voice(String(_current_line.get("line_id", "")))
 
 

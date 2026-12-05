@@ -16,6 +16,14 @@ Other icons (Stage 2), transparent background:
 - `ui_close.png`: the City Map's close button (about 11x9).
 - `ui_city_map.png`: the whole City Map, **480x270**. It replaces the parchment blockout in `CityMap.tscn`.
 
+Stage 6, all optional (the game draws its own until they exist):
+- `ui_hud_settings.png`: the Settings gear in the HUD's top-right corner (about 12x12).
+- `ui_ach_<achievement_id>.png`: an achievement's picture on its "unlocked" card, **16x16** (a laurel wreath until then).
+  An achievement's `icon` key in `data/achievements.json` can name a different file.
+- `ui_font_readable.ttf` (and optionally `ui_font_readable_bold.ttf`): the Readable font for Settings > Reading. Use a
+  font whose license allows shipping it in a game, for example Atkinson Hyperlegible (SIL Open Font License). Until it
+  exists, the game uses a clear sans-serif font installed on the computer (Verdana, Segoe UI, Arial and so on).
+
 Until a file exists, the game draws a built-in pixel icon (or the map blockout) in its place.
 
 See `CLAUDE.md` at the project root for the full contract.

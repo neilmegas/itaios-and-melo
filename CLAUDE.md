@@ -11,9 +11,9 @@ stop and ask.
 
 | | |
 |---|---|
-| Current stage | **Stage 5, Mini-games, story flashbacks, data validation and a playable Chapter 1 vertical slice: complete** (see §15). It builds on Stage 4 and the merged Stage 2 + 3 code. |
-| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. **Chapter 1, "The Case of the Decoy Amphora", plays from start to finish** in the two placeholder rooms, with placeholder art and first-draft writing. No saves yet. |
-| Main scene | `res://scenes/rooms/ch1/ch1_pottery_workshop.tscn`, the sandbox, used until `TitleScreen` exists. Every F5 starts a fresh game (nothing is saved yet). The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
+| Current stage | **Stage 6, Commercial Steam & Epic polish: complete** (see §15): saving with three named profiles, the title screen, Settings with accessibility options, achievements with Steam and Epic stubs, and `EXPORT_GUIDE.md`. It builds on Stage 5. |
+| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. **Chapter 1, "The Case of the Decoy Amphora", plays from start to finish** in the two placeholder rooms, with placeholder art and first-draft writing. Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. |
+| Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot, **Continue** picks up the last game. A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
 | Engine target | Godot **4.3** stable (minimum), GL Compatibility renderer |
 
 ---
@@ -96,8 +96,15 @@ In use since Stage 3: `DialogueBox` (20, owned by the DialogueManager autoload) 
 In use since Stage 4: `PottersEyeOverlay` (30, in `GameUI`) (§19). Driada Sense and sparkle bursts are part of the room
 (layer 0) with a high `z_index`, so they draw over the room but under every UI layer.
 In use since Stage 5: `FlashbackOverlay` and `MiniGameManager` (30, in `GameUI`) and `ChapterComplete` (40, in `GameUI`) (§20).
+In use since Stage 6: `TitleScreen` (40, the main scene), `SettingsMenu` (40: one in `GameUI`, and one inside
+`TitleScreen`, its last child so it draws over the title) and `AchievementToast` (10, in `GameUI`) (§21).
 
-UI is laid out in 480×270 coordinates. The minimum font size is **8 px at base resolution** (32 px on a 1080p screen). Subtitle size will be adjustable in Settings.
+UI is laid out in 480×270 coordinates. The minimum font size is **8 px at base resolution** (32 px on a 1080p screen).
+Settings (Stage 6) offers a text speed and a Readable font; a text *size* option is not built (§13 Q7).
+
+**Integer scaling can be switched off** (owner-approved in the Stage 6 request): Settings > Display > Integer pixel scale
+sets `Window.content_scale_stretch` to fractional, so the picture fills the screen on 720p screens and the Steam Deck.
+The default stays **On**, so the project setting above is unchanged.
 
 ---
 
@@ -111,11 +118,13 @@ src/
   autoload/                Singletons, registered in this order (src/autoload/README.md):
                            GameState.gd       ✔ progress, flags, inventory, clues, myths (§17)
                            AudioManager.gd    ✔ buses, music crossfades, SFX, chimes, text blips (§18)
+                           SaveManager.gd     ✔ profile slots, auto-save, settings.cfg, F11 (after AudioManager, §21)
                            DialogueManager.gd ✔ runs dialogue JSON, owns the DialogueBox (§18)
+                           AchievementManager.gd ✔ achievements, Steam/Epic stubs (before SceneRouter, §21)
                            SceneRouter.gd     ✔ room changes, fades, the persistent GameUI (always last, §17)
-                           planned: SaveManager (after GameState), AchievementManager (before SceneRouter)
   core/                    Reusable base classes: room, character, hotspot, cursor, mini-game
-                           AssetLoader.gd     ✔ zero-crash texture/audio loader
+                           AssetLoader.gd     ✔ zero-crash texture/audio/font loader
+                           GameFonts.gd       ✔ the Readable font setting (Stage 6, §21)
                            DataLoader.gd      ✔ zero-crash JSON loader
                            GameData.gd        ✔ read-only content index over data/ (§17, §18)
                            TextFormat.gd      ✔ the [greek] text tag and plain-text helper (§18)
@@ -135,11 +144,13 @@ src/
   ui/                      GameUI.gd ✔ (persistent UI root), SmartCursor.gd ✔, HUD.gd ✔,
                            Subtitles.gd ✔, ItemSatchel.gd ✔, CityMap.gd ✔, DebugConsole.gd ✔,
                            DialogueBox.gd ✔, DetectiveScroll.gd ✔ (three tabs), PottersEyeOverlay.gd ✔,
-                           FlashbackOverlay.gd ✔, ChapterComplete.gd ✔ (Stage 5)
+                           FlashbackOverlay.gd ✔, ChapterComplete.gd ✔ (Stage 5),
+                           TitleScreen.gd ✔, SettingsMenu.gd ✔, AchievementToast.gd ✔ (Stage 6)
                            helpers with no scene: PixelGlyph.gd ✔, PixelUI.gd ✔, PortraitFrame.gd ✔,
                            PixelBlockout.gd ✔ (pixel-grid stand-in pictures, §19),
-                           RemarkStrip.gd ✔ (parchment remark strip, §20)
-                           planned: Settings, TitleScreen
+                           RemarkStrip.gd ✔ (parchment remark strip, §20),
+                           TitleBackdrop.gd ✔ (the title screen's painted background, §21)
+                           planned: a Pause menu
   minigames/               One script per mini-game scene, same name (owner-approved in Stage 5, §13 Q2):
                            VaseReconstructionMiniGame.gd ✔
 scenes/
@@ -147,7 +158,8 @@ scenes/
   ui/                      One scene per src/ui script: GameUI ✔, SmartCursor ✔, HUD ✔,
                            Subtitles ✔, ItemSatchel ✔, CityMap ✔, DebugConsole ✔,
                            DialogueBox ✔, DetectiveScroll ✔, PottersEyeOverlay ✔,
-                           FlashbackOverlay ✔, ChapterComplete ✔
+                           FlashbackOverlay ✔, ChapterComplete ✔, TitleScreen ✔ (the main scene),
+                           SettingsMenu ✔ (Stage 6)
   rooms/ch1/ … ch5/        Room scenes, named by room ID; they inherit BaseRoom.tscn
                            ch1_pottery_workshop.tscn ✔ (Master Meidias, the broken amphora, the stamped
                            shard and the mended decoy), ch1_kerameikos_courtyard.tscn ✔ (the olive tree,
@@ -157,7 +169,8 @@ data/
   ui/                      Game-wide interface text: cursor.json ✔ (added in Stage 1, owner-approved),
                            hud.json ✔ (Stage 2), dialogue.json ✔, detective_scroll.json ✔, speakers.json ✔ (Stage 3),
                            potters_eye.json ✔ (Stage 4), flashback.json ✔, minigames.json ✔,
-                           chapter_complete.json ✔ (Stage 5)
+                           chapter_complete.json ✔ (Stage 5), title_screen.json ✔, settings.json ✔ (Stage 6)
+  achievements.json        Every achievement and what unlocks it (Stage 6, §21) ✔
   ch1/ … ch5/              items.json, combinations.json, clues.json, suspects.json, myths.json,
                            hints.json, inspections.json, rooms.json, dialogue/*.json, and since Stage 5
                            flashbacks.json, minigames.json, chapter.json (§20)
@@ -169,7 +182,11 @@ audio/
   music/ sfx/ voice/ch1/ … ch5/
 tools/                     Python helpers: validate_data.py ✔ (Stage 5, §20), export_voice_sheet.py (planned)
                            Contains .gdignore, so Godot never imports or exports this folder.
+EXPORT_GUIDE.md            How to export Windows and macOS builds and upload them to Steam and Epic (Stage 6) ✔
 ```
+
+Saves and settings are not in the project. They live in the user data folder (§3, §21): `saves/slot_1.json` …
+`slot_3.json` and `settings.cfg`.
 
 Empty folders hold a `README.md` describing what goes there, because Git does not track empty folders.
 
@@ -198,6 +215,8 @@ Empty folders hold a `README.md` describing what goes there, because Git does no
 | Entry markers | Node name = the room ID the partners come **from**, or `Default` | `EntryMarkers/ch1_kerameikos_courtyard` |
 | Portraits | `<character>/<character>_<emotion>.png`, emotions as in §18 | `art/portraits/melo/melo_happy.png` |
 | Music, SFX, UI sounds | `mus_`, `sfx_`, `ui_` prefix | `mus_ch1_agora.ogg`, `sfx_door_creak.ogg` |
+| Achievement IDs and pictures | snake_case ID; picture `art/ui/ui_ach_<id>.png`, 16×16 (Stage 6). Chapter achievements start with the chapter | `ch1_clear`, `art/ui/ui_ach_ch1_clear.png` |
+| Store achievement names | Steam API name `ACH_<ID IN CAPITALS>`, Epic ID = the ID (both can be overridden in the data) | `ACH_CH1_CLEAR` |
 | Voice lines | `<line_id>.ogg` | `audio/voice/ch1/ch1_agora_0001.ogg` |
 | Input actions, JSON keys, IDs | snake_case | `toggle_satchel`, `"line_id"` |
 | GDScript | `snake_case` functions and variables, `_private` with a leading underscore, `CONSTANT_CASE`, `PascalCase` for `class_name`, signals in past tense (`item_added`) | |
@@ -245,7 +264,11 @@ AssetLoader.get_missing_assets() -> Dictionary             # {requested_path: "t
 AssetLoader.clear_cache()
 AssetLoader.make_placeholder_texture(label, size, seed_text) -> ImageTexture
 AssetLoader.make_fallback_blip(kind) -> AudioStreamWAV
+AssetLoader.load_font(path) -> Font                         # Stage 6: null if absent, never "missing"
 ```
+
+`load_font` is for optional fonts (the Readable font, §21): a missing font file is not an error and is not listed in
+`get_missing_assets()`, because the game has a built-in choice.
 
 **What happens when a file is missing:**
 - **Texture:** you get a bright checkerboard with a 1px frame and a tiny pixel-font label such as `MISSING / CLAY_SHARD`. It is built with `Image.create()` and `ImageTexture`. The size comes from the folder (§6 table) unless you pass one, and the color comes from the path, so different missing files look different.
@@ -294,7 +317,11 @@ AssetLoader.make_fallback_blip(kind) -> AudioStreamWAV
 - Stage 5's sounds (`ui_flashback`, `ui_page_turn`, `ui_chapter_complete`, `sfx_piece_lift`, `sfx_clay_clink` in
   `audio/sfx/`) also play through `AudioManager.play_ui()` on SFX, with built-in chimes while missing. Flashback captions
   and mini-game remarks play their voice clips on Voice with their own players, like Potter's Eye.
-- The volume sliders in Settings will call `AudioManager.set_bus_volume(bus, 0.0–1.0)`. Ducking music under voice is AudioManager's job (planned, with voice acting). No bus effects yet.
+- Stage 6's sounds (`ui_achievement`, `ui_menu_select`, `ui_menu_back` in `audio/sfx/`) play through
+  `AudioManager.play_ui()` on SFX, with built-in chimes while missing. The title screen plays `audio/music/mus_title.ogg`.
+- The Settings volume sliders (Master, Music, Sound effects) call `AudioManager.set_bus_volume(bus, 0.0–1.0)` through
+  `SaveManager`, which stores them in `settings.cfg` and applies them at start-up (§21). There is no Voice slider yet; the
+  Voice bus follows Master. Ducking music under voice is AudioManager's job (planned, with voice acting). No bus effects yet.
 
 ---
 
@@ -357,6 +384,16 @@ In use since Stage 5 (§20):
 - **Chapter Complete banner:** `pause_menu` (Esc) closes it, like Keep exploring.
 - While a flashback, mini-game or the banner is open, the room's keys do nothing (`GameUI.is_modal_open()`).
 
+In use since Stage 6 (§21):
+- `pause_menu` (Esc) in a room opens the **Settings menu** (also during a conversation) when nothing else that Esc
+  closes is open (the City Map, Scroll, Potter's Eye, a flashback, a mini-game or the banner close first, as before).
+  The gear button at the top right of the HUD does the same. Inside Settings, Esc, Back or a click outside the scroll
+  closes it. While it is open, nothing behind it reacts to keys or clicks.
+- `toggle_fullscreen` (F11, Alt+Enter) is handled by `SaveManager` everywhere (title screen, menus, rooms, Diagnostics),
+  and the choice is remembered in `settings.cfg`.
+- On the title screen, `pause_menu` (Esc) closes the open dialog or the Profiles panel. `ui_up` / `ui_down` /
+  `ui_accept` move between and press buttons; Enter in the name box starts the adventure.
+
 ---
 
 ## 10. Data Conventions
@@ -391,6 +428,11 @@ Game-wide files live in `data/ui/`:
 | `ui/flashback.json` | Flashback viewer text: `title` (`"A memory: {title}"`), `help` and `skip_button` (Stage 5) |
 | `ui/minigames.json` | Text every mini-game shares: `help_button`, `rotate_on`, `rotate_off`, `leave_button`, `continue_button`, `progress` (`{placed}`, `{total}`) and `all_done` (Stage 5) |
 | `ui/chapter_complete.json` | The Chapter Complete banner: `heading` (`{number}`), `clues` and `myths` (`{found}`, `{total}`), `time` (`{time}`), `next`, `keep_exploring` and `play_again` (Stage 5) |
+| `ui/title_screen.json` | Title screen text: the menu, the Profiles panel (`slot_number`, `chapter_line`, `room_line` and so on), the name and confirm dialogs, `last_adventure` (`{name}`, `{room}`) and `version` (`{version}`) (Stage 6) |
+| `ui/settings.json` | Settings menu text: headings, row labels, choices, `volume_value` (`{percent}`) and the `preview` line (BBCode and `[greek]` allowed) (Stage 6) |
+
+Since Stage 6, `ui/hud.json`'s `hud` section also has `settings_button` (the gear's hover label) and
+`achievement_heading` ("Achievement unlocked!"). `data/achievements.json` is the one game-wide file outside `ui/` (§21).
 
 - Files are UTF-8 with 2-space indentation. No comments (Godot's JSON parser rejects them) and no trailing commas (Godot 4.3 tolerates them, but standard JSON and Python's `json`, used by `validate_data.py`, do not).
 - Load JSON with `DataLoader.load_dictionary(path)` (§16). A missing or broken file logs one red error and returns `{}`.
@@ -484,13 +526,18 @@ entry, and that entry (or key) is skipped.
     Continue: `gives_clue` and `gives_myth` are awarded with HUD notes, then `follow_up_conversation` starts.
   - `settings` and the `lines` situations belong to the mini-game (§20). Each situation is a list of beats, played in turn.
 - `chapter.json`: `{"id", "number", "title", "complete_flag"}`. When `complete_flag` becomes set, the Chapter Complete
-  banner shows as soon as no conversation or overlay is open.
+  banner shows as soon as no conversation or overlay is open. The title screen's profile rows show the chapter's
+  number and title (Stage 6).
 - `combinations.json` entries may add `sets_flag`, set when the two items combine.
 - Conversations (§18) may add:
   - `conditional_starts`: `[{"required_flag", "node"}]`. The first entry whose condition holds is where the conversation
     begins; otherwise `start_node`. This is how one NPC says different things on later visits.
   - line keys `add_item` and `remove_item` (one item ID or a list), applied when the line appears;
   - a list of conditions in a choice's `required_flag` or `hide_if_flag` (all must hold), the same rule as hints.
+
+**Stage 6 schema.** `data/achievements.json`: `{"achievements": [{"id", "name", "description", "trigger", "icon"?,
+"hidden"?, "steam_api_name"?, "epic_id"?}]}`. §21 describes the triggers. Same rules: one red error per mistake, and
+`tools/validate_data.py` checks it.
 
 ---
 
@@ -509,10 +556,15 @@ entry, and that entry (or key) is skipped.
 ## 12. Platform, Export & Release Notes
 
 - **Targets:** Windows x86_64 and macOS universal (Intel + Apple Silicon), sold on Steam and Epic.
-- **Export presets:** not created yet. When they are:
+- **Export presets:** not created yet (they hold signing details, so the owner makes them). **`EXPORT_GUIDE.md`** (Stage 6)
+  walks through it step by step. In short:
   - Add `*.json` to *Filters to export non-resource files*, **or the game data will not ship**.
   - Exclude `*.md`. `tools/` is already excluded by its `.gdignore`.
-- **Cloud saves:** Steam Cloud and Epic cloud saves should sync the `saves/` folder inside the user data directory (§3).
+  - Export with "Export With Debug" **unticked**, so the DebugConsole removes itself.
+- **Cloud saves:** Steam Cloud and Epic cloud saves sync `saves/*.json` inside the user data directory (§3). Not
+  `settings.cfg` (each computer keeps its own display and volume) and not the `.bak` backups.
+- **Achievements:** `AchievementManager._sync_steam()` and `_sync_epic()` are the only store calls, stubs until §13 Q1 is
+  decided. The store dashboards need one entry per `data/achievements.json` entry (`EXPORT_GUIDE.md` §5–7).
 - **macOS:** code signing and notarization are required (Apple Developer account).
 - **Windows:** code signing is recommended to avoid SmartScreen warnings.
 - **To do before release:** a game icon (`.ico` and `.icns`) and a decision on the Godot boot splash.
@@ -521,7 +573,7 @@ entry, and that entry (or key) is skipped.
   - [ ] `python3 tools/validate_data.py --release` passes (no data errors and no missing art or audio).
   - [ ] DebugConsole and Diagnostics are unreachable in the release build.
   - [ ] No red errors in a full playthrough log.
-  - [ ] `run/main_scene` points to TitleScreen, not the Stage 1 sandbox.
+  - [x] `run/main_scene` points to TitleScreen, not the Stage 1 sandbox (Stage 6).
   - [ ] The Stage 1–2 sample content (the workshop and courtyard hotspots, the clay, sponge and soft-clay items, the amphora gag and their lines) is replaced by real Chapter 1 content.
   - [x] The Stage 3 test conversation (`ch1_meidias_test`) was replaced in Stage 5 by the vertical slice's `ch1_meidias`.
   - [ ] The placeholder Master Meidias (blockout NPC, no art) is replaced by real Chapter 1 content.
@@ -535,6 +587,14 @@ entry, and that entry (or key) is skipped.
         `PixelBlockout` is replaced by art.
   - [ ] Every flashback panel (`fb_*.png`) and mini-game picture (`mg_*.png`) has its art.
   - [ ] Export with a **release** template, then check that F9 and `` ` `` do nothing (the DebugConsole removes itself when `OS.is_debug_build()` is false).
+  - [ ] The title background (`art/backgrounds/bg_title.png`), the Settings gear (`ui_hud_settings.png`) and every
+        achievement picture (`ui_ach_<id>.png`) are drawn, so none of the built-in stand-ins show.
+  - [ ] A Readable font is chosen and its license allows bundling (`art/ui/ui_font_readable.ttf`, §13 Q32), or the owner
+        accepts the computer's own sans-serif font.
+  - [ ] Every achievement in `data/achievements.json` exists in the Steamworks and Epic dashboards with the same API
+        names, and `_sync_steam()` / `_sync_epic()` are filled in (or the owner chooses local-only achievements, §13 Q1).
+  - [ ] Saves from the previous public version still load (a save keeps `save_version` and `game_version`).
+  - [ ] The game icon (`.ico`, `.icns`), version number, signing and notarization are done (`EXPORT_GUIDE.md`).
 
 ---
 
@@ -544,15 +604,23 @@ entry, and that entry (or key) is skipped.
    - (a) Local-only achievements.
    - (b) Allow one approved platform-SDK exception.
    - (c) Decide later. AchievementManager will be backend-agnostic either way.
+
+   *Stage 6:* AchievementManager is built and backend-agnostic. The two store calls are stubs (`_sync_steam`,
+   `_sync_epic`) with example code, so (b) means adding one extension and filling in one function per store. Cloud saves
+   need no SDK: Steam Auto-Cloud and Epic's cloud saves only sync the `saves/` folder (`EXPORT_GUIDE.md`). Still to decide.
 2. **Room-specific and mini-game scripts.** *Partly answered in Stage 5:* mini-game scripts live in `src/minigames/`,
    because the Stage 5 request named `src/minigames/VaseReconstructionMiniGame.gd` (§4 updated). Room-specific scripts
    are still open. Proposal: `src/rooms/chN/`, mirroring `scenes/`. (The Stage 5 slice did not need any.)
 3. **Localization.** Which languages at launch? Keeping all text in `data/` keeps this possible.
 4. **Large binaries.** Use Git LFS for `art/` and `audio/`?
-5. **First-launch display.** Fullscreen or windowed? Should there be an optional "fill screen" (non-integer) mode for 720p screens and the Steam Deck?
+5. **First-launch display.** Fullscreen or windowed? *Partly answered in Stage 6:* Settings has Windowed / Borderless
+   fullscreen and an Integer pixel scale switch (off = fill the screen, for 720p and the Steam Deck). The first launch is
+   **windowed with integer scale on**. Should the first launch be fullscreen instead?
 6. **Potter's Eye mechanic.** *Built in Stage 4 (§19):* an `INSPECT_ZOOM` hotspot opens a close-up, and E reopens the
    last one, or closes it. Keep E that way, or should it inspect whatever is under the cursor?
-7. **UI and subtitle font.** Which font, and is a dyslexia-friendly option needed?
+7. **UI and subtitle font.** Which font? *Partly answered in Stage 6:* Settings has a **Readable font** switch for
+   conversations, subtitles, captions, remarks and the Detective Scroll (§21), and text speed. Still open: the main pixel
+   font (Godot's default font is used now), and whether players need a text *size* option too.
 8. **Prop art.** Floor props that characters walk behind (like the workshop's potter's wheel) need their own sprites, but §4 has no folder for them. Proposal: `art/props/<prop_id>.png`, drawn by a small prop node inside `YSortEntities`.
 9. **Right-click.** Since Stage 2, right-click puts a held item back and closes the City Map. Should it also Look at things from where Itaios stands (no walking), or stay that way so the game is truly one-click?
 10. **Cursor size.** Cursor icons are 16×16 art pixels (64 px on a 1080p screen, 128 px on 4K). Keep that size, or draw them smaller (for example 12×12)?
@@ -562,10 +630,8 @@ entry, and that entry (or key) is skipped.
     without one it still acts like `EXAMINE`. Its cursor verb is now **Inspect** (a magnifying glass).
 14. **Map travel rules.** A room joins the City Map the first time the partners walk into it (or if `unlocked_at_start` is set). Should some rooms unlock only through story flags, and should travel be blocked during certain scenes?
 15. **Debug console key.** F9 (Stage 2 request) and `` ` `` (Stage 0) both open it. Keep both?
-16. **Saving next?** SaveManager is the one planned Stage 2 piece that is still unbuilt, so items, flags, clues, read
-    myths, found details and the choices already asked are forgotten when the game closes. Build it as Stage 6?
-    (`GameState.to_dict()` already includes Stage 4's state. Watched flashbacks and solved mini-games are flags, so they
-    are included too. A mini-game left half-done keeps its pieces only until the game closes.)
+16. **Saving next?** *Answered in Stage 6:* SaveManager saves everything in `GameState.to_dict()`, the choices already
+    asked, the last close-up, half-done mini-games and the profile's achievements, into three profile slots (§21).
 17. **Text blips later.** Blips play on the SFX bus now. When voice acting arrives, should lines without a voice file keep their blips, and should Settings offer "voice blips on/off"?
 18. **Partner frame with NPCs.** Itaios and Melo share the left frame in NPC conversations and swap as they speak. Keep this, or show both partners (three frames)?
 19. **Interface chrome.** The dialogue panel, Greek-key border, portrait frames and Scroll are drawn in code (`PixelUI`). Keep them, or have the artist paint 9-slice versions in `art/ui/`?
@@ -586,14 +652,31 @@ entry, and that entry (or key) is skipped.
     Proposal: `art/flashbacks/` and `art/minigames/`.
 27. **Replaying flashbacks.** A flashback plays once, from the olive tree (the console can replay it). Should the
     Scroll's Myth & History tab offer "Watch again" for flashbacks already seen?
-28. **After the chapter banner.** "Play again" resets the whole game (nothing is saved yet) and "Keep exploring" stays in
-    Chapter 1. Once TitleScreen, saving and Chapter 2 exist, should the banner lead to Chapter 2 or back to the title?
+28. **After the chapter banner.** "Play again" resets the whole game and "Keep exploring" stays in Chapter 1. Since
+    Stage 6, "Play again" **starts over in the same profile slot**, so the finished game in that slot is replaced at the
+    next auto-save (Q34). Once Chapter 2 exists, should the banner lead to Chapter 2, or offer "Back to the title"?
 29. **Turning shards.** The Vase Reconstruction starts with "Turn pieces" off (every shard upright), so it stays gentle for
     ages 8–12; players can switch it on for a challenge. Keep that default?
 30. **The narrator.** Flashback captions use a storyteller (speaker `narrator`: no name, italics). Who voices them: one of
     the partners looking back, or a separate narrator voice?
 31. **New data files.** Stage 5 added `flashbacks.json`, `minigames.json` and `chapter.json` to `data/chN/`, and three
     files to `data/ui/` (§10). The folders are unchanged. Please confirm these names before more chapters use them.
+32. **Which Readable font to ship?** Until `art/ui/ui_font_readable.ttf` exists, the Readable font is whichever clear
+    sans-serif the computer has (Verdana, Segoe UI, Arial…), so it looks a little different on each machine. Proposal:
+    bundle **Atkinson Hyperlegible** (SIL Open Font License, free to ship; designed for low-vision readers). OpenDyslexic
+    is the other common choice. Which one?
+33. **Achievements: per profile or per computer?** Stage 6 keeps achievements **inside each profile**, so siblings each
+    earn their own, and a new adventure in a slot starts with none. Steam and Epic achievements belong to the store
+    account, so on a shared account the store keeps every unlock from any profile. Keep it per profile?
+34. **"Play again" and the slot.** See Q28: should "Play again" ask first ("This replaces {name}'s finished adventure"),
+    or go back to the title so the player picks a slot?
+35. **Settings during play.** Esc opens Settings during a conversation too. Behind the menu, conversation typing and
+    subtitle lines wait, and nothing is skipped, but the rest of the game is not paused (a walk in progress finishes,
+    music plays so the volume can be judged). Should the whole game pause while Settings is open?
+36. **Auto-save only.** There is no manual "Save" button: the game saves after every room change and solved puzzle,
+    when going back to the title and when the window closes. A save never happens in the middle of a conversation,
+    flashback or mini-game, so quitting mid-conversation goes back to the last settled moment. Is that the right promise
+    for players, or should there also be a "Saved" icon when it happens?
 
 ---
 
@@ -609,6 +692,11 @@ At the end of **every** stage:
 
 ## 15. Completed Stages
 
+> **Since Stage 6, F5 opens the title screen** instead of the workshop. To follow the Stage 1–5 steps below, press F5,
+> click **New Adventure**, pick an empty slot if asked, type any name and click **Start!**: the workshop opens and the
+> steps work as written. Where they say "every F5 is a new game", the game now remembers your progress: use a new slot,
+> or the console's `reset`, for a fresh start. The Settings menu now uses Esc in a room (Stage 6 step 6).
+
 - [x] **Stage 0: Foundation** (project setup only, no gameplay)
   - **Delivered:**
     - `CLAUDE.md`, `project.godot` (display, rendering, input map, audio link, user dir) and `default_bus_layout.tres`.
@@ -620,8 +708,9 @@ At the end of **every** stage:
     - The project has **not yet been opened in the Godot editor**, so the owner's first F5 below is its first live run.
     - *Update from Stage 1:* the official Godot 4.3 build has since imported and run this scene with no red errors.
 
-  > Since Stage 1, **F5 opens the workshop sandbox**. To run this self-test, open `scenes/core/Diagnostics.tscn`
-  > (FileSystem panel, double-click) and press **F6** (*Run Current Scene*) wherever the steps below say F5.
+  > Since Stage 1, **F5 opens the workshop sandbox** (since Stage 6, the title screen). To run this self-test, open
+  > `scenes/core/Diagnostics.tscn` (FileSystem panel, double-click) and press **F6** (*Run Current Scene*) wherever the
+  > steps below say F5. Since Stage 6, F11 also remembers the window mode for the next start.
 
   **Manual test (about 5 minutes):**
 
@@ -1250,7 +1339,7 @@ At the end of **every** stage:
       `0 error(s), 0 warning(s)`. Change a clue ID in `data/ch1/dialogue/ch1_meidias.json`, run it again, and it names
       the file and the unknown clue. Undo the change.
   17. **Console:** press **F9** and type `chapter`: the banner opens. Click **Play again**: the game starts over in the
-      workshop with an empty satchel. Then try `flashback ch1_origin_memory`, `minigame ch1_vase_reconstruction` and,
+      workshop with an empty satchel (since Stage 6, in the same profile slot, which the fresh game replaces). Then try `flashback ch1_origin_memory`, `minigame ch1_vase_reconstruction` and,
       while the puzzle is open, `minigame solve`.
   18. **The mini-game on its own:** open `scenes/minigames/VaseReconstructionMiniGame.tscn` and press **F6**. The puzzle
       starts by itself.
@@ -1258,17 +1347,207 @@ At the end of **every** stage:
       `art/backgrounds/mg_ch1_vase_reconstruction.png` and press F5. The puzzle cuts your picture into the shards. A
       320×180 PNG named `art/backgrounds/fb_ch1_origin_memory_1.png` replaces the first flashback panel.
 
+- [x] **Stage 6: Commercial Steam & Epic polish** (saving, title screen, settings, achievements, export guide)
+  - Built on Stage 5.
+  - **Owner decisions in the request:**
+    - Auto-save (every room change and solved puzzle) **plus 3 named profile slots** (`user://saves/slot_1.json` …
+      `slot_3.json`), so siblings keep separate games.
+    - A Settings menu with volumes, Text speed, a Readable / dyslexia-friendly font, Windowed / Borderless fullscreen and
+      an **Integer pixel scale switch**. Turning it off is the one way to leave integer scaling (§3).
+    - Achievements in `data/achievements.json`, with the store calls isolated in `_sync_steam()` and `_sync_epic()`.
+    - `EXPORT_GUIDE.md` at the project root.
+  - **Delivered:**
+    - **`SaveManager`** (autoload, after AudioManager, §21): three profile slots with name, chapter, room and time
+      played. Silent auto-save after every room change and solved puzzle, when going back to the title and when the
+      window closes, but only once the game is settled. Safe writes (`.tmp`, then `.bak`), and a damaged file falls back
+      to its backup. Also `settings.cfg` and F11 / Alt+Enter everywhere.
+    - **`TitleScreen`** (`scenes/ui/TitleScreen.tscn`, the new main scene, layer 40):
+      - a painted evening over Athens (`TitleBackdrop.gd`) with drifting olive leaves, and the gold title;
+      - **New Adventure**, **Continue** (the latest save, with "Last adventure: name, room"), **Profiles** (Play,
+        Rename, Delete), **Settings** and **Quit**;
+      - a name box, "replace?" and "delete?" questions, and the version number.
+    - **`SettingsMenu`** (layer 40; in GameUI and in the title screen):
+      - **Sound:** Master, Music and Sound effects sliders.
+      - **Reading:** Text speed (Slow, Normal, Instant), the Readable font and a live preview line.
+      - **Display:** Window (Windowed, Borderless fullscreen) and Integer pixel scale (On, Off).
+      - In a game, **Title screen** saves and goes back. Esc or the new HUD gear opens it.
+    - **Readable font** (`src/core/GameFonts.gd`): conversations, choices, notes, subtitles, flashback captions, Potter's
+      Eye and mini-game remarks, and the Detective Scroll's prompt, list and text switch to a clear sans-serif. It is
+      `art/ui/ui_font_readable.ttf` if it exists, otherwise the computer's own (Verdana, Segoe UI, Arial…).
+      - Sizes and boxes stay the same. A conversation line that would overflow is set at 8 px.
+      - Scroll entries end with "…" instead of spilling over.
+    - **Text speed:** the DialogueBox and flashback captions type at half speed on Slow, or show the whole line on
+      Instant. Lines that move on by themselves (subtitles, remarks) stay 1.5× longer on Slow.
+    - **`AchievementManager`** (autoload, before SceneRouter, §21) and **`AchievementToast`** (layer 10):
+      - 11 achievements in `data/achievements.json`, unlocked by flags, clue or story counts, or play statistics (things
+        clicked, hints, Driada Sense, magic sensed, right clues shown, close-ups finished, mini-games solved);
+      - a parchment "Achievement unlocked!" card with a laurel wreath, a chime and sparkles, shown only when the room is
+        clear;
+      - achievements are saved in each profile;
+      - the clearly marked **PLATFORM HOOKS** section holds `_sync_steam(id)` (GodotSteam example) and `_sync_epic(id)`
+        (EOS sketch).
+    - **Wiring:** puzzle-solved auto-saves from mini-games, finished close-ups, items used on the right thing,
+      combinations, right clues and chapter completion. A half-done mini-game's pieces and the last close-up are saved
+      too.
+    - DebugConsole: `save`, `load <slot>`, `slots`, `ach [id]`, `unach <id|all>` and `title`.
+    - `tools/validate_data.py` checks `data/achievements.json` and the two new `data/ui/` files. **Result: 25 files,
+      0 errors, 0 warnings.**
+    - **`EXPORT_GUIDE.md`:** Windows `.exe` and macOS `.app` presets, signing and notarization, where saves live, and
+      uploading to Steam (depots, Auto-Cloud, achievements) and Epic (BuildPatchTool, cloud saves, achievements).
+  - **Choices made in this stage** (please confirm or change; see §13 Q5, Q7, Q28 and Q32–Q36):
+    - The first launch is windowed with integer scale on. There is no manual Save button.
+    - Achievements belong to each profile.
+    - "Play again" restarts in the same slot.
+    - Esc opens Settings even during a conversation; typing and subtitles wait behind it.
+    - With **no profile** (a room run with F6) nothing is saved.
+    - Itaios and Melo stand on the title screen only once **both** have idle art (equal partners).
+    - The HUD's Melo button moved left to make room for the gear in the corner.
+  - **How it was verified (honest note):** **this stage has not been run in Godot yet.**
+    - The Godot download needed for a live run was not available in this session, so the owner's F5 below is its first
+      live run.
+    - Instead, every changed `.gd` file was parsed with a GDScript parser (gdtoolkit): no syntax errors.
+    - A script checked that every `Class.member` and typed `variable.member` the code uses exists.
+    - Each Godot API used was checked against the 4.3 docs by reading.
+    - `python3 tools/validate_data.py`: 0 errors and 0 warnings. Eight planted mistakes in `achievements.json` and
+      `settings.json` (a duplicate ID, an unknown stat, a bad Steam name, an unset flag, a missing text key…) were each
+      reported once.
+    - **Not yet tried:** everything below in a real window, listening by ear, Windows, macOS, gamepads, Retina screens
+      and an exported build.
+
+  **Manual test: about 25 minutes. Open the project in Godot 4.3+ and press F5.**
+
+  > To start completely fresh, delete the `saves` folder and `settings.cfg` from the user data folder first
+  > (**Project → Open User Data Folder** in the editor).
+
+  *The title screen*
+
+  1. **It opens instead of the workshop.**
+     - A golden evening over Athens: a low sun, the temple on the Acropolis on the right, the sea, an olive tree on the
+       left, and little olive leaves drifting across.
+     - **Itaios & Melo** in gold, a subtitle, and five buttons: **New Adventure**, **Continue** (faded, nothing saved
+       yet), **Profiles**, **Settings** and **Quit**. `v0.0.1` is in the bottom-right corner.
+     - The mouse is the game's arrow cursor. Hovering a button turns it gold. Soft placeholder music plays.
+     - The Output panel shows yellow `AssetLoader: missing …` lines only (for example `bg_title.png`, `mus_title.ogg`).
+  2. **Start an adventure.** Click **New Adventure**.
+     - A box asks **"What is your detective name?"**. Type a name (for example `Ari`) and press Enter, or click **Start!**.
+     - The screen fades into the workshop. The Output shows `[Save] New adventure in slot 1 for 'Ari'.` and then
+       `[Save] Slot 1 saved (room ch1_pottery_workshop).`
+  3. **The gear.** At the top right there is a small gold **gear**, with the Melo button just left of it. Hover the gear:
+     **Settings (Esc)**.
+
+  *Auto-save and Continue*
+
+  4. **First achievements.** Talk to **Meidias**, pick **"Where did the amphora stand?"**, then **"We'll be back soon!"**.
+     - When the conversation closes, a small parchment card slides down at the top: a laurel wreath, **"Achievement
+       unlocked!"** and **"Once Upon a Myth"**, with a warm chime and gold sparkles.
+     - About 4 seconds later it slides away and the next card, **"Sharp Eyes"**, comes down.
+     - The Output shows `[Achievements] Steam stub: would unlock 'ACH_FIRST_MYTH'` and the same for Epic.
+  5. **Quit and come back.**
+     - Walk through the street door to the courtyard. The Output shows `[Save] Slot 1 saved (room ch1_kerameikos_courtyard).`
+     - **Close the game window** and press F5 again.
+     - Now **Continue** is bright, and under the menu it says **"Last adventure: Ari, Kerameikos Courtyard"**.
+     - Click **Continue**: you are in the courtyard. Press **J**: Ring in the Dust is there. Walk back to Meidias and
+       talk to him: he says "Back again, young detectives?".
+
+  *Settings*
+
+  6. **Open Settings in a room.** Press **Esc**, or click the gear.
+     - The game dims and a parchment scroll titled **Settings** appears, with **Sound**, **Reading** and **Display**,
+       a preview line typing *"Look closely, Itaios! Every amphora (jar) tells a story."*, and **Title screen** and
+       **Back** at the bottom.
+     - Clicking outside the scroll, **Back** or **Esc** closes it. While it is open, nothing in the room reacts.
+  7. **Sound.** Drag **Sound effects** down to about 20% and let go: a soft tick plays, quietly. Drag it back to 100%.
+     Drag **Master** to 0%: everything is silent. Put it back.
+  8. **Reading.**
+     - Click **Slow**: the preview types at half speed. **Instant**: the whole line appears at once. **Normal** again.
+     - Click **Readable font: On**: the preview switches to a plain, rounder font (on Windows usually Verdana). *amphora*
+       stays blue but stands upright.
+  9. **Display.**
+     - Click **Borderless fullscreen**: the game fills the screen. **Windowed**: back. **F11** also switches, and the
+       Window choice follows it.
+     - In a window, drag its corner to an odd size. With **Integer pixel scale: On** there are dark bars. Click **Off**:
+       the picture fills the window (pixels may be slightly uneven). Click **On** again.
+  10. **Readable font and slow text in play.** Leave **Readable font: On**, set **Slow**, close Settings.
+      - Talk to Meidias: the conversation text, the choices and the notes use the plain font. The text types at half
+        speed and every line still fits inside the box.
+      - Press **J**: the Scroll's list and descriptions use it too, and long names end with "…".
+      - Click the owl: its subtitles use it and stay on screen a little longer.
+      - Set **Normal** and **Readable font: Off** again: everything looks as before.
+  11. **Esc during a conversation.** Talk to Meidias and press **Esc** while a line is typing.
+      - Settings opens and the typing stops. Space and clicks do nothing behind the menu.
+      - Close Settings: the line carries on where it stopped.
+  12. **Settings are remembered.** Set Music to 50% and close the game. Press F5 and open **Settings** on the title
+      screen: Music is still at 50%.
+
+  *Profiles for siblings*
+
+  13. **A second detective.**
+      - In a game, open Settings and click **Title screen**: the screen fades to the title. The Output shows
+        `[Save] Slot 1 saved (back to title)`.
+      - Click **New Adventure**: "Pick a slot for your new adventure" lists three slots. Slot 1 shows **Ari**,
+        "Chapter 1: The Case of the Decoy Amphora" and the room and time played. Slots 2 and 3 say **Empty slot**.
+      - Click **Start here** on slot 2, type `Bea` and click **Start!**: a fresh workshop. The satchel and the Scroll are
+        empty.
+  14. **Switching.**
+      - Go back to the title (Esc, then **Title screen**). **Continue** now says "Last adventure: Bea, …".
+      - Click **Profiles**, then **Play** on slot 1: Ari's game, with Ari's clues.
+  15. **Rename, delete and replace.** Back on the title, click **Profiles**:
+      - **Rename** slot 2 to `Cleo`: the row shows Cleo.
+      - **Delete** slot 2: it asks "Delete Cleo's adventure in slot 2? It cannot be brought back." Click **Yes**: Empty slot.
+      - Click **Back**, then **New Adventure**, then **Start here** on slot 1: it asks before replacing Ari's adventure.
+        Click **No, go back**. Esc closes the panel.
+
+  *Achievements and puzzles*
+
+  16. **Puzzle auto-saves.** Play Ari's game. Open the **Broken Amphora** close-up and find both details.
+      - The Output shows `[Save] Puzzle solved: inspection ch1_broken_amphora` and `[Save] Slot 1 saved (...)`.
+      - After you close it, the **"The Potter's Eye"** card slides down.
+  17. **A half-mended vase is kept.**
+      - Press **F9** and type `item painted_shards`, then close the console.
+      - Use the Painted Shards on the Broken Amphora and place two shards. Press **Esc** (Leave), walk through the door
+        and close the game.
+      - Press F5, click **Continue**, walk back and use the shards again: Melo says "Welcome back!" and the two shards
+        are still in place.
+  18. **Console.** Press **F9**:
+      - `slots` lists the three slots.
+      - `ach` lists this profile's achievements.
+      - `ach ch1_clear`, then close the console: the **"The Decoy Uncovered"** card appears.
+      - `unach all` locks them all again.
+      - `save` saves now, and `title` goes back to the title.
+
+  *Crash-proof saves*
+
+  19. **A broken save file.**
+      - Close the game. In the user data folder, open `saves/slot_1.json` in a text editor, delete everything, save it,
+        and press F5.
+      - **Profiles** still shows Ari: the game read the backup (`slot_1.json.bak`). The Output has one red line
+        `slot_1.json is damaged; trying its backup` (expected here).
+      - Now empty `slot_1.json.bak` too and press F5: slot 1 says **"This save could not be read"**, with Delete.
+        Nothing crashes.
+  20. **Quit** closes the game.
+  21. **Output panel:** apart from step 19's planted damage, only yellow `AssetLoader: missing …` lines and no red.
+
+  *Optional checks*
+
+  22. **Data check:** in a terminal, run `python3 tools/validate_data.py`. It ends with `0 error(s), 0 warning(s)`.
+  23. **Real art:**
+      - A 480×270 PNG named `art/backgrounds/bg_title.png` replaces the painted title picture.
+      - A 16×16 `art/ui/ui_ach_first_clue.png` replaces the laurel on the "Sharp Eyes" card.
+      - Idle art for **both** `itaios` and `melo` puts the two partners on the title screen.
+  24. **Readable font file:** put a `.ttf` (for example Atkinson Hyperlegible) at `art/ui/ui_font_readable.ttf`, switch
+      Readable font on and off, and the game uses it.
+  25. **Exporting:** follow `EXPORT_GUIDE.md` §2 or §3 and run the checks in its §8.
+
 ### Next stage (proposed, waiting for the owner's go-ahead)
-- **Stage 6, Saving:**
-  - `SaveManager`: GameState's `to_dict()` / `from_dict()` (which already includes read myths, found details, watched
-    flashbacks and solved mini-games), plus the conversation choices already asked, the hint progress and a half-done
-    mini-game's pieces, saved to `user://saves/`.
+- **Stage 7, Chapter 2 and the Pause menu:**
+  - The owner's answers to §13 Q1 (store SDKs), Q28 / Q34 (after the banner) and Q32 (Readable font).
+  - A Pause menu (Resume, Settings, Detective Scroll, Title screen) on layer 40, if wanted instead of Esc opening Settings.
+  - The first Chapter 2 rooms, so "Keep exploring" can lead on.
   - AudioManager: ducking music under voice, ready for voice acting.
-  - Possibly TitleScreen, so "Play again" and the chapter banner have a home (§13 Q28).
 
 ---
 
-## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–5)
+## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–6)
 
 **Making a room.** Scene → *New Inherited Scene* from `scenes/core/BaseRoom.tscn`, save it as `scenes/rooms/chN/<room_id>.tscn`, then set:
 - `room_id`. The background loads from `art/backgrounds/bg_<room_id>.png`, or from `background_path` if set. The room also needs an entry in `data/chN/rooms.json` (§10) before doors and the City Map can reach it.
@@ -1301,7 +1580,8 @@ At the end of **every** stage:
 - While an item is held: a hotspot gets the item used on it. Anywhere else, the item is put back and nobody walks.
 - While a line is on screen: the click only skips the line.
 - Hidden hotspots (`hide_when_flag`) cannot be hovered or clicked.
-- While a conversation, the Detective Scroll, Potter's Eye, a flashback, a mini-game or the chapter banner is open, the room ignores clicks and the cursor is the plain arrow (`BaseRoom.is_world_input_blocked()`, `GameUI.is_modal_open()`).
+- While a conversation, the Detective Scroll, Potter's Eye, a flashback, a mini-game, the chapter banner or (since Stage 6) the Settings menu is open, the room ignores clicks and the cursor is the plain arrow (`BaseRoom.is_world_input_blocked()`, `GameUI.is_modal_open()`).
+- Since Stage 6, a hotspot reached (not a door) counts once towards the `hotspots_used` achievement statistic, and Driada Sense and magic found count too (§21).
 
 **Built-in fallbacks.**
 - When a cursor icon (`art/ui/ui_cursor_<verb>.png`), a UI icon (`ui_hud_map`, `ui_hud_scroll`, `ui_hud_melo`, `ui_satchel`, `ui_map_pin`, `ui_map_pin_here`, `ui_close`), the map (`ui_city_map`), a close-up (§19) or a room background is missing, the file is still requested through AssetLoader, so it appears in `get_missing_assets()`. But the game draws a built-in pixel glyph (`PixelGlyph.gd`), the map's parchment blockout, the close-up's `PixelBlockout` or the room's blockout instead of the checkerboard, so the sandbox stays readable.
@@ -1336,7 +1616,9 @@ At the end of **every** stage:
 - A door's entry is the room it leads from. Map and console travel use `Default`. An unknown entry falls back to `Default` with a red error.
 - Clicks and hotkeys are ignored while the screen is dark. `is_transitioning()` tells you when that is.
 - It creates `scenes/ui/GameUI.tscn` once, at start-up, and keeps it alive. The room UI is shown only while a `BaseRoom` is on screen, so Diagnostics keeps the normal mouse.
-- Other functions: `reload_room()`, `go_to_scene(path)`, `get_current_room()`, `get_ui()`. Signals: `room_change_started` and `room_change_finished`.
+- Other functions: `reload_room()`, `go_to_scene(path)`, `get_current_room()`, `get_ui()`, and since Stage 6
+  `go_to_title()` (closes every overlay, then fades to `TitleScreen.tscn`; call `SaveManager.return_to_title()`, which
+  saves first). Signals: `room_change_started` and `room_change_finished` (SaveManager auto-saves after the second).
 
 **GameData** (`src/core/GameData.gd`, static and read-only). It loads and caches the files in §10 for every chapter:
 - items: names, descriptions and icons;
@@ -1412,6 +1694,8 @@ It reports duplicate IDs and unknown items as red errors.
   details and the current hint objective.
 - Since Stage 5 also `flashback <id>` (plays it, even if already watched), `minigame <id>` (opens it), `minigame solve`
   (finishes the open one at once) and `chapter` (shows the Chapter Complete banner).
+- Since Stage 6 also `save` (saves the profile now, if the game is settled), `load <slot>`, `slots` (lists the three
+  slots), `ach` (lists this profile's achievements), `ach <id>` (unlocks one), `unach <id|all>` and `title`.
 - In a release build it deletes itself on start.
 
 **SmartCursor additions.**
@@ -1501,7 +1785,10 @@ Choices already picked are drawn in faded ink.
 
 **Typing and input.**
 - 40 characters per second, with short pauses after punctuation and a blip every second letter. The text size is 9 px.
-  `DialogueBox.CHARACTERS_PER_SECOND` and `FONT_SIZE` are ready for Settings.
+- Since Stage 6, Settings > Text speed scales the typing (`SaveManager.get_text_speed_scale()`: Slow 0.5, Normal 1,
+  Instant shows the whole line). The Readable font switches the text, choices and notes (§21). A line too long for the
+  box is a red error with the standard font. With the Readable font it is set at 8 px instead, and no error is reported.
+- While the Settings menu is open, typing waits (Stage 6).
 - Left click anywhere, Space, Enter or gamepad A finishes the line, then advances. Enter is ignored while Alt is held.
 - At choices, the first Space, Enter or A only highlights a choice, so skipping text never picks one by accident.
 
@@ -1524,7 +1811,7 @@ the conversation ends.
 
 | Piece | Job |
 |---|---|
-| `HUD` (layer 10) | The map and Scroll buttons (top left), the Melo button and its three hint pips (top right), the unread badge on the Scroll button, and a note at the top for clues and myths found outside conversations (`show_toast`). |
+| `HUD` (layer 10) | The map and Scroll buttons (top left), the Melo button and its three hint pips (top right, left of the Settings gear since Stage 6), the unread badge on the Scroll button, and a note at the top for clues and myths found outside conversations (`show_toast`). |
 | `DetectiveScroll` (layer 30) | The three tabs. One for the whole game, in `GameUI`. |
 | `PottersEyeOverlay` (layer 30) | The close-up. One for the whole game, in `GameUI`. |
 | `HintSystem` | A `RefCounted` owned by `GameUI` (`GameUI.hints`). Picks the current objective and the next tier. |
@@ -1680,6 +1967,8 @@ says her lines and flies back, or flies back and starts `conversation_id`.
   and a line about the next chapter.
 - **Keep exploring** (or Esc) closes it. **Play again** resets GameState and starts again in the first room. The console's
   `chapter` shows it at any time.
+- Since Stage 6, completing the chapter also counts as a solved puzzle (an auto-save), and **Play again** keeps the
+  same profile slot, so the fresh game replaces the finished one at the next auto-save (§13 Q34). Achievements are kept.
 
 **The Chapter 1 vertical slice.** Two threads, the kiln-stamp (steps 2–6) and the magic (steps 7–8), can be followed in
 either order. Melo's hints follow `data/ch1/hints.json` in file order.
@@ -1721,3 +2010,133 @@ either order. Melo's hints follow `data/ch1/hints.json` in file order.
   - **Flags** that are tested somewhere but never set by anything (a warning: a dead end).
 - `--assets` also lists missing art and audio as warnings, `--release` makes them errors (§12), and `--quiet` prints
   errors only.
+
+---
+
+## 21. Saving, Title Screen, Settings & Achievements (built in Stage 6)
+
+**How the pieces fit.**
+
+| Piece | Job |
+|---|---|
+| `SaveManager` (autoload, after AudioManager) | The three profile slots, silent auto-save, `settings.cfg`, applying the settings, and F11 / Alt+Enter everywhere. |
+| `AchievementManager` (autoload, before SceneRouter) | Loads `data/achievements.json`, records play statistics, unlocks achievements, saves them in the profile, and calls the two store stubs. |
+| `TitleScreen` (main scene, layer 40) | New Adventure, Continue, Profiles, Settings and Quit, plus the name and confirm dialogs. Background: `TitleBackdrop`. |
+| `SettingsMenu` (layer 40) | The Settings scroll. One in `GameUI` (Esc or the HUD gear in a room), one in `TitleScreen`. |
+| `AchievementToast` (layer 10, in `GameUI`) | The "Achievement unlocked!" card. Cards queue up and wait for a clear room. |
+| `GameFonts` (`src/core/GameFonts.gd`) | The Readable font: a Theme given to registered text controls while the setting is on. |
+| `GameUI` | `open_settings()`, `is_settings_open()`, `get_save_data()` / `load_save_data()`, `set_menu_cursor()` (lends the SmartCursor to the title screen) and `close_everything()`. |
+
+**Save files** (`user://saves/slot_<n>.json`, n = 1–3; JSON written with `JSON.stringify`):
+
+| Key | Holds |
+|---|---|
+| `format`, `save_version`, `game_version` | `"itaios_and_melo_save"`, the file layout version (1), and `application/config/version` |
+| `profile` | `{"name", "created_unix"}`: the detective name (at most 14 characters; "Detective N" if left empty) |
+| `summary` | `{"chapter", "room_id", "playtime_seconds", "saved_unix"}`: what the Profiles panel shows, without loading the game |
+| `game_state` | `GameState.to_dict()` (§17): items, clues, suspects, myths, read myths, found details, flags, map rooms, playtime |
+| `dialogue` | `DialogueManager.get_save_data()`: the choices already asked (faded in menus) |
+| `ui` | `GameUI.get_save_data()`: the last Potter's Eye close-up (for E) and every half-done mini-game's pieces |
+| `achievements` | `AchievementManager.to_dict()`: unlocked IDs with their times, statistics and counted keys |
+
+- Values that JSON cannot keep exactly (whole numbers, `Vector2`, `Vector2i`, dictionaries with number keys) go through
+  `SaveManager.encode_value()` / `decode_value()`. Mini-game progress uses them.
+- **Safe writing:** the new save goes to `slot_n.json.tmp`, the previous file becomes `slot_n.json.bak`, then the `.tmp`
+  takes its place. If `slot_n.json` cannot be read, the `.bak` is used (one red error). If neither can, the slot shows
+  "This save could not be read" and can be deleted or replaced. Nothing crashes.
+- A save is loaded room-first: GameState, then conversations and the UI, then the partners fade into the saved room at
+  its `Default` entry (an unknown room falls back to the start room).
+
+**Auto-save.** A profile is "active" from New Adventure, Continue or Play until it goes back to the title.
+- `SaveManager.request_autosave(reason)` asks for a save. It happens on the first frame the game is **settled**:
+  a profile is active, a room is on screen, and there is no fade, conversation, flashback or mini-game.
+- Requests come from: every finished room change, `notify_puzzle_solved(id)`, a new achievement, and a new game. A save
+  also happens when the window closes (if settled) and before going back to the title.
+- **Solved puzzles** (`notify_puzzle_solved`): a mini-game solved, a Potter's Eye close-up finished, the right item used
+  on a `USE_TARGET`, two items combined, the right clue presented, and a chapter completed. **A new puzzle type must
+  call `SaveManager.notify_puzzle_solved("<kind> <id>")` when it is solved.**
+- With no active profile (a room run with F6, Diagnostics) nothing is ever written.
+
+**Profiles** (TitleScreen):
+- **New Adventure:** the very first time it goes straight to the name box for slot 1. Otherwise it shows the slot
+  picker. An occupied slot asks before it is replaced. The old adventure stays on disk until the new game's first
+  auto-save.
+- **Continue:** the slot saved most recently. It is disabled when there is none.
+- **Profiles:** Play, Rename and Delete per slot. A damaged slot offers Delete.
+- `SaveManager.start_new_game(slot, name)`, `load_slot(slot)`, `delete_slot(slot)`, `rename_slot(slot, name)`,
+  `get_slot_summary(slot)`, `get_latest_slot()`, `has_any_save()`, `get_active_slot()`, `return_to_title()`.
+  Signals: `profiles_changed`, `game_saved(slot)`, `game_loaded(slot)`, `puzzle_solved(id)`.
+
+**Settings** (`user://settings.cfg`, a ConfigFile; the key `"<section>/<key>"` is the section and key):
+
+| Setting key | Values (default first) | What it does |
+|---|---|---|
+| `audio/master_volume`, `audio/music_volume`, `audio/sfx_volume` | 1.0 … 0.0 | `AudioManager.set_bus_volume()` on Master, Music, SFX |
+| `accessibility/text_speed` | `normal`, `slow`, `instant` | Typing speed ×1, ×0.5, or whole lines. On `slow`, self-advancing lines stay ×1.5 longer |
+| `accessibility/readable_font` | `false`, `true` | `GameFonts.refresh_all()` |
+| `display/window_mode` | `windowed`, `borderless_fullscreen` | `DisplayServer.window_set_mode()` (FULLSCREEN is borderless) |
+| `display/integer_scale` | `true`, `false` | `Window.content_scale_stretch`: INTEGER or FRACTIONAL (§3) |
+
+- Read them with `SaveManager.get_setting(key)` and the helpers `get_text_speed_scale()`, `is_text_instant()`,
+  `get_reading_time_scale()`, `is_readable_font()`, `is_fullscreen()`. Change them with `set_setting(key, value)`.
+  The value is checked, applied at once, saved half a second later, and `settings_changed(key)` is emitted.
+- A broken or missing `settings.cfg` means the defaults (one red error if it exists but cannot be read).
+- **New text boxes** should follow the settings:
+  - Multiply typing speed by `get_text_speed_scale()` and finish at once when `is_text_instant()`.
+  - Multiply self-advancing reading times by `get_reading_time_scale()`.
+  - Call `GameFonts.register(control)` on reading text (on a container, it covers everything inside).
+  - Set font sizes with `add_theme_font_size_override`, never inside a font, so the readable font keeps the same sizes.
+
+**The Readable font** (`GameFonts`): `art/ui/ui_font_readable.ttf` (+ optional `_bold.ttf`) through
+`AssetLoader.load_font()`; otherwise a `SystemFont` (Atkinson Hyperlegible, OpenDyslexic, Lexend, Verdana, Tahoma,
+Segoe UI, Helvetica Neue, Arial, DejaVu Sans), falling back to Godot's own font. Italics are drawn upright; bold stays
+bold. Registered today: DialogueBox text, choices and notes; Subtitles; RemarkStrip; FlashbackOverlay captions; Potter's
+Eye remarks; the Detective Scroll's prompt, list, header and details.
+
+**Achievements** (`data/achievements.json`, §10):
+
+| Key | Required | Meaning |
+|---|---|---|
+| `id` | yes | snake_case, unique |
+| `name`, `description` | yes | Shown on the card (name) and for the stores |
+| `trigger` | yes | What unlocks it (below) |
+| `icon` | no | A file name in `art/ui/` without `.png` (default `ui_ach_<id>`, 16×16; a laurel wreath while missing) |
+| `hidden` | no | `true` for a secret achievement (for the store dashboards) |
+| `steam_api_name` | no | Default `ACH_<ID IN CAPITALS>` |
+| `epic_id` | no | Default the ID |
+
+| Trigger | Keys | Unlocks when |
+|---|---|---|
+| `flag` | `when`: a flag condition or a list (all must hold, `!flag` allowed) | the condition holds |
+| `count` | `of`: `clues` or `myths`; `chapter`? (`ch1`…); `all`? (needs a chapter); `at_least`? (default 1) | that many found (in that chapter), or all of the chapter's |
+| `stat` | `stat` (below); `at_least`? (default 1) | the statistic reaches the number |
+
+Statistics (`AchievementManager.record(stat, key)`; with a key, each key counts once):
+
+| Stat | Recorded by |
+|---|---|
+| `hotspots_used` | BaseRoom, when the partners reach a hotspot that is not a door (key: hotspot ID) |
+| `hints_asked` | GameUI, every hint Melo gives |
+| `driada_sense_used` | BaseRoom, every Driada Sense |
+| `mythic_magic_sensed` | BaseRoom, when Driada Sense reveals magic (key: hotspot ID) |
+| `clues_presented_right` | AchievementManager, on DialogueManager's `clue_presented` with the right clue (key: conversation/clue) |
+| `inspections_completed` | PottersEyeOverlay, when a close-up's last detail is found (key: inspection ID) |
+| `minigames_solved` | MiniGameManager, when a mini-game is solved (key: mini-game ID) |
+
+- Achievements are checked whenever flags, clues or myths change, or a statistic is recorded. They belong to the
+  **profile**: a new adventure starts with none, and loading a profile restores its own without showing cards again.
+- `unlock(id)` emits `achievement_unlocked(id)` (the card), asks for an auto-save, and calls `_sync_steam(id)` and
+  `_sync_epic(id)`. Loading a profile calls both for every unlocked achievement again (quietly), so unlocks earned offline
+  reach the store.
+- **PLATFORM HOOKS.** `_sync_steam()` and `_sync_epic()`, at the end of `AchievementManager.gd`, are the only code that
+  will ever talk to a store. Today they only print in debug builds. `EXPORT_GUIDE.md` §7 explains how to fill them in
+  once §13 Q1 is decided.
+
+**The title screen.**
+- **Art:** `art/backgrounds/bg_title.png` (480×270) replaces the painted backdrop. `art/ui/ui_title_logo.png` (up to 300×64)
+  replaces the text logo. `art/characters/<id>/<id>_idle.png` for **both** partners puts them beside the menu (first
+  frame; Melo bobs).
+- **Music:** `audio/music/mus_title.ogg`. Text: `data/ui/title_screen.json`.
+- **Input:** Esc closes the open dialog or panel. Keyboard and gamepad move between buttons (`ui_*` actions).
+- It borrows the persistent SmartCursor as a plain arrow (`GameUI.set_menu_cursor(true)`), so the cursor looks the same
+  everywhere.

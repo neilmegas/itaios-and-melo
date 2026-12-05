@@ -8,10 +8,11 @@ extends CanvasLayer
 ## - Top right: the Melo button. Left-click = a hint (H), right-click = Driada
 ##   Sense (Tab). Three small pips under it show how many hints she has
 ##   given for the current objective (they empty again when progress is made).
+## - The top-right corner: the Settings gear (Esc), since Stage 6.
 ## - A "toast" note at the top middle for clues and myths found outside a
 ##   conversation ([method show_toast]).
 ##
-## Icons: art/ui/ui_hud_map.png, ui_hud_scroll.png and ui_hud_melo.png, or
+## Icons: art/ui/ui_hud_map.png, ui_hud_scroll.png, ui_hud_melo.png and ui_hud_settings.png, or
 ## built-in pixel glyphs while they are missing. Hover labels come from data/ui/hud.json.
 ## The whole HUD hides during conversations (group hide_during_dialogue, set by GameUI).
 
@@ -23,10 +24,13 @@ signal scroll_requested()
 signal hint_requested()
 ## Emitted when the player right-clicks the Melo button.
 signal sense_requested()
+## Emitted when the player clicks the Settings gear (Stage 6).
+signal settings_requested()
 
 const MAP_ICON_PATH := "res://art/ui/ui_hud_map.png"
 const SCROLL_ICON_PATH := "res://art/ui/ui_hud_scroll.png"
 const MELO_ICON_PATH := "res://art/ui/ui_hud_melo.png"
+const SETTINGS_ICON_PATH := "res://art/ui/ui_hud_settings.png"
 ## A rolled-out map of Athens: parchment, a blue sea, a red route, a gold pin.
 const MAP_GLYPH := [
 	"nn..........nn",
@@ -69,6 +73,19 @@ const MELO_GLYPH := [
 	"...gggggggg...",
 	"..gggggggggg..",
 ]
+## A small gold gear with a dark hub (Settings).
+const SETTINGS_GLYPH := [
+	"....yy....",
+	".yy.yy.yy.",
+	".yyyyyyyy.",
+	"..yyddyy..",
+	"yyyd..dyyy",
+	"yyyd..dyyy",
+	"..yyddyy..",
+	".yyyyyyyy.",
+	".yy.yy.yy.",
+	"....yy....",
+]
 ## How far (whole pixels) a button hops up while hovered.
 const HOVER_HOP := 1
 const MARGIN := 5
@@ -89,6 +106,7 @@ const TOAST_MAX_WIDTH := 300.0
 @onready var _scroll_button: TextureButton = $ScrollButton
 @onready var _scroll_badge: Label = $ScrollBadge
 @onready var _melo_button: TextureButton = $MeloButton
+@onready var _settings_button: TextureButton = $SettingsButton
 @onready var _pips: Control = $HintPips
 @onready var _toast: PanelContainer = $Toast
 @onready var _toast_label: Label = $Toast/Label
@@ -103,10 +121,12 @@ func _ready() -> void:
 	_setup_button(_map_button, PixelGlyph.art_or_glyph(MAP_ICON_PATH, MAP_GLYPH), "map_button")
 	_setup_button(_scroll_button, PixelGlyph.art_or_glyph(SCROLL_ICON_PATH, SCROLL_GLYPH), "scroll_button")
 	_setup_button(_melo_button, PixelGlyph.art_or_glyph(MELO_ICON_PATH, MELO_GLYPH), "melo_button")
+	_setup_button(_settings_button, PixelGlyph.art_or_glyph(SETTINGS_ICON_PATH, SETTINGS_GLYPH), "settings_button")
 	_layout()
 	_map_button.pressed.connect(func() -> void: map_requested.emit())
 	_scroll_button.pressed.connect(func() -> void: scroll_requested.emit())
 	_melo_button.gui_input.connect(_on_melo_gui_input)
+	_settings_button.pressed.connect(func() -> void: settings_requested.emit())
 
 	_scroll_badge.add_theme_font_size_override("font_size", BADGE_FONT_SIZE)
 	_scroll_badge.add_theme_color_override("font_color", PixelUI.CREAM)
@@ -176,13 +196,15 @@ func _setup_button(button: TextureButton, texture: Texture2D, label_key: String)
 	button.mouse_exited.connect(_set_hover.bind(button, false))
 
 
-## Map and Scroll at the top left, Melo at the top right, pips under Melo.
+## Map and Scroll at the top left; the Settings gear in the top-right corner
+## with Melo beside it; pips under Melo.
 func _layout() -> void:
 	var screen_width := float(ProjectSettings.get_setting("display/window/size/viewport_width", 480))
 	_map_button.position = Vector2(MARGIN, MARGIN)
 	_scroll_button.position = Vector2(_map_button.position.x + _map_button.size.x + BUTTON_GAP, MARGIN)
-	_melo_button.position = Vector2(screen_width - MARGIN - _melo_button.size.x, MARGIN)
-	for button: TextureButton in [_map_button, _scroll_button, _melo_button]:
+	_settings_button.position = Vector2(screen_width - MARGIN - _settings_button.size.x, MARGIN)
+	_melo_button.position = Vector2(_settings_button.position.x - BUTTON_GAP - 2 - _melo_button.size.x, MARGIN)
+	for button: TextureButton in [_map_button, _scroll_button, _melo_button, _settings_button]:
 		_bases[button] = button.position
 	var pips_width := GameData.HINT_TIER_COUNT * PIP_SIZE + (GameData.HINT_TIER_COUNT - 1) * PIP_GAP
 	_pips.size = Vector2(pips_width + 2, PIP_SIZE + 2)

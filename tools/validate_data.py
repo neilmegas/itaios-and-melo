@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks every JSON file in data/ (CLAUDE.md sections 10, 18, 19 and 20).
+"""Checks every JSON file in data/ (CLAUDE.md sections 10, 18, 19, 20 and 21).
 
 Run it from anywhere:
 
@@ -16,7 +16,9 @@ It checks:
 - the shape of each file (required keys, types, unknown keys, three hint tiers, detail circles...);
 - the room scenes (scenes/rooms/chN/*.tscn): each Hotspot's IDs, items, clues, inspections,
   conversations, flashbacks, mini-games and door targets;
-- flags that are checked somewhere but never set by anything (a warning: a dead end).
+- flags that are checked somewhere but never set by anything (a warning: a dead end);
+- data/achievements.json (Stage 6): unique IDs, text, store API names and each trigger (its flags,
+  stat names and chapters), and the required text of data/ui/settings.json and title_screen.json.
 
 Errors make the exit code 1. Warnings are printed but do not fail. Python 3.10+, standard library only.
 """
@@ -52,12 +54,36 @@ CHOICE_KEYS = {"label", "next_node", "required_flag", "hide_if_flag"}
 START_KEYS = {"required_flag", "node"}
 SIMPLE_LINE_KEYS = {"line_id", "speaker", "text"}
 
-# Required string keys of the game-wide text files (data/ui/) added in Stage 5.
+# Required string keys of the game-wide text files (data/ui/) added in Stages 5 and 6.
 UI_TEXT_KEYS = {
     "flashback.json": ["title", "help", "skip_button"],
     "minigames.json": ["help_button", "rotate_on", "rotate_off", "leave_button", "continue_button",
                        "progress", "all_done"],
     "chapter_complete.json": ["heading", "clues", "myths", "time", "next", "keep_exploring", "play_again"],
+    "settings.json": ["title", "sound_heading", "master_volume", "music_volume", "sfx_volume", "volume_value",
+                      "reading_heading", "text_speed", "text_speed_slow", "text_speed_normal", "text_speed_instant",
+                      "readable_font", "readable_off", "readable_on", "preview", "display_heading", "window_mode",
+                      "window_windowed", "window_fullscreen", "integer_scale", "integer_scale_on",
+                      "integer_scale_off", "title_button", "back_button"],
+    "title_screen.json": ["title", "subtitle", "new_adventure", "continue", "profiles", "settings", "quit",
+                          "last_adventure", "version", "profiles_title", "new_title", "slot_number", "empty_slot",
+                          "damaged_slot", "chapter_line", "room_line", "play_button", "start_button",
+                          "rename_button", "delete_button", "back_button", "name_title", "rename_title",
+                          "name_placeholder", "default_name", "name_start_button", "name_save_button",
+                          "cancel_button", "confirm_replace", "confirm_delete", "confirm_yes", "confirm_no",
+                          "load_failed"],
+}
+
+# data/achievements.json (Stage 6, CLAUDE.md section 21). Must match src/autoload/AchievementManager.gd.
+ACHIEVEMENTS_FILE = "achievements.json"
+ACHIEVEMENT_KEYS = {"id", "name", "description", "icon", "hidden", "steam_api_name", "epic_id", "trigger"}
+ACHIEVEMENT_STATS = {"hotspots_used", "hints_asked", "driada_sense_used", "mythic_magic_sensed",
+                     "clues_presented_right", "inspections_completed", "minigames_solved"}
+COUNT_KINDS = {"clues", "myths"}
+TRIGGER_KEYS = {
+    "flag": {"type", "when"},
+    "stat": {"type", "stat", "at_least"},
+    "count": {"type", "of", "chapter", "all", "at_least"},
 }
 
 TEXTURE_EXTENSIONS = [".png", ".webp"]
@@ -846,6 +872,85 @@ def load_ui(path: Path, data: object) -> None:
     walk(data, where)
 
 
+# --- Achievements ------------------------------------------------------------------
+
+def load_achievements(path: Path, data: object) -> None:
+    where = rel(path)
+    if not isinstance(data, dict) or not isinstance(data.get("achievements"), list):
+        R.error(where, "must be an object with an \"achievements\" list")
+        return
+    check_keys(data, {"achievements"}, where, error=True)
+    api_names: dict[str, str] = {}
+    for number, entry in enumerate(data["achievements"], 1):
+        if not isinstance(entry, dict):
+            R.error("%s (achievement #%d)" % (where, number), "must be an object")
+            continue
+        here = entry_where(path, "achievement", entry, number)
+        if not I.define("achievement", entry.get("id"), here):
+            continue
+        achievement_id = entry["id"]
+        check_keys(entry, ACHIEVEMENT_KEYS, here, error=True)
+        for key in ("name", "description"):
+            if not is_text(entry.get(key)):
+                R.error(here, "needs \"%s\" (text)" % key)
+            else:
+                check_markup(entry[key], here)
+        if "hidden" in entry and not isinstance(entry["hidden"], bool):
+            R.error(here, "\"hidden\" must be true or false")
+        icon = entry.get("icon", "")
+        if not isinstance(icon, str):
+            R.error(here, "\"icon\" must be a file name in art/ui/ without .png")
+        else:
+            I.textures.append(("res://art/ui/%s.png" % (icon or "ui_ach_" + achievement_id), here))
+        steam_name = entry.get("steam_api_name", "ACH_" + achievement_id.upper())
+        if not isinstance(steam_name, str) or not re.fullmatch(r"[A-Z0-9_]+", steam_name):
+            R.error(here, "\"steam_api_name\" must be UPPER_CASE letters, digits and _ (Steam's API name)")
+        elif steam_name in api_names:
+            R.error(here, "Steam API name '%s' is already used by %s" % (steam_name, api_names[steam_name]))
+        else:
+            api_names[steam_name] = here
+        if "epic_id" in entry and not is_text(entry["epic_id"]):
+            R.error(here, "\"epic_id\" must be text")
+        check_achievement_trigger(entry.get("trigger"), here)
+
+
+def check_achievement_trigger(trigger: object, here: str) -> None:
+    if not isinstance(trigger, dict):
+        R.error(here, "needs a \"trigger\" object")
+        return
+    kind = trigger.get("type")
+    if kind not in TRIGGER_KEYS:
+        R.error(here, "the trigger \"type\" must be one of %s" % ", ".join(sorted(TRIGGER_KEYS)))
+        return
+    check_keys(trigger, TRIGGER_KEYS[kind], here + " trigger", error=True)
+    at_least = trigger.get("at_least", 1)
+    if not isinstance(at_least, int) or isinstance(at_least, bool) or at_least < 1:
+        R.error(here, "\"at_least\" must be a whole number, 1 or more")
+    if kind == "flag":
+        conds = conditions(trigger.get("when"), here, "when")
+        if not conds:
+            R.error(here, "a flag trigger needs \"when\" (a flag condition or a list of them)")
+        I.use_flags(conds, here)
+    elif kind == "stat":
+        if trigger.get("stat") not in ACHIEVEMENT_STATS:
+            R.error(here, "\"stat\" must be one of %s" % ", ".join(sorted(ACHIEVEMENT_STATS)))
+    else:
+        of = trigger.get("of")
+        if of not in COUNT_KINDS:
+            R.error(here, "\"of\" must be one of %s" % ", ".join(sorted(COUNT_KINDS)))
+            return
+        chapter = trigger.get("chapter", "")
+        if chapter != "" and chapter not in CHAPTERS:
+            R.error(here, "\"chapter\" must be a chapter ID such as \"ch1\"")
+            return
+        if "all" in trigger and not isinstance(trigger["all"], bool):
+            R.error(here, "\"all\" must be true or false")
+        if trigger.get("all") is True and chapter == "":
+            R.error(here, "\"all\": true needs a \"chapter\"")
+        if chapter and not (DATA / chapter / ("%s.json" % of)).exists():
+            R.error(here, "counts %s of %s, but data/%s/%s.json does not exist" % (of, chapter, chapter, of))
+
+
 # --- Room scenes -------------------------------------------------------------------
 
 def parse_tscn_nodes(path: Path) -> list[dict]:
@@ -1012,9 +1117,16 @@ def main() -> int:
                 load_dialogue(path, parsed[path], chapter)
     known = {DATA / c / n for c in CHAPTERS for n in CHAPTER_FILES} | {p for p in files if p.parent == ui_folder}
     known |= {p for p in files if p.parent.name == "dialogue"}
+    known.add(DATA / ACHIEVEMENTS_FILE)
     for path in files:
         if path not in known:
             R.warn(rel(path), "is not a file the game reads (see CLAUDE.md section 10)")
+
+    achievements = DATA / ACHIEVEMENTS_FILE
+    if achievements in parsed:
+        load_achievements(achievements, parsed[achievements])
+    elif not achievements.exists():
+        R.warn(rel(achievements), "does not exist, so the game has no achievements")
 
     check_room_scenes()
 

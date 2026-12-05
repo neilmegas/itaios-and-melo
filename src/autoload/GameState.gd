@@ -320,9 +320,14 @@ func unlock_room(room_id: String) -> bool:
 # --- New game, save and load --------------------------------------------------
 
 ## Starts a new game: empty satchel, no clues or flags, only the rooms marked
-## "unlocked_at_start" in rooms.json. The current room is kept, so the game
-## carries on where it is (SceneRouter reloads the room for a clean start).
-func reset() -> void:
+## "unlocked_at_start" in rooms.json. With [param keep_room] (the default) the
+## current room is kept, so the game carries on where it is (SceneRouter reloads
+## the room for a clean start). SaveManager passes false for a new adventure,
+## which also goes back to the first chapter.
+func reset(keep_room: bool = true) -> void:
+	if not keep_room:
+		current_room = ""
+		current_chapter = FIRST_CHAPTER
 	inventory.clear()
 	clues.clear()
 	suspects.clear()
@@ -337,7 +342,7 @@ func reset() -> void:
 	_emit_everything()
 
 
-## Everything above as plain JSON-safe data, for SaveManager (planned) and the DebugConsole.
+## Everything above as plain JSON-safe data, for SaveManager and the DebugConsole.
 func to_dict() -> Dictionary:
 	return {
 		"version": SAVE_VERSION,

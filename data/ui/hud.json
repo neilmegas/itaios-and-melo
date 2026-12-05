@@ -4,7 +4,9 @@
     "scroll_button": "Detective Scroll (J)",
     "melo_button": "Melo: click for a hint, right-click to sense magic",
     "clue_added": "New clue in the Scroll: {name}",
-    "myth_added": "New story in the Scroll: {title}"
+    "myth_added": "New story in the Scroll: {title}",
+    "settings_button": "Settings (Esc)",
+    "achievement_heading": "Achievement unlocked!"
   },
   "satchel": {
     "button": "Satchel",

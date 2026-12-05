@@ -176,6 +176,75 @@ static func style_text_button(button: Button, font_size: int, accent: bool = fal
 	button.mouse_default_cursor_shape = Control.CURSOR_ARROW
 
 
+## Gives [param button] the look of a big menu button (title screen): a
+## parchment box with an ink border, centred text, and a gold box on hover and
+## keyboard focus. Stage 6.
+static func style_menu_button(button: Button, font_size: int) -> void:
+	var margins := Vector4i(6, 2, 6, 2)
+	button.add_theme_stylebox_override("normal", make_box(PARCHMENT, INK, margins))
+	button.add_theme_stylebox_override("hover", make_box(GOLD, INK, margins))
+	button.add_theme_stylebox_override("pressed", make_box(PARCHMENT_SHADE, INK, margins))
+	button.add_theme_stylebox_override("hover_pressed", make_box(PARCHMENT_SHADE, INK, margins))
+	button.add_theme_stylebox_override("focus", make_box(Color(0, 0, 0, 0), TERRACOTTA, margins))
+	button.add_theme_stylebox_override("disabled", make_box(PARCHMENT_SHADE, INK_FADED, margins))
+	button.add_theme_font_size_override("font_size", font_size)
+	for color_name: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		button.add_theme_color_override(color_name, INK)
+	button.add_theme_color_override("font_disabled_color", INK_FADED)
+	button.focus_mode = Control.FOCUS_ALL
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.mouse_default_cursor_shape = Control.CURSOR_ARROW
+
+
+## Gives [param button] the look of one choice in a row of choices (Settings):
+## a thin faded border, gold when it is the chosen one. Makes it a toggle.
+static func style_choice_button(button: Button, font_size: int) -> void:
+	var margins := Vector4i(4, 0, 4, 0)
+	button.add_theme_stylebox_override("normal", make_box(Color(0, 0, 0, 0), INK_FADED, margins))
+	button.add_theme_stylebox_override("hover", make_box(CREAM, INK, margins))
+	button.add_theme_stylebox_override("pressed", make_box(GOLD, INK, margins))
+	button.add_theme_stylebox_override("hover_pressed", make_box(GOLD, INK, margins))
+	button.add_theme_stylebox_override("focus", make_box(Color(0, 0, 0, 0), TERRACOTTA, margins))
+	button.add_theme_stylebox_override("disabled", make_box(Color(0, 0, 0, 0), INK_FADED, margins))
+	button.add_theme_font_size_override("font_size", font_size)
+	for color_name: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		button.add_theme_color_override(color_name, INK)
+	button.add_theme_color_override("font_disabled_color", INK_FADED)
+	button.toggle_mode = true
+	button.focus_mode = Control.FOCUS_ALL
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.mouse_default_cursor_shape = Control.CURSOR_ARROW
+
+
+## Gives [param slider] a pixel look: a parchment groove with an ink border,
+## an olive fill up to the value, and a small gold grabber.
+static func style_slider(slider: HSlider) -> void:
+	slider.add_theme_stylebox_override("slider", make_box(PARCHMENT_SHADE, INK, Vector4i(0, 2, 0, 2)))
+	slider.add_theme_stylebox_override("grabber_area", make_box(OLIVE, INK, Vector4i(0, 2, 0, 2)))
+	slider.add_theme_stylebox_override("grabber_area_highlight", make_box(OLIVE, INK, Vector4i(0, 2, 0, 2)))
+	slider.add_theme_stylebox_override("focus", make_box(Color(0, 0, 0, 0), TERRACOTTA, Vector4i.ZERO))
+	slider.add_theme_icon_override("grabber", make_grabber(false))
+	slider.add_theme_icon_override("grabber_highlight", make_grabber(true))
+	slider.add_theme_icon_override("grabber_disabled", make_grabber(false))
+	slider.focus_mode = Control.FOCUS_ALL
+	slider.mouse_default_cursor_shape = Control.CURSOR_ARROW
+
+
+## A slider grabber: 5x9 pixels of gold (cream while hovered) with an ink border.
+static func make_grabber(highlight: bool) -> ImageTexture:
+	var key := "grabber|%s" % highlight
+	if _cache.has(key):
+		var cached: ImageTexture = _cache[key]
+		return cached
+	var image := Image.create(5, 9, false, Image.FORMAT_RGBA8)
+	image.fill(INK)
+	image.fill_rect(Rect2i(1, 1, 3, 7), CREAM if highlight else GOLD)
+	image.fill_rect(Rect2i(1, 1, 1, 7), CREAM)
+	for corner: Vector2i in [Vector2i(0, 0), Vector2i(4, 0), Vector2i(0, 8), Vector2i(4, 8)]:
+		image.set_pixelv(corner, Color(0, 0, 0, 0))
+	return _store(key, image)
+
+
 # --- Internals ------------------------------------------------------------------
 
 static func _fill_parchment(image: Image, rect: Rect2i) -> void:

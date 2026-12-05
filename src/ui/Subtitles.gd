@@ -26,7 +26,8 @@ const MAX_WIDTH := 190.0
 const SCREEN_MARGIN := 4.0
 ## Gap between the top of the speaker's head and the text.
 const HEAD_GAP := 3.0
-## Reading time: EXTRA_SECONDS + SECONDS_PER_CHARACTER per character, at least MIN_SECONDS.
+## Reading time: EXTRA_SECONDS + SECONDS_PER_CHARACTER per character, at least
+## MIN_SECONDS, times SaveManager.get_reading_time_scale() (longer on Slow text speed).
 const SECONDS_PER_CHARACTER := 0.06
 const EXTRA_SECONDS := 1.0
 const MIN_SECONDS := 2.0
@@ -49,6 +50,7 @@ var _voice: AudioStreamPlayer
 
 func _ready() -> void:
 	_label.visible = false
+	GameFonts.register(_label)  # Settings > Readable font
 	_voice = AudioStreamPlayer.new()
 	_voice.name = "Voice"
 	_voice.bus = VOICE_BUS
@@ -56,8 +58,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _current.is_empty():
-		return
+	if _current.is_empty() or SettingsMenu.is_any_open():
+		return  # a line waits behind the Settings menu (Stage 6)
 	_time_left -= delta
 	if _time_left <= 0.0:
 		_next_line()
@@ -116,7 +118,7 @@ func _next_line() -> void:
 	_label.label_settings.font_color = SPEAKER_COLORS.get(speaker, OTHER_SPEAKER_COLOR)
 	_fit_label(text)
 	_label.visible = true
-	_time_left = maxf(MIN_SECONDS, EXTRA_SECONDS + SECONDS_PER_CHARACTER * text.length())
+	_time_left = maxf(MIN_SECONDS, EXTRA_SECONDS + SECONDS_PER_CHARACTER * text.length()) * SaveManager.get_reading_time_scale()
 	_play_voice(String(_current.get("line_id", "")))
 	_place_label()
 	line_started.emit(_current)

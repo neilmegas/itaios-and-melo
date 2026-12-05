@@ -31,6 +31,7 @@ const TEXT_KEYS: PackedStringArray = ["title", "help", "skip_button"]
 const PANEL_SIZE := Vector2i(320, 180)
 const ACTION_ADVANCE := &"advance_dialogue"
 const ACTION_SKIP := &"pause_menu"
+## Typing speed at the Normal text speed; Settings > Text speed scales it.
 const CHARACTERS_PER_SECOND := 40.0
 const FONT_SIZE := 9
 const SMALL_FONT_SIZE := 8
@@ -77,6 +78,7 @@ func _ready() -> void:
 	for font_name: String in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size"]:
 		_caption_text.add_theme_font_size_override(font_name, FONT_SIZE)
 	_caption_text.add_theme_color_override("default_color", PixelUI.INK)
+	GameFonts.register(_caption_text)  # Settings > Readable font
 	_arrow.texture = PixelUI.make_next_arrow()
 	_arrow_rest_y = _arrow.position.y
 	_skip_button.text = _ui_text["skip_button"]
@@ -96,7 +98,7 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	if _typing:
-		_typed += delta * CHARACTERS_PER_SECOND
+		_typed += delta * CHARACTERS_PER_SECOND * SaveManager.get_text_speed_scale()
 		var total := _caption_text.get_total_character_count()
 		_caption_text.visible_characters = mini(floori(_typed), total)
 		if _typed >= float(total):
@@ -251,6 +253,8 @@ func _show_line(index: int) -> void:
 	_typing = true
 	_arrow_time = 0.0
 	_play_voice(String(line.get("line_id", "")))
+	if SaveManager.is_text_instant():
+		_finish_typing()
 
 
 func _finish_typing() -> void:
