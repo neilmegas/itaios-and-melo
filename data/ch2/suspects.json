@@ -1,0 +1,46 @@
+{
+  "suspects": [
+    {
+      "id": "eleni",
+      "name": "Eleni",
+      "role": "Agora Olive Merchant",
+      "alibi": "Selling olives at her stall in the Agora when the Herma started booming.",
+      "appears_when": "ch2_met_eleni",
+      "notes": [
+        {"id": "base", "text": "Sarpedon's warm, sharp cousin. Saw a tall cloaked stranger carrying an amphora-shaped bundle toward the Stoa Poikile."}
+      ]
+    },
+    {
+      "id": "kallias",
+      "name": "Kallias",
+      "role": "Athenian Mint Keeper",
+      "alibi": "Sorting silver blanks in the Mint; stepped to the doorway for ten seconds when the Herma boomed.",
+      "appears_when": "ch2_met_kallias",
+      "notes": [
+        {"id": "base", "text": "Fussy, coin-proud guardian of the Mint. The Official Silver Owl Coin Stamp vanished while the Herma distracted the square."}
+      ]
+    },
+    {
+      "id": "philon",
+      "name": "Philon",
+      "role": "Stoa Scroll & Map Seller",
+      "alibi": "Minding his maps in the Stoa Poikile—and chasing Argos.",
+      "appears_when": "ch2_met_philon",
+      "notes": [
+        {"id": "base", "text": "Protective collector of ancient maps in the Stoa Poikile; owns playful dog Argos."},
+        {"id": "philon_helped", "text": "Sold a dark slate board to a tall cloaked buyer dusted with blue-green chalk asking for the Philosophers' Grove.", "required_flag": "ch2_philon_helped"}
+      ]
+    },
+    {
+      "id": "kleon",
+      "name": "Kleon",
+      "role": "Council Orator",
+      "alibi": "Rehearsing his speeches in the Bouleuterion since early this morning.",
+      "appears_when": "ch2_met_kleon",
+      "notes": [
+        {"id": "base", "text": "Booming Athenian politician rehearsing in the Bouleuterion. Denies touching any underground pipes."},
+        {"id": "kleon_confessed", "text": "Admitted testing the pipe last week; saw the tall cloaked thief flee toward the Philosophers' Grove sundial.", "required_flag": "ch2_kleon_confessed"}
+      ]
+    }
+  ]
+}

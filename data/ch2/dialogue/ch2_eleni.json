@@ -1,0 +1,62 @@
+{
+  "conversation_id": "ch2_eleni",
+  "conditional_starts": [
+    {"required_flag": "ch2_met_eleni", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "eleni"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch2_eleni_0001", "speaker": "eleni", "expression": "happy", "text": "[greek=good morning]Kalimera[/greek], kids! Wait—aren't you Itaios, Meidias's apprentice? My cousin Sarpedon talks about you all the time! Tell me—did you just hear that statue?!", "set_flag": "ch2_met_eleni", "pronunciation_notes": {"Sarpedon": "sar-peh-THOHN"}},
+      {"line_id": "ch2_eleni_0002", "speaker": "itaios", "text": "Hi, Eleni! Yes—and we actually followed a trail straight here from the [greek=Potter's Quarter]Kerameikos[/greek]. What on earth happened?", "pronunciation_notes": {"Eleni": "eh-LEH-nee"}}
+    ],
+    "menu": [],
+    "morning": [],
+    "when": [
+      {"line_id": "ch2_eleni_0003", "speaker": "eleni", "expression": "surprised", "text": "Not ten minutes ago! Right as the morning crowd packed the square, the [greek]Herma[/greek] started booming riddles!", "set_flag": "ch2_asked_eleni_herma", "pronunciation_notes": {"Herma": "ER-mah"}},
+      {"line_id": "ch2_eleni_0004", "speaker": "eleni", "expression": "surprised", "text": "Everybody stampeded away from the [b]Athenian Mint[/b] next door—and two seconds later, poor [b]Kallias[/b] ran out screaming that something priceless was stolen!", "pronunciation_notes": {"Kallias": "KAH-lee-ahs"}}
+    ],
+    "agora": [
+      {"line_id": "ch2_eleni_0005", "speaker": "eleni", "expression": "happy", "text": "Never a dull moment, [greek=kid]paidi[/greek]! The [greek=marketplace]Agora[/greek] isn't just for buying olives and fish—it's where all of Athens gathers to trade news, debate laws, and watch performances.", "add_myth_entry": "myth_agora", "pronunciation_notes": {"Agora": "ah-goh-RAH"}},
+      {"line_id": "ch2_eleni_0006", "speaker": "eleni", "expression": "happy", "text": "If a secret happens anywhere in the city, you'll hear it here before noon!"}
+    ],
+    "stranger": [
+      {"line_id": "ch2_eleni_0007", "speaker": "eleni", "expression": "thinking", "text": "Hmm... now that you mention it, a tall figure in a dark cloak hurried past my stall right before the shouting started—carrying a big wrapped bundle shaped almost like... an amphora!", "set_flag": "ch2_asked_eleni_stranger"},
+      {"line_id": "ch2_eleni_0008", "speaker": "eleni", "expression": "thinking", "text": "Headed straight toward the [b]Stoa Poikile[/b]!", "pronunciation_notes": {"Stoa Poikile": "stoh-AH poy-KEE-leh"}}
+    ],
+    "oil": [
+      {"line_id": "ch2_eleni_0009", "speaker": "eleni", "expression": "happy", "text": "For Sarpedon's favorite young detective? Take a small [greek=oil flask]lekythos[/greek] of my finest pressing—good for salads, lamps, and squeaky hinges! Just promise me you'll shut that statue up!", "set_flag": "ch2_got_olive_oil", "add_item": "item_olive_oil", "pronunciation_notes": {"Sarpedon": "sar-peh-THOHN"}}
+    ],
+    "olive_oil": [
+      {"line_id": "ch2_eleni_0010", "speaker": "itaios", "expression": "thinking", "text": "Every stall I pass has jars of olive oil—even Meidias's prize amphora gets filled with it! Do Athenians really eat [i]that[/i] much salad?"},
+      {"line_id": "ch2_eleni_0011", "speaker": "eleni", "expression": "happy", "text": "Ha! We don't just eat it, [greek=kid]paidi[/greek]! Olive oil is Athens' liquid gold!"},
+      {"line_id": "ch2_eleni_0012", "speaker": "eleni", "expression": "happy", "text": "We burn it in clay lamps so our [greek=houses]oikos[/greek] aren't dark at night, doctors mix it into ointments, and athletes even rub it on their skin instead of soap—"},
+      {"line_id": "ch2_eleni_0013", "speaker": "eleni", "expression": "happy", "text": "then scrape it clean with a curved bronze [greek=scraper]strigil[/greek]!"},
+      {"line_id": "ch2_eleni_0014", "speaker": "melo", "expression": "happy", "text": "Did you hear that, Itaios? Liquid gold! Try getting [i]that[/i] out of Poseidon's salty puddle."}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "About this morning...", "next_node": "morning"},
+      {"label": "Can we borrow a little olive oil?", "next_node": "oil", "hide_if_flag": "ch2_got_olive_oil"},
+      {"label": "Why is olive oil everywhere in Athens?", "next_node": "olive_oil", "required_flag": "ch2_got_olive_oil"},
+      {"label": "What's it like working in the Agora every day?", "next_node": "agora"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ],
+    "morning": [
+      {"label": "When did the Herma start talking?", "next_node": "when"},
+      {"label": "Did you see a tall stranger in a dark cloak?", "next_node": "stranger"},
+      {"label": "Back to the case.", "next_node": "menu"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "agora": "menu",
+    "oil": "menu",
+    "olive_oil": "menu",
+    "when": "morning",
+    "stranger": "morning"
+  }
+}

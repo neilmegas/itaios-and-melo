@@ -100,6 +100,7 @@ func _ready() -> void:
 	chapter_complete.opened.connect(_on_overlay_opened)
 	chapter_complete.closed.connect(_restore_satchel)
 	chapter_complete.play_again_requested.connect(_on_play_again_requested)
+	chapter_complete.next_chapter_requested.connect(_on_next_chapter_requested)
 	SceneRouter.room_change_started.connect(_on_room_change_started)
 	SceneRouter.room_change_finished.connect(_on_room_change_finished)
 	DialogueManager.conversation_started.connect(_on_conversation_started)
@@ -530,3 +531,20 @@ func _on_play_again_requested() -> void:
 	var start_room := GameData.get_start_room()
 	if not start_room.is_empty():
 		SceneRouter.go_to_room(start_room)
+
+
+## "On to Chapter N!" on the chapter banner (Stage 8): the partners leave the
+## finished chapter's satchel items behind (none of them is used again), and the
+## next chapter starts in its first room. Clues, stories, flags and the profile
+## are kept; the auto-save after the room change saves the new chapter.
+func _on_next_chapter_requested(chapter: String) -> void:
+	var room_id := String(GameData.get_chapter_info(chapter).get("first_room", ""))
+	if room_id.is_empty() or not GameData.has_room(room_id):
+		push_error("GameUI: chapter '%s' has no first_room to start in." % chapter)
+		return
+	satchel.deselect()
+	for item_id: String in GameState.inventory.duplicate():
+		if GameData.get_item_chapter(item_id) != chapter:
+			GameState.remove_item(item_id)
+	print("[Chapter] On to '%s' (%s)." % [chapter, room_id])
+	SceneRouter.go_to_room(room_id)

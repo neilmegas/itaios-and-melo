@@ -5,5 +5,7 @@
   "leave_button": "Leave",
   "continue_button": "Continue",
   "progress": "Pieces: {placed} of {total}",
-  "all_done": "All mended!"
+  "all_done": "All mended!",
+  "pipes_progress": "Echo: {placed} of {total} pipes",
+  "pipes_done": "The echo is through!"
 }

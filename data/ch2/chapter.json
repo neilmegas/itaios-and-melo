@@ -1,0 +1,24 @@
+{
+  "id": "ch2",
+  "number": 2,
+  "title": "The Voice of the Herma",
+  "complete_flag": "ch2_complete",
+  "first_room": "ch2_agora_square",
+  "pronunciation_guide": {
+    "Agora": "ah-goh-RAH",
+    "Herma": "ER-mah",
+    "Hermes": "ER-mees",
+    "Eleni": "eh-LEH-nee",
+    "Kallias": "KAH-lee-ahs",
+    "Philon": "FEE-lohn",
+    "Argos": "AR-gohs",
+    "Kleon": "KLEH-ohn",
+    "Stoa Poikile": "stoh-AH poy-KEE-leh",
+    "Bouleuterion": "voo-lef-TEH-ree-ohn",
+    "Laurion": "lav-REE-ohn",
+    "Hymettus": "ee-MEE-tohs",
+    "Aegina": "eh-YEE-nah",
+    "Athenaion": "ah-thee-NEH-ohn",
+    "Archons": "AR-khohns"
+  }
+}

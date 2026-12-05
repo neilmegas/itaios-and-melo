@@ -3,7 +3,9 @@
   "clues": "Clues found: {found} of {total}",
   "myths": "Stories found: {found} of {total}",
   "time": "Time played: {time}",
-  "next": "Itaios and Melo will return in Chapter 2!",
+  "next": "Itaios and Melo will return in Chapter {next}!",
+  "next_ready": "Their next case: Chapter {next}, {title}!",
+  "next_chapter": "On to Chapter {next}!",
   "keep_exploring": "Keep exploring",
   "play_again": "Play again"
 }

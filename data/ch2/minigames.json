@@ -1,0 +1,59 @@
+{
+  "minigames": [
+    {
+      "id": "ch2_agora_pipes",
+      "scene": "AgoraPipeMiniGame",
+      "title": "Connect the Echo-Pipe",
+      "instructions": "Click a pipe to turn it!",
+      "sets_flag": "ch2_pipes_solved",
+      "settings": {
+        "columns": 6,
+        "rows": 5,
+        "inlet_row": 3,
+        "outlet_row": 1,
+        "path": [
+          [0, 3],
+          [1, 3],
+          [2, 3],
+          [2, 2],
+          [2, 1],
+          [3, 1],
+          [3, 2],
+          [4, 2],
+          [4, 1],
+          [5, 1]
+        ],
+        "tricky_tiles": [
+          [2, 1],
+          [4, 2]
+        ],
+        "help_locks": 2
+      },
+      "lines": {
+        "intro": [
+          [
+            {"line_id": "ch2_mg_pipes_0001", "speaker": "itaios", "text": "The Bouleuterion pipe comes in on the left, and the [greek]Herma[/greek] is on the right. Let's turn the twisted joints until they line up!", "pronunciation_notes": {"Herma": "ER-mah", "Bouleuterion": "voo-lef-TEH-ree-ohn"}}
+          ]
+        ],
+        "resume": [
+          [
+            {"line_id": "ch2_mg_pipes_0002", "speaker": "melo", "text": "Welcome back! The pipes waited for us."}
+          ]
+        ],
+        "help": [
+          [
+            {"line_id": "ch2_mg_pipes_0003", "speaker": "melo", "text": "These two were the trickiest. There—locked in place!"}
+          ],
+          [
+            {"line_id": "ch2_mg_pipes_0004", "speaker": "melo", "text": "A little Dryad breeze, and... click, click!"}
+          ]
+        ],
+        "complete": [
+          [
+            {"line_id": "ch2_mg_pipes_0005", "speaker": "itaios", "text": "Aha! That's it! The sound runs straight through this dry clay pipe—all the way from the [b]Bouleuterion[/b] (Council House) right into the base of the marble [greek]Herma[/greek]!", "pronunciation_notes": {"Herma": "ER-mah", "Bouleuterion": "voo-lef-TEH-ree-ohn"}}
+          ]
+        ]
+      }
+    }
+  ]
+}

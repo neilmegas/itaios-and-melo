@@ -1,0 +1,23 @@
+{
+  "conversation_id": "ch2_agora_arrival",
+  "participants": {
+    "left": "itaios",
+    "right": "herma"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch2_agora_arrival_0001", "speaker": "itaios", "expression": "happy", "text": "Whoa—look at the [greek=marketplace]Agora[/greek], Melo! Every time I walk in here, it feels like half of Athens is trying to buy figs, trade wool, and argue about politics all at once!", "set_flag": "ch2_agora_arrived", "pronunciation_notes": {"Agora": "ah-goh-RAH"}},
+      {"line_id": "ch2_agora_arrival_0002", "speaker": "melo", "expression": "suspicious", "text": "And smell that—roasted chickpeas, fresh olives, and... wait a second. Why is everybody staring at that marble [greek]Herma[/greek] like it's about to bite them?", "pronunciation_notes": {"Herma": "ER-mah"}},
+      {"line_id": "ch2_agora_arrival_0003", "speaker": "herma", "text": "[i]Mortals of Athens! Guard your silver and count your coins—Hermes is collecting his festival toll! Hahaha![/i]", "direction": "booming echo", "pronunciation_notes": {"Hermes": "ER-mees"}},
+      {"line_id": "ch2_agora_arrival_0004", "speaker": "shoppers", "expression": "worried", "text": "A talking statue! Hermes is angry! Run!", "pronunciation_notes": {"Hermes": "ER-mees"}},
+      {"line_id": "ch2_agora_arrival_0005", "speaker": "itaios", "expression": "surprised", "text": "Wait a minute... did a solid marble [greek]Herma[/greek] just tell a joke?!", "pronunciation_notes": {"Herma": "ER-mah"}},
+      {"line_id": "ch2_agora_arrival_0006", "speaker": "itaios", "expression": "surprised", "text": "You know what these pillars are, Melo—Athenians place stone markers topped with the head of [b]Hermes[/b]—the messenger god of travelers, merchants, and clever tricks—at doorways and crossroads for good luck.", "pronunciation_notes": {"Hermes": "ER-mees"}},
+      {"line_id": "ch2_agora_arrival_0007", "speaker": "itaios", "expression": "surprised", "text": "They're supposed to [i]guard[/i] the market, not shout at it!"},
+      {"line_id": "ch2_agora_arrival_0008", "speaker": "melo", "expression": "happy", "text": "Hey, rock-head! Are you actually Hermes, or did someone trap a very loud goat inside your pillar?", "pronunciation_notes": {"Hermes": "ER-mees"}},
+      {"line_id": "ch2_agora_arrival_0009", "speaker": "herma", "text": "[i]Mortals of Athens! Guard your silver and count your coins—Hermes is collecting his festival toll! Hahaha![/i]", "direction": "exact same echo", "pronunciation_notes": {"Hermes": "ER-mees"}},
+      {"line_id": "ch2_agora_arrival_0010", "speaker": "itaios", "expression": "thinking", "text": "Hold on, Melo! Did you notice that? It repeated the [i]exact[/i] same words, in the [i]exact[/i] same rhythm—not even reacting to you poking its nose!"},
+      {"line_id": "ch2_agora_arrival_0011", "speaker": "itaios", "expression": "thinking", "text": "If the real Hermes were talking through a statue, he'd definitely snap back at a cheeky [greek=tree nymph]Driada[/greek]!", "pronunciation_notes": {"Hermes": "ER-mees"}},
+      {"line_id": "ch2_agora_arrival_0012", "speaker": "melo", "expression": "happy", "text": "Hey! I resemble that remark. Look—that olive vendor over there is waving at us. [greek=let's go]Pame[/greek]!"}
+    ]
+  }
+}

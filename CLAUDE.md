@@ -11,9 +11,9 @@ stop and ask.
 
 | | |
 |---|---|
-| Current stage | **Stage 7, Full Chapter 1: complete** (see §15 and §22): "The Case of the Backwards Stamp" in seven rooms, built from the owner's QA'd script and JSON pack, with a few small engine additions. It replaces the Stage 1–5 sample content and the Stage 5 slice, and builds on Stage 6. |
-| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. (Its two-room Chapter 1 slice was replaced in Stage 7.) Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. Stage 7 (§22): **Chapter 1, "The Case of the Backwards Stamp", plays from start to finish** in seven blockout rooms, from Itaios's House to the Dipylon Gate, with the owner's script and placeholder art. The engine gained arrival cutscenes, item trades, Driada Sense discoveries, conditional Present Clue targets and NPCs who leave a room. |
-| Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot (in Itaios's House since Stage 7), **Continue** picks up the last game. A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
+| Current stage | **Stage 8, Full Chapter 2: complete** (see §15 and §23): "The Voice of the Herma" in five rooms, built from the owner's QA'd script and JSON pack, with the 30-tile Agora Pipe mini-game. Chapter 1's banner now leads into it. It builds on Stage 7 (Chapter 1, §22), which is unchanged apart from one bug fix (§15 Stage 8). |
+| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. (Its two-room Chapter 1 slice was replaced in Stage 7.) Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. Stage 7 (§22): **Chapter 1, "The Case of the Backwards Stamp", plays from start to finish** in seven blockout rooms, from Itaios's House to the Dipylon Gate, with the owner's script and placeholder art. The engine gained arrival cutscenes, item trades, Driada Sense discoveries, conditional Present Clue targets and NPCs who leave a room. Stage 8 (§23): **Chapter 2, "The Voice of the Herma", plays from start to finish** in five blockout rooms around the Agora, with the Agora Pipe mini-game (`AgoraPipeMiniGame`). The Chapter Complete banner gained **On to Chapter N!**, the City Map shows only the current chapter's rooms, and an item used on a mini-game hotspot can say its lines first. |
+| Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot (in Itaios's House since Stage 7), **Continue** picks up the last game. Chapter 2 starts from Chapter 1's banner (**On to Chapter 2!**, Stage 8). A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
 | Engine target | Godot **4.3** stable (minimum), GL Compatibility renderer |
 
 ---
@@ -152,7 +152,7 @@ src/
                            TitleBackdrop.gd ✔ (the title screen's painted background, §21)
                            planned: a Pause menu
   minigames/               One script per mini-game scene, same name (owner-approved in Stage 5, §13 Q2):
-                           VaseReconstructionMiniGame.gd ✔
+                           VaseReconstructionMiniGame.gd ✔, AgoraPipeMiniGame.gd ✔ (Stage 8, §23)
 scenes/
   core/                    Diagnostics.tscn ✔, BaseRoom.tscn ✔, Itaios.tscn ✔, Melo.tscn ✔
   ui/                      One scene per src/ui script: GameUI ✔, SmartCursor ✔, HUD ✔,
@@ -164,7 +164,9 @@ scenes/
                            ch1 (Stage 7, §22): ch1_house.tscn ✔, ch1_olive_lane.tscn ✔, ch1_workshop.tscn ✔,
                            ch1_courtyard.tscn ✔, ch1_dipylon_gate.tscn ✔, ch1_pavilion.tscn ✔,
                            ch1_pigment_alley.tscn ✔
-  minigames/               Mini-game scenes: VaseReconstructionMiniGame.tscn ✔
+                           ch2 (Stage 8, §23): ch2_agora_square.tscn ✔, ch2_mint.tscn ✔, ch2_stoa_poikile.tscn ✔,
+                           ch2_fountain_house.tscn ✔, ch2_bouleuterion.tscn ✔
+  minigames/               Mini-game scenes: VaseReconstructionMiniGame.tscn ✔, AgoraPipeMiniGame.tscn ✔ (Stage 8)
 data/
   ui/                      Game-wide interface text: cursor.json ✔ (added in Stage 1, owner-approved),
                            hud.json ✔ (Stage 2), dialogue.json ✔, detective_scroll.json ✔, speakers.json ✔ (Stage 3),
@@ -176,6 +178,8 @@ data/
                            flashbacks.json, minigames.json, chapter.json (§20)
                            ch1: every file ✔ (the full chapter, Stage 7), and nine conversations in
                            dialogue/ ✔ (§22 lists them)
+                           ch2: every file except combinations.json and flashbacks.json (the chapter has
+                           none) ✔ (Stage 8), and seven conversations in dialogue/ ✔ (§23 lists them)
 art/
   backgrounds/ characters/ portraits/ items/ ui/
 audio/
@@ -225,6 +229,10 @@ Empty folders hold a `README.md` describing what goes there, because Git does no
 `clue_<name>`, myths `myth_<name>`, the close-up `inspect_forged_shard` and its details `hs_<name>`. They are used as
 given (§13 Q37). Item icons keep short file names through each item's `icon` (`art/items/kiln_stamp.png`). The pack's
 story flags got the `ch1_` prefix (`has_real_impression` is `ch1_has_real_impression`).
+
+**Chapter 2's IDs (Stage 8)** follow the same pattern: `item_olive_oil`, `clue_hollow_herma`, `myth_agora`, the
+close-up `inspect_herma_base` and its detail `hs_herma_mortar`, as the pack gives them (§13 Q37 covers both
+chapters). Its two unprefixed flags got the `ch2_` prefix (`inspected_herma_base` is `ch2_inspected_herma_base`).
 
 ---
 
@@ -562,6 +570,21 @@ entry, and that entry (or key) is skipped.
 - The Vase Reconstruction's `settings` may add `motif`: `"apple"` (the default) or `"chicken"`, the painting on its
   built-in stand-in amphora.
 
+**Stage 8 additions.** Same rules, and `tools/validate_data.py` checks all of them. §23 shows them in use.
+
+- `chapter.json` may add `first_room`: the room the chapter starts in. When the next chapter's `chapter.json` names
+  one, the previous chapter's banner offers **On to Chapter N!** (§20). It must be one of that chapter's own rooms.
+- A chapter may leave out `combinations.json`: using two items that don't combine then plays Chapter 1's
+  `fallback_lines`, as before (a chapter without its own falls back to chapter 1's).
+- `data/ui/chapter_complete.json`: `next` now has `{next}` (the next chapter's number), and two new keys:
+  `next_ready` (`{next}`, `{title}`: shown when the next chapter exists) and `next_chapter` (`{next}`: the button).
+- `data/ui/minigames.json` gains `pipes_progress` (`{placed}`, `{total}`) and `pipes_done`, for the Agora Pipe puzzle.
+- The Agora Pipe mini-game's `settings` (§20): `columns`, `rows`, `inlet_row`, `outlet_row`, `path` (the solution
+  route as `[column, row]` cells, from `[0, inlet_row]` to `[columns − 1, outlet_row]`), `tricky_tiles` (cells on the
+  path that **Ask Melo for Help** locks first) and `help_locks` (how many tiles one press locks, default 2).
+- A hotspot whose `required_item_id` opens a mini-game may now have `success` lines and a `sets_flag`: the first use
+  says the lines, then opens the mini-game (§17).
+
 ---
 
 ## 11. GDScript Standards
@@ -613,6 +636,13 @@ entry, and that entry (or key) is skipped.
         (`art/items/README.md`), and idle sprites and portraits for `mother`, `meidias`, `hector`, `exekias` and
         `sarpedon`.
   - [ ] Chapter 1's sounds exist: `sfx_amphora_burp`, `sfx_amphora_tones`, `sfx_incense_puff` and `sfx_goat_bleat`.
+  - [ ] The owner approves the 24 connecting lines (and a few labels) that Stage 8 wrote where the Chapter 2 script
+        has none (§23, §13 Q38), or replaces them.
+  - [ ] Chapter 2's art is drawn: the five backgrounds (`bg_ch2_<room>.png`), the close-up
+        `insp_inspect_herma_base.png` (§13 Q46), the four item icons and four clue pictures (`art/items/README.md`), and
+        idle sprites for `eleni`, `kallias`, `philon` and `kleon`, plus portraits for them and for `herma`, `argos` and
+        `shoppers` (the three speak in conversations). The Agora Pipe puzzle is drawn in code and needs no art.
+  - [ ] Chapter 2's sounds exist: `sfx_silver_clink`, `sfx_dog_bark`, `sfx_water_splash` and `sfx_water_drip`.
   - [ ] Every flashback panel (`fb_*.png`) and mini-game picture (`mg_*.png`) has its art.
   - [ ] Export with a **release** template, then check that F9 and `` ` `` do nothing (the DebugConsole removes itself when `OS.is_debug_build()` is false).
   - [ ] The title background (`art/backgrounds/bg_title.png`), the Settings gear (`ui_hud_settings.png`) and every
@@ -732,6 +762,39 @@ entry, and that entry (or key) is skipped.
     and they stay there after the case is closed. Should Meidias go home to his workshop after the finale?
 45. **Pronunciation for players.** `pronunciation_notes` and the chapter's `pronunciation_guide` are for voice actors
     and are never shown. Should players also be able to read them, for example in the Myth & History tab?
+46. **The Herma close-up's picture.** The Chapter 2 pack names it `res://art/ui/inspect_herma_base.png`. Stage 8 keeps
+    the §5 rule instead, `art/backgrounds/insp_inspect_herma_base.png` (256×192), like Chapter 1's close-up, so one
+    rule covers every close-up. Until it is drawn, a pixel stand-in (a marble base with a fresh clay seam) shows. Keep
+    the §5 name?
+47. **The pipe grid's shape.** The request says "30 tiles, 5x6 grid". Stage 8 built **6 columns × 5 rows**, because a
+    wide board fits the 16:9 screen and leaves room for the Bouleuterion on the left and the Herma on the right. The
+    tiles are 32×32 pixels. `columns` and `rows` in `data/ch2/minigames.json` can make it 5 wide and 6 tall instead
+    (the tiles then shrink to 29 pixels, and the `path` must be redrawn). Which shape did the owner mean?
+48. **What carries over into Chapter 2.** **On to Chapter 2!** takes the partners to the Agora with the clues, stories,
+    flags, achievements and play time of Chapter 1. The Chapter 1 satchel items are left behind (none is used again),
+    so the satchel starts empty. The Detective Scroll keeps Chapter 1's clues and suspects too. Keep that, or should the
+    Scroll show only the current chapter?
+49. **The City Map per chapter.** Since Stage 8 the map shows only the current chapter's rooms, so in Chapter 2 the
+    partners cannot travel back to Chapter 1's rooms. Should a finished chapter's rooms stay reachable (for example on a
+    second map page)?
+50. **Chapter 2 achievement.** The pack has none, so Stage 8 adds none. Should there be a `ch2_clear` ("The Voice
+    Silenced"?) like `ch1_clear`? (It needs a Steam and Epic entry too, §12.)
+51. **The olive oil stays.** The pack does not say, so the Olive Oil Flask stays in the satchel after it oils the grate.
+    Should it be used up?
+52. **How Chapter 2's rooms join.** The Agora is the hub, with a door to each of the other four rooms. Each door opens
+    at a story step, and until then says why it is shut: the Mint after the Herma close-up (Kallias's shout), the Stoa
+    Poikile after Kallias tells about the drain, the Fountain House once Philon's blueprint is in the satchel, and the
+    Bouleuterion once the ostrakon is found. The City Map pins follow that layout (§23). Is that the intended order?
+53. **Chapter 2's cutscenes.** The partners' arrival in the Agora, Kallias in the Mint, Philon in the Stoa Poikile, the
+    Fountain House arrival and Kleon in the Bouleuterion all start by themselves the first time the room fades in.
+    Is that how the owner pictured them?
+54. **"Play again" after Chapter 2.** It starts the whole game again in Itaios's House (Chapter 1), like Chapter 1's
+    banner. Should it restart Chapter 2 instead? (See Q28 and Q34.)
+55. **Two Chapter 1 lines are slightly too long.** In Godot's own font, two of Mother's conversation lines in
+    `ch1_mother` ("Just a second, Mater (mother)!…" and "It's an observation, Melo, not a lecture!…") need 56 pixels in a
+    51-pixel box. They still play, but each logs a red "too long" error, so a full playthrough is not yet free of red
+    errors (§12). Stage 7 measured them with a similar font. Stage 8 did not change Chapter 1's data. May they be split at a sentence end into two lines
+    each, word for word, as Stage 7 and 8 did with other long lines? (Their `line_id`s would be renumbered.)
 
 ---
 
@@ -758,6 +821,10 @@ At the end of **every** stage:
 > they test is still in the game, and the Stage 7 steps test them again with the new chapter. Stage 6's title screen,
 > Settings and profile steps still work as written. Where they mention Meidias in the workshop, the Broken Amphora or
 > the Painted Shards, follow the Stage 7 steps instead.
+>
+> **Since Stage 8,** Chapter 1's banner (Stage 7, step 27) says "Their next case: Chapter 2, The Voice of the Herma!"
+> and has a third button, **On to Chapter 2!**. In the workshop, the Chicken Decoy Amphora appears only once the vase is
+> mended (a Stage 7 bug, fixed in Stage 8).
 
 - [x] **Stage 0: Foundation** (project setup only, no gameplay)
   - **Delivered:**
@@ -1803,17 +1870,215 @@ At the end of **every** stage:
   31. **Console:** press **F9**, then try `room ch1_pavilion`, `item item_shard_bag`, `minigame ch1_vase_reconstruction`
       and `chapter`.
 
+- [x] **Stage 8: Full Chapter 2, "The Voice of the Herma"** (the owner's QA'd script and JSON pack)
+  - Built on Stage 7. Chapter 1 plays as before; its data is unchanged.
+  - **Owner decisions in the request:**
+    - Five Chapter 2 rooms in `scenes/rooms/ch2/`, each inheriting `BaseRoom.tscn`.
+    - The Agora Pipe mini-game (`scenes/minigames/AgoraPipeMiniGame.tscn` + `src/minigames/AgoraPipeMiniGame.gd`):
+      30 rotatable terracotta pipe tiles from the Bouleuterion's inlet to the Herma, glowing sound waves along the
+      connected pipes, and **Ask Melo for Help**, which locks 2 tricky tiles.
+    - The `data/ch2/` files filled in from the pack, word for word.
+    - Chapter 1's Chapter Complete banner leads into `ch2_agora_square`.
+  - **Delivered:**
+    - **Five rooms**, drawn as blockouts in the Stage 1 style (§23 has the map and the hotspots):
+      - Agora Square (640 wide, scrolls), with the marble Herma, Eleni's olive stall and four doors
+      - the Athenian Mint
+      - the Stoa Poikile, with Philon's map table and Argos the dog
+      - the Public Fountain House, with the rusted grate over the pipe pit
+      - the Bouleuterion (Council House), with its tiers, the speaker's platform and the bronze acoustic inlet
+    - **The Agora Pipe mini-game:**
+      - a cut-away of the ground under the Agora, with the Bouleuterion on the left and the Herma on the right;
+      - a 6 × 5 board of 30 pipe tiles (§13 Q47). The 10 tiles of the route start turned the wrong way, and the
+        others are decoys;
+      - a left click turns a tile clockwise; a right click, or **R**, turns it back;
+      - every pipe the echo reaches glows teal, with a pulse running along it like a sound wave, and "Echo: N of 10
+        pipes" counts them;
+      - **Ask Melo for Help** locks the two trickiest joints with gold rivets, then two more per press, so nobody gets
+        stuck;
+      - Leave keeps the tiles as they are (also in the save), as in the Vase Reconstruction.
+      - Everything is drawn in code, so it needs no art.
+    - **Data:** `data/ch2/` `chapter.json`, `items.json`, `clues.json`, `suspects.json`, `myths.json`,
+      `inspections.json`, `minigames.json`, `hints.json` and `rooms.json`:
+      - 4 items, 4 clues, 4 suspects and 5 Myth & History entries;
+      - the close-up `inspect_herma_base`, with a pixel stand-in picture in `PottersEyeOverlay.tscn`;
+      - 7 hint objectives;
+      - 23 hotspots with their lines.
+    - **Seven conversations** (110 lines) from the script, listed in §23. New speakers in `data/ui/speakers.json`:
+      Eleni, Kallias, Philon, Argos, Kleon, the Herma and the Shoppers.
+    - **Chapter 1 → Chapter 2:** Chapter 1's banner now says "Their next case: Chapter 2, The Voice of the Herma!" and
+      has a third button, **On to Chapter 2!**. It takes the partners to the Agora, leaving Chapter 1's satchel items
+      behind (§13 Q48). Chapter 2's own banner, with no Chapter 3 yet, says "Itaios and Melo will return in Chapter 3!".
+    - **Engine additions** (small, and every Stage 1–7 feature works as before):
+      - `chapter.json`'s `first_room`, `GameData.get_next_chapter()` and `get_item_chapter()`.
+      - `ChapterComplete`: the **On to Chapter N!** button and its `next_chapter_requested` signal; `GameUI` handles it.
+      - `CityMap`: only the current chapter's rooms get pins (§13 Q49).
+      - `Hotspot`: an item that opens a mini-game may say `success` lines first, and a click reopens an unsolved
+        mini-game without the item (§17).
+      - `MiniGame` and `tools/validate_data.py`: the new UI text keys and `first_room`.
+    - **A Chapter 1 bug fixed** (in `BaseRoom` and `Hotspot`): when a room loaded, its blockout props were all shown
+      again *after* the hotspots had hidden theirs. So in Chapter 1 the Chicken Decoy Amphora stood on the workbench
+      before the vase was mended, and an item already picked up (the fresh clay, the apron, the satchel) was drawn again
+      after a reload. A hotspot's linked props now stay hidden while its `hide_when_flag` holds.
+  - **Choices made in this stage** (please confirm or change; see §13 Q46–Q55):
+    - IDs are used as the pack gives them. Its two unprefixed flags got the `ch2_` prefix.
+    - 24 connecting lines and a few labels were written where the script has none (§23 lists them).
+    - The Agora is the hub, and each door opens at a story step and says why until then.
+    - Five arrival cutscenes start when their room fades in. Kallias's shout from the Mint doorway ends the Herma
+      close-up.
+    - The pipe board is 6 wide and 5 tall. The olive oil is not used up.
+    - **Never stuck:**
+      - Every locked door or hotspot says what is missing.
+      - Melo's hints cover every step.
+      - The pipe puzzle reopens with a plain click on the grate.
+      - Ask Melo for Help can finish the pipe puzzle.
+      - Kleon's Clue button is there from the first menu.
+  - **How it was verified:** this stage **ran in the official Godot 4.3 build** (Linux, GL Compatibility on a
+    virtual display), with real input to the game's own functions:
+    - `python3 tools/validate_data.py`: **48 files, 0 errors, 0 warnings**.
+    - A scripted playthrough of the whole chapter. **All 87 checks passed**, including:
+      - the five arrival scenes, every locked door's reason, and every conversation topic;
+      - the Herma close-up and Kallias's shout;
+      - the Mint's anvil clue, the ledge, the scroll-weight trade and the blueprint, and Argos's story;
+      - the grate (empty-handed, then with the oil), the puzzle reopening, solving it, the grate hiding and the pipe
+        elbow appearing, Driada Sense's magic, the Echo-Pebble and the ostrakon;
+      - Kleon's two wrong-clue reactions, the ostrakon's "Aha!", `ch2_complete` and Chapter 2's banner;
+      - Chapter 1's banner offering Chapter 2, and **On to Chapter 2!** landing in the Agora with an empty satchel and
+        the arrival scene playing.
+    - The pipe puzzle on its own. **All 28 checks passed**: the scramble, both turning directions, locked tiles not
+      turning, Help locking the tricky tiles first, solving with Help alone, `minigame solve`, and the saved progress
+      going through SaveManager's encode and decode and back.
+    - Every Chapter 2 conversation line was measured in the real DialogueBox. Long script speeches were split at
+      sentence ends (or, in three one-sentence speeches, after a dash or a colon) into two lines by the same speaker,
+      word for word. **No Chapter 2 line is too long.**
+    - Each room was screenshotted with its hotspots and walk markers drawn over it, and checked by eye.
+    - Every Chapter 1 and Chapter 2 room, both mini-games, the title screen and Diagnostics run on their own (F6) with
+      no red errors.
+    - **Known issue (not new):** two Chapter 1 lines are slightly too long for the box in Godot's own font (§13 Q55).
+    - **Not yet tried:** listening by ear (the test machine has no sound card), Windows, macOS, gamepads and an
+      exported build.
+
+  **Manual test: about 30 minutes. Open the project in Godot 4.3+ and press F5.**
+
+  > The quickest way in is the console: start a **New Adventure**, press **F9** and type `chapter`. Chapter 1's banner
+  > opens. Click **On to Chapter 2!**. (Or finish Chapter 1 as in Stage 7.) Press **H** at any time: Melo's hint always
+  > names the next step. Every room is a blockout with checkerboard figures; that is expected until the art exists.
+
+  *Chapter 1 leads on*
+
+  1. **The banner.** On Chapter 1's banner, under the time played, it says **"Their next case: Chapter 2, The Voice of
+     the Herma!"**. There are three buttons: **Keep exploring**, **On to Chapter 2!** in the middle, and **Play again**.
+  2. Click **On to Chapter 2!**. The screen fades into **Agora Square**, and the satchel is empty.
+
+  *Agora Square*
+
+  3. **The talking Herma plays by itself.** The partners admire the Agora. The Herma booms *"Mortals of Athens! Guard
+     your silver…"* in italics, the Shoppers cry *"A talking statue! Hermes is angry! Run!"*, and Itaios notices that it
+     repeats the exact same words.
+  4. **Locked doors say why.** Click each door: the Stoa Poikile (far left), the Bouleuterion (middle), the Mint (right)
+     and the Fountain House (far right). Each says why not yet.
+  5. **Eleni (5 topics).** Talk to **Eleni** at her olive stall (left):
+     - **About this morning...** opens *When did the Herma start talking?* and *Did you see a tall stranger in a dark
+       cloak?* (an amphora-shaped bundle, heading to the Stoa Poikile), and *Back to the case.*
+     - **Can we borrow a little olive oil?** gives **Eleni's Olive Oil Flask**. That choice is replaced by **Why is
+       olive oil everywhere in Athens?**
+     - **What's it like working in the Agora every day?** gives the story **The Athenian Agora & Hermai**.
+  6. **Potter's Eye.** Click the **Marble Herma** (middle; the cursor says **Inspect Marble Herma**). The close-up shows a
+     marble base on paving. Click the **fresh red clay seam** near the bottom: clue **Hollow Herma Base**. Then
+     **Kallias shouts** *"Someone—anyone! The owl stamp! It vanished right off my anvil!"*. Close the close-up.
+
+  *The Athenian Mint*
+
+  7. Go through the **Mint** door. **Kallias starts talking by himself**, then his topics appear. Pick **We'll be back
+     soon!** for now.
+  8. Click the **Empty Bronze Anvil**: Itaios wants to hear Kallias's whole story first.
+  9. **Kallias (4 topics).** Talk to him again:
+     - **About the theft...** opens *What exactly was stolen?* (he gives an **Athenian Silver Owl Coin**, and a story
+       note, **Athenian Silver Owl Coins**) and *How did the thief get past you?*.
+     - **Where does that water-drain in the floor lead?** He sends the partners to Philon at the Stoa Poikile.
+     - **How do you actually make Athenian silver coins?**
+  10. Click the **anvil** again: a smudge of blue-green chalk, clue **Blue-Green Chalk at the Mint**. Click the **Heavy
+      Sack of Silver Blanks**: Melo cannot lift it.
+
+  *The Stoa Poikile*
+
+  11. Back in the Agora, take the far-left door. **Philon starts by himself.** He will not lend his blueprint at first;
+      the partners persuade him, and he asks for his bronze scroll-weight back from the high marble ledge.
+  12. Click **Argos** (the black-and-white dog): the story of Odysseus's faithful hound (a story note, **Argos,
+      Odysseus's Faithful Hound**).
+  13. **Send Melo.** Hover the ledge (top left): **Send Melo to High Marble Ledge**. Melo flies up in sparkles, the
+      **Bronze Scroll-Weight** goes into the satchel, and Philon swaps it for the **Old Agora Pipe Blueprint**.
+  14. **Philon (4 topics):** *Underground pipes*, *Cloaked stranger*, and **Stoa Poikile & water pipes...**, which opens
+      *Stoa Poikile* and *Water pipes* (a story note, **Terracotta Aqueducts of Athens**).
+
+  *The Public Fountain House*
+
+  15. Back in the Agora, take the far-right door. The partners spot the **rusted iron grate** by themselves.
+  16. Click the **Rusted Iron Grate** empty-handed: it is rusted shut.
+  17. **The pipe puzzle.** Press **I**, click the **Olive Oil Flask**, then the grate. Itaios drizzles the oil, Melo says
+      *"Smooth as butter!"*, and **"Connect the Echo-Pipe"** opens:
+      - the Bouleuterion on the left with a bronze bell, the Herma on the right, and 30 pipe tiles in between;
+      - "Echo: 0 of 10 pipes" at the top. Only the short pipe from the bell glows teal, with a moving pulse.
+      - **Left-click** a tile to turn it a quarter turn, **right-click** (or **R**) to turn it back. As more pipes join,
+        the glow spreads and the count goes up with a clay clink.
+      - Click **Ask Melo for Help**: two tiles snap the right way and get **gold rivets**. They no longer turn.
+      - Press **Esc** (Leave), then click the **grate** again (no oil needed): Melo says *"Welcome back!"* and the tiles
+        are as you left them.
+      - When the echo reaches the Herma, it says **"The echo is through!"**, a chime plays, and Itaios explains the
+        pipe. Click **Continue**.
+  18. In the room, the grate is gone, and the **Clay Pipe Elbow** shows in the pit. Click it: Melo has goosebumps and
+      wants to use Driada Sense first.
+  19. **Real magic.** Press **Tab**: the elbow glows **purple and gold**, and Melo's wings tingle *again*.
+  20. Click the **elbow**: Melo flies in and pulls out the **Glowing Echo-Pebble** (the Herma goes quiet), then finds an
+      **ostrakon** with **'KLEON'** scratched on it. Clues **Silenced Echo-Pebble** and **Kleon's Council Ostrakon**.
+  21. Optional: the **Painted Clay Hydria** and the **Lion-Head Water Spout** (a gag).
+
+  *The Bouleuterion*
+
+  22. Back in the Agora, take the middle door. **Kleon starts by himself**, booming, and Melo asks him to turn the
+      volume down.
+  23. **Kleon (4 topics):** *Do you know anything about the 'talking' Herma in the square?*, and **About the Council...**,
+      which opens *What does demokratia actually mean?* (a story note, **Demokratia, Bouleuterion & Ostraka**), *What
+      happens inside the Bouleuterion?* and *What is that dripping clay jar on the stand?*. A gold **Clue** button is
+      above the box all the time.
+  24. **The contradiction.**
+      - Click **Clue** and present **Hollow Herma Base**: "Hmm…" and *"Bah! Is that supposed to rattle a true Athenian
+        orator? Next!"*. Present another wrong clue: a different reaction.
+      - Present **Kleon's Council Ostrakon**: **"Aha!"**. Kleon admits he practised his echo through the old pipe once,
+        and tells of a tall cloaked stranger with something heavy, muttering about the **sundial at the Philosophers'
+        Grove**. Melo ends with *"Pame (let's go)!"*.
+  25. **Chapter Complete.** A fanfare, and the banner: **"Chapter 2 Complete!"**, **"The Voice of the Herma"**,
+      **"Clues found: 4 of 4"** (if you checked the anvil) and **"Stories found: 5 of 5"** (if you found every story
+      note above), and **"Itaios and Melo will return in Chapter 3!"**, with two buttons.
+      - Click **Keep exploring**. Talk to Kleon: *"Shh! Keep your voice down!"*. Press **H**: Melo is ready for the
+        Philosophers' Grove.
+  26. Optional: the **Basket of Ostraka** and the **Klepsydra** (a gag).
+  27. **City Map:** press **M**. Only Chapter 2's five rooms have pins.
+  28. **Output panel:** only yellow `AssetLoader: missing …` lines, and **no red** (except the two Chapter 1 lines of
+      §13 Q55, if you played Chapter 1's opening).
+
+  *Optional checks*
+
+  29. **Chapter 1 still works:** play Stage 7's steps. Its banner now has the third button (step 1 above). In the
+      workshop, the Chicken Decoy Amphora is not on the workbench until the vase is mended.
+  30. **Saving:** in the middle of Chapter 2, go back to the title (Esc, **Title screen**) and click **Continue**: you
+      are back in the same Chapter 2 room, with the same satchel and clues. A half-solved pipe puzzle keeps its tiles.
+  31. **Data check:** in a terminal, run `python3 tools/validate_data.py`. It ends with `0 error(s), 0 warning(s)`.
+  32. **Each room on its own:** open any room in `scenes/rooms/ch2/` and press **F6**. It opens with no red errors and
+      starts its arrival scene. `scenes/minigames/AgoraPipeMiniGame.tscn` with **F6** starts the puzzle by itself.
+  33. **Console:** press **F9**, then try `room ch2_fountain_house`, `item item_olive_oil`, `minigame ch2_agora_pipes`,
+      `minigame solve` and `chapter`.
+
 ### Next stage (proposed, waiting for the owner's go-ahead)
-- **Stage 8, Chapter 2 and the Pause menu:**
-  - The owner's answers to §13 Q1 (store SDKs), Q28 / Q34 (after the banner), Q32 (Readable font) and Q37–Q45
-    (Chapter 1).
+- **Stage 9, Chapter 3 and the Pause menu:**
+  - The owner's answers to §13 Q1 (store SDKs), Q28 / Q34 (after the banner), Q32 (Readable font), Q37–Q45
+    (Chapter 1) and Q46–Q55 (Chapter 2).
+  - Chapter 3, the Philosophers' Grove, from the owner's script, so Chapter 2's banner can lead on.
   - A Pause menu (Resume, Settings, Detective Scroll, Title screen) on layer 40, if wanted instead of Esc opening Settings.
-  - The first Chapter 2 rooms, so "Keep exploring" can lead on.
   - AudioManager: ducking music under voice, ready for voice acting.
 
 ---
 
-## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–7)
+## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–8)
 
 **Making a room.** Scene → *New Inherited Scene* from `scenes/core/BaseRoom.tscn`, save it as `scenes/rooms/chN/<room_id>.tscn`, then set:
 - `room_id`. The background loads from `art/backgrounds/bg_<room_id>.png`, or from `background_path` if set. The room also needs an entry in `data/chN/rooms.json` (§10) before doors and the City Map can reach it.
@@ -1825,7 +2090,7 @@ At the end of **every** stage:
 
 | Node | What to do with it |
 |---|---|
-| `Background` | Nothing; BaseRoom loads it. Placeholder geometry goes in a child node in the **`blockout` group**. It shows only while the background art is missing, and hides the checkerboard. |
+| `Background` | Nothing; BaseRoom loads it. Placeholder geometry goes in a child node in the **`blockout` group**. It shows only while the background art is missing, and hides the checkerboard. Since Stage 8, a blockout prop listed in a hotspot's `linked_visuals` stays hidden while the hotspot's `hide_when_flag` holds, also when the room reloads (`BaseRoom.is_blockout_shown()`). |
 | `WalkableArea` | Draw the floor **outline** in its NavigationPolygon. Add a `NavigationObstacle2D` child (with *Affect Navigation Mesh* on) over each piece of furniture on the floor. BaseRoom re-bakes the floor on load, so it never goes stale. |
 | `DepthBounds/TopY`, `BottomY` | Put TopY where the floor meets the back wall and BottomY at the front edge of the floor. Only their y matters. |
 | `YSortEntities` | Itaios, Melo, NPCs, and props people can walk behind. Each prop's origin goes at its base on the floor. An NPC is a `Node2D` with `src/core/Npc.gd` and its `npc_id` set, with its origin at the feet (art: `art/characters/<npc_id>/<npc_id>_idle.png`). Since Stage 7 its `hide_when_flag` hides it while a flag condition holds, for someone who leaves after a cutscene; hide its hotspot with the same flag. |
@@ -1941,6 +2206,11 @@ It reports duplicate IDs and unknown items as red errors.
   - `minigame_id` (Stage 5): a mini-game. With a `required_item_id`, using that item on the hotspot opens it (after
     `required_flag`, like `USE_TARGET`); a normal click still does the hotspot's usual action. Without one, a normal
     click opens it. Any type except `DOOR`.
+    - Since Stage 8, with a `sets_flag` and `success` lines as well: the first time the item is used, the `success`
+      lines play (and the item is used up if `consumes_required_item`), then the mini-game opens. Once `sets_flag` is
+      set, a plain click reopens the mini-game until its own `sets_flag` (it is solved) is set, so the item is not
+      needed again. Chapter 2's grate works this way. A hotspot without a `sets_flag` (Chapter 1's workbench) works as
+      before.
 - Values are saved by number in scenes, so **only add new interaction types at the end** of the enum.
 
 **Spoken lines (`Subtitles`, layer 20).**
@@ -1957,6 +2227,7 @@ It reports duplicate IDs and unknown items as red errors.
 
 **CityMap (layer 30).**
 - Opens with the top-left map button or M. It shows one pin per unlocked room at its `map_position`; the gold pin is the current room.
+  Since Stage 8 only the current chapter's rooms get pins (§13 Q49).
 - Clicking a pin travels there. The X, Esc or right-click closes it.
 - The map art is `art/ui/ui_city_map.png` (480×270). Until it exists, the scene's parchment blockout of Athens and the Mount Olympus inset is shown.
 
@@ -2232,6 +2503,26 @@ finds, and Send Melo to the rafters for the scroll scrap (§22).
 - Line situations: `intro` (the first time), `resume` (coming back), `snap`, `help` and `complete`.
 - The last shard plays the "Aha!" chime and the `complete` lines, and the Leave button becomes Continue.
 
+**The Agora Pipe** (`ch2_agora_pipes`, Stage 8, `AgoraPipeMiniGame`).
+- Layout: the title, "Echo: N of M pipes" and the instructions along the top; in the middle a cut-away of the ground,
+  with the Bouleuterion and its bronze bell inlet on the left, the board, and the Herma on the right; the remark strip at
+  the bottom left; and **Ask Melo for Help** and **Leave** (then **Continue**) at the bottom right.
+- Everything is drawn in code with whole-pixel rectangles (earth, terracotta pipes with collars, gold rivets), so it
+  needs no picture.
+- The board is `columns` × `rows` tiles (6 × 5 = 30, up to 32×32 pixels each). The `path` tiles (10 in Chapter 2) are
+  the route from the inlet to the outlet; each starts turned the wrong way. The other tiles are decoy elbows, straights
+  and T-pieces, turned at random (a fixed seed, so the board is the same every time).
+- A left click turns a tile a quarter turn clockwise; a right click, or **R** over a tile, turns it back. Quarter turns
+  keep the pixel art square (§3). A tile turning plays `sfx_piece_lift`.
+- The echo spreads from the inlet through every pipe whose openings meet. Those pipes glow teal, and a pulse runs along
+  them like a sound wave. Each time it reaches further along the route, `sfx_clay_clink` plays with a sparkle.
+- **Ask Melo for Help** turns `help_locks` (2) route tiles the right way and locks them with gold rivets: the
+  `tricky_tiles` first, then any other wrong route tiles. Locked tiles no longer turn.
+- When the echo reaches the Herma: the "Aha!" chime, sparkles, "The echo is through!", the `complete` lines, and Leave
+  becomes Continue.
+- Leaving keeps the tile turns and locks (`get_progress()`), in the save too. Line situations: `intro`, `resume`,
+  `help` and `complete`.
+
 **Chapter Complete.**
 - `data/chN/chapter.json` names the chapter's `complete_flag`. When that flag becomes set, `GameUI` waits until no
   conversation, overlay, City Map or room fade is in the way, then shows the banner with `ui_chapter_complete`. It shows once per game.
@@ -2240,10 +2531,16 @@ finds, and Send Melo to the rafters for the scroll scrap (§22).
   and a line about the next chapter.
 - **Keep exploring** (or Esc) closes it. **Play again** resets GameState and starts again in the first room. The console's
   `chapter` shows it at any time.
+- Since Stage 8, when the next chapter's `chapter.json` names a `first_room` that exists, the banner says
+  "Their next case: Chapter N, <title>!" and shows a third button in the middle, **On to Chapter N!**
+  (`next_chapter_requested`). `GameUI` then removes the satchel items of other chapters and takes the partners to that
+  room; the auto-save after the room change saves the new chapter. Otherwise it says "Itaios and Melo will return in
+  Chapter N!" with the two buttons.
 - Since Stage 6, completing the chapter also counts as a solved puzzle (an auto-save), and **Play again** keeps the
   same profile slot, so the fresh game replaces the finished one at the next auto-save (§13 Q34). Achievements are kept.
 
-**The Chapter 1 vertical slice** that Stage 5 built was replaced in Stage 7 by the full chapter. §22 has its walkthrough.
+**The Chapter 1 vertical slice** that Stage 5 built was replaced in Stage 7 by the full chapter. §22 has its walkthrough,
+and §23 has Chapter 2's.
 
 **`tools/validate_data.py`** (Python 3 standard library only, in `tools/`, which Godot ignores).
 - Run `python3 tools/validate_data.py` from the project folder after every data change. It prints one line per problem
@@ -2549,3 +2846,128 @@ is the script, word for word. Their `line_id`s are in `data/ch1/` like every oth
 | 65 | Hint: ask 2 | **Itaios:** Who bought pale clay and blue-green chalk? And what about Exekias? |
 | 66 | Hint: ask 3 | **Melo:** Talk to Sarpedon: ask about the pale clay & chalk, then about Exekias. |
 | 67 | Driada Sense, later magic | **Melo:** My wings are still tingling! Giggly, chaotic magic was up there... |
+
+---
+
+## 23. Chapter 2: The Voice of the Herma (built in Stage 8)
+
+Chapter 2 is the owner's QA'd script and JSON pack, in five rooms around the Agora. Its data is in `data/ch2/`
+(`data/ch2/README.md` lists the files) and its rooms are in `scenes/rooms/ch2/`. As in Chapter 1, the script's words are
+used exactly: long speeches are split into two lines by the same speaker, at a sentence end (or, in three one-sentence
+speeches, after a dash or a colon). A line that says a word from the chapter's `pronunciation_guide` carries it in its
+`pronunciation_notes`, and the pack's stage directions are kept as `direction` (§10). The pack's hints had no speaker,
+so each tier was given to Itaios or Melo.
+
+The chapter starts from Chapter 1's banner (**On to Chapter 2!**, §20): `chapter.json`'s `first_room` is
+`ch2_agora_square`. Chapter 1's satchel items stay behind; clues, stories, flags and achievements carry over (§13 Q48).
+
+**The rooms.** The Agora is the hub (§13 Q52). Each room joins the City Map the first time the partners walk in, and the
+map shows only Chapter 2's rooms (§13 Q49).
+
+| Room (`room_id`) | Map pin | Ways out | Hotspots (type) | Notes |
+|---|---|---|---|---|
+| Agora Square & Herma (`ch2_agora_square`) | 214, 150 | Stoa Poikile (far left, needs `ch2_heard_about_philon`); Bouleuterion (middle, needs `ch2_found_ostrakon`); Mint (right, needs `ch2_inspected_herma_base`); Fountain House (far right, needs `ch2_has_pipe_blueprint`) | Marble Herma (INSPECT_ZOOM), Eleni (TALK) | 640 wide. Arrival cutscene `ch2_agora_arrival` |
+| Athenian Mint (`ch2_mint`) | 272, 162 | Agora (right) | Kallias (TALK), Empty Bronze Anvil (EXAMINE, a clue), Heavy Sack of Silver Blanks (GAG) | Arrival cutscene `ch2_kallias` |
+| Stoa Poikile (`ch2_stoa_poikile`) | 198, 120 | Agora (right) | Philon (TALK), High Marble Ledge (MELO_REACH), Argos (GAG, a story) | Arrival cutscene `ch2_philon` |
+| Public Fountain House (`ch2_fountain_house`) | 238, 192 | Agora (left) | Rusted Iron Grate (USE_TARGET, the mini-game), Clay Pipe Elbow (MELO_REACH, real magic; after the mini-game), Painted Clay Hydria, Lion-Head Water Spout (GAG) | Arrival cutscene `ch2_fountain_arrival` |
+| Bouleuterion (`ch2_bouleuterion`) | 156, 146 | Agora (left) | Kleon (TALK), Basket of Ostraka, Klepsydra (GAG) | Arrival cutscene `ch2_kleon` |
+
+**Walkthrough.** Melo's hints (`data/ch2/hints.json`, 7 objectives) follow this order. Eleni's olive oil (step 2) can
+come at any time before the grate, and the optional story topics at any time.
+
+| # | Where | How | What it gives | Flag set |
+|---|---|---|---|---|
+| 1 | Agora | Arriving: `ch2_agora_arrival` starts by itself (the Herma booms, the shoppers run) | | `ch2_agora_arrived` |
+| 2 | Agora | Eleni (`ch2_eleni`): "Can we borrow a little olive oil?" | Item `item_olive_oil` | `ch2_met_eleni`, `ch2_got_olive_oil` |
+| 3 | Agora | Herma (`INSPECT_ZOOM`, close-up `inspect_herma_base`): detail `hs_herma_mortar`. Its `complete_lines` are Kallias's shout from the Mint doorway | Clue `clue_hollow_herma`; the Mint opens | `ch2_inspected_herma_base` |
+| 4 | Mint | Arriving: `ch2_kallias` starts by itself | | `ch2_met_kallias` |
+| 5 | Mint | Kallias: "Where does that water-drain in the floor lead?" | The Stoa Poikile opens; the anvil can be searched | `ch2_heard_about_philon` |
+| 6 | Mint | Anvil (`EXAMINE`, `required_flag = ch2_heard_about_philon`) | Clue `clue_mint_chalk` (needed for "4 of 4", not to finish) | `ch2_checked_anvil` |
+| 7 | Stoa Poikile | Arriving: `ch2_philon` starts by itself (the persuasion) | | `ch2_met_philon`, `ch2_philon_bargain` |
+| 8 | Stoa Poikile | Ledge (`MELO_REACH`, `conversation_id = ch2_philon`): Melo fetches the weight, then the conversation opens at `trade` | Item `item_scroll_weight`, swapped for `item_pipe_blueprint`; the Fountain House opens | `ch2_got_scroll_weight`, `ch2_has_pipe_blueprint` |
+| 9 | Fountain House | Arriving: `ch2_fountain_arrival` starts by itself | | `ch2_fountain_arrived` |
+| 10 | Fountain House | Use `item_olive_oil` on the grate (`USE_TARGET`, `minigame_id = ch2_agora_pipes`, kept in the satchel): its `success` lines, then the mini-game (§17) | The Agora Pipe puzzle | `ch2_grate_oiled` |
+| 11 | Fountain House | Solve the puzzle (a click on the grate reopens it) | The grate hides, the Clay Pipe Elbow shows | `ch2_pipes_solved` |
+| 12 | Fountain House | Driada Sense reaches the elbow (`has_mythic_magic`) | Its `sensed` lines | `ch2_sensed_echo_magic` |
+| 13 | Fountain House | Elbow (`MELO_REACH`, `required_flag = ch2_sensed_echo_magic`, conversation `ch2_echo_pebble`) | Clues `clue_echo_pebble` and `clue_kleon_ostrakon`; the Bouleuterion opens | `ch2_herma_silenced`, `ch2_found_ostrakon` |
+| 14 | Bouleuterion | Arriving: `ch2_kleon` starts by itself | | `ch2_met_kleon` |
+| 15 | Bouleuterion | Kleon: present `clue_kleon_ostrakon` (target while `!ch2_complete`) | "Aha!" and the confession, ending with the lead to the Philosophers' Grove | `ch2_kleon_confessed`, `ch2_complete` |
+| 16 | – | `chapter.json`'s `complete_flag` is `ch2_complete` | The Chapter Complete banner ("will return in Chapter 3") | |
+
+- Clues: 3 are needed to finish, and the Mint anvil's is the fourth. Stories: all 5 are optional topics or gags: Eleni's
+  "What's it like working in the Agora every day?" (`myth_agora`), Kallias's "What exactly was stolen?"
+  (`myth_owl_coins`, with `item_silver_coin`), Argos (`myth_argos`), Philon's "Water pipes" (`myth_aqueduct`) and
+  Kleon's "What does demokratia actually mean?" (`myth_demokratia`).
+- Chapter 2 has no `combinations.json`: two items that don't combine play Chapter 1's fallback lines (§10).
+- **Never stuck.** Every locked door or hotspot says what is missing. Melo's tier-3 hint always names the exact next
+  click. The pipe puzzle reopens without the oil, and Ask Melo for Help can finish it. Kleon's Clue button is there from
+  his first menu, and a wrong clue costs nothing.
+
+**The conversations** (`data/ch2/dialogue/`):
+
+| Conversation | Where and when | Notes |
+|---|---|---|
+| `ch2_agora_arrival` | Agora: arriving the first time | Scene 1 Part A: the Herma (speaker `herma`, in italics) and the Shoppers (`shoppers`) |
+| `ch2_eleni` | Agora: Eleni | Scene 1 Part B, 5 topics (two menus); the olive oil |
+| `ch2_kallias` | Mint: arriving, then Kallias | Scene 2, 4 topics (two menus); the silver coin |
+| `ch2_philon` | Stoa Poikile: arriving, Philon, and after the ledge | Scene 3: the persuasion, the trade (`trade`, after Melo fetches the weight), then 4 topics (two menus). Before the trade he repeats his request (`waiting`) |
+| `ch2_fountain_arrival` | Fountain House: arriving the first time | Scene 4, lines 1–2 |
+| `ch2_echo_pebble` | Fountain House: the Clay Pipe Elbow | Scene 4, lines 7–11: the Echo-Pebble and the ostrakon. Afterwards one line (`empty`) |
+| `ch2_kleon` | Bouleuterion: arriving, then Kleon | Scene 5: 4 topics (two menus), Present Clue with two wrong-clue reactions, the confession, then `after_case` |
+
+Scene 4's lines 3–4 are the grate's `success` lines, line 5 the mini-game's `complete` line and line 6 the elbow's
+`sensed` line. Scene 1 Part C is the Herma close-up (`inspections.json`), and the optional hotspots' lines are in
+`rooms.json`.
+
+**Engine additions** (all optional, so earlier content works unchanged):
+
+| Where | What | See |
+|---|---|---|
+| `chapter.json`, `GameData` | `first_room`; `get_next_chapter()`, `get_item_chapter()` | §10 |
+| `ChapterComplete`, `GameUI` | **On to Chapter N!** and `next_chapter_requested` | §20 |
+| `CityMap` | Only the current chapter's pins | §17 |
+| `Hotspot` | `success` lines before a mini-game; a click reopens an unsolved one | §17 |
+| `BaseRoom`, `Hotspot` | Hidden blockout props stay hidden when a room loads (`is_blockout_shown()`); fixes Chapter 1's decoy amphora | §16 |
+| `AgoraPipeMiniGame` | The pipe puzzle and its `settings` | §10, §20 |
+| `PottersEyeOverlay.tscn` | The `inspect_herma_base` pixel stand-in | §19 |
+| `tools/validate_data.py` | `first_room` and the new UI text keys | §20 |
+
+**Lines not in the script** (§13 Q38). The game needs these 24 lines, and the script does not have them. Their
+`line_id`s are in `data/ch2/` like every other line. Please approve or rewrite them.
+
+| # | Where | Line |
+|---|---|---|
+| 1 | Agora, Mint door before the Herma close-up | **Melo:** The Mint? That's where Athens makes its silver coins. Let's figure out this shouting statue first! |
+| 2 | Agora, Stoa door before Kallias's drain | **Melo:** The Stoa Poikile can wait—something strange is going on right here in the Agora! |
+| 3 | Agora, Fountain House door before the blueprint | **Itaios:** The Fountain House? Not yet, Melo—we don't even know where to look over there. |
+| 4 | Agora, Bouleuterion door before the ostrakon | **Itaios:** That's the Bouleuterion (Council House). We can't just barge in on the Council without a very good reason! |
+| 5 | Mint, anvil before Kallias's drain | **Itaios:** That's where the stamp vanished. Let's hear the whole story from Kallias first. |
+| 6 | Fountain House, elbow before Driada Sense | **Melo:** That clay elbow is giving me goosebumps... Let me use my Driada Sense first! |
+| 7 | Fountain House, elbow after the pebble | **Melo:** Nothing else in that pipe now but a very quiet echo. |
+| 8 | Potter's Eye intro (the Herma) | **Itaios:** Potter's Eye time! Let's take a close look at the bottom of this Herma. |
+| 9 | Kleon, wrong clue 1 | **Kleon:** Bah! Is that supposed to rattle a true Athenian orator? Next! |
+| 10 | Kleon, wrong clue 2 | **Kleon:** Hmph! My tunic is still spotless, and that proves nothing! |
+| 11 | Mini-game, intro | **Itaios:** The Bouleuterion pipe comes in on the left, and the Herma is on the right. Let's turn the twisted joints until they line up! |
+| 12 | Mini-game, resume | **Melo:** Welcome back! The pipes waited for us. |
+| 13 | Mini-game, help | **Melo:** These two were the trickiest. There—locked in place! |
+| 14 | Mini-game, help | **Melo:** A little Dryad breeze, and... click, click! |
+| 15 | Hint: Kallias 1 | **Melo:** Did you hear Kallias shouting? Something priceless vanished from the Mint! |
+| 16 | Hint: Kallias 2 | **Itaios:** Kallias works right above those old pipes. He might know where they lead. |
+| 17 | Hint: Kallias 3 | **Melo:** Go into the Athenian Mint, talk to Kallias, and ask where the water-drain in the floor leads. |
+| 18 | Hint: sense 1 | **Melo:** Something about that clay pipe elbow feels... giggly. |
+| 19 | Hint: sense 2 | **Itaios:** If a god or goddess meddled with these pipes, a Driada (tree nymph) would feel it. |
+| 20 | Hint: sense 3 | **Melo:** In the Public Fountain House, press Tab to use my Driada Sense on the clay pipe elbow. |
+| 21 | Hint: pebble 1 | **Melo:** Something tickly is still stuck inside that pipe... |
+| 22 | Hint: pebble 2 | **Itaios:** Small, tight places are Melo's department. |
+| 23 | Hint: pebble 3 | **Melo:** Click the clay pipe elbow in the Fountain House to send me in! |
+| 24 | Driada Sense, later magic | **Melo:** My wings are still tingling! That giggly, chaotic magic was hiding right inside that pipe... |
+
+Script lines used twice: Philon's request (`waiting`, the second half of his bargain line), Kleon's after-the-case line
+(*"Shh! Keep your voice down!"*), Melo's rusted-grate line (the grate's `default` and the arrival), and Melo's last line
+of the chapter (the hints' `all_done`).
+
+Other text written for Stage 8: the submenu labels ("About this morning...", "About the theft...", "About the
+Council...", "Stoa Poikile & water pipes...", "Back to the case.", "We'll be back soon!"), the mini-game's title "Connect
+the Echo-Pipe" and instructions "Click a pipe to turn it!", the hotspot name "Clay Pipe Elbow", the four suspects'
+alibis, and the UI texts "Echo: {placed} of {total} pipes", "The echo is through!", "Their next case: Chapter {next},
+{title}!" and "On to Chapter {next}!".

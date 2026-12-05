@@ -1,0 +1,24 @@
+{
+  "clues": [
+    {
+      "id": "clue_hollow_herma",
+      "name": "Hollow Herma Base",
+      "description": "Fresh terracotta mortar seals a hollow pipe opening beneath the marble Herma."
+    },
+    {
+      "id": "clue_mint_chalk",
+      "name": "Blue-Green Chalk at the Mint",
+      "description": "The same rare mineral chalk from the Kerameikos Pavilion was smudged beside Kallias's empty anvil."
+    },
+    {
+      "id": "clue_echo_pebble",
+      "name": "Silenced Echo-Pebble",
+      "description": "An enchanted golden pebble pulled from the Fountain House pipe—left by an immortal spirit of chaos to keep the Herma shouting on its own."
+    },
+    {
+      "id": "clue_kleon_ostrakon",
+      "name": "Kleon's Council Ostrakon",
+      "description": "A clay voting shard scratched with 'KLEON', found wedged right behind the hidden speaking-pipe."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "conversation_id": "ch2_philon",
+  "conditional_starts": [
+    {"required_flag": "ch2_has_pipe_blueprint", "node": "menu"},
+    {"required_flag": "ch2_got_scroll_weight", "node": "trade"},
+    {"required_flag": "ch2_philon_bargain", "node": "waiting"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "philon"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch2_philon_0001", "speaker": "philon", "expression": "worried", "text": "Argos! [greek=no]Ochi[/greek], you little rascal—give me back my bronze scroll-weight! My maps are blowing halfway to Piraeus!", "set_flag": "ch2_met_philon", "pronunciation_notes": {"Argos": "AR-gohs"}},
+      {"line_id": "ch2_philon_0002", "speaker": "argos", "expression": "happy", "text": "WOOF!", "direction": "Playfully tosses the shiny bronze weight up onto a high marble ledge, then wags his tail proudly"},
+      {"line_id": "ch2_philon_0003", "speaker": "itaios", "expression": "happy", "text": "Haha, look at that face! You named him [b]Argos[/b]—just like Odysseus's loyal hound from [i]The Odyssey[/i]!", "pronunciation_notes": {"Argos": "AR-gohs"}},
+      {"line_id": "ch2_philon_0004", "speaker": "melo", "text": "Careful, furball—those wings aren't chew toys! [greek=good morning]Kalimera[/greek], Philon! We're looking for an old blueprint of the Agora's water pipes.", "pronunciation_notes": {"Agora": "ah-goh-RAH", "Philon": "FEE-lohn"}},
+      {"line_id": "ch2_philon_0005", "speaker": "philon", "expression": "suspicious", "text": "Hold on, young potter! That Agora Pipe Blueprint is forty years old—hand-drawn on imported Egyptian [greek=papyrus]papyros[/greek]! I don't just lend rare city maps to kids so they can fold them into paper boats!", "pronunciation_notes": {"Agora": "ah-goh-RAH"}},
+      {"line_id": "ch2_philon_0006", "speaker": "itaios", "expression": "worried", "text": "I promise we're not playing around, Citizen Philon!", "pronunciation_notes": {"Philon": "FEE-lohn"}},
+      {"line_id": "ch2_philon_0007", "speaker": "itaios", "expression": "worried", "text": "Kallias at the [b]Athenian Mint[/b] sent us—the Official Silver Owl Coin Stamp was just stolen, and someone rigged the old clay pipes under the square to make the marble [greek]Herma[/greek] shout at the crowd!", "pronunciation_notes": {"Herma": "ER-mah", "Kallias": "KAH-lee-ahs"}},
+      {"line_id": "ch2_philon_0008", "speaker": "melo", "expression": "happy", "text": "Plus, you've got a flying [greek=tree nymph]Driada[/greek] standing right here—and a certain bronze scroll-weight stuck ten feet over your head."},
+      {"line_id": "ch2_philon_0009", "speaker": "melo", "expression": "happy", "text": "Tell you what: we rescue your weight from Argos's hiding spot, and you lend us the blueprint. Fair bargain?", "pronunciation_notes": {"Argos": "AR-gohs"}},
+      {"line_id": "ch2_philon_0010", "speaker": "philon", "expression": "thinking", "text": "Hmph... you drive a harder bargain than the merchants in Piraeus! [greek=alright]Endaxi[/greek], little [greek=tree nymph]Driada[/greek]—fetch my bronze scroll-weight from that marble ledge, and the blueprint is yours to borrow!", "set_flag": "ch2_philon_bargain"}
+    ],
+    "waiting": [
+      {"line_id": "ch2_philon_0011", "speaker": "philon", "expression": "thinking", "text": "[greek=alright]Endaxi[/greek], little [greek=tree nymph]Driada[/greek]—fetch my bronze scroll-weight from that marble ledge, and the blueprint is yours to borrow!"}
+    ],
+    "trade": [
+      {"line_id": "ch2_philon_0012", "speaker": "melo", "expression": "happy", "text": "Special delivery! [greek]Opa![/greek] Try catching [i]me[/i] next time, Argos!", "pronunciation_notes": {"Argos": "AR-gohs"}},
+      {"line_id": "ch2_philon_0013", "speaker": "philon", "expression": "happy", "text": "[greek=thank you]Efcharisto[/greek], little [greek=tree nymph]Driada[/greek]! Here—take my [b]Old Agora Pipe Blueprint[/b]! Just bring it back without dog drool on it.", "set_flag": "ch2_has_pipe_blueprint", "add_item": "item_pipe_blueprint", "remove_item": "item_scroll_weight", "pronunciation_notes": {"Agora": "ah-goh-RAH"}}
+    ],
+    "menu": [],
+    "stoa_pipes": [],
+    "pipes": [
+      {"line_id": "ch2_philon_0014", "speaker": "philon", "text": "Look at the red lines on that blueprint:"},
+      {"line_id": "ch2_philon_0015", "speaker": "philon", "text": "the main terracotta line starts at the [b]Public Fountain House[/b], branches right underneath the [b]marble [greek]Herma[/greek][/b] and the [b]Athenian Mint[/b], and ends inside the [b]Bouleuterion[/b] (Council House).", "pronunciation_notes": {"Herma": "ER-mah", "Bouleuterion": "voo-lef-TEH-ree-ohn"}},
+      {"line_id": "ch2_philon_0016", "speaker": "philon", "text": "Half those older clay pipes are dry now—hollow as a flute!"},
+      {"line_id": "ch2_philon_0017", "speaker": "itaios", "expression": "surprised", "text": "Hollow as a flute! That's how sound travels straight into the [greek]Herma[/greek]! We need to check the [b]Public Fountain House[/b] next!", "pronunciation_notes": {"Herma": "ER-mah"}}
+    ],
+    "stranger": [
+      {"line_id": "ch2_philon_0018", "speaker": "philon", "expression": "thinking", "text": "Yes! Yesterday afternoon—tall, hurried, pulled their hood low. Bought a blank [b]dark slate board[/b] and asked which trail climbs quickest up to the [b]Philosophers' Grove[/b].", "set_flag": "ch2_philon_helped"},
+      {"line_id": "ch2_philon_0019", "speaker": "philon", "expression": "thinking", "text": "Odd fellow—had bright blue-green chalk dust all over their cuffs!"},
+      {"line_id": "ch2_philon_0020", "speaker": "melo", "expression": "surprised", "text": "Blue-green chalk again! Everything connects!"}
+    ],
+    "stoa": [
+      {"line_id": "ch2_philon_0021", "speaker": "itaios", "expression": "happy", "text": "Look at these huge murals, Melo! [greek]Stoa Poikile[/greek] literally means 'Painted Porch.' Anyone in Athens can walk in here for free to get out of the sun, admire art, and listen to thinkers debate!", "pronunciation_notes": {"Stoa Poikile": "stoh-AH poy-KEE-leh"}},
+      {"line_id": "ch2_philon_0022", "speaker": "philon", "expression": "happy", "text": "True! People hang out here arguing about wisdom so often, I swear one day they'll name a whole school of philosophy after this porch!"}
+    ],
+    "water": [
+      {"line_id": "ch2_philon_0023", "speaker": "itaios", "expression": "thinking", "text": "Wait—you said these pipes are made of baked [greek=clay]pilos[/greek]? Where does all the water in the Agora's fountains even come from?", "pronunciation_notes": {"Agora": "ah-goh-RAH"}},
+      {"line_id": "ch2_philon_0024", "speaker": "philon", "text": "All the way from fresh mountain springs on [b]Mount Hymettus[/b]!", "add_myth_entry": "myth_aqueduct", "pronunciation_notes": {"Hymettus": "ee-MEE-tohs"}},
+      {"line_id": "ch2_philon_0025", "speaker": "philon", "text": "Generations ago, Athenian builders carved underground tunnels and linked hundreds of fitted terracotta pipes together—"},
+      {"line_id": "ch2_philon_0026", "speaker": "philon", "text": "carrying clean spring water miles into the city's [b]Public Fountain Houses[/b] so families, bakers, and workshops never run dry in the summer heat!"},
+      {"line_id": "ch2_philon_0027", "speaker": "itaios", "expression": "happy", "text": "Fitted terracotta pipes! That means [greek]Kerameikos[/greek] potters literally keep all of Athens hydrated!"},
+      {"line_id": "ch2_philon_0028", "speaker": "melo", "expression": "happy", "text": "And apparently they also accidentally built the world's loudest marble echo-tube."}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "Underground pipes", "next_node": "pipes"},
+      {"label": "Cloaked stranger", "next_node": "stranger"},
+      {"label": "Stoa Poikile & water pipes...", "next_node": "stoa_pipes"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ],
+    "stoa_pipes": [
+      {"label": "Stoa Poikile", "next_node": "stoa"},
+      {"label": "Water pipes", "next_node": "water"},
+      {"label": "Back to the case.", "next_node": "menu"}
+    ]
+  },
+  "next_nodes": {
+    "trade": "menu",
+    "pipes": "menu",
+    "stranger": "menu",
+    "stoa": "stoa_pipes",
+    "water": "stoa_pipes"
+  }
+}
