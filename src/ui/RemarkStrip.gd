@@ -50,6 +50,7 @@ func _ready() -> void:
 		_text.add_theme_font_size_override(font_name, FONT_SIZE)
 	_text.add_theme_color_override("default_color", PixelUI.INK)
 	add_child(_text)
+	GameFonts.register(_text)  # Settings > Readable font
 	_voice = AudioStreamPlayer.new()
 	_voice.name = "Voice"
 	_voice.bus = VOICE_BUS
@@ -127,7 +128,8 @@ func _next_line() -> void:
 	_text.text = format_line(_current_line)
 	visible = true
 	var text := String(_current_line.get("text", ""))
-	_line_left = maxf(Subtitles.MIN_SECONDS, Subtitles.EXTRA_SECONDS + Subtitles.SECONDS_PER_CHARACTER * text.length())
+	_line_left = maxf(Subtitles.MIN_SECONDS, Subtitles.EXTRA_SECONDS + Subtitles.SECONDS_PER_CHARACTER * text.length()) \
+		* SaveManager.get_reading_time_scale()
 	var path := GameData.get_voice_path(String(_current_line.get("line_id", "")))
 	if not path.is_empty():
 		_voice.stream = AssetLoader.load_audio(path, AssetLoader.AudioKind.VOICE)

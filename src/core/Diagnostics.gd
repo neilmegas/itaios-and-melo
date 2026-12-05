@@ -72,6 +72,9 @@ func _ready() -> void:
 	_build_ui()
 	_build_audio()
 	get_tree().root.size_changed.connect(_refresh_info)
+	# Since Stage 6 SaveManager takes F11 / Alt+Enter first (so the window mode is
+	# remembered in settings.cfg); this still shows it as the last action.
+	SaveManager.settings_changed.connect(_on_settings_changed)
 	_refresh_info()
 	print("[Diagnostics] Stage 0 self-test running. Placeholders in use: %d" % AssetLoader.get_missing_assets().size())
 
@@ -220,11 +223,13 @@ func _play_test_sound(keycode: int) -> void:
 # --- Helpers -----------------------------------------------------------------
 
 func _toggle_fullscreen() -> void:
-	var mode := DisplayServer.window_get_mode()
-	if mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-	else:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	SaveManager.toggle_fullscreen()
+
+
+func _on_settings_changed(key: String) -> void:
+	if key == SaveManager.SETTING_WINDOW_MODE:
+		_last_action = "toggle_fullscreen"
+		_refresh_info()
 
 
 func _refresh_info() -> void:

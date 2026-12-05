@@ -41,9 +41,9 @@ const ACTION_INTERACT := &"interact"
 const ACTION_PRESENT_CLUE := &"toggle_scroll"
 
 ## Dialogue text size in base pixels (8 is the minimum, CLAUDE.md section 3).
-## Settings will make this adjustable.
 const FONT_SIZE := 9
-## Typewriter speed. Settings will make this adjustable.
+## Typewriter speed at the Normal text speed. Settings > Text speed scales it
+## (SaveManager.get_text_speed_scale(): Slow is half, Instant shows the whole line).
 const CHARACTERS_PER_SECOND := 40.0
 ## One blip every this many letters.
 const BLIP_EVERY := 2
@@ -96,6 +96,10 @@ func _ready() -> void:
 	_panel.texture = PixelUI.make_panel(Vector2i(_panel.size))
 	_next_arrow.texture = PixelUI.make_next_arrow()
 	_style_text()
+	# Settings > Readable font switches the conversation text, choices and notes.
+	GameFonts.register(_text)
+	GameFonts.register(_choices)
+	GameFonts.register(_toast)
 	PixelUI.style_text_button(_clue_button, 8, true)
 	_clue_button.text = _ui_text["present_clue_button"]
 	_clue_button.pressed.connect(_on_clue_button_pressed)
@@ -107,8 +111,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if state == State.CLOSED:
-		return
+	if state == State.CLOSED or SettingsMenu.is_any_open():
+		return  # the line waits behind the Settings menu (Stage 6)
 	_grace = maxf(0.0, _grace - delta)
 	if state == State.TYPING:
 		_type(delta)
@@ -197,6 +201,7 @@ func show_line(speaker_id: String, display_name: String, side: String, expressio
 	_clue_button.visible = false
 	_next_arrow.visible = false
 	_text.visible = true
+	_set_text_size(FONT_SIZE)
 	_text.text = text
 	_text.visible_characters = 0
 	_parsed_text = _text.get_parsed_text()
@@ -208,7 +213,7 @@ func show_line(speaker_id: String, display_name: String, side: String, expressio
 	_blip_pitch = blip_pitch
 	state = State.TYPING
 	_check_overflow()
-	if _total_characters == 0:
+	if _total_characters == 0 or SaveManager.is_text_instant():
 		_finish_typing()
 
 
@@ -294,7 +299,7 @@ func _type(delta: float) -> void:
 	if _pause > 0.0:
 		_pause -= delta
 		return
-	_type_budget += delta * CHARACTERS_PER_SECOND
+	_type_budget += delta * CHARACTERS_PER_SECOND * SaveManager.get_text_speed_scale()
 	while _type_budget >= 1.0 and _text.visible_characters < _total_characters:
 		_type_budget -= 1.0
 		_text.visible_characters += 1
@@ -361,8 +366,7 @@ func _on_clue_button_pressed() -> void:
 # --- Layout and helpers -----------------------------------------------------------
 
 func _style_text() -> void:
-	for font_name: String in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size", "mono_font_size"]:
-		_text.add_theme_font_size_override(font_name, FONT_SIZE)
+	_set_text_size(FONT_SIZE)
 	_text.add_theme_color_override("default_color", PixelUI.INK)
 	_text.add_theme_constant_override("line_separation", 1)
 	_text.bbcode_enabled = true
@@ -405,9 +409,23 @@ func _arrow_base_y() -> float:
 	return _text.position.y + _text.size.y - _next_arrow.size.y
 
 
+func _set_text_size(font_size: int) -> void:
+	for font_name: String in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size", "mono_font_size"]:
+		_text.add_theme_font_size_override(font_name, font_size)
+
+
+## Too long for the box: a red error with the standard font (the line needs
+## shortening). With the readable font, which is a little wider, the line is
+## set one size smaller (never below 8 px) so it still fits.
 func _check_overflow() -> void:
 	var needed := _text.get_content_height()
-	if needed > _text.size.y + 1 and not _reported_overflow.has(_parsed_text):
+	if needed <= _text.size.y + 1:
+		return
+	if GameFonts.is_readable():
+		if FONT_SIZE > GameFonts.MIN_FONT_SIZE:
+			_set_text_size(GameFonts.MIN_FONT_SIZE)
+		return
+	if not _reported_overflow.has(_parsed_text):
 		_reported_overflow[_parsed_text] = true
 		push_error("DialogueBox: this line is too long for the box (%d px, room for %d): \"%s\"" % [needed, int(_text.size.y), _parsed_text.left(60)])
 

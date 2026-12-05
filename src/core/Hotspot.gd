@@ -339,6 +339,7 @@ func _use_item(room: BaseRoom, item_id: String, finished: Callable) -> void:
 			GameState.remove_item(item_id)
 		_give_clue()
 		_mark_done()
+		SaveManager.notify_puzzle_solved("use " + hotspot_id)
 		_say(room, GameData.LINES_SUCCESS, finished)
 		return
 	if GameData.get_hotspot_beats(hotspot_id, GameData.LINES_WRONG_ITEM).is_empty():

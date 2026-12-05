@@ -15,7 +15,7 @@ config_version=5
 config/name="Itaios & Melo"
 config/description="A bright pixel-art point-and-click detective adventure across Classical Athens and Mount Olympus."
 config/version="0.0.1"
-run/main_scene="res://scenes/rooms/ch1/ch1_pottery_workshop.tscn"
+run/main_scene="res://scenes/ui/TitleScreen.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="ItaiosAndMelo"
 config/features=PackedStringArray("4.3", "GL Compatibility")
@@ -29,7 +29,9 @@ buses/default_bus_layout="res://default_bus_layout.tres"
 
 GameState="*res://src/autoload/GameState.gd"
 AudioManager="*res://src/autoload/AudioManager.gd"
+SaveManager="*res://src/autoload/SaveManager.gd"
 DialogueManager="*res://src/autoload/DialogueManager.gd"
+AchievementManager="*res://src/autoload/AchievementManager.gd"
 SceneRouter="*res://src/autoload/SceneRouter.gd"
 
 [display]

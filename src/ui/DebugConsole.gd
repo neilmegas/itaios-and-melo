@@ -10,13 +10,15 @@ extends CanvasLayer
 ## Tabs: Rooms (jump anywhere), Items (add/remove), Clues (add/remove), Flags
 ## (inspect, toggle, add), State (reset, unlock rooms, print). The command line
 ## at the bottom accepts the same actions as text, plus the Stage 4 tools
-## (myth, suspect, inspect, hint, sense); type "help".
+## (myth, suspect, inspect, hint, sense), the Stage 5 tools (flashback,
+## minigame, chapter) and the Stage 6 tools (save, load, slots, ach, unach,
+## title); type "help".
 
 const ACTION_TOGGLE := &"toggle_debug_console"
 const ACTION_CLOSE := &"pause_menu"
 const DIAGNOSTICS_SCENE := "res://scenes/core/Diagnostics.tscn"
 const OUTPUT_LINES := 3
-const HELP_TEXT := "room <id> | item <id> | drop <id> | clue <id> | unclue <id> | flag <name> [true|false|number] | unflag <name> | unlock <id|all> | myth <id> | unmyth <id> | suspect <id> | inspect <id> | uninspect <id> | hint | sense | flashback <id> | minigame <id|solve> | chapter | reset | state | help"
+const HELP_TEXT := "room <id> | item <id> | drop <id> | clue <id> | unclue <id> | flag <name> [true|false|number] | unflag <name> | unlock <id|all> | myth <id> | unmyth <id> | suspect <id> | inspect <id> | uninspect <id> | hint | sense | flashback <id> | minigame <id|solve> | chapter | save | load <slot> | slots | ach [id] | unach <id|all> | title | reset | state | help"
 
 const COLOR_PANEL := Color(0.07, 0.08, 0.13, 0.94)
 const COLOR_BUTTON := Color(0.17, 0.2, 0.3)
@@ -160,6 +162,20 @@ func run_command(text: String) -> String:
 			var ui := SceneRouter.get_ui()
 			close()
 			reply = "Chapter banner shown." if ui != null and ui.show_chapter_complete() else "The chapter banner cannot show right now."
+		"save":
+			reply = "Saved to slot %d." % SaveManager.get_active_slot() if SaveManager.save_now() \
+				else "Nothing saved: no profile is being played, or the game is busy (a conversation, puzzle or fade)."
+		"load":
+			reply = _load_slot(argument)
+		"slots":
+			reply = _describe_slots()
+		"ach":
+			reply = _achievement_command(argument)
+		"unach":
+			reply = _lock_achievement(argument)
+		"title":
+			close()
+			reply = "Back to the title screen." if SaveManager.return_to_title() else "Cannot go to the title right now."
 		"reset":
 			reply = _reset_state()
 		"state":
@@ -172,6 +188,48 @@ func run_command(text: String) -> String:
 
 
 # --- Actions ------------------------------------------------------------------
+
+func _load_slot(argument: String) -> String:
+	if not argument.is_valid_int():
+		return "Usage: load <slot>, where slot is 1 to %d." % SaveManager.SLOT_COUNT
+	var slot := argument.to_int()
+	if SaveManager.get_slot_summary(slot)["state"] != SaveManager.STATE_OK:
+		return "Slot %d has no adventure to load. Type slots." % slot
+	close()
+	return "Loading slot %d." % slot if SaveManager.load_slot(slot) else "Cannot load slot %d right now." % slot
+
+
+func _describe_slots() -> String:
+	var parts: PackedStringArray = []
+	for slot in range(1, SaveManager.SLOT_COUNT + 1):
+		var summary := SaveManager.get_slot_summary(slot)
+		var state := String(summary["state"])
+		if state == SaveManager.STATE_OK:
+			parts.append("%d: %s, %s, %s, %s" % [slot, summary["name"], summary["chapter"], summary["room_id"],
+				ChapterComplete.format_time(float(summary["playtime_seconds"]))])
+		else:
+			parts.append("%d: %s" % [slot, state])
+	var active := SaveManager.get_active_slot()
+	return "%s (playing: %s)" % [" | ".join(parts), str(active) if active > 0 else "none"]
+
+
+func _achievement_command(achievement_id: String) -> String:
+	if achievement_id.is_empty():
+		return "Achievements %d of %d: %s" % [AchievementManager.get_unlocked_count(),
+			AchievementManager.get_achievement_ids().size(), ", ".join(AchievementManager.get_unlocked_ids())]
+	if AchievementManager.get_achievement(achievement_id).is_empty():
+		return "No achievement '%s'. Achievements: %s" % [achievement_id, ", ".join(AchievementManager.get_achievement_ids())]
+	return "Achievement %s unlocked (close the console to see its card)." % achievement_id if AchievementManager.unlock(achievement_id) \
+		else "Achievement %s was already unlocked." % achievement_id
+
+
+func _lock_achievement(argument: String) -> String:
+	if argument == "all":
+		AchievementManager.reset_progress()
+		return "Every achievement and counter reset."
+	if AchievementManager.lock(argument):
+		return "Achievement %s locked again." % argument
+	return "Achievement '%s' was not unlocked." % argument
 
 func _jump_to(room_id: String) -> String:
 	if not GameData.has_room(room_id):

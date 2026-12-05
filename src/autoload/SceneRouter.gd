@@ -5,7 +5,8 @@ extends Node
 ##   places Itaios at the new room's EntryMarker (Melo appears beside him), and
 ##   fades back in. Clicks and hotkeys are blocked while the screen is dark.
 ## - It also owns the persistent game UI (scenes/ui/GameUI.tscn: cursor, HUD,
-##   subtitles, satchel, City Map, DebugConsole), so the UI survives room changes.
+##   subtitles, satchel, City Map, DebugConsole, Settings, achievement toasts),
+##   so the UI survives room changes and trips to the title screen.
 ##   The room UI is shown only while a BaseRoom is on screen, so scenes such as
 ##   Diagnostics keep the normal mouse.
 ## - The fade lives on CanvasLayer 50 (CLAUDE.md section 3).
@@ -22,6 +23,8 @@ signal room_change_started(room_id: String)
 signal room_change_finished(room_id: String)
 
 const GAME_UI_SCENE := "res://scenes/ui/GameUI.tscn"
+## The title screen (Stage 6), also the project's main scene.
+const TITLE_SCENE := "res://scenes/ui/TitleScreen.tscn"
 ## The EntryMarker used when no other entry is asked for.
 const DEFAULT_ENTRY := EntryMarker.DEFAULT_ID
 const FADE_LAYER := 50
@@ -85,6 +88,15 @@ func go_to_scene(path: String) -> bool:
 		return false
 	_change_scene(path, "", "")
 	return true
+
+
+## Fades to the title screen. SaveManager.return_to_title() saves first; call that instead.
+func go_to_title() -> bool:
+	if _transitioning:
+		return false
+	if ui != null:
+		ui.close_everything()
+	return go_to_scene(TITLE_SCENE)
 
 
 ## True while the screen is fading or a new room is loading.

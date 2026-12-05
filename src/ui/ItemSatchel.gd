@@ -201,6 +201,7 @@ func combine(item_a: String, item_b: String) -> bool:
 	if ui != null:
 		ui.play_sound(ITEM_GET_SOUND)
 	print("[satchel] '%s' + '%s' = '%s'" % [item_a, item_b, result])
+	SaveManager.notify_puzzle_solved("combine " + String(combination["id"]))
 	if room != null:
 		room.say_next(String(combination["id"]), combination["beats"])
 	items_combined.emit(item_a, item_b, result)

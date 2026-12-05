@@ -23,6 +23,9 @@ Requested so far (all missing for now):
 | `sfx_piece_lift.ogg` | A mini-game shard is picked up or turned (Stage 5) | Built-in tick |
 | `sfx_clay_clink.ogg` | A shard clicks into its spot (Stage 5) | Built-in clay clink |
 | `ui_chapter_complete.ogg` | The "Chapter complete!" banner (Stage 5) | Built-in fanfare |
+| `ui_achievement.ogg` | The "Achievement unlocked!" card (Stage 6) | Built-in warm chime |
+| `ui_menu_select.ogg` | A title-screen or Settings button is chosen, or Settings opens (Stage 6) | Built-in soft tick |
+| `ui_menu_back.ogg` | A menu closes or goes back (Stage 6) | Built-in lower tick |
 
 Dialogue text blips are generated in code and need no files.
 

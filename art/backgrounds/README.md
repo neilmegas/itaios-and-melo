@@ -8,6 +8,8 @@
   A panel's `"image"` in `data/chN/flashbacks.json` can name another file.
 - Mini-game pictures (Stage 5): `mg_<minigame_id>.png`, for example `mg_ch1_vase_reconstruction.png`: the whole pot on a
   transparent background, up to 280x176. The Vase Reconstruction mini-game cuts it into shards by itself.
+- Title screen (Stage 6): `bg_title.png`, 480x270. Until it exists, the title screen paints its own evening view of
+  Athens in code. Optional title logo: `art/ui/ui_title_logo.png` (up to 300x64) replaces the "Itaios & Melo" text.
 - A missing file shows up in game as a labeled checkerboard placeholder. The game never crashes.
 
 See `CLAUDE.md` at the project root for the full contract.

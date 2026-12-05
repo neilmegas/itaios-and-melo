@@ -26,6 +26,7 @@ enum AudioKind { AUTO, SFX, MUSIC, VOICE, UI }
 ## Tried in order when the requested file is missing (e.g. foo.png -> foo.webp).
 const TEXTURE_EXTENSIONS := ["png", "webp"]
 const AUDIO_EXTENSIONS := ["ogg", "wav", "mp3"]
+const FONT_EXTENSIONS := ["ttf", "otf", "woff2", "woff"]
 
 ## Default placeholder canvas per art folder (see the art canvas table in CLAUDE.md).
 const DEFAULT_SIZES := {
@@ -98,6 +99,16 @@ static func load_audio(path: String, kind: AudioKind = AudioKind.AUTO) -> AudioS
 	if kind == AudioKind.AUTO:
 		kind = _kind_for(path)
 	return make_fallback_blip(kind)
+
+
+## Returns the font at [param path] (.ttf, .otf or .woff2), or null if there is
+## none. Fonts are optional extras (Stage 6: the readable-font setting falls back
+## to the computer's own fonts), so a missing font is NOT reported as missing.
+static func load_font(path: String) -> Font:
+	var real_path := resolve_path(path, FONT_EXTENSIONS)
+	if real_path.is_empty():
+		return null
+	return ResourceLoader.load(real_path, "Font") as Font
 
 
 ## True if a real (non-placeholder) texture can be loaded for [param path].

@@ -384,6 +384,22 @@ func _on_state_reset() -> void:
 	_visited.clear()
 
 
+## The choices already picked (drawn faded), for SaveManager.
+func get_save_data() -> Dictionary:
+	return {"visited": _visited.keys()}
+
+
+## Restores [method get_save_data]. Call it after GameState.from_dict(), whose
+## state_reset signal clears the list.
+func load_save_data(data: Dictionary) -> void:
+	_visited.clear()
+	var visited: Variant = data.get("visited", [])
+	if typeof(visited) == TYPE_ARRAY:
+		for key: Variant in visited:
+			if typeof(key) == TYPE_STRING:
+				_visited[key] = true
+
+
 func _parse(data: Dictionary, path: String) -> Dictionary:
 	if data.is_empty():
 		return {}  # DataLoader has already reported the file

@@ -1,0 +1,70 @@
+{
+  "achievements": [
+    {
+      "id": "first_clue",
+      "name": "Sharp Eyes",
+      "description": "Find your very first clue.",
+      "trigger": {"type": "count", "of": "clues", "at_least": 1}
+    },
+    {
+      "id": "first_myth",
+      "name": "Once Upon a Myth",
+      "description": "Discover your first story for the Detective Scroll.",
+      "trigger": {"type": "count", "of": "myths", "at_least": 1}
+    },
+    {
+      "id": "driada_sense_magic",
+      "name": "Tingling Wings",
+      "description": "Use Melo's Driada Sense to find real mythic magic.",
+      "trigger": {"type": "stat", "stat": "mythic_magic_sensed", "at_least": 1}
+    },
+    {
+      "id": "curious_clicker",
+      "name": "Curious Clicker",
+      "description": "Look at, talk to or poke 12 different things.",
+      "trigger": {"type": "stat", "stat": "hotspots_used", "at_least": 12}
+    },
+    {
+      "id": "potters_eye",
+      "name": "The Potter's Eye",
+      "description": "Find every hidden detail in a close-up.",
+      "trigger": {"type": "stat", "stat": "inspections_completed", "at_least": 1}
+    },
+    {
+      "id": "aha_moment",
+      "name": "Aha!",
+      "description": "Show someone exactly the right clue.",
+      "trigger": {"type": "stat", "stat": "clues_presented_right", "at_least": 1}
+    },
+    {
+      "id": "ch1_origin_memory",
+      "name": "How We Met",
+      "description": "Remember the day Itaios and Melo first met.",
+      "trigger": {"type": "flag", "when": "ch1_saw_origin_flashback"}
+    },
+    {
+      "id": "vase_mender",
+      "name": "Mender of Pots",
+      "description": "Put the broken amphora back together.",
+      "trigger": {"type": "flag", "when": "ch1_vase_rebuilt"}
+    },
+    {
+      "id": "ch1_clear",
+      "name": "The Decoy Uncovered",
+      "description": "Solve Chapter 1: The Case of the Decoy Amphora.",
+      "trigger": {"type": "flag", "when": "ch1_case_solved"}
+    },
+    {
+      "id": "ch1_all_clues",
+      "name": "Nothing Escapes Us",
+      "description": "Find every clue in Chapter 1.",
+      "trigger": {"type": "count", "of": "clues", "chapter": "ch1", "all": true}
+    },
+    {
+      "id": "ch1_all_stories",
+      "name": "Keeper of Stories",
+      "description": "Discover every story in Chapter 1.",
+      "trigger": {"type": "count", "of": "myths", "chapter": "ch1", "all": true}
+    }
+  ]
+}

@@ -4,9 +4,10 @@ extends Node
 ## across room changes, so the cursor, held item and satchel never flicker.
 ##
 ## Children, each on its own CanvasLayer (CLAUDE.md section 3):
-## HUD (10), Subtitles (20), ItemSatchel (30), CityMap (30), DetectiveScroll (30),
-## PottersEyeOverlay (30), FlashbackOverlay (30), MiniGameManager (30),
-## ChapterComplete (40), DebugConsole (100, debug builds only), SmartCursor (110).
+## HUD (10), AchievementToast (10), Subtitles (20), ItemSatchel (30), CityMap (30),
+## DetectiveScroll (30), PottersEyeOverlay (30), FlashbackOverlay (30),
+## MiniGameManager (30), ChapterComplete (40), SettingsMenu (40),
+## DebugConsole (100, debug builds only), SmartCursor (110).
 ## The DialogueBox (20) is not here: the DialogueManager autoload owns it.
 ##
 ## - Shown only while a room is on screen ([method set_room_active]); other
@@ -27,6 +28,12 @@ extends Node
 ##   chapter's complete_flag is set and nothing else is open.
 ## - Only one overlay is open at a time. While a conversation runs, the hotkeys
 ##   do nothing, and the HUD and satchel are hidden (group hide_during_dialogue).
+## - Stage 6: Esc or the HUD's gear opens the Settings menu ([method
+##   open_settings]), also during a conversation; its "Title screen" button goes
+##   back to the title through SaveManager. The "Achievement unlocked!" card
+##   waits until the room is clear. [method get_save_data] / [method
+##   load_save_data] keep the last close-up and half-done mini-games in saves,
+##   and [method set_menu_cursor] lends the SmartCursor to the title screen.
 
 ## Controls with this meta show its text as the cursor label when hovered.
 const META_CURSOR_LABEL := &"cursor_label"
@@ -49,6 +56,8 @@ const ACTION_POTTERS_EYE := &"potters_eye"
 @onready var flashback: FlashbackOverlay = $FlashbackOverlay
 @onready var minigames: MiniGameManager = $MiniGameManager
 @onready var chapter_complete: ChapterComplete = $ChapterComplete
+@onready var settings: SettingsMenu = $SettingsMenu
+@onready var achievement_toast: AchievementToast = $AchievementToast
 @onready var cursor: SmartCursor = $SmartCursor
 ## Null in release builds (the console removes itself).
 @onready var debug_console: DebugConsole = get_node_or_null("DebugConsole") if OS.is_debug_build() else null
@@ -57,6 +66,7 @@ const ACTION_POTTERS_EYE := &"potters_eye"
 var hints: HintSystem
 
 var _room_active: bool = false
+var _menu_cursor: bool = false  # the title screen borrows the SmartCursor
 var _last_inspection: String = ""
 var _chapter_complete_pending: String = ""  # chapter waiting to show its banner
 
@@ -69,6 +79,9 @@ func _ready() -> void:
 	hud.scroll_requested.connect(open_scroll)
 	hud.hint_requested.connect(request_hint)
 	hud.sense_requested.connect(use_driada_sense)
+	hud.settings_requested.connect(open_settings)
+	settings.title_requested.connect(_on_title_requested)
+	achievement_toast.can_show = _can_show_achievement
 	hints = HintSystem.new()
 	hints.hints_given_changed.connect(hud.set_hint_pips)
 	satchel.selection_changed.connect(cursor.set_held_item)
@@ -103,6 +116,10 @@ func _process(_delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not _room_active or SceneRouter.is_transitioning() or is_debug_console_open():
+		return
+	if event.is_action_pressed(ACTION_CLOSE) and not is_modal_open() and not city_map.is_open():
+		open_settings()  # Esc, also during a conversation
+		get_viewport().set_input_as_handled()
 		return
 	if DialogueManager.is_active() or is_modal_open():
 		return  # the dialogue box, the open Scroll or Potter's Eye reads the keys
@@ -141,20 +158,67 @@ func set_room_active(active: bool) -> void:
 	satchel.visible = active
 	subtitles.visible = active
 	if not active:
-		city_map.close()
-		scroll.close()
-		potters_eye.close()
-		flashback.close()
-		minigames.close()
-		chapter_complete.close()
-		subtitles.stop()
-		satchel.deselect()
-	cursor.set_active(active)
+		close_everything()
+	cursor.set_active(active or _menu_cursor)
+	if not active and _menu_cursor:
+		cursor.show_target(SmartCursor.VERB_DEFAULT, "", SmartCursor.TargetKind.UI)  # the title screen's arrow
 
 
 ## True while a room is on screen and the room UI is shown.
 func is_room_active() -> bool:
 	return _room_active
+
+
+## Lends the SmartCursor (a plain arrow) to a menu scene such as the title
+## screen (true), or takes it back (false). Stage 6.
+func set_menu_cursor(on: bool) -> void:
+	_menu_cursor = on
+	cursor.set_active(_room_active or _menu_cursor)
+	if on and not _room_active:
+		cursor.show_target(SmartCursor.VERB_DEFAULT, "", SmartCursor.TargetKind.UI)
+
+
+## Closes every overlay, menu and line, and puts a held item back (leaving a
+## game for the title screen, or a room going away).
+func close_everything() -> void:
+	_close_overlays()
+	flashback.close()
+	minigames.close()
+	chapter_complete.close()
+	settings.close()
+	subtitles.stop()
+	satchel.deselect()
+
+
+## Opens the Settings menu over the game (Esc or the HUD's gear). Stage 6.
+func open_settings() -> void:
+	if not _room_active or SceneRouter.is_transitioning() or settings.is_open():
+		return
+	satchel.deselect()
+	settings.open(true)
+
+
+## True while the in-game Settings menu is open.
+func is_settings_open() -> bool:
+	return settings.is_open()
+
+
+## What a save file keeps of the UI: the last Potter's Eye close-up (E reopens
+## it) and every half-done mini-game's pieces. Stage 6.
+func get_save_data() -> Dictionary:
+	return {
+		"last_inspection": _last_inspection,
+		"minigame_progress": SaveManager.encode_value(minigames.get_all_progress()),
+	}
+
+
+## Restores [method get_save_data]'s data ({} for a new game).
+func load_save_data(data: Dictionary) -> void:
+	var inspection: Variant = data.get("last_inspection", "")
+	_last_inspection = inspection if typeof(inspection) == TYPE_STRING and GameData.has_inspection(inspection) else ""
+	var progress: Variant = SaveManager.decode_value(data.get("minigame_progress", {}))
+	minigames.set_all_progress(progress if typeof(progress) == TYPE_DICTIONARY else {})
+	_chapter_complete_pending = ""
 
 
 ## Opens or closes the City Map.
@@ -199,11 +263,11 @@ func is_potters_eye_open() -> bool:
 
 
 ## True while an overlay that takes over the mouse is open: the Detective
-## Scroll, Potter's Eye, a flashback, a mini-game or the chapter banner. The
-## room ignores clicks meanwhile.
+## Scroll, Potter's Eye, a flashback, a mini-game, the chapter banner or the
+## Settings menu. The room ignores clicks meanwhile.
 func is_modal_open() -> bool:
 	return scroll.is_open() or potters_eye.is_open() or flashback.is_open() or minigames.is_open() \
-		or chapter_complete.is_open()
+		or chapter_complete.is_open() or settings.is_open()
 
 
 ## Opens the storybook flashback [param flashback_id] (data/chN/flashbacks.json),
@@ -250,6 +314,7 @@ func request_hint() -> void:
 		subtitles.stop()
 	var hint := hints.next_hint()
 	print("[Hint] objective '%s', tier %d" % [hint["objective_id"], int(hint["tier"]) + 1])
+	AchievementManager.record(AchievementManager.STAT_HINTS_ASKED)
 	AudioManager.play_ui(AudioManager.SOUND_HINT)
 	room.melo.face_towards(room.itaios.global_position.x)
 	subtitles.set_meta(&"hint_playing", true)
@@ -299,6 +364,9 @@ func play_sound(path: String) -> void:
 # --- Cursor -------------------------------------------------------------------
 
 func _update_cursor() -> void:
+	if settings.is_open():
+		cursor.show_target(SmartCursor.VERB_DEFAULT, "", SmartCursor.TargetKind.UI)
+		return
 	if minigames.is_open():
 		var hovered_control := get_viewport().gui_get_hovered_control() as Button
 		if hovered_control != null:
@@ -397,6 +465,18 @@ func _restore_satchel() -> void:
 	satchel.visible = _room_active and not DialogueManager.is_active() and not city_map.is_open() and not is_modal_open()
 
 
+## "Title screen" in the in-game Settings menu: SaveManager saves and fades out.
+func _on_title_requested() -> void:
+	SaveManager.return_to_title()
+
+
+## The achievement card waits for a clear room: no fade, conversation, overlay,
+## map or menu.
+func _can_show_achievement() -> bool:
+	return _room_active and not SceneRouter.is_transitioning() and not DialogueManager.is_active() \
+		and not is_modal_open() and not city_map.is_open() and not is_debug_console_open()
+
+
 ## A flashback or mini-game closed: the satchel comes back, and the chapter
 ## banner shows if it was waiting.
 func _on_modal_closed() -> void:
@@ -426,6 +506,7 @@ func _on_flags_changed(flag_name: String, value: Variant) -> void:
 	if value == null:
 		return
 	_chapter_complete_pending = chapter
+	SaveManager.notify_puzzle_solved("chapter " + chapter)
 	_try_show_chapter_complete.call_deferred()
 
 

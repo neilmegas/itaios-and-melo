@@ -108,6 +108,9 @@ func _ready() -> void:
 		label.bbcode_enabled = true
 		label.scroll_active = true
 		_style_scroll_bar(label.get_v_scroll_bar())
+	# Settings > Readable font switches the prompt, the list and the reading text.
+	for control: Control in [_prompt, _list, _header, _details]:
+		GameFonts.register(control)
 	_myth_badge.add_theme_font_size_override("font_size", FONT_SIZE)
 	_myth_badge.add_theme_color_override("font_color", PixelUI.CREAM)
 	_myth_badge.add_theme_stylebox_override("normal", PixelUI.make_box(BADGE_COLOR, PixelUI.INK, Vector4i(2, 0, 2, 0)))
@@ -303,6 +306,7 @@ func _build_list() -> void:
 		button.toggle_mode = true
 		button.button_group = _entry_group
 		button.clip_text = true
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS  # a wider readable font never spills
 		button.set_meta(META_ENTRY, entry_id)
 		button.add_theme_stylebox_override("pressed", PixelUI.make_box(PixelUI.GOLD, PixelUI.INK))
 		button.add_theme_constant_override("h_separation", 3)

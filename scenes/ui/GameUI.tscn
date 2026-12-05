@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://src/ui/GameUI.gd" id="1_gameui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="2_hud"]
@@ -12,11 +12,17 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/FlashbackOverlay.tscn" id="10_flashback"]
 [ext_resource type="Script" path="res://src/core/MiniGameManager.gd" id="11_minigames"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ChapterComplete.tscn" id="12_complete"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SettingsMenu.tscn" id="13_settings"]
+[ext_resource type="Script" path="res://src/ui/AchievementToast.gd" id="14_toast"]
 
 [node name="GameUI" type="Node"]
 script = ExtResource("1_gameui")
 
 [node name="HUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="AchievementToast" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("14_toast")
 
 [node name="Subtitles" parent="." instance=ExtResource("3_subtitles")]
 
@@ -36,6 +42,8 @@ visible = false
 script = ExtResource("11_minigames")
 
 [node name="ChapterComplete" parent="." instance=ExtResource("12_complete")]
+
+[node name="SettingsMenu" parent="." instance=ExtResource("13_settings")]
 
 [node name="DebugConsole" parent="." instance=ExtResource("6_console")]
 

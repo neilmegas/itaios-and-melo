@@ -45,6 +45,10 @@ const SOUND_PAGE_TURN := "res://audio/sfx/ui_page_turn.ogg"
 const SOUND_CLAY_CLINK := "res://audio/sfx/sfx_clay_clink.ogg"
 const SOUND_PIECE_LIFT := "res://audio/sfx/sfx_piece_lift.ogg"
 const SOUND_CHAPTER_COMPLETE := "res://audio/sfx/ui_chapter_complete.ogg"
+## Stage 6: an achievement unlocked, and menu buttons (title screen, Settings).
+const SOUND_ACHIEVEMENT := "res://audio/sfx/ui_achievement.ogg"
+const SOUND_MENU_SELECT := "res://audio/sfx/ui_menu_select.ogg"
+const SOUND_MENU_BACK := "res://audio/sfx/ui_menu_back.ogg"
 
 ## Text blip voices. Every speaker uses one of these (data/ui/speakers.json).
 const BLIP_ITAIOS := &"itaios"
@@ -144,6 +148,21 @@ const _BUILTIN_CHIMES := {
 		[0.40, 659.25, 659.25, 0.90, 0.18],
 		[0.40, 783.99, 783.99, 0.90, 0.16],
 		[0.40, 1046.5, 1046.5, 1.00, 0.10],
+	],
+	"res://audio/sfx/ui_achievement.ogg": [  # a warm lyre flourish: G5 B5 D6, then a soft G6
+		[0.00, 783.99, 783.99, 0.30, 0.18],
+		[0.08, 987.77, 987.77, 0.30, 0.18],
+		[0.16, 1174.66, 1174.66, 0.40, 0.15],
+		[0.26, 1567.98, 1567.98, 0.60, 0.08],
+		[0.26, 783.99, 783.99, 0.60, 0.12],
+	],
+	"res://audio/sfx/ui_menu_select.ogg": [  # a soft wooden "tock" with a high ping
+		[0.00, 587.33, 659.25, 0.08, 0.35],
+		[0.03, 1174.66, 1174.66, 0.12, 0.15],
+	],
+	"res://audio/sfx/ui_menu_back.ogg": [  # the same, falling
+		[0.00, 659.25, 587.33, 0.08, 0.35],
+		[0.03, 880.0, 830.61, 0.12, 0.15],
 	],
 }
 const _CHIME_VOLUME := 0.17
