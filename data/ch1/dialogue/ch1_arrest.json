@@ -1,0 +1,28 @@
+{
+  "conversation_id": "ch1_arrest",
+  "participants": {
+    "left": "itaios",
+    "right": "hector"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch1_arrest_0001", "speaker": "hector", "expression": "suspicious", "text": "Halt, citizens of Athens! By order of the [greek]Kerameikos[/greek] Guard, Citizen Meidias is hereby detained for the unthinkable destruction of the Grand Panathenaic Amphora!", "pronunciation_notes": {"Kerameikos": "keh-rah-mee-KOHS", "Meidias": "MEE-thee-ahs"}},
+      {"line_id": "ch1_arrest_0002", "speaker": "meidias", "expression": "surprised", "text": "Oh! [greek=good morning]Kalimera[/greek], Hector! Did you come to admire the glaze? Wait—did you say someone [i]smashed[/i] my festival amphora? [greek=no]Ochi[/greek]! That's impossible! I haven't even finished polishing the owl's left eyebrow!"},
+      {"line_id": "ch1_arrest_0003", "speaker": "itaios", "expression": "worried", "text": "Guard Hector, please—wait a second! Meidias spent six whole months throwing and painting that amphora for the [greek]Panathenaea[/greek]! He would [i]never[/i] smash his own work!", "pronunciation_notes": {"Panathenaea": "pah-nah-thee-NEH-ah"}},
+      {"line_id": "ch1_arrest_0004", "speaker": "hector", "expression": "suspicious", "text": "Silence, young apprentice! Do not question the Guard—or the gods! The Festival Pavilion was struck by an [b]Owl Curse[/b] in the dead of night! And the [greek=clay shards]ostraka[/greek] left on the marble floor carry Meidias's own signature kiln-stamp!"},
+      {"line_id": "ch1_arrest_0005", "speaker": "melo", "expression": "thinking", "text": "An [i]Owl Curse[/i]? Seriously? Athena is the goddess of wisdom, Hector—if she wanted to send a message, she wouldn't leave a messy pile of pottery crumbs like a clumsy pigeon.", "pronunciation_notes": {"Athena": "ah-thee-NAH"}},
+      {"line_id": "ch1_arrest_0006", "speaker": "hector", "expression": "surprised", "text": "Gah! A talking [greek=tree nymph]Driada[/greek]?! Keep your woodland sass away from my bronze helmet! Rules are rules—evidence is evidence!"},
+      {"line_id": "ch1_arrest_0007", "speaker": "meidias", "expression": "happy", "text": "[greek=it's okay]Endaxi[/greek], Itaios, my boy. I was fast asleep all night—though I did dream I was a rather handsome water jug. You just make sure nobody touches my brushes!"},
+      {"line_id": "ch1_arrest_0008", "speaker": "meidias", "expression": "happy", "text": "Tomorrow's the great [greek]Panathenaea[/greek], after all—the whole city marching up to the Acropolis with Athena's new [greek=ceremonial robe]peplos[/greek], chariot races, music contests, and the grand prize amphora brimming with sacred olive oil... oh!"},
+      {"line_id": "ch1_arrest_0009", "speaker": "meidias", "expression": "happy", "text": "Did I leave the kiln vents open? Never mind—come visit me at the [b]Dipylon Gate[/b], will you?", "add_myth_entry": "myth_panathenaea", "pronunciation_notes": {"Dipylon": "DEE-pee-lohn"}},
+      {"line_id": "ch1_arrest_0010", "speaker": "hector", "expression": "suspicious", "text": "[greek=let's go]Pame[/greek], Citizen Meidias! You can lecture the jailhouse walls about olive oil! March!", "set_flag": "ch1_meidias_led_away"},
+      {"line_id": "ch1_arrest_0011", "speaker": "itaios", "expression": "worried", "text": "This makes zero sense, Melo. You know Meidias—the man can barely find his own sandals before noon, and he sleeps like a stone until I knock on his shutters. There is [i]no way[/i] he snuck out in the dark to smash the proudest amphora he's ever painted."},
+      {"line_id": "ch1_arrest_0012", "speaker": "melo", "side": "right", "expression": "thinking", "text": "Okay, I believe you. Besides, think about Hector's 'Owl Curse' story. Why would an angry goddess leave behind a [i]kiln-stamp[/i]?"},
+      {"line_id": "ch1_arrest_0013", "speaker": "itaios", "expression": "surprised", "text": "Wait... you're right! Gods don't use wooden pottery stamps! Which means... if Athena didn't break it, and Meidias didn't break it..."},
+      {"line_id": "ch1_arrest_0014", "speaker": "melo", "side": "right", "expression": "suspicious", "text": "...someone [i]else[/i] planted that stamp so the Guard would have to arrest Meidias! Looks like Athens' chattiest potter's aid just got promoted to detective."},
+      {"line_id": "ch1_arrest_0015", "speaker": "itaios", "expression": "thinking", "text": "Okay—if someone framed him with his own kiln-stamp, we need two things: Meidias's [i]real[/i] stamp, and a close look at that broken shard at the Pavilion. Oh!"},
+      {"line_id": "ch1_arrest_0016", "speaker": "itaios", "expression": "thinking", "text": "And we should grab a lump of [b]soft red Attic clay[/b] from the wheel before we go—if we press Meidias's real stamp into fresh clay, we can compare it side-by-side with the crime scene!"},
+      {"line_id": "ch1_arrest_0017", "speaker": "melo", "side": "right", "expression": "happy", "text": "[greek]Opa![/greek] Now you're talking. Let's check around the workshop first—and then we'll go crash Hector's guard post.", "set_flag": "ch1_saw_arrest"}
+    ]
+  }
+}

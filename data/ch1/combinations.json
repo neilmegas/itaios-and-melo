@@ -1,45 +1,36 @@
 {
   "combinations": [
     {
-      "id": "ch1_combine_soft_clay",
-      "items": ["clay_lump", "damp_sponge"],
-      "result": "soft_clay",
-      "consumes": ["clay_lump", "damp_sponge"],
+      "id": "ch1_combo_real_impression",
+      "items": ["item_kiln_stamp", "item_soft_clay"],
+      "result": "item_real_impression",
+      "consumes": ["item_soft_clay"],
+      "sets_flag": "ch1_has_real_impression",
       "lines": [
         [
-          {"line_id": "ch1_combine_soft_clay_0001", "speaker": "itaios", "text": "Squeeze the damp sponge over the clay..."},
-          {"line_id": "ch1_combine_soft_clay_0002", "speaker": "melo", "text": "...and squish, squish, squish! Now it's soft enough to shape."}
-        ]
-      ]
-    },
-    {
-      "id": "ch1_combine_test_print",
-      "items": ["kiln_stamp", "red_clay"],
-      "result": "test_print",
-      "consumes": ["red_clay"],
-      "sets_flag": "ch1_made_test_print",
-      "lines": [
-        [
-          {"line_id": "ch1_combine_test_print_0001", "speaker": "itaios", "text": "Press Master's stamp firmly into the soft red clay..."},
-          {"line_id": "ch1_combine_test_print_0002", "speaker": "melo", "text": "...and lift! A perfect test print. Look, the letters read the right way round."},
-          {"line_id": "ch1_combine_test_print_0003", "speaker": "itaios", "text": "Now let's compare it with that stamped shard by the kiln."}
+          {"line_id": "ch1_combo_real_impression_0001", "speaker": "itaios", "text": "[greek]Opa![/greek] There—a crisp, real owl-and-wave impression pressed right into fresh red Attic clay!"},
+          {"line_id": "ch1_combo_real_impression_0002", "speaker": "itaios", "text": "Now when we inspect the broken shard at the [b]Festival Display Pavilion[/b], we can hold them right next to each other!"},
+          {"line_id": "ch1_combo_real_impression_0003", "speaker": "melo", "text": "[greek=let's go]Pame[/greek] to the Pavilion! Let's see what this 'Owl Curse' actually looks like up close."}
         ]
       ]
     }
   ],
   "fallback_lines": {
     "item_with_item": [
-      {"line_id": "ch1_fallback_combine_0001", "speaker": "itaios", "text": "Those two don't go together. Like owls and swimming."},
-      {"line_id": "ch1_fallback_combine_0002", "speaker": "melo", "text": "I tried to imagine that. Now my head hurts."},
       [
-        {"line_id": "ch1_fallback_combine_0003", "speaker": "itaios", "text": "What if I just stick them together?"},
-        {"line_id": "ch1_fallback_combine_0004", "speaker": "melo", "text": "Then you'd have a sticky mess, not a clue."}
+        {"line_id": "ch1_fallback_0001", "speaker": "itaios", "text": "Those two don't go together—even Meidias wouldn't try that!"}
+      ],
+      [
+        {"line_id": "ch1_fallback_0002", "speaker": "melo", "text": "Mixing those? That's a recipe for a very confused satchel."}
       ]
     ],
     "item_on_hotspot": [
-      {"line_id": "ch1_fallback_use_0001", "speaker": "itaios", "text": "I don't think that goes there."},
-      {"line_id": "ch1_fallback_use_0002", "speaker": "melo", "text": "Nice try. But no."},
-      {"line_id": "ch1_fallback_use_0003", "speaker": "itaios", "text": "Hmm. Nope. Not even a little bit."}
+      [
+        {"line_id": "ch1_fallback_0003", "speaker": "melo", "text": "Nope. Not even a [greek=tree nymph]Driada[/greek] could make that work."}
+      ],
+      [
+        {"line_id": "ch1_fallback_0004", "speaker": "itaios", "text": "Hmm, that doesn't belong here."}
+      ]
     ]
   }
 }

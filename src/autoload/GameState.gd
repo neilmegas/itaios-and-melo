@@ -11,7 +11,7 @@ extends Node
 ## No class_name: this is an autoload (CLAUDE.md section 11).
 ##
 ## Flags are story switches stored as bool or int, for example
-## "ch1_took_clay_lump" = true or "ch1_owl_hoots" = 3. A flag that was never set
+## "ch1_took_soft_clay" = true or "ch1_owl_hoots" = 3. A flag that was never set
 ## counts as false / 0. Hotspots test flags with [method check_condition], where a
 ## leading "!" means "NOT set".
 

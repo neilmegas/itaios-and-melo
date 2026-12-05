@@ -1,0 +1,13 @@
+{
+  "conversation_id": "ch1_pavilion_arrival",
+  "participants": {
+    "left": "itaios",
+    "right": "melo"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch1_pavilion_arrival_0001", "speaker": "itaios", "expression": "worried", "text": "Look at the marble pedestal, Melo. The Grand Amphora was supposed to stand right there until tomorrow's parade. Instead, there's just this pile of [greek=clay shards]ostraka[/greek]..."},
+      {"line_id": "ch1_pavilion_arrival_0002", "speaker": "melo", "expression": "happy", "text": "Good thing Hector only said [i]you[/i] couldn't step over the rope. Nobody said a [greek=tree nymph]Driada[/greek] can't hover! Let's see what we've got.", "set_flag": "ch1_pavilion_arrived"}
+    ]
+  }
+}

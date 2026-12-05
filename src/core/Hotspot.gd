@@ -18,11 +18,17 @@ extends Area2D
 ## | INSPECT_ZOOM     | Inspect   | Opens Potter's Eye on inspection_id              |
 ## | DOOR             | Go To     | SceneRouter fades to target_room_id              |
 ##
-## Any type can also give a clue (gives_clue_id). has_mythic_magic marks real
-## magic for Melo's Driada Sense (BaseRoom.use_driada_sense).
+## Any type can also give a clue (gives_clue_id) and, since Stage 7, a Myth &
+## History entry (gives_myth_id). has_mythic_magic marks real magic for Melo's
+## Driada Sense (BaseRoom.use_driada_sense).
 ## Stage 5: any type but DOOR can also play a storybook flashback after its lines
 ## (flashback_id), or open a mini-game (minigame_id) on a click, or when its
 ## required_item_id is used on it.
+## Stage 7: an EXAMINE with a conversation_id starts that conversation, like a
+## TALK. Using a satchel item on a TALK or EXAMINE hotspot whose conversation has
+## an "item_starts" entry for that item starts the conversation there (a trade).
+## When Melo's Driada Sense reaches a hotspot it sets sensed_flag, records
+## sensed_clue_id and, the first time, plays the hotspot's "sensed" lines.
 ##
 ## Using a held satchel item on any hotspot that does not want it plays its
 ## "wrong_item" lines, or the chapter's witty fallback lines.
@@ -89,8 +95,9 @@ const _MARKER_COLOR_MELO := Color(0.6, 0.85, 0.3)
 ## The hotspot (and its linked_visuals) disappears while this flag is set.
 ## Start with "!" to hide it UNTIL the flag is set. Empty = never hidden.
 @export var hide_when_flag: String = ""
-## TALK: the conversation to start on arrival (data/chN/dialogue/<id>.json,
-## run by DialogueManager). Empty = play this hotspot's lines as subtitles.
+## TALK (and since Stage 7 EXAMINE): the conversation to start on arrival
+## (data/chN/dialogue/<id>.json, run by DialogueManager). Empty = play this
+## hotspot's lines as subtitles.
 @export var conversation_id: String = ""
 ## Real mythic magic (Eris's meddling, not a mortal fake). Melo's Driada Sense
 ## outlines it in purple and gold, plays the magic chime and Melo's bark, and
@@ -129,6 +136,14 @@ const _MARKER_COLOR_MELO := Color(0.6, 0.85, 0.3)
 @export var linked_visuals: Array[NodePath] = []
 ## When hotspots overlap, the highest hover_priority wins.
 @export var hover_priority: int = 0
+## A Myth & History entry (data/chN/myths.json) unlocked, with a "new story"
+## note, the first time the action succeeds. Any type except DOOR. (Stage 7)
+@export var gives_myth_id: String = ""
+## Flag set the first time Melo's Driada Sense reaches this hotspot, magic or
+## not. The hotspot's "sensed" lines play then, once. (Stage 7)
+@export var sensed_flag: String = ""
+## A clue recorded the first time Melo's Driada Sense reaches this hotspot. (Stage 7)
+@export var sensed_clue_id: String = ""
 
 var _active: bool = true
 var _visual_bases: Dictionary = {}  # Node2D -> its resting position
@@ -152,6 +167,10 @@ func _ready() -> void:
 		push_error("Hotspot '%s': inspection_id '%s' is not in any data/chN/inspections.json." % [hotspot_id, inspection_id])
 	if not gives_clue_id.is_empty() and not GameData.has_clue(gives_clue_id):
 		push_error("Hotspot '%s': gives_clue_id '%s' is not in any data/chN/clues.json." % [hotspot_id, gives_clue_id])
+	if not sensed_clue_id.is_empty() and not GameData.has_clue(sensed_clue_id):
+		push_error("Hotspot '%s': sensed_clue_id '%s' is not in any data/chN/clues.json." % [hotspot_id, sensed_clue_id])
+	if not gives_myth_id.is_empty() and not GameData.has_myth(gives_myth_id):
+		push_error("Hotspot '%s': gives_myth_id '%s' is not in any data/chN/myths.json." % [hotspot_id, gives_myth_id])
 	if not flashback_id.is_empty() and not GameData.has_flashback(flashback_id):
 		push_error("Hotspot '%s': flashback_id '%s' is not in any data/chN/flashbacks.json." % [hotspot_id, flashback_id])
 	if not minigame_id.is_empty() and not GameData.has_minigame(minigame_id):
@@ -242,6 +261,22 @@ func mark_magic_sensed() -> bool:
 	return true
 
 
+## Called by Driada Sense when its ring reaches this hotspot (Stage 7): sets
+## sensed_flag and records sensed_clue_id. Returns true the first time
+## sensed_flag is set (false if it has no sensed_flag).
+func mark_sensed() -> bool:
+	_give_clue_once(sensed_clue_id)
+	if sensed_flag.is_empty() or GameState.is_flag_set(sensed_flag):
+		return false
+	GameState.set_flag(sensed_flag, true)
+	return true
+
+
+## True if Driada Sense should play this hotspot's "sensed" lines (Stage 7).
+func has_sensed_lines() -> bool:
+	return not GameData.get_hotspot_beats(hotspot_id, GameData.LINES_SENSED).is_empty()
+
+
 ## Re-checks hide_when_flag. Runs by itself whenever a flag changes.
 func refresh_state() -> void:
 	var gone := not hide_when_flag.strip_edges().is_empty() and GameState.check_condition(hide_when_flag)
@@ -274,7 +309,7 @@ func _do_action(room: BaseRoom, finished: Callable) -> void:
 			var entry := target_entry_id if not target_entry_id.is_empty() else room.room_id
 			SceneRouter.go_to_room(target_room_id, entry)
 			return
-		InteractionType.TALK:
+		InteractionType.TALK, InteractionType.EXAMINE:
 			if not conversation_id.is_empty():
 				_give_clue()
 				_mark_done()
@@ -284,7 +319,8 @@ func _do_action(room: BaseRoom, finished: Callable) -> void:
 				return
 		InteractionType.MELO_REACH:
 			room.celebrate_melo()  # a little flutter and a burst of sparkles
-			if not gives_item_id.is_empty() and GameState.add_item(gives_item_id):
+			# Like PICKUP: once its sets_flag is set, nothing is given again (Stage 7).
+			if not already_done and not gives_item_id.is_empty() and GameState.add_item(gives_item_id):
 				_play_sound(ITEM_GET_SOUND)
 			if not conversation_id.is_empty():
 				_give_clue()
@@ -331,6 +367,11 @@ func _use_item(room: BaseRoom, item_id: String, finished: Callable) -> void:
 		if ui != null:
 			ui.open_minigame(minigame_id)
 		return
+	if _starts_conversation_with(item_id):
+		if finished.is_valid():
+			finished.call()
+		DialogueManager.start_with_item(conversation_id, item_id)
+		return
 	if interaction_type == InteractionType.USE_TARGET and item_id == required_item_id:
 		if not GameState.check_condition(required_flag):
 			_say(room, GameData.LINES_LOCKED, finished)
@@ -351,6 +392,16 @@ func _use_item(room: BaseRoom, item_id: String, finished: Callable) -> void:
 func _say(room: BaseRoom, situation: String, finished: Callable) -> void:
 	var beats := GameData.get_hotspot_beats(hotspot_id, situation)
 	room.say_next("%s:%s" % [hotspot_id, situation], beats, self, finished)
+
+
+## True if using [param item_id] here starts this hotspot's conversation at the
+## conversation's "item_starts" node for that item (Stage 7).
+func _starts_conversation_with(item_id: String) -> bool:
+	if conversation_id.is_empty():
+		return false
+	if interaction_type != InteractionType.TALK and interaction_type != InteractionType.EXAMINE:
+		return false
+	return DialogueManager.has_item_start(conversation_id, item_id)
 
 
 ## True for a USE_TARGET that needs an item: clicking it empty-handed does not
@@ -384,15 +435,27 @@ func _mark_done() -> void:
 		GameState.set_flag(sets_flag, true)
 
 
-## Records gives_clue_id (once), with GameUI's "new clue" note and sound.
+## Records gives_clue_id (once), with GameUI's "new clue" note and sound, and
+## since Stage 7 unlocks gives_myth_id (once) with its "new story" note.
 func _give_clue() -> void:
-	if gives_clue_id.is_empty() or GameState.has_clue(gives_clue_id):
+	_give_clue_once(gives_clue_id)
+	if gives_myth_id.is_empty() or GameState.myths.has(gives_myth_id):
 		return
 	var ui := SceneRouter.get_ui()
 	if ui != null:
-		ui.award_clue(gives_clue_id)
+		ui.award_myth(gives_myth_id)
 	else:
-		GameState.add_clue(gives_clue_id)
+		GameState.unlock_myth(gives_myth_id)
+
+
+func _give_clue_once(clue_id: String) -> void:
+	if clue_id.is_empty() or GameState.has_clue(clue_id):
+		return
+	var ui := SceneRouter.get_ui()
+	if ui != null:
+		ui.award_clue(clue_id)
+	else:
+		GameState.add_clue(clue_id)
 
 
 func _play_sound(path: String) -> void:

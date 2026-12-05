@@ -1,47 +1,46 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/core/BaseRoom.tscn" id="1_base"]
 [ext_resource type="Script" path="res://src/core/Hotspot.gd" id="2_hotspot"]
 [ext_resource type="Script" path="res://src/core/EntryMarker.gd" id="3_entry"]
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fresco"]
-size = Vector2(84, 60)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_claylump"]
-size = Vector2(28, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_owl"]
-size = Vector2(26, 26)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_potterswheel"]
-size = Vector2(28, 34)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_amphorashelf"]
-size = Vector2(100, 44)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_streetdoor"]
-size = Vector2(60, 108)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_meidias"]
-size = Vector2(34, 56)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_brokenamphora"]
-size = Vector2(48, 26)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_stampedshard"]
-size = Vector2(22, 14)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mendedamphora"]
-size = Vector2(24, 38)
-
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_workshop"]
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
 outlines = Array[PackedVector2Array]([PackedVector2Array(12, 152, 572, 152, 572, 146, 620, 146, 620, 152, 630, 152, 636, 266, 4, 266)])
 agent_radius = 4.0
 
-[node name="ch1_pottery_workshop" instance=ExtResource("1_base")]
-room_id = "ch1_pottery_workshop"
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_freshclay"]
+size = Vector2(24, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pigmentshelf"]
+size = Vector2(100, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kilnamphora"]
+size = Vector2(24, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_owlsketch"]
+size = Vector2(84, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_window"]
+size = Vector2(76, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_workbench"]
+size = Vector2(88, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_decoy"]
+size = Vector2(24, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lanedoor"]
+size = Vector2(60, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_courtyarddoor"]
+size = Vector2(20, 100)
+
+[node name="ch1_workshop" instance=ExtResource("1_base")]
+room_id = "ch1_workshop"
 room_size = Vector2i(640, 270)
+arrival_conversation_id = "ch1_arrest"
+arrival_condition = "!ch1_saw_arrest"
 
 [node name="Blockout" type="Node2D" parent="Background" groups=["blockout"]]
 
@@ -243,36 +242,12 @@ color = Color(0.164706, 0.101961, 0.070588, 1)
 polygon = PackedVector2Array(282, 64, 294, 64, 294, 67, 282, 67)
 
 [node name="FrescoBorder" type="Polygon2D" parent="Background/Blockout"]
-color = Color(0.105882, 0.309804, 0.611765, 1)
+color = Color(0.478431, 0.290196, 0.164706, 1)
 polygon = PackedVector2Array(320, 36, 404, 36, 404, 96, 320, 96)
 
 [node name="FrescoPlaster" type="Polygon2D" parent="Background/Blockout"]
 color = Color(0.952941, 0.901961, 0.784314, 1)
 polygon = PackedVector2Array(323, 39, 401, 39, 401, 93, 323, 93)
-
-[node name="FrescoSea" type="Polygon2D" parent="Background/Blockout"]
-color = Color(0.309804, 0.52549, 0.811765, 1)
-polygon = PackedVector2Array(323, 82, 401, 82, 401, 93, 323, 93)
-
-[node name="FrescoCrests" type="Polygon2D" parent="Background/Blockout"]
-color = Color(1, 0.964706, 0.878431, 1)
-polygon = PackedVector2Array(325, 82, 328, 82, 328, 83, 325, 83, 334, 82, 337, 82, 337, 83, 334, 83, 343, 82, 346, 82, 346, 83, 343, 83, 352, 82, 355, 82, 355, 83, 352, 83, 361, 82, 364, 82, 364, 83, 361, 83, 370, 82, 373, 82, 373, 83, 370, 83, 379, 82, 382, 82, 382, 83, 379, 83, 388, 82, 391, 82, 391, 83, 388, 83, 397, 82, 400, 82, 400, 83, 397, 83, 329, 83, 332, 83, 332, 84, 329, 84, 338, 83, 341, 83, 341, 84, 338, 84, 347, 83, 350, 83, 350, 84, 347, 84, 356, 83, 359, 83, 359, 84, 356, 84, 365, 83, 368, 83, 368, 84, 365, 84, 374, 83, 377, 83, 377, 84, 374, 84, 383, 83, 386, 83, 386, 84, 383, 84, 392, 83, 395, 83, 395, 84, 392, 84)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(64, 65, 66, 67)]
-
-[node name="DolphinA" type="Polygon2D" parent="Background/Blockout"]
-color = Color(0.105882, 0.309804, 0.611765, 1)
-polygon = PackedVector2Array(338, 58, 339, 58, 339, 59, 338, 59, 337, 59, 339, 59, 339, 60, 337, 60, 333, 60, 342, 60, 342, 61, 333, 61, 331, 61, 344, 61, 344, 62, 331, 62, 347, 61, 348, 61, 348, 62, 347, 62, 330, 62, 346, 62, 346, 63, 330, 63, 347, 62, 349, 62, 349, 63, 347, 63, 331, 63, 344, 63, 344, 64, 331, 64, 346, 63, 347, 63, 347, 64, 346, 64, 333, 64, 336, 64, 336, 65, 333, 65, 340, 64, 342, 64, 342, 65, 340, 65)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43)]
-
-[node name="DolphinB" type="Polygon2D" parent="Background/Blockout"]
-color = Color(0.105882, 0.309804, 0.611765, 1)
-polygon = PackedVector2Array(384, 50, 385, 50, 385, 51, 384, 51, 384, 51, 386, 51, 386, 52, 384, 52, 381, 52, 390, 52, 390, 53, 381, 53, 375, 53, 376, 53, 376, 54, 375, 54, 379, 53, 392, 53, 392, 54, 379, 54, 374, 54, 376, 54, 376, 55, 374, 55, 377, 54, 393, 54, 393, 55, 377, 55, 376, 55, 377, 55, 377, 56, 376, 56, 379, 55, 392, 55, 392, 56, 379, 56, 381, 56, 383, 56, 383, 57, 381, 57, 387, 56, 390, 56, 390, 57, 387, 57)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43)]
-
-[node name="DolphinEyes" type="Polygon2D" parent="Background/Blockout"]
-color = Color(1, 0.964706, 0.878431, 1)
-polygon = PackedVector2Array(332, 61, 333, 61, 333, 62, 332, 62, 391, 53, 392, 53, 392, 54, 391, 54)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
 
 [node name="BenchShadow" type="Polygon2D" parent="Background/Blockout"]
 color = Color(0.164706, 0.101961, 0.070588, 0.14)
@@ -299,16 +274,6 @@ polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedIn
 [node name="BenchBowlRim" type="Polygon2D" parent="Background/Blockout"]
 color = Color(0.556863, 0.243137, 0.117647, 1)
 polygon = PackedVector2Array(478, 118, 494, 118, 494, 119, 478, 119)
-
-[node name="ClayLump" type="Polygon2D" parent="Background/Blockout"]
-color = Color(0.611765, 0.478431, 0.384314, 1)
-polygon = PackedVector2Array(448, 115, 456, 115, 456, 116, 448, 116, 445, 116, 459, 116, 459, 117, 445, 117, 443, 117, 461, 117, 461, 118, 443, 118, 442, 118, 462, 118, 462, 119, 442, 119, 441, 119, 463, 119, 463, 123, 441, 123, 442, 123, 462, 123, 462, 124, 442, 124, 443, 124, 461, 124, 461, 125, 443, 125, 445, 125, 459, 125, 459, 126, 445, 126, 448, 126, 456, 126, 456, 127, 448, 127)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35)]
-
-[node name="ClayLumpShine" type="Polygon2D" parent="Background/Blockout"]
-color = Color(0.721569, 0.603922, 0.501961, 1)
-polygon = PackedVector2Array(447, 117, 452, 117, 452, 118, 447, 118, 446, 118, 449, 118, 449, 119, 446, 119)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
 
 [node name="Perch" type="Polygon2D" parent="Background/Blockout"]
 color = Color(0.478431, 0.290196, 0.164706, 1)
@@ -381,8 +346,78 @@ polygon = PackedVector2Array(570, 140, 622, 140, 622, 152, 570, 152)
 color = Color(0.847059, 0.74902, 0.580392, 1)
 polygon = PackedVector2Array(566, 150, 626, 150, 626, 153, 566, 153)
 
+[node name="SketchOwl1" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.368627, 0.266667, 0.188235, 1)
+polygon = PackedVector2Array(350, 51, 352, 51, 352, 53, 350, 53, 372, 51, 374, 51, 374, 53, 372, 53, 350, 53, 354, 53, 354, 55, 350, 55, 370, 53, 374, 53, 374, 55, 370, 55, 350, 55, 352, 55, 352, 57, 350, 57, 372, 55, 374, 55, 374, 57, 372, 57, 348, 57, 350, 57, 350, 73, 348, 73, 374, 57, 376, 57, 376, 73, 374, 73, 350, 73, 352, 73, 352, 77, 350, 77, 372, 73, 374, 73, 374, 77, 372, 77, 352, 77, 354, 77, 354, 79, 352, 79, 370, 77, 372, 77, 372, 79, 370, 79)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47)]
+
+[node name="SketchOwl2" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.603922, 0.458824, 0.313725, 1)
+polygon = PackedVector2Array(352, 55, 372, 55, 372, 57, 352, 57, 350, 57, 352, 57, 352, 59, 350, 59, 360, 57, 364, 57, 364, 59, 360, 59, 372, 57, 374, 57, 374, 59, 372, 59, 350, 63, 352, 63, 352, 65, 350, 65, 372, 63, 374, 63, 374, 65, 372, 65, 350, 65, 360, 65, 360, 67, 350, 67, 364, 65, 374, 65, 374, 67, 364, 67, 350, 67, 354, 67, 354, 69, 350, 69, 356, 67, 368, 67, 368, 69, 356, 69, 370, 67, 374, 67, 374, 69, 370, 69, 350, 69, 358, 69, 358, 71, 350, 71, 360, 69, 364, 69, 364, 71, 360, 71, 366, 69, 374, 69, 374, 71, 366, 71, 350, 71, 354, 71, 354, 73, 350, 73, 356, 71, 368, 71, 368, 73, 356, 73, 370, 71, 374, 71, 374, 73, 370, 73, 352, 73, 372, 73, 372, 77, 352, 77, 354, 77, 370, 77, 370, 79, 354, 79)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(64, 65, 66, 67), PackedInt32Array(68, 69, 70, 71), PackedInt32Array(72, 73, 74, 75)]
+
+[node name="SketchOwl3" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.941176, 0.886275, 0.768627, 1)
+polygon = PackedVector2Array(352, 57, 360, 57, 360, 59, 352, 59, 364, 57, 372, 57, 372, 59, 364, 59, 350, 59, 354, 59, 354, 63, 350, 63, 360, 59, 364, 59, 364, 63, 360, 63, 370, 59, 374, 59, 374, 63, 370, 63, 352, 63, 360, 63, 360, 65, 352, 65, 364, 63, 372, 63, 372, 65, 364, 65, 354, 67, 356, 67, 356, 69, 354, 69, 368, 67, 370, 67, 370, 69, 368, 69, 358, 69, 360, 69, 360, 71, 358, 71, 364, 69, 366, 69, 366, 71, 364, 71, 354, 71, 356, 71, 356, 73, 354, 73, 368, 71, 370, 71, 370, 73, 368, 73)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51)]
+
+[node name="SketchOwl4" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.164706, 0.101961, 0.070588, 1)
+polygon = PackedVector2Array(354, 59, 358, 59, 358, 61, 354, 61, 364, 59, 368, 59, 368, 61, 364, 61, 354, 61, 360, 61, 360, 63, 354, 63, 364, 61, 370, 61, 370, 63, 364, 63)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15)]
+
+[node name="SketchOwl5" type="Polygon2D" parent="Background/Blockout"]
+color = Color(1, 0.964706, 0.878431, 1)
+polygon = PackedVector2Array(358, 59, 360, 59, 360, 61, 358, 61, 368, 59, 370, 59, 370, 61, 368, 61)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
+
+[node name="SketchOwl6" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.94902, 0.627451, 0.239216, 1)
+polygon = PackedVector2Array(360, 63, 364, 63, 364, 67, 360, 67, 354, 79, 358, 79, 358, 81, 354, 81, 366, 79, 370, 79, 370, 81, 366, 81)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
+
+[node name="SketchSandals" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.478431, 0.290196, 0.164706, 1)
+polygon = PackedVector2Array(350, 80, 358, 80, 358, 83, 350, 83, 366, 80, 374, 80, 374, 83, 366, 83, 352, 78, 354, 78, 354, 80, 352, 80, 368, 78, 370, 78, 370, 80, 368, 80)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15)]
+
+[node name="SketchLines" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.470588, 0.407843, 0.337255, 1)
+polygon = PackedVector2Array(378, 46, 396, 46, 396, 47, 378, 47, 378, 50, 392, 50, 392, 51, 378, 51, 330, 86, 342, 86, 342, 87, 330, 87)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
+
+[node name="WindowHill" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.603922, 0.65098, 0.784314, 1)
+polygon = PackedVector2Array(64, 72, 90, 72, 90, 80, 64, 80)
+
+[node name="WindowTemple" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.964706, 0.956863, 0.980392, 1)
+polygon = PackedVector2Array(70, 67, 84, 67, 84, 72, 70, 72, 73, 65, 81, 65, 81, 67, 73, 67)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
+
+[node name="SideDoorFrame" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.333333, 0.196078, 0.098039, 1)
+polygon = PackedVector2Array(0, 52, 20, 52, 20, 154, 0, 154)
+
+[node name="SideDoorSky" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.560784, 0.764706, 0.937255, 1)
+polygon = PackedVector2Array(0, 58, 15, 58, 15, 88, 0, 88)
+
+[node name="SideDoorYard" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.909804, 0.831373, 0.690196, 1)
+polygon = PackedVector2Array(0, 88, 15, 88, 15, 152, 0, 152)
+
+[node name="SideDoorRack" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.760784, 0.34902, 0.168627, 1)
+polygon = PackedVector2Array(3, 110, 7, 110, 7, 116, 3, 116, 9, 112, 13, 112, 13, 117, 9, 117)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
+
+[node name="SideDoorStep" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.784314, 0.721569, 0.588235, 1)
+polygon = PackedVector2Array(0, 150, 22, 150, 22, 154, 0, 154)
+
 [node name="WalkableArea" parent="."]
-navigation_polygon = SubResource("NavigationPolygon_workshop")
+navigation_polygon = SubResource("NavigationPolygon_floor")
 
 [node name="KilnFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
 vertices = PackedVector2Array(100, 148, 206, 148, 206, 168, 100, 168)
@@ -399,13 +434,8 @@ vertices = PackedVector2Array(308, 199, 340, 199, 340, 210, 308, 210)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="MeidiasFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(72, 176, 96, 176, 96, 188, 72, 188)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="BrokenAmphoraFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(366, 172, 392, 172, 392, 180, 366, 180)
+[node name="KilnAmphoraFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(212, 166, 232, 166, 232, 174, 212, 174)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
@@ -416,110 +446,22 @@ position = Vector2(320, 152)
 position = Vector2(320, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(250, 226)
+position = Vector2(320, 226)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(222, 223)
+position = Vector2(292, 223)
+
+[node name="Hector" type="Node2D" parent="YSortEntities"]
+position = Vector2(514, 202)
+script = ExtResource("4_npc")
+npc_id = "hector"
+hide_when_flag = "ch1_meidias_led_away"
 
 [node name="Meidias" type="Node2D" parent="YSortEntities"]
-position = Vector2(84, 184)
+position = Vector2(470, 196)
 script = ExtResource("4_npc")
 npc_id = "meidias"
-
-[node name="BrokenAmphora" type="Node2D" parent="YSortEntities" groups=["blockout"]]
-position = Vector2(378, 178)
-
-[node name="Shadow" type="Polygon2D" parent="YSortEntities/BrokenAmphora"]
-color = Color(0.164706, 0.101961, 0.070588, 0.22)
-polygon = PackedVector2Array(-13, -1, 13, -1, 13, 1, -13, 1, -9, 1, 9, 1, 9, 2, -9, 2, 12, -1, 18, -1, 18, 0, 12, 0, -17, 0, -12, 0, -12, 1, -17, 1, 15, -4, 24, -4, 24, -3, 15, -3)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19)]
-
-[node name="Body" type="Polygon2D" parent="YSortEntities/BrokenAmphora"]
-color = Color(0.890196, 0.811765, 0.639216, 1)
-polygon = PackedVector2Array(-7, -4, 7, -4, 7, -2, -7, -2, -9, -7, 9, -7, 9, -4, -9, -4, -10, -14, 10, -14, 10, -7, -10, -7, 12, -3, 17, -3, 17, -1, 12, -1, -17, -2, -13, -2, -13, 0, -17, 0, 15, -8, 23, -8, 23, -4, 15, -4)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23)]
-
-[node name="BodyShade" type="Polygon2D" parent="YSortEntities/BrokenAmphora"]
-color = Color(0.701961, 0.603922, 0.431373, 1)
-polygon = PackedVector2Array(-5, -2, 5, -2, 5, 0, -5, 0, 4, -7, 9, -7, 9, -4, 4, -4, 6, -14, 10, -14, 10, -7, 6, -7, 10, -14, 12, -14, 12, -9, 10, -9, 14, -7, 15, -7, 15, -5, 14, -5, 15, -5, 23, -5, 23, -4, 15, -4, -14, -1, -13, -1, -13, 0, -14, 0)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27)]
-
-[node name="Band" type="Polygon2D" parent="YSortEntities/BrokenAmphora"]
-color = Color(0.164706, 0.101961, 0.070588, 1)
-polygon = PackedVector2Array(-10, -11, 10, -11, 10, -10, -10, -10, -10, -9, 10, -9, 10, -8, -10, -8, -8, -10, -7, -10, -7, -9, -8, -9, -4, -10, -3, -10, -3, -9, -4, -9, 0, -10, 1, -10, 1, -9, 0, -9, 4, -10, 5, -10, 5, -9, 4, -9, 17, -7, 21, -7, 21, -6, 17, -6)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27)]
-
-[node name="Inside" type="Polygon2D" parent="YSortEntities/BrokenAmphora"]
-color = Color(0.419608, 0.337255, 0.25098, 1)
-polygon = PackedVector2Array(-8, -15, 8, -15, 8, -14, -8, -14, -6, -16, 5, -16, 5, -15, -6, -15)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
-
-[node name="FreshBreak" type="Polygon2D" parent="YSortEntities/BrokenAmphora"]
-color = Color(0.984314, 0.952941, 0.870588, 1)
-polygon = PackedVector2Array(-10, -17, -7, -17, -7, -14, -10, -14, -7, -16, -4, -16, -4, -15, -7, -15, -4, -19, -1, -19, -1, -15, -4, -15, -1, -16, 3, -16, 3, -15, -1, -15, 3, -18, 6, -18, 6, -15, 3, -15, 6, -16, 10, -16, 10, -14, 6, -14, 12, -4, 15, -4, 15, -3, 12, -3, -17, -3, -15, -3, -15, -2, -17, -2, 23, -8, 24, -8, 24, -4, 23, -4, 6, -1, 8, -1, 8, 0, 6, 0)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39)]
-
-[node name="AppleMark" type="Polygon2D" parent="YSortEntities/BrokenAmphora"]
-color = Color(1, 0.831373, 0.368627, 1)
-polygon = PackedVector2Array(7, -13, 8, -13, 8, -12, 7, -12)
-
-[node name="StampedShard" type="Node2D" parent="YSortEntities" groups=["blockout"]]
-position = Vector2(222, 172)
-
-[node name="Shadow" type="Polygon2D" parent="YSortEntities/StampedShard"]
-color = Color(0.164706, 0.101961, 0.0705882, 0.22)
-polygon = PackedVector2Array(-7, 0, 7, 0, 7, 2, -7, 2)
-
-[node name="Shard" type="Polygon2D" parent="YSortEntities/StampedShard"]
-color = Color(0.890196, 0.811765, 0.639216, 1)
-polygon = PackedVector2Array(-6, -4, 5, -4, 5, 0, -6, 0, -4, -5, 3, -5, 3, -4, -4, -4, 5, -3, 7, -3, 7, 0, 5, 0)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
-
-[node name="ShardShade" type="Polygon2D" parent="YSortEntities/StampedShard"]
-color = Color(0.701961, 0.603922, 0.431373, 1)
-polygon = PackedVector2Array(-6, -1, 7, -1, 7, 0, -6, 0, 4, -4, 5, -4, 5, -1, 4, -1)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
-
-[node name="ShardEdge" type="Polygon2D" parent="YSortEntities/StampedShard"]
-color = Color(0.984314, 0.952941, 0.870588, 1)
-polygon = PackedVector2Array(-6, -4, -5, -4, -5, -1, -6, -1, -4, -5, -2, -5, -2, -4, -4, -4, 1, -5, 3, -5, 3, -4, 1, -4)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
-
-[node name="Stamp" type="Polygon2D" parent="YSortEntities/StampedShard"]
-color = Color(0.494118, 0.207843, 0.0980392, 1)
-polygon = PackedVector2Array(-3, -3, 2, -3, 2, -2, -3, -2, -3, -2, -2, -2, -2, -1, -3, -1, 1, -2, 2, -2, 2, -1, 1, -1)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
-
-[node name="MendedAmphora" type="Node2D" parent="YSortEntities" groups=["blockout"]]
-position = Vector2(378, 178)
-
-[node name="Shadow" type="Polygon2D" parent="YSortEntities/MendedAmphora"]
-color = Color(0.164706, 0.101961, 0.0705882, 0.22)
-polygon = PackedVector2Array(-11, -1, 11, -1, 11, 2, -11, 2)
-
-[node name="Body" type="Polygon2D" parent="YSortEntities/MendedAmphora"]
-color = Color(0.890196, 0.811765, 0.639216, 1)
-polygon = PackedVector2Array(-6, -8, 6, -8, 6, -3, -6, -3, -8, -14, 8, -14, 8, -8, -8, -8, -9, -22, 9, -22, 9, -14, -9, -14, -8, -25, 8, -25, 8, -22, -8, -22, -6, -27, 6, -27, 6, -25, -6, -25, -3, -33, 3, -33, 3, -27, -3, -27, -10, -31, -8, -31, -8, -23, -10, -23, -8, -32, -3, -32, -3, -30, -8, -30, 8, -31, 10, -31, 10, -23, 8, -23, 3, -32, 8, -32, 8, -30, 3, -30)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39)]
-
-[node name="BodyShade" type="Polygon2D" parent="YSortEntities/MendedAmphora"]
-color = Color(0.701961, 0.603922, 0.431373, 1)
-polygon = PackedVector2Array(5, -22, 9, -22, 9, -14, 5, -14, 6, -14, 8, -14, 8, -8, 6, -8, 4, -8, 6, -8, 6, -3, 4, -3, 2, -33, 3, -33, 3, -27, 2, -27, 9, -31, 10, -31, 10, -23, 9, -23)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19)]
-
-[node name="Glaze" type="Polygon2D" parent="YSortEntities/MendedAmphora"]
-color = Color(0.168627, 0.113725, 0.0784314, 1)
-polygon = PackedVector2Array(-9, -21, 9, -21, 9, -17, -9, -17, -5, -35, 5, -35, 5, -33, -5, -33, -5, -3, 5, -3, 5, 0, -5, 0, -8, -11, 8, -11, 8, -10, -8, -10)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15)]
-
-[node name="Apple" type="Polygon2D" parent="YSortEntities/MendedAmphora"]
-color = Color(1, 0.831373, 0.368627, 1)
-polygon = PackedVector2Array(-1, -20, 1, -20, 1, -18, -1, -18)
-
-[node name="Cracks" type="Polygon2D" parent="YSortEntities/MendedAmphora"]
-color = Color(0.984314, 0.952941, 0.870588, 1)
-polygon = PackedVector2Array(-7, -15, -2, -15, -2, -14, -7, -14, -2, -14, -1, -14, -1, -12, -2, -12, -1, -12, 5, -12, 5, -11, -1, -11, 3, -26, 4, -26, 4, -22, 3, -22, -6, -7, -2, -7, -2, -6, -6, -6, 2, -24, 7, -24, 7, -23, 2, -23)
-polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23)]
+hide_when_flag = "ch1_meidias_led_away"
 
 [node name="PottersWheel" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(324, 206)
@@ -556,6 +498,109 @@ polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedIn
 [node name="WheelPotRim" type="Polygon2D" parent="YSortEntities/PottersWheel"]
 color = Color(0.556863, 0.243137, 0.117647, 1)
 polygon = PackedVector2Array(-4, -32, 4, -32, 4, -31, -4, -31)
+
+[node name="KilnAmphora" type="Node2D" parent="YSortEntities" groups=["blockout"]]
+position = Vector2(222, 172)
+
+[node name="Shadow" type="Polygon2D" parent="YSortEntities/KilnAmphora"]
+color = Color(0.164706, 0.101961, 0.070588, 0.180392)
+polygon = PackedVector2Array(-11, -1, 11, -1, 11, 2, -11, 2)
+
+[node name="Foot" type="Polygon2D" parent="YSortEntities/KilnAmphora"]
+color = Color(0.556863, 0.243137, 0.117647, 1)
+polygon = PackedVector2Array(-5, -4, 5, -4, 5, 0, -5, 0)
+
+[node name="Body" type="Polygon2D" parent="YSortEntities/KilnAmphora"]
+color = Color(0.760784, 0.34902, 0.168627, 1)
+polygon = PackedVector2Array(-8, -24, 8, -24, 8, -4, -8, -4, -10, -20, 10, -20, 10, -8, -10, -8, -6, -28, 6, -28, 6, -24, -6, -24, -3, -34, 3, -34, 3, -28, -3, -28)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15)]
+
+[node name="BodyShade" type="Polygon2D" parent="YSortEntities/KilnAmphora"]
+color = Color(0.556863, 0.243137, 0.117647, 1)
+polygon = PackedVector2Array(4, -22, 8, -22, 8, -6, 4, -6, 6, -18, 10, -18, 10, -10, 6, -10)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
+
+[node name="Handles" type="Polygon2D" parent="YSortEntities/KilnAmphora"]
+color = Color(0.556863, 0.243137, 0.117647, 1)
+polygon = PackedVector2Array(-10, -33, -8, -33, -8, -24, -10, -24, 8, -33, 10, -33, 10, -24, 8, -24, -9, -34, -5, -34, -5, -32, -9, -32, 5, -34, 9, -34, 9, -32, 5, -32)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15)]
+
+[node name="Lip" type="Polygon2D" parent="YSortEntities/KilnAmphora"]
+color = Color(0.556863, 0.243137, 0.117647, 1)
+polygon = PackedVector2Array(-5, -36, 5, -36, 5, -34, -5, -34)
+
+[node name="Band" type="Polygon2D" parent="YSortEntities/KilnAmphora"]
+color = Color(0.156863, 0.117647, 0.101961, 1)
+polygon = PackedVector2Array(-10, -16, 10, -16, 10, -13, -10, -13)
+
+[node name="Light" type="Polygon2D" parent="YSortEntities/KilnAmphora"]
+color = Color(0.811765, 0.415686, 0.227451, 1)
+polygon = PackedVector2Array(-6, -22, -4, -22, -4, -14, -6, -14)
+
+[node name="DecoyAmphora" type="Node2D" parent="YSortEntities" groups=["blockout"]]
+position = Vector2(452, 126)
+
+[node name="Shadow" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.164706, 0.101961, 0.070588, 0.180392)
+polygon = PackedVector2Array(-11, -1, 11, -1, 11, 2, -11, 2)
+
+[node name="Foot" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.8, 0.745098, 0.627451, 1)
+polygon = PackedVector2Array(-5, -4, 5, -4, 5, 0, -5, 0)
+
+[node name="Body" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.909804, 0.870588, 0.768627, 1)
+polygon = PackedVector2Array(-8, -24, 8, -24, 8, -4, -8, -4, -10, -20, 10, -20, 10, -8, -10, -8, -6, -28, 6, -28, 6, -24, -6, -24, -3, -34, 3, -34, 3, -28, -3, -28)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15)]
+
+[node name="BodyShade" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.8, 0.745098, 0.627451, 1)
+polygon = PackedVector2Array(4, -22, 8, -22, 8, -6, 4, -6, 6, -18, 10, -18, 10, -10, 6, -10)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
+
+[node name="Handles" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.8, 0.745098, 0.627451, 1)
+polygon = PackedVector2Array(-10, -33, -8, -33, -8, -24, -10, -24, 8, -33, 10, -33, 10, -24, 8, -24, -9, -34, -5, -34, -5, -32, -9, -32, 5, -34, 9, -34, 9, -32, 5, -32)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15)]
+
+[node name="Lip" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.8, 0.745098, 0.627451, 1)
+polygon = PackedVector2Array(-5, -36, 5, -36, 5, -34, -5, -34)
+
+[node name="Band" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.470588, 0.431373, 0.376471, 1)
+polygon = PackedVector2Array(-10, -16, 10, -16, 10, -13, -10, -13)
+
+[node name="Light" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.964706, 0.941176, 0.886275, 1)
+polygon = PackedVector2Array(-6, -22, -4, -22, -4, -14, -6, -14)
+
+[node name="Cracks" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.588235, 0.541176, 0.454902, 1)
+polygon = PackedVector2Array(-6, -26, -5, -26, -5, -20, -6, -20, -5, -20, -1, -20, -1, -19, -5, -19, 3, -12, 4, -12, 4, -6, 3, -6, 0, -30, 5, -30, 5, -29, 0, -29)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15)]
+
+[node name="ChickenBody" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.690196, 0.282353, 0.156863, 1)
+polygon = PackedVector2Array(-4, -24, 3, -24, 3, -19, -4, -19, -6, -23, -4, -23, -4, -20, -6, -20)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
+
+[node name="ChickenHead" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.690196, 0.282353, 0.156863, 1)
+polygon = PackedVector2Array(2, -27, 5, -27, 5, -24, 2, -24)
+
+[node name="ChickenComb" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.862745, 0.156863, 0.156863, 1)
+polygon = PackedVector2Array(2, -29, 4, -29, 4, -27, 2, -27)
+
+[node name="ChickenBeak" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.909804, 0.705882, 0.235294, 1)
+polygon = PackedVector2Array(5, -26, 7, -26, 7, -25, 5, -25)
+
+[node name="ChickenLegs" type="Polygon2D" parent="YSortEntities/DecoyAmphora"]
+color = Color(0.470588, 0.313725, 0.156863, 1)
+polygon = PackedVector2Array(-2, -19, -1, -19, -1, -17, -2, -17, 1, -19, 2, -19, 2, -17, 1, -17)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
 
 [node name="Blockout" type="Node2D" parent="ForegroundProps" groups=["blockout"]]
 
@@ -602,164 +647,146 @@ color = Color(0.576471, 0.678431, 0.352941, 1)
 polygon = PackedVector2Array(606, 198, 610, 198, 610, 199, 606, 199, 620, 196, 625, 196, 625, 197, 620, 197, 612, 204, 615, 204, 615, 205, 612, 205, 630, 207, 634, 207, 634, 208, 630, 208, 602, 208, 605, 208, 605, 209, 602, 209)
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19)]
 
-[node name="Fresco" type="Area2D" parent="Hotspots"]
+[node name="FreshClay" type="Area2D" parent="Hotspots"]
+position = Vector2(324, 182)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hotspot")
+hotspot_id = "ch1_workshop_fresh_clay"
+interaction_type = 1
+walk_marker_offset = Vector2(-30, 30)
+hide_when_flag = "ch1_took_soft_clay"
+gives_item_id = "item_soft_clay"
+sets_flag = "ch1_took_soft_clay"
+linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/PottersWheel/WheelPot"), NodePath("../../YSortEntities/PottersWheel/WheelPotRim")])
+hover_priority = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/FreshClay"]
+shape = SubResource("RectangleShape2D_freshclay")
+
+[node name="PigmentShelf" type="Area2D" parent="Hotspots"]
+position = Vector2(258, 66)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hotspot")
+hotspot_id = "ch1_workshop_pigment_shelf"
+interaction_type = 0
+walk_marker_offset = Vector2(0, 104)
+gives_myth_id = "myth_kerameikos"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/PigmentShelf"]
+shape = SubResource("RectangleShape2D_pigmentshelf")
+
+[node name="KilnAmphora" type="Area2D" parent="Hotspots"]
+position = Vector2(222, 154)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hotspot")
+hotspot_id = "ch1_workshop_kiln_amphora"
+interaction_type = 4
+walk_marker_offset = Vector2(16, 32)
+linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/KilnAmphora")])
+hover_priority = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/KilnAmphora"]
+shape = SubResource("RectangleShape2D_kilnamphora")
+
+[node name="OwlSketch" type="Area2D" parent="Hotspots"]
 position = Vector2(362, 66)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
-hotspot_id = "ch1_workshop_fresco"
+hotspot_id = "ch1_workshop_owl_sketch"
 interaction_type = 0
-walk_marker_offset = Vector2(0, 100)
+walk_marker_offset = Vector2(0, 106)
 
-[node name="Shape" type="CollisionShape2D" parent="Hotspots/Fresco"]
-shape = SubResource("RectangleShape2D_fresco")
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/OwlSketch"]
+shape = SubResource("RectangleShape2D_owlsketch")
 
-[node name="ClayLump" type="Area2D" parent="Hotspots"]
-position = Vector2(452, 120)
+[node name="Window" type="Area2D" parent="Hotspots"]
+position = Vector2(60, 72)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
-hotspot_id = "ch1_workshop_clay_lump"
-interaction_type = 1
-walk_marker_offset = Vector2(0, 52)
-gives_item_id = "clay_lump"
-sets_flag = "ch1_took_clay_lump"
-hide_when_flag = "ch1_took_clay_lump"
-linked_visuals = Array[NodePath]([NodePath("../../Background/Blockout/ClayLump"), NodePath("../../Background/Blockout/ClayLumpShine")])
-hover_priority = 1
+hotspot_id = "ch1_workshop_window"
+interaction_type = 0
+walk_marker_offset = Vector2(0, 104)
 
-[node name="Shape" type="CollisionShape2D" parent="Hotspots/ClayLump"]
-shape = SubResource("RectangleShape2D_claylump")
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/Window"]
+shape = SubResource("RectangleShape2D_window")
 
-[node name="Owl" type="Area2D" parent="Hotspots"]
-position = Vector2(537, 65)
+[node name="Workbench" type="Area2D" parent="Hotspots"]
+position = Vector2(462, 136)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
-hotspot_id = "ch1_workshop_owl"
-interaction_type = 3
-walk_marker_offset = Vector2(-1, 105)
-
-[node name="Shape" type="CollisionShape2D" parent="Hotspots/Owl"]
-shape = SubResource("RectangleShape2D_owl")
-
-[node name="PottersWheel" type="Area2D" parent="Hotspots"]
-position = Vector2(324, 191)
-collision_layer = 2
-collision_mask = 0
-monitoring = false
-script = ExtResource("2_hotspot")
-hotspot_id = "ch1_workshop_potters_wheel"
+hotspot_id = "ch1_workshop_workbench"
 interaction_type = 2
-walk_marker_offset = Vector2(-30, 21)
-required_item_id = "soft_clay"
-sets_flag = "ch1_threw_first_pot"
+walk_marker_offset = Vector2(0, 40)
+required_item_id = "item_shard_bag"
+minigame_id = "ch1_vase_reconstruction"
 
-[node name="Shape" type="CollisionShape2D" parent="Hotspots/PottersWheel"]
-shape = SubResource("RectangleShape2D_potterswheel")
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/Workbench"]
+shape = SubResource("RectangleShape2D_workbench")
 
-[node name="AmphoraShelf" type="Area2D" parent="Hotspots"]
-position = Vector2(258, 58)
+[node name="Decoy" type="Area2D" parent="Hotspots"]
+position = Vector2(452, 108)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
-hotspot_id = "ch1_workshop_amphora_shelf"
-interaction_type = 5
-walk_marker_offset = Vector2(0, 16)
-gives_clue_id = "clue_purple_thread"
-sets_flag = "ch1_found_purple_thread"
+hotspot_id = "ch1_workshop_decoy"
+interaction_type = 0
+walk_marker_offset = Vector2(0, 68)
+hide_when_flag = "!ch1_vase_rebuilt"
+linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/DecoyAmphora")])
+hover_priority = 2
 
-[node name="Shape" type="CollisionShape2D" parent="Hotspots/AmphoraShelf"]
-shape = SubResource("RectangleShape2D_amphorashelf")
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/Decoy"]
+shape = SubResource("RectangleShape2D_decoy")
 
-[node name="StreetDoor" type="Area2D" parent="Hotspots"]
+[node name="LaneDoor" type="Area2D" parent="Hotspots"]
 position = Vector2(596, 98)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
-hotspot_id = "ch1_workshop_street_door"
+hotspot_id = "ch1_workshop_door_lane"
 interaction_type = 7
-walk_marker_offset = Vector2(0, 54)
-target_room_id = "ch1_kerameikos_courtyard"
+walk_marker_offset = Vector2(-4, 72)
+target_room_id = "ch1_olive_lane"
 
-[node name="Shape" type="CollisionShape2D" parent="Hotspots/StreetDoor"]
-shape = SubResource("RectangleShape2D_streetdoor")
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/LaneDoor"]
+shape = SubResource("RectangleShape2D_lanedoor")
 
-[node name="Meidias" type="Area2D" parent="Hotspots"]
-position = Vector2(84, 156)
+[node name="CourtyardDoor" type="Area2D" parent="Hotspots"]
+position = Vector2(10, 104)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
-hotspot_id = "ch1_workshop_meidias"
-interaction_type = 3
-walk_marker_offset = Vector2(42, 36)
-conversation_id = "ch1_meidias"
-hover_priority = 2
+hotspot_id = "ch1_workshop_door_courtyard"
+interaction_type = 7
+walk_marker_offset = Vector2(16, 72)
+target_room_id = "ch1_courtyard"
 
-[node name="Shape" type="CollisionShape2D" parent="Hotspots/Meidias"]
-shape = SubResource("RectangleShape2D_meidias")
-
-[node name="BrokenAmphora" type="Area2D" parent="Hotspots"]
-position = Vector2(381, 170)
-collision_layer = 2
-collision_mask = 0
-monitoring = false
-script = ExtResource("2_hotspot")
-hotspot_id = "ch1_workshop_broken_amphora"
-interaction_type = 6
-walk_marker_offset = Vector2(-3, 28)
-required_item_id = "painted_shards"
-hide_when_flag = "ch1_vase_rebuilt"
-inspection_id = "ch1_broken_amphora"
-minigame_id = "ch1_vase_reconstruction"
-linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/BrokenAmphora")])
-hover_priority = 1
-
-[node name="Shape" type="CollisionShape2D" parent="Hotspots/BrokenAmphora"]
-shape = SubResource("RectangleShape2D_brokenamphora")
-
-[node name="StampedShard" type="Area2D" parent="Hotspots"]
-position = Vector2(222, 168)
-collision_layer = 2
-collision_mask = 0
-monitoring = false
-script = ExtResource("2_hotspot")
-hotspot_id = "ch1_workshop_stamped_shard"
-interaction_type = 6
-walk_marker_offset = Vector2(4, 26)
-required_flag = "ch1_made_test_print"
-inspection_id = "ch1_forged_shard"
-hover_priority = 1
-
-[node name="Shape" type="CollisionShape2D" parent="Hotspots/StampedShard"]
-shape = SubResource("RectangleShape2D_stampedshard")
-
-[node name="MendedAmphora" type="Area2D" parent="Hotspots"]
-position = Vector2(378, 160)
-collision_layer = 2
-collision_mask = 0
-monitoring = false
-script = ExtResource("2_hotspot")
-hotspot_id = "ch1_workshop_mended_amphora"
-interaction_type = 0
-walk_marker_offset = Vector2(0, 38)
-hide_when_flag = "!ch1_vase_rebuilt"
-linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/MendedAmphora")])
-hover_priority = 1
-
-[node name="Shape" type="CollisionShape2D" parent="Hotspots/MendedAmphora"]
-shape = SubResource("RectangleShape2D_mendedamphora")
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/CourtyardDoor"]
+shape = SubResource("RectangleShape2D_courtyarddoor")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(250, 226)
+position = Vector2(320, 226)
 
-[node name="ch1_kerameikos_courtyard" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(592, 170)
+[node name="ch1_olive_lane" type="Marker2D" parent="EntryMarkers"]
+position = Vector2(592, 172)
 script = ExtResource("3_entry")
 facing_left = true
+
+[node name="ch1_courtyard" type="Marker2D" parent="EntryMarkers"]
+position = Vector2(32, 178)
+script = ExtResource("3_entry")

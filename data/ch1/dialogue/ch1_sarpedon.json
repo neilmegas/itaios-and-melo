@@ -1,0 +1,69 @@
+{
+  "conversation_id": "ch1_sarpedon",
+  "conditional_starts": [
+    {"required_flag": "ch1_fed_sarpedon", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "sarpedon"
+  },
+  "item_starts": {
+    "item_honey_figs": "trade"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch1_sarpedon_0001", "speaker": "sarpedon", "expression": "worried", "text": "Ah, [greek=good morning]kalimera[/greek], little potter... and fluttering [greek=tree nymph]Driada[/greek]... I'd love to chat, truly, but I've been unpacking pigment crates since dawn without a bite to eat!"},
+      {"line_id": "ch1_sarpedon_0002", "speaker": "sarpedon", "expression": "worried", "text": "My brain turns to dry dust when I'm hungry—ask me my own mother's name right now and I'd say 'Ochre.'", "set_flag": "ch1_met_sarpedon"},
+      {"line_id": "ch1_sarpedon_0003", "speaker": "melo", "expression": "happy", "text": "Hint, hint, Itaios. Didn't your [greek=mother]Mater[/greek] pack you a certain sweet snack this morning?"}
+    ],
+    "trade": [
+      {"line_id": "ch1_sarpedon_0004", "speaker": "itaios", "expression": "happy", "text": "Here, Sarpedon—warm figs with Mount Hymettus honey. Trade you for a couple of questions about yesterday's customers?", "remove_item": "item_honey_figs"},
+      {"line_id": "ch1_sarpedon_0005", "speaker": "sarpedon", "expression": "happy", "text": "[greek]Opa![/greek] Sweet as ambrosia! [greek=thank you]Efcharisto[/greek], Itaios! My memory just snapped right back into focus—ask me anything!", "set_flag": ["ch1_met_sarpedon", "ch1_fed_sarpedon"]}
+    ],
+    "menu": [],
+    "stall": [],
+    "buyer": [
+      {"line_id": "ch1_sarpedon_0006", "speaker": "itaios", "expression": "thinking", "text": "Did Meidias—or Exekias—buy cheap pale-ochre clay or rare blue-green chalk from you yesterday?", "pronunciation_notes": {"Exekias": "ek-seh-KEE-ahs"}},
+      {"line_id": "ch1_sarpedon_0007", "speaker": "sarpedon", "expression": "happy", "text": "Ha! Meidias wouldn't touch pale clay with a ten-foot olive pole, and proud Exekias? Please! No, the only buyer for [i]both[/i] was a [b]tall, hurried stranger in a dark cloak[/b] just before sunset."},
+      {"line_id": "ch1_sarpedon_0008", "speaker": "sarpedon", "expression": "happy", "text": "Paid in silver [greek=Athenian coins]drachmas[/greek], didn't even haggle, and grabbed a sack of pale clay plus a stick of my rarest blue-green mineral chalk!", "set_flag": "ch1_asked_sarpedon_buyer", "add_clue": "clue_cloaked_buyer"},
+      {"line_id": "ch1_sarpedon_0009", "speaker": "itaios", "expression": "surprised", "text": "Wait—blue-green mineral chalk isn't for pottery! Painters don't use it on amphorae because it burns brown in the kiln. Who in Athens uses chalk like that?"},
+      {"line_id": "ch1_sarpedon_0010", "speaker": "sarpedon", "expression": "thinking", "text": "Mostly mapmakers, architects, and those daydreaming thinkers up at the groves—they sketch diagrams on dark slate boards!"}
+    ],
+    "exekias": [
+      {"line_id": "ch1_sarpedon_0011", "speaker": "melo", "expression": "suspicious", "text": "What about Exekias? He's been acting awful smug about Meidias getting arrested."},
+      {"line_id": "ch1_sarpedon_0012", "speaker": "sarpedon", "expression": "surprised", "text": "Ooh, now that you ask... I stayed late sweeping the alley, and around midnight I saw [b]Exekias[/b] tiptoeing back into the [b]Kerameikos Courtyard[/b] carrying a heavy, clinking burlap sack! Looked as jumpy as a goat in a thunderstorm!", "set_flag": ["ch1_heard_midnight_sack", "ch1_sarpedon_talked"]},
+      {"line_id": "ch1_sarpedon_0013", "speaker": "melo", "expression": "suspicious", "text": "Aha! A heavy, clinking sack at midnight? Time to pay Mr. Greatest-Potter-in-Athens a little visit!"}
+    ],
+    "pigments": [
+      {"line_id": "ch1_sarpedon_0014", "speaker": "itaios", "expression": "happy", "text": "Look at that brilliant blue powder, Melo! That's [greek=Egyptian blue]kyanos[/greek]—traders sail all the way across the Mediterranean from Egypt just to sell it in Athens! And that bright red is [greek=red ochre]miltos[/greek] from the island of Kea."},
+      {"line_id": "ch1_sarpedon_0015", "speaker": "sarpedon", "expression": "happy", "text": "Listen to this kid! Keep studying like that, Itaios, and I'll hire you to run my stall!"}
+    ],
+    "rumors": [
+      {"line_id": "ch1_sarpedon_0016", "speaker": "sarpedon", "expression": "thinking", "text": "Funny you ask—my cousin who sells olives over in the [b][greek=marketplace]Agora[/greek][/b] swore half the merchants were panicking this morning about something weird happening near the council building. Festival week always makes Athens a little crazy!"}
+    ]
+  },
+  "choices": {
+    "start": [
+      {"label": "Offer him the Honey-Fig Snack.", "next_node": "trade"},
+      {"label": "We'll come back later.", "next_node": "end"}
+    ],
+    "menu": [
+      {"label": "Pale clay & blue-green chalk", "next_node": "buyer"},
+      {"label": "Exekias", "next_node": "exekias", "required_flag": "ch1_asked_sarpedon_buyer"},
+      {"label": "Pigments & Athens rumors...", "next_node": "stall"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ],
+    "stall": [
+      {"label": "Pigments", "next_node": "pigments"},
+      {"label": "Athens rumors", "next_node": "rumors"},
+      {"label": "Back.", "next_node": "menu"}
+    ]
+  },
+  "next_nodes": {
+    "trade": "menu",
+    "buyer": "menu",
+    "exekias": "menu",
+    "pigments": "stall",
+    "rumors": "stall"
+  }
+}

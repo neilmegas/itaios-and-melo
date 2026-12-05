@@ -34,6 +34,12 @@ extends Node2D
 ## Melo's toolkit (Stage 4): [method use_driada_sense] sends out her olive-leaf
 ## ring, [method celebrate_melo] is her flutter and sparkles when she reaches
 ## something, and [method say_beat] plays her hints.
+##
+## Stage 7: [member arrival_conversation_id] starts a conversation by itself when
+## the room has faded in (a cutscene), while [member arrival_condition] holds.
+## Driada Sense also plays a hotspot's "sensed" lines the first time it reaches
+## it (Hotspot.sensed_flag), and a magic hotspot's own "sensed" lines replace the
+## chapter's "real magic" bark the first time.
 
 ## Emitted when a partner reaches a clicked hotspot, just before it acts.
 ## [param partner] is the Itaios or Melo node that got there.
@@ -49,7 +55,7 @@ const BLOCKOUT_GROUP := &"blockout"
 ## A click within this many pixels of the walkable floor counts as "on the floor".
 const FLOOR_PICK_DISTANCE := 1.5
 
-## Room ID from data/chN/rooms.json, for example "ch1_pottery_workshop".
+## Room ID from data/chN/rooms.json, for example "ch1_workshop".
 @export var room_id: String = ""
 ## Background art. Empty = art/backgrounds/bg_<room_id>.png.
 @export_file("*.png", "*.webp") var background_path: String = ""
@@ -62,6 +68,13 @@ const FLOOR_PICK_DISTANCE := 1.5
 @export_range(0.25, 2.0, 0.01) var scale_at_bottom: float = 1.05
 ## How quickly the camera catches up with Itaios. 0 = locked to him.
 @export_range(0.0, 30.0, 0.5) var camera_follow_speed: float = 6.0
+## A conversation (data/chN/dialogue/<id>.json) that starts by itself once the
+## room has faded in, for example a cutscene on the first visit. (Stage 7)
+@export var arrival_conversation_id: String = ""
+## The arrival conversation only starts while this flag condition holds, for
+## example "!ch1_saw_arrest". Let the conversation set that flag, so it plays
+## once. Empty = every time the partners arrive. (Stage 7)
+@export var arrival_condition: String = ""
 
 var _camera_position: Vector2 = Vector2.ZERO
 
@@ -93,6 +106,11 @@ func _ready() -> void:
 		place_party_at_entry(entry)
 
 	_setup_camera()
+	if not arrival_conversation_id.is_empty():
+		if SceneRouter.is_transitioning():
+			SceneRouter.room_change_finished.connect(_on_room_change_finished, CONNECT_ONE_SHOT)
+		else:
+			_start_arrival_conversation.call_deferred()  # a room run on its own (F6)
 
 
 func _exit_tree() -> void:
@@ -229,6 +247,7 @@ func use_driada_sense() -> DriadaSense:
 	_driada_sense = DriadaSense.new()
 	_driada_sense.name = "DriadaSense"
 	_driada_sense.setup(melo.get_body_center(), active)
+	_driada_sense.hotspot_revealed.connect(_on_hotspot_revealed)
 	_driada_sense.magic_revealed.connect(_on_magic_revealed)
 	add_child(_driada_sense)
 	melo.flutter()
@@ -415,7 +434,8 @@ func _on_partner_arrived(hotspot: Hotspot, partner: Node2D, held_item: String) -
 
 
 ## The first time Driada Sense reaches a magic hotspot: the purple-gold chime,
-## a magic sparkle burst and Melo's bark. Later magic hotspots in the same
+## a magic sparkle burst and Melo's bark (or, the first time this hotspot's
+## magic is sensed, its own "sensed" lines). Later magic hotspots in the same
 ## sense only twinkle.
 func _on_magic_revealed(hotspot: Hotspot) -> void:
 	if not is_instance_valid(_driada_sense) or _driada_sense.has_meta(&"magic_announced"):
@@ -426,10 +446,44 @@ func _on_magic_revealed(hotspot: Hotspot) -> void:
 	AudioManager.play_ui(AudioManager.SOUND_MYTHIC_MAGIC)
 	spawn_sparkles(melo.get_body_center(), SparkleBurst.MAGIC)
 	melo.face_towards(hotspot.global_position.x)
-	hotspot.mark_magic_sensed()
+	var first_time := hotspot.mark_magic_sensed()
+	hotspot.mark_sensed()
 	AchievementManager.record(AchievementManager.STAT_MYTHIC_MAGIC_SENSED, hotspot.hotspot_id)
+	if first_time and hotspot.has_sensed_lines():
+		var own := GameData.get_hotspot_beats(hotspot.hotspot_id, GameData.LINES_SENSED)
+		say_next("%s:%s" % [hotspot.hotspot_id, GameData.LINES_SENSED], own, hotspot)
+		return
 	var beats := GameData.get_driada_beats(GameState.current_chapter, GameData.DRIADA_LINES_MAGIC)
 	say_next("driada:" + GameData.DRIADA_LINES_MAGIC, beats, hotspot)
+
+
+## Stage 7: Driada Sense reached a hotspot. A plain (not magic) hotspot sets its
+## sensed_flag, records its sensed_clue_id and, the first time, says its "sensed"
+## lines. Magic hotspots are handled by [method _on_magic_revealed].
+func _on_hotspot_revealed(hotspot: Hotspot) -> void:
+	if not is_instance_valid(hotspot) or hotspot.has_mythic_magic:
+		return
+	if SceneRouter.is_transitioning() or is_world_input_blocked():
+		return
+	if hotspot.mark_sensed() and hotspot.has_sensed_lines():
+		melo.face_towards(hotspot.global_position.x)
+		var beats := GameData.get_hotspot_beats(hotspot.hotspot_id, GameData.LINES_SENSED)
+		say_next("%s:%s" % [hotspot.hotspot_id, GameData.LINES_SENSED], beats, hotspot)
+
+
+func _on_room_change_finished(_room_id: String) -> void:
+	_start_arrival_conversation()
+
+
+## Starts [member arrival_conversation_id] if this room is on screen, nothing
+## else is talking and [member arrival_condition] holds (Stage 7).
+func _start_arrival_conversation() -> void:
+	if not is_inside_tree() or SceneRouter.get_current_room() != self:
+		return
+	if DialogueManager.is_active() or not GameState.check_condition(arrival_condition):
+		return
+	itaios.stop()
+	DialogueManager.start(arrival_conversation_id)
 
 
 func _get_held_item() -> String:

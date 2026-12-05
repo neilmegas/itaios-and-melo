@@ -1,288 +1,425 @@
 {
-  "start_room": "ch1_pottery_workshop",
+  "start_room": "ch1_house",
   "rooms": [
     {
-      "id": "ch1_pottery_workshop",
-      "name": "Pottery Workshop",
+      "id": "ch1_house",
+      "name": "Itaios's House",
       "region": "athens",
-      "map_position": [170, 128],
+      "map_position": [70, 100],
       "unlocked_at_start": true,
       "hotspots": [
         {
-          "id": "ch1_workshop_fresco",
-          "name": "Dolphin Fresco",
-          "lines": {
-            "default": [
-              {"line_id": "ch1_workshop_fresco_0001", "speaker": "itaios", "text": "My master painted these dolphins. He says they bring the kiln good luck."},
-              {"line_id": "ch1_workshop_fresco_0002", "speaker": "melo", "text": "They look like they're laughing. Dolphins always look like they know a secret."}
-            ]
-          }
+          "id": "ch1_house_mother",
+          "name": "Mother",
+          "lines": {}
         },
         {
-          "id": "ch1_workshop_clay_lump",
-          "name": "Lump of Clay",
-          "lines": {
-            "default": [
-              {"line_id": "ch1_workshop_clay_lump_0001", "speaker": "itaios", "text": "Good Kerameikos clay. A bit too dry to shape, though."}
-            ]
-          }
-        },
-        {
-          "id": "ch1_workshop_owl",
-          "name": "Little Owl",
+          "id": "ch1_house_cracked_bowl",
+          "name": "Cracked Bowl",
           "lines": {
             "default": [
               [
-                {"line_id": "ch1_workshop_owl_0001", "speaker": "itaios", "text": "Good morning, little owl!"},
-                {"line_id": "ch1_workshop_owl_0002", "speaker": "owl", "text": "Hoo."},
-                {"line_id": "ch1_workshop_owl_0003", "speaker": "melo", "text": "She says good morning. I think. My Owl is a little rusty."}
-              ],
-              [
-                {"line_id": "ch1_workshop_owl_0004", "speaker": "melo", "text": "Owls are Athena's birds, you know. They notice everything."},
-                {"line_id": "ch1_workshop_owl_0005", "speaker": "itaios", "text": "Then she'd make a great detective."},
-                {"line_id": "ch1_workshop_owl_0006", "speaker": "owl", "text": "Hoo!"}
+                {"line_id": "ch1_house_cracked_bowl_0001", "speaker": "itaios", "text": "Black on one side, red-orange on the other. Real Attic red-figure firing!"},
+                {"line_id": "ch1_house_cracked_bowl_0002", "speaker": "melo", "text": "Fascinating. Truly. Now can we [i]please[/i] go?"}
               ]
             ]
           }
         },
         {
-          "id": "ch1_workshop_potters_wheel",
-          "name": "Potter's Wheel",
+          "id": "ch1_house_satchel",
+          "name": "Satchel",
           "lines": {
             "default": [
               [
-                {"line_id": "ch1_workshop_wheel_0001", "speaker": "itaios", "text": "Master's wheel. I can't throw a pot without some soft clay."},
-                {"line_id": "ch1_workshop_wheel_0002", "speaker": "melo", "text": "Throw a pot? Isn't that how pots get broken?"},
-                {"line_id": "ch1_workshop_wheel_0003", "speaker": "itaios", "text": "Throwing means shaping it on the wheel, silly!"}
+                {"line_id": "ch1_house_satchel_0001", "speaker": "itaios", "text": "Aha—right under the wooden stool! Now, mind giving me a wing with my apron up on that rafter?"}
               ]
             ],
-            "success": [
+            "locked": [
               [
-                {"line_id": "ch1_workshop_wheel_0004", "speaker": "itaios", "text": "Kick the wheel, wet hands, gentle thumbs..."},
-                {"line_id": "ch1_workshop_wheel_0005", "speaker": "melo", "text": "A pot! A tiny, slightly wobbly pot!"},
-                {"line_id": "ch1_workshop_wheel_0006", "speaker": "itaios", "text": "Our very first pot. It's perfect."}
+                {"line_id": "ch1_house_satchel_0002", "speaker": "melo", "text": "Something's hiding under that stool... Let me show you my Driada Sense—press Tab!"}
               ]
             ],
-            "done": [
-              {"line_id": "ch1_workshop_wheel_0007", "speaker": "melo", "text": "Our little pot is drying nicely."},
-              {"line_id": "ch1_workshop_wheel_0008", "speaker": "itaios", "text": "Master is going to be so surprised."}
-            ],
-            "wrong_item": [
-              {"line_id": "ch1_workshop_wheel_0009", "speaker": "itaios", "text": "That won't spin into anything useful."}
+            "sensed": [
+              [
+                {"line_id": "ch1_house_satchel_0003", "speaker": "melo", "text": "[greek]Opa![/greek] See that shimmer? Whenever we're stuck, just tap my Driada Sense and every interesting thing in the room lights right up."}
+              ]
             ]
           }
         },
         {
-          "id": "ch1_workshop_amphora_shelf",
-          "name": "Amphora Shelf",
+          "id": "ch1_house_apron",
+          "name": "Apron on the Rafter",
           "lines": {
             "default": [
               [
-                {"line_id": "ch1_workshop_shelf_0003", "speaker": "melo", "text": "Ooh, what's this? A purple thread, caught on a nail right where the prize amphora stood!"},
-                {"line_id": "ch1_workshop_shelf_0004", "speaker": "itaios", "text": "Purple? Nobody in this dusty workshop wears purple. Good find, Melo!"}
+                {"line_id": "ch1_house_apron_0001", "speaker": "melo", "text": "Too easy! High places are [i]my[/i] department. [greek=let's go]Pame[/greek], Itaios—let's head down Olive Lane before Meidias accidentally paints an owl with three feet!"}
               ]
             ],
-            "done": [
-              {"line_id": "ch1_workshop_shelf_0001", "speaker": "melo", "text": "Dusty jars, an old fig and one very surprised spider. Sorry, Mr. Spider!"},
-              {"line_id": "ch1_workshop_shelf_0002", "speaker": "melo", "text": "Still just jars up here. The spider waved at me, though."}
+            "locked": [
+              [
+                {"line_id": "ch1_house_apron_0002", "speaker": "melo", "text": "First things first, sleepyhead: where's your satchel?"}
+              ]
             ]
           }
         },
         {
-          "id": "ch1_workshop_broken_amphora",
-          "name": "Broken Amphora",
-          "lines": {
-            "default": [
-              {"line_id": "ch1_workshop_broken_0001", "speaker": "itaios", "text": "Poor amphora. Let's take a closer look."}
-            ],
-            "wrong_item": [
-              {"line_id": "ch1_workshop_broken_0002", "speaker": "melo", "text": "I don't think that will glue it back together."}
-            ]
-          }
-        },
-        {
-          "id": "ch1_workshop_stamped_shard",
-          "name": "Stamped Shard",
+          "id": "ch1_house_door",
           "lines": {
             "locked": [
               [
-                {"line_id": "ch1_workshop_shard_0001", "speaker": "itaios", "text": "A shard with Master's stamp on it... I think."},
-                {"line_id": "ch1_workshop_shard_0002", "speaker": "melo", "text": "We need a real print from his real stamp to compare it with."}
-              ],
-              [
-                {"line_id": "ch1_workshop_shard_0003", "speaker": "melo", "text": "Let's ask Master if we may borrow his kiln-stamp. Then we can make a test print!"}
+                {"line_id": "ch1_house_door_0001", "speaker": "itaios", "text": "I can't go to the workshop without my satchel and my apron!"}
               ]
-            ],
-            "wrong_item": [
-              [
-                {"line_id": "ch1_workshop_shard_0004", "speaker": "itaios", "text": "That won't help. Let's just take a really close look at the shard."}
-              ]
-            ]
-          }
-        },
-        {
-          "id": "ch1_workshop_mended_amphora",
-          "name": "Mended Decoy",
-          "lines": {
-            "default": [
-              [
-                {"line_id": "ch1_workshop_mended_0001", "speaker": "melo", "text": "Our mended decoy. Pale clay, a golden apple and [greek=for the fairest]kallisti[/greek]."},
-                {"line_id": "ch1_workshop_mended_0002", "speaker": "itaios", "text": "Let's show Master Meidias what it really is."}
-              ],
-              [
-                {"line_id": "ch1_workshop_mended_0003", "speaker": "itaios", "text": "Not a single piece missing. We make a good team!"},
-                {"line_id": "ch1_workshop_mended_0004", "speaker": "melo", "text": "The BEST team."}
-              ]
-            ]
-          }
-        },
-        {
-          "id": "ch1_workshop_street_door"
-        },
-        {
-          "id": "ch1_workshop_meidias",
-          "name": "Master Meidias",
-          "lines": {
-            "wrong_item": [
-              {"line_id": "ch1_workshop_meidias_0001", "speaker": "meidias", "text": "Kind of you, young one, but what I need is my amphora back!"}
             ]
           }
         }
       ]
     },
     {
-      "id": "ch1_kerameikos_courtyard",
-      "name": "Kerameikos Courtyard",
+      "id": "ch1_olive_lane",
+      "name": "Sunlit Olive Lane",
       "region": "athens",
-      "map_position": [96, 96],
-      "unlocked_at_start": false,
+      "map_position": [58, 165],
       "hotspots": [
         {
-          "id": "ch1_courtyard_workshop_door"
-        },
-        {
-          "id": "ch1_courtyard_fountain",
-          "name": "Lion Fountain",
+          "id": "ch1_lane_olive_tree",
+          "name": "Melo's Olive Tree",
           "lines": {
             "default": [
               [
-                {"line_id": "ch1_courtyard_fountain_0001", "speaker": "melo", "text": "Cool, sparkly fountain water. Dryads love fountains."},
-                {"line_id": "ch1_courtyard_fountain_0002", "speaker": "itaios", "text": "Potters love them too. Clay is nothing without water."}
+                {"line_id": "ch1_lane_olive_tree_0001", "speaker": "itaios", "text": "Still my favorite [greek=olive tree]elia[/greek] in all of Athens. Look, you can still see the little red clay smudge on the roots from the day we met."}
               ]
             ]
           }
         },
         {
-          "id": "ch1_courtyard_sponge_ledge",
-          "name": "Sponge on the Ledge",
+          "id": "ch1_lane_athena_shrine",
+          "name": "Shrine of Athena",
           "lines": {
-            "default": [
+            "locked": [
               [
-                {"line_id": "ch1_courtyard_sponge_0001", "speaker": "melo", "text": "A sea sponge, drying in the sun. Still lovely and damp!"},
-                {"line_id": "ch1_courtyard_sponge_0002", "speaker": "itaios", "text": "Good thinking, Melo. I'd never have reached that."}
+                {"line_id": "ch1_lane_athena_shrine_0001", "speaker": "melo", "text": "Athena's shrine can wait a moment. Come say good morning to my tree first!"}
               ]
             ]
           }
         },
         {
-          "id": "ch1_courtyard_giant_amphora",
-          "name": "Giant Amphora",
-          "sfx": "sfx_amphora_boing",
+          "id": "ch1_lane_door_house",
+          "lines": {}
+        },
+        {
+          "id": "ch1_lane_door_workshop",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch1_lane_door_workshop_0001", "speaker": "melo", "text": "What's the rush? Olive Lane is the prettiest street in Athens. Let's look around first!"}
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch1_workshop",
+      "name": "Meidias's Workshop",
+      "region": "athens",
+      "map_position": [150, 158],
+      "hotspots": [
+        {
+          "id": "ch1_workshop_fresh_clay",
+          "name": "Fresh Clay on the Potter's Wheel",
           "lines": {
             "default": [
               [
-                {"line_id": "ch1_courtyard_amphora_0001", "speaker": "itaios", "text": "Tap, tap..."},
-                {"line_id": "ch1_courtyard_amphora_0002", "speaker": "amphora", "text": "BONNNNG!"},
-                {"line_id": "ch1_courtyard_amphora_0003", "speaker": "melo", "text": "Shh! You'll wake up the whole Kerameikos!"}
-              ],
-              [
-                {"line_id": "ch1_courtyard_amphora_0004", "speaker": "itaios", "text": "Hello? Is anybody in there?"},
-                {"line_id": "ch1_courtyard_amphora_0005", "speaker": "amphora", "text": "...in there... in there..."},
-                {"line_id": "ch1_courtyard_amphora_0006", "speaker": "melo", "text": "Your echo is very polite."}
-              ],
-              [
-                {"line_id": "ch1_courtyard_amphora_0007", "speaker": "melo", "text": "Itaios, please stop poking the pottery."},
-                {"line_id": "ch1_courtyard_amphora_0008", "speaker": "itaios", "text": "It started it."}
+                {"line_id": "ch1_workshop_fresh_clay_0001", "speaker": "itaios", "text": "Aha! Look at this fresh lump of [greek=clay]pilos[/greek] still spinning on the wheel. Real Athenian clay is packed with iron—that's why it bakes into that rich, glowing red-orange color!"},
+                {"line_id": "ch1_workshop_fresh_clay_0002", "speaker": "melo", "text": "Wait—let me guess: you're about to stuff wet mud straight into your nice clean satchel?"},
+                {"line_id": "ch1_workshop_fresh_clay_0003", "speaker": "itaios", "text": "It's [i]evidence clay[/i], Melo! Once we borrow Meidias's real wooden stamp at the gate, we can press it right into this and compare it to the crime scene!"}
               ]
             ]
           }
         },
         {
-          "id": "ch1_courtyard_drying_rack",
-          "name": "Drying Rack",
+          "id": "ch1_workshop_pigment_shelf",
+          "name": "Shelf of Pigment Jars",
           "lines": {
             "default": [
-              {"line_id": "ch1_courtyard_rack_0001", "speaker": "itaios", "text": "Pots drying in the sun before they go into the kiln."},
-              {"line_id": "ch1_courtyard_rack_0002", "speaker": "melo", "text": "Line them up, dry them out, bake them hot!"}
+              [
+                {"line_id": "ch1_workshop_pigment_shelf_0001", "speaker": "itaios", "text": "Red ochre, white chalk slip, and crushed charcoal... Meidias never uses cheap shortcuts."},
+                {"line_id": "ch1_workshop_pigment_shelf_0002", "speaker": "itaios", "text": "Every brushstroke on a red-figure amphora is actually painted [i]around[/i] the figures so the red clay shines through!"},
+                {"line_id": "ch1_workshop_pigment_shelf_0003", "speaker": "melo", "text": "Sounds like way too much patience for me. If I painted an amphora, I'd just draw a giant green [greek=tree nymph]Driada[/greek] winning a chariot race and call it a masterpiece."}
+              ]
             ]
           }
         },
         {
-          "id": "ch1_courtyard_olive_tree",
-          "name": "Olive Tree",
+          "id": "ch1_workshop_kiln_amphora",
+          "name": "Wobbly Kiln Amphora",
+          "sfx": "sfx_amphora_burp",
           "lines": {
             "default": [
               [
-                {"line_id": "ch1_courtyard_olive_0001", "speaker": "melo", "text": "Oh! This old olive tree, by the clay tub..."},
-                {"line_id": "ch1_courtyard_olive_0002", "speaker": "itaios", "text": "It's the one, isn't it? Melo, do you remember the stormy night we met?"}
+                {"line_id": "ch1_workshop_kiln_amphora_0001", "speaker": "melo", "text": "[greek]Opa![/greek] Whoa—why did that amphora just burp at me?!", "direction": "Pokes it; hollow 'BWOOOMP' echo"},
+                {"line_id": "ch1_workshop_kiln_amphora_0002", "speaker": "itaios", "text": "It's just warm air trapped inside the amphora from the kiln! Though... maybe don't poke it again unless you want Hector charging back in here."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_workshop_owl_sketch",
+          "name": "Half-Finished Owl Sketch",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_workshop_owl_sketch_0001", "speaker": "itaios", "text": "Classic Meidias. He painted Athena's sacred owl with gorgeous feathers—and then accidentally gave it tiny sandals."},
+                {"line_id": "ch1_workshop_owl_sketch_0002", "speaker": "melo", "text": "Honestly? I respect the fashion choice. Owls deserve comfy shoes too."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_workshop_window",
+          "name": "Arched Window",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_workshop_window_0001", "speaker": "itaios", "text": "You can see the [greek]Parthenon[/greek] gleaming right from here. Tomorrow the whole city will march up that hill for the [greek]Panathenaea[/greek]—and Meidias [i]has[/i] to be free in time to see it.", "pronunciation_notes": {"Parthenon": "par-theh-NOHN"}},
+                {"line_id": "ch1_workshop_window_0002", "speaker": "melo", "text": "Don't worry, [greek=friend]file[/greek]. By sunset, Hector is going to owe us an apology—and maybe a free honey cake. [greek=let's go]Pame[/greek] to the Dipylon Gate!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_workshop_workbench",
+          "name": "Meidias's Workbench",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_workshop_workbench_0001", "speaker": "itaios", "text": "Meidias's workbench has plenty of light for reassembling pottery."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_workshop_decoy",
+          "name": "Chicken Decoy Amphora",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_workshop_decoy_0001", "speaker": "melo", "text": "No way! That's not Athena's wise sacred owl—that's a lopsided [b]chicken[/b] painted on cheap pale clay!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_workshop_door_lane",
+          "lines": {}
+        },
+        {
+          "id": "ch1_workshop_door_courtyard",
+          "lines": {}
+        }
+      ]
+    },
+    {
+      "id": "ch1_courtyard",
+      "name": "Kerameikos Courtyard",
+      "region": "athens",
+      "map_position": [150, 108],
+      "hotspots": [
+        {
+          "id": "ch1_courtyard_exekias",
+          "name": "Exekias",
+          "lines": {}
+        },
+        {
+          "id": "ch1_courtyard_settling_pit",
+          "name": "Clay Settling Pit",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_courtyard_settling_pit_0001", "speaker": "itaios", "text": "Every [greek]Kerameikos[/greek] workshop washes raw clay in deep stone basins like this so heavy pebbles sink to the bottom—leaving silky smooth [greek=clay]pilos[/greek] on top!"},
+                {"line_id": "ch1_courtyard_settling_pit_0002", "speaker": "melo", "text": "Looks like a giant mud puddle to me. Ten out of ten for splashing."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_courtyard_drying_amphorae",
+          "name": "Drying Amphorae",
+          "sfx": "sfx_amphora_tones",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_courtyard_drying_amphorae_0001", "speaker": "itaios", "text": "Whoa, listen to the pitch change by size!"},
+                {"line_id": "ch1_courtyard_drying_amphorae_0002", "speaker": "melo", "text": "Forget pottery—we're starting a ceramic band."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_courtyard_door_workshop",
+          "lines": {}
+        },
+        {
+          "id": "ch1_courtyard_road_gate",
+          "lines": {}
+        },
+        {
+          "id": "ch1_courtyard_alley",
+          "lines": {}
+        }
+      ]
+    },
+    {
+      "id": "ch1_dipylon_gate",
+      "name": "Dipylon Gate",
+      "region": "athens",
+      "map_position": [112, 84],
+      "hotspots": [
+        {
+          "id": "ch1_gate_hector",
+          "name": "Guard Hector",
+          "lines": {}
+        },
+        {
+          "id": "ch1_gate_meidias",
+          "name": "Meidias",
+          "lines": {}
+        },
+        {
+          "id": "ch1_gate_road_courtyard",
+          "lines": {}
+        },
+        {
+          "id": "ch1_gate_pavilion",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch1_gate_pavilion_0001", "speaker": "itaios", "text": "We'd better ask Guard Hector before we go anywhere near the crime scene."}
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch1_pavilion",
+      "name": "Festival Display Pavilion",
+      "region": "athens",
+      "map_position": [210, 128],
+      "hotspots": [
+        {
+          "id": "ch1_pavilion_shard",
+          "name": "Broken Clay Shard",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch1_pavilion_shard_0001", "speaker": "itaios", "text": "Hmm—this kiln-stamp looks strangely off, and the clay feels too pale."},
+                {"line_id": "ch1_pavilion_shard_0002", "speaker": "itaios", "text": "If we borrow Meidias's real stamp at the Dipylon Gate and press it into soft red clay from the workshop, we can prove it side-by-side!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_pavilion_rafters",
+          "name": "Shadowy Rafters",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_pavilion_rafters_0001", "speaker": "melo", "text": "Weird—the magic poofed away the second I grabbed it."},
+                {"line_id": "ch1_pavilion_rafters_0002", "speaker": "melo", "text": "Look what was snagged on a nail up there: a [b]torn scroll scrap[/b] with a tiny star-and-olive doodle... and bright smudges of [b]blue-green chalk[/b]!"},
+                {"line_id": "ch1_pavilion_rafters_0003", "speaker": "itaios", "text": "Pale clay and rare blue-green chalk?"},
+                {"line_id": "ch1_pavilion_rafters_0004", "speaker": "itaios", "text": "There's only one merchant in the whole [greek]Kerameikos[/greek] who stocks specialty pigments and unusual clays—[b]Sarpedon[/b] in Pigment Alley! [greek=let's go]Pame[/greek]!", "pronunciation_notes": {"Kerameikos": "keh-rah-mee-KOHS", "Sarpedon": "sar-peh-THOHN"}}
               ]
             ],
             "done": [
               [
-                {"line_id": "ch1_courtyard_olive_0003", "speaker": "melo", "text": "Hello, cousin!"},
-                {"line_id": "ch1_courtyard_olive_0004", "speaker": "itaios", "text": "You're related to a tree?"},
-                {"line_id": "ch1_courtyard_olive_0005", "speaker": "melo", "text": "Every Dryad is related to a tree. This one is my favourite cousin."}
-              ],
-              [
-                {"line_id": "ch1_courtyard_olive_0006", "speaker": "itaios", "text": "Partners. Always."},
-                {"line_id": "ch1_courtyard_olive_0007", "speaker": "melo", "text": "Always!"}
-              ]
-            ]
-          }
-        },
-        {
-          "id": "ch1_courtyard_clay_tub",
-          "name": "Clay Tub",
-          "lines": {
-            "default": [
-              [
-                {"line_id": "ch1_courtyard_tub_0001", "speaker": "itaios", "text": "Master's clay tub. A good handful of soft red clay..."},
-                {"line_id": "ch1_courtyard_tub_0002", "speaker": "melo", "text": "...ready for a test print!"}
+                {"line_id": "ch1_pavilion_rafters_0005", "speaker": "melo", "text": "Nothing else up here but dust and a very surprised spider."}
               ]
             ],
             "locked": [
               [
-                {"line_id": "ch1_courtyard_tub_0003", "speaker": "itaios", "text": "Master's clay tub, under the old olive tree."},
-                {"line_id": "ch1_courtyard_tub_0004", "speaker": "melo", "text": "This tree... it feels so familiar. Itaios, look at the tree first!"}
+                {"line_id": "ch1_pavilion_rafters_0006", "speaker": "melo", "text": "That beam is giving me goosebumps... Let me use my Driada Sense first!"}
               ]
             ],
-            "done": [
+            "sensed": [
               [
-                {"line_id": "ch1_courtyard_tub_0005", "speaker": "itaios", "text": "We have plenty of red clay already."}
-              ],
-              [
-                {"line_id": "ch1_courtyard_tub_0006", "speaker": "melo", "text": "If we take any more, Master will need a new tub!"}
+                {"line_id": "ch1_pavilion_rafters_0007", "speaker": "melo", "text": "Whoa—hold everything! My wings are tingling like crazy! That's not just a sneaky mortal up on that beam... that's [b]real mythic magic[/b]!"},
+                {"line_id": "ch1_pavilion_rafters_0008", "speaker": "itaios", "text": "Real magic? Wait—was Hector actually right about Athena?!"},
+                {"line_id": "ch1_pavilion_rafters_0009", "speaker": "melo", "text": "[greek=no]Ochi[/greek], definitely not Athena. Athena's magic feels calm and steady, like an old [greek=olive tree]elia[/greek]."},
+                {"line_id": "ch1_pavilion_rafters_0010", "speaker": "melo", "text": "Whatever brushed those rafters feels... giggly, sharp, and chaotic. Like someone playing a mean prank!"}
               ]
             ]
           }
         },
         {
-          "id": "ch1_courtyard_amphora_mouth",
-          "name": "Top of the Giant Amphora",
+          "id": "ch1_pavilion_banner",
+          "name": "Panathenaic Banner",
           "lines": {
             "default": [
               [
-                {"line_id": "ch1_courtyard_mouth_0001", "speaker": "melo", "text": "Inside! A bundle wrapped in purple cloth, full of painted shards!"},
-                {"line_id": "ch1_courtyard_mouth_0002", "speaker": "melo", "text": "And something big and heavy is right at the bottom. Much too heavy for me to lift."},
-                {"line_id": "ch1_courtyard_mouth_0003", "speaker": "itaios", "text": "Painted shards... I bet they belong to the broken amphora in the workshop!"}
-              ]
-            ],
-            "done": [
-              [
-                {"line_id": "ch1_courtyard_mouth_0004", "speaker": "melo", "text": "Only that big, heavy something is left down there. What could it be?"}
+                {"line_id": "ch1_pavilion_banner_0001", "speaker": "itaios", "text": "Blue and gold for Athena—every four years the city holds the Great [greek]Panathenaea[/greek], with music, poetry, and chariot races!"},
+                {"line_id": "ch1_pavilion_banner_0002", "speaker": "melo", "text": "And zero contests for best fairy flyer. Totally rigged."}
               ]
             ]
           }
+        },
+        {
+          "id": "ch1_pavilion_incense",
+          "name": "Bronze Incense Burner",
+          "sfx": "sfx_incense_puff",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_pavilion_incense_0001", "speaker": "melo", "text": "[greek]Opa![/greek] Okay, note to self: don't sniff the sacred incense."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_pavilion_exit",
+          "lines": {}
+        }
+      ]
+    },
+    {
+      "id": "ch1_pigment_alley",
+      "name": "Pigment & Clay Alley",
+      "region": "athens",
+      "map_position": [96, 136],
+      "hotspots": [
+        {
+          "id": "ch1_alley_sarpedon",
+          "name": "Sarpedon",
+          "lines": {}
+        },
+        {
+          "id": "ch1_alley_blue_bowl",
+          "name": "Blue Pigment Bowl",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_alley_blue_bowl_0001", "speaker": "melo", "text": "Ooh, sparkly! Think I'd look good with blue wings?"},
+                {"line_id": "ch1_alley_blue_bowl_0002", "speaker": "itaios", "text": "Please don't—if you sneeze [greek=Egyptian blue]kyanos[/greek] all over Sarpedon's stall, we'll be sweeping until the next Panathenaea!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_alley_goat",
+          "name": "Sleepy Alley Goat",
+          "sfx": "sfx_goat_bleat",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_alley_goat_0001", "speaker": "melo", "text": "[greek]Opa![/greek] Wait—is that Meidias's missing sandal?!"},
+                {"line_id": "ch1_alley_goat_0002", "speaker": "itaios", "text": "No, his are much more covered in clay."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_alley_exit",
+          "lines": {}
         }
       ]
     }

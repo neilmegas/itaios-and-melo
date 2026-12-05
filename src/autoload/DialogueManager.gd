@@ -6,7 +6,7 @@ extends Node
 ## draws and reads input.
 ##
 ## [codeblock]
-## DialogueManager.start("ch1_meidias")
+## DialogueManager.start("ch1_hector")
 ## [/codeblock]
 ##
 ## Text-first: lines are typed out with soft character blips (AudioManager).
@@ -43,11 +43,13 @@ const PRESENT_REACTION_DELAY := 0.45
 
 const _TOP_KEYS: PackedStringArray = [
 	"conversation_id", "start_node", "conditional_starts", "participants", "music",
-	"present_clue_targets", "wrong_clue_nodes", "nodes", "choices", "next_nodes",
+	"present_clue_targets", "wrong_clue_nodes", "nodes", "choices", "next_nodes", "item_starts",
 ]
+## pronunciation_notes and direction (Stage 7) are notes for voice actors; the
+## game never shows them.
 const _LINE_KEYS: PackedStringArray = [
 	"line_id", "speaker", "side", "expression", "text", "set_flag", "add_clue", "add_myth_entry",
-	"add_item", "remove_item",
+	"add_item", "remove_item", "pronunciation_notes", "direction",
 ]
 const _CHOICE_KEYS: PackedStringArray = ["label", "next_node", "required_flag", "hide_if_flag"]
 const _START_KEYS: PackedStringArray = ["required_flag", "node"]
@@ -86,16 +88,35 @@ func start(conversation_id: String) -> bool:
 	if is_active():
 		push_warning("DialogueManager: '%s' asked to start while '%s' is open. Ignored." % [conversation_id, _conversation_id])
 		return false
-	var path := GameData.find_conversation_path(conversation_id)
-	if path.is_empty():
-		push_error("DialogueManager: no file for conversation '%s' (expected data/chN/dialogue/%s.json)." % [conversation_id, conversation_id])
-		return false
-	if not _cache.has(path):
-		_cache[path] = _parse(DataLoader.load_dictionary(path), path)
-	var conversation: Dictionary = _cache[path]
+	var conversation := _load(conversation_id)
 	if conversation.is_empty():
 		return false
 	_begin(conversation)
+	return true
+
+
+## True if [param conversation_id] has an "item_starts" entry for
+## [param item_id]: using that item on its speaker starts it there (Stage 7).
+func has_item_start(conversation_id: String, item_id: String) -> bool:
+	var conversation := _load(conversation_id, false)
+	if conversation.is_empty():
+		return false
+	var item_starts: Dictionary = conversation["item_starts"]
+	return item_starts.has(item_id)
+
+
+## Opens [param conversation_id] at its "item_starts" node for [param item_id],
+## for example when the player gives someone a snack (Stage 7). Without such an
+## entry it opens as [method start] would.
+func start_with_item(conversation_id: String, item_id: String) -> bool:
+	if is_active():
+		push_warning("DialogueManager: '%s' asked to start while '%s' is open. Ignored." % [conversation_id, _conversation_id])
+		return false
+	var conversation := _load(conversation_id)
+	if conversation.is_empty():
+		return false
+	var item_starts: Dictionary = conversation["item_starts"]
+	_begin(conversation, String(item_starts.get(item_id, "")))
 	return true
 
 
@@ -149,9 +170,23 @@ func clear_cache() -> void:
 	_cache.clear()
 
 
+## The parsed conversation for [param conversation_id], or {} if it cannot run
+## (with a red error when [param report] is true and there is no file).
+func _load(conversation_id: String, report: bool = true) -> Dictionary:
+	var path := GameData.find_conversation_path(conversation_id)
+	if path.is_empty():
+		if report:
+			push_error("DialogueManager: no file for conversation '%s' (expected data/chN/dialogue/%s.json)." % [conversation_id, conversation_id])
+		return {}
+	if not _cache.has(path):
+		_cache[path] = _parse(DataLoader.load_dictionary(path), path)
+	return _cache[path]
+
+
 # --- Flow -----------------------------------------------------------------------
 
-func _begin(conversation: Dictionary) -> void:
+## Opens [param conversation] at [param start_node], or where _pick_start says.
+func _begin(conversation: Dictionary, start_node: String = "") -> void:
 	_conversation = conversation
 	_conversation_id = conversation["id"]
 	_wrong_clue_count = 0
@@ -168,7 +203,7 @@ func _begin(conversation: Dictionary) -> void:
 		_music_before = AudioManager.get_current_music()
 		AudioManager.play_music(music)
 	conversation_started.emit(_conversation_id)
-	_enter_node(_pick_start(conversation))
+	_enter_node(start_node if not start_node.is_empty() else _pick_start(conversation))
 
 
 ## The node a conversation opens on: the first "conditional_starts" entry whose
@@ -292,13 +327,11 @@ func _on_clue_picked(clue_id: String) -> void:
 	if clue_id.is_empty():
 		_offer_choices(menu)
 		return
-	var targets: Dictionary = _conversation["targets"]
-	var correct := targets.has(clue_id)
-	var reaction := ""
+	var reaction := _target_node(clue_id)
+	var correct := not reaction.is_empty()
 	if correct:
 		AudioManager.play_ui(AudioManager.SOUND_AHA)
 		_box.show_aha()
-		reaction = targets[clue_id]
 	else:
 		# A gentle, funny "not quite": no penalty, the player just tries again.
 		AudioManager.play_ui(AudioManager.SOUND_WRONG_CLUE)
@@ -316,6 +349,19 @@ func _on_clue_picked(clue_id: String) -> void:
 	else:
 		_return_node = menu
 		_enter_node(reaction)
+
+
+## The node a presented clue leads to, or "" if it is not a target right now.
+## A target is a node ID, or (Stage 7) a list of {required_flag, node}: the
+## first entry whose conditions all hold (an entry without a flag always does).
+func _target_node(clue_id: String) -> String:
+	var targets: Dictionary = _conversation["targets"]
+	if not targets.has(clue_id):
+		return ""
+	for entry: Dictionary in targets[clue_id]:
+		if GameState.check_all_conditions(entry["when"]):
+			return entry["node"]
+	return ""
 
 
 func _apply_effects(line: Dictionary) -> void:
@@ -468,16 +514,44 @@ func _parse(data: Dictionary, path: String) -> Dictionary:
 		if _check_node(target, "next_nodes '%s'" % node_id, known, errors):
 			next_nodes[String(node_id)] = target
 
-	var targets := {}
+	var targets := {}  # clue_id -> [{when, node}], the first that holds wins
 	var raw_targets := _get_dict(data, "present_clue_targets", "the file", errors)
 	for clue_id: Variant in raw_targets:
 		var target: Variant = raw_targets[clue_id]
+		var where := "present_clue_targets '%s'" % clue_id
 		if not GameData.has_clue(clue_id):
 			errors.append("present_clue_targets uses unknown clue '%s' (add it to data/chN/clues.json)" % clue_id)
-		if typeof(target) == TYPE_STRING and _check_node(target, "present_clue_targets '%s'" % clue_id, known, errors):
-			targets[String(clue_id)] = target
-		elif typeof(target) != TYPE_STRING:
-			errors.append("present_clue_targets '%s' must be a node ID string" % clue_id)
+		var options: Array[Dictionary] = []
+		if typeof(target) == TYPE_STRING:
+			if _check_node(target, where, known, errors):
+				options.append({"when": PackedStringArray(), "node": target})
+		elif typeof(target) == TYPE_ARRAY:
+			for raw_option: Variant in target:
+				if typeof(raw_option) != TYPE_DICTIONARY:
+					errors.append("%s: each entry must be an object { \"required_flag\"?, \"node\" }" % where)
+					continue
+				var option: Dictionary = raw_option
+				for key: Variant in option:
+					if not _START_KEYS.has(key):
+						errors.append("%s has an unknown key '%s'" % [where, key])
+				var node := _get_string(option, "node", where, errors, true)
+				if not node.is_empty() and node != END_NODE and _check_node(node, where, known, errors):
+					options.append({"when": _get_string_list(option, "required_flag", where, errors), "node": node})
+		else:
+			errors.append("%s must be a node ID, or a list of { \"required_flag\"?, \"node\" }" % where)
+		if not options.is_empty():
+			targets[String(clue_id)] = options
+
+	var item_starts := {}
+	var raw_item_starts := _get_dict(data, "item_starts", "the file", errors)
+	for item_id: Variant in raw_item_starts:
+		var node: Variant = raw_item_starts[item_id]
+		if not GameData.has_item(item_id):
+			errors.append("item_starts uses unknown item '%s' (add it to data/chN/items.json)" % item_id)
+		elif typeof(node) != TYPE_STRING:
+			errors.append("item_starts '%s' must be a node ID string" % item_id)
+		elif _check_node(node, "item_starts '%s'" % item_id, known, errors):
+			item_starts[String(item_id)] = node
 
 	var wrong_nodes := PackedStringArray()
 	if data.has("wrong_clue_nodes"):
@@ -551,6 +625,7 @@ func _parse(data: Dictionary, path: String) -> Dictionary:
 		"participants": participants,
 		"music": music,
 		"targets": targets,
+		"item_starts": item_starts,
 		"wrong_nodes": wrong_nodes,
 		"nodes": nodes,
 		"choices": choices,
@@ -599,6 +674,15 @@ func _parse_line(raw: Variant, where: String, errors: PackedStringArray) -> Dict
 	for item_id: String in items_added + items_removed:
 		if not GameData.has_item(item_id):
 			errors.append("%s: unknown item '%s' (add it to data/chN/items.json)" % [where, item_id])
+	if data.has("pronunciation_notes"):
+		var notes: Variant = data["pronunciation_notes"]
+		if typeof(notes) != TYPE_DICTIONARY:
+			errors.append("%s: \"pronunciation_notes\" must be an object { \"word\": \"how to say it\" }" % where)
+		else:
+			for word: Variant in notes:
+				if typeof(notes[word]) != TYPE_STRING:
+					errors.append("%s: pronunciation_notes '%s' must be text" % [where, word])
+	_get_string(data, "direction", where, errors, false)
 	return {
 		"line_id": line_id,
 		"speaker": speaker,

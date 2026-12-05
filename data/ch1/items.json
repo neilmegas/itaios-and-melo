@@ -1,39 +1,46 @@
 {
   "items": [
     {
-      "id": "clay_lump",
-      "name": "Lump of Clay",
-      "description": "A fist-sized lump of Kerameikos clay. Much too dry to shape on its own."
+      "id": "item_honey_figs",
+      "name": "Honey-Fig Snack",
+      "description": "Warm figs drizzled with Mount Hymettus honey, packed by Mater.",
+      "icon": "honey_figs"
     },
     {
-      "id": "damp_sponge",
-      "name": "Damp Sponge",
-      "description": "A sea sponge from the courtyard fountain. Squishy, soggy and very useful to a potter."
+      "id": "item_apron",
+      "name": "Clay-Smudged Apron",
+      "description": "Itaios's trusty potter's apron, rescued from the rafters by Melo.",
+      "icon": "apron"
     },
     {
-      "id": "soft_clay",
-      "name": "Soft Clay",
-      "description": "Smooth, soft clay, ready for the potter's wheel. It would keep a perfect print of anything pressed into it."
+      "id": "item_soft_clay",
+      "name": "Soft Red Attic Clay",
+      "description": "Fresh iron-rich Athenian clay from Meidias's potter's wheel.",
+      "icon": "soft_clay"
     },
     {
-      "id": "kiln_stamp",
-      "name": "Master's Kiln-Stamp",
-      "description": "Master Meidias's own clay stamp, carved back-to-front so its print reads the right way. He lent it to us to compare."
+      "id": "item_kiln_stamp",
+      "name": "Meidias's Real Kiln-Stamp",
+      "description": "Meidias's carved wooden owl-and-wave stamp—never left his belt pouch.",
+      "icon": "kiln_stamp"
     },
     {
-      "id": "red_clay",
-      "name": "Red Clay",
-      "description": "A soft lump of rich red Kerameikos clay from the tub under the olive tree. Perfect for pressing a print into."
+      "id": "item_real_impression",
+      "name": "Real Clay Stamp Impression",
+      "description": "A crisp, authentic owl-and-wave impression pressed into fresh red Attic clay.",
+      "icon": "real_impression"
     },
     {
-      "id": "test_print",
-      "name": "Test Print",
-      "description": "Red clay with Master's real kiln-stamp pressed into it. It reads the right way round, just as a real print should."
+      "id": "item_scroll_scrap",
+      "name": "Torn Scroll Scrap",
+      "description": "A parchment corner snagged in the rafters, marked with a star-and-olive symbol and blue-green chalk.",
+      "icon": "scroll_scrap"
     },
     {
-      "id": "painted_shards",
-      "name": "Painted Shards",
-      "description": "A bundle of painted shards Melo found inside the giant amphora, wrapped in purple cloth. Missing pieces of the broken amphora?"
+      "id": "item_shard_bag",
+      "name": "Bag of Shattered Shards",
+      "description": "Heavy burlap sack of broken pale-clay amphora pieces handed over by Exekias.",
+      "icon": "shard_bag"
     }
   ]
 }

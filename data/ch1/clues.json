@@ -3,44 +3,27 @@
     {
       "id": "clue_backwards_stamp",
       "name": "Backwards Kiln-Stamp",
-      "summary": "The shard's stamp prints the wrong way round.",
-      "description": "The stamp on the shard by the kiln reads [b]backwards[/b], but our test print with Master Meidias's real stamp reads the right way round. A real stamp is carved back-to-front, so this shard was stamped with a copy, carved by someone who is not a potter."
+      "description": "Compared against Meidias's real clay impression, the Pavilion stamp is mirrored and pressed into cheap pale clay—a hasty forgery."
     },
     {
-      "id": "clue_dust_ring",
-      "name": "Ring in the Dust",
-      "summary": "Someone moved the prize amphora this morning.",
-      "description": "A clean ring in the dust on the top shelf, just where the prize amphora stood. Someone moved it very recently."
+      "id": "clue_eris_tingle",
+      "name": "Melo's Magic Tingle",
+      "description": "Melo's Driada Sense detected giggly, chaotic real mythic magic in the Pavilion rafters—matching the cackling Hector heard."
     },
     {
-      "id": "clue_purple_thread",
-      "name": "Purple Thread",
-      "summary": "Snagged on the top shelf, where the amphora stood.",
-      "description": "A shimmering purple thread, caught on a nail on the top shelf. Purple dye is made from tiny sea snails, so it costs a fortune. Who in a dusty workshop wears purple?"
+      "id": "clue_chalk_scroll",
+      "name": "Blue-Green Chalk & Star Scrap",
+      "description": "A torn scroll bearing a star-and-olive emblem dusted with rare mineral chalk."
     },
     {
-      "id": "clue_fresh_break",
-      "name": "Fresh Break",
-      "summary": "The broken amphora cracked this very morning.",
-      "description": "The broken edges of the amphora on the workshop floor are clean and bright, not grey with dust and soot. It broke [b]today[/b], at about the same time the prize amphora vanished."
+      "id": "clue_cloaked_buyer",
+      "name": "Tall Cloaked Buyer",
+      "description": "Sarpedon sold pale clay and rare blue-green chalk to a hurried tall stranger in a dark cloak just before sunset."
     },
     {
-      "id": "clue_golden_apple",
-      "name": "Golden Apple Mark",
-      "summary": "A tiny golden apple, painted where nobody would look.",
-      "description": "Under the handle of the broken amphora, someone painted a tiny [b]golden apple[/b]. Master Meidias never paints apples. In the old stories, a golden apple was the calling card of Eris, the goddess of quarrels."
-    },
-    {
-      "id": "clue_pale_clay",
-      "name": "Pale Clay",
-      "summary": "The stamped shard is pale clay, not red.",
-      "description": "Inside its broken edge, the stamped shard is pale, almost white. Master Meidias only ever uses rich red Kerameikos clay, so whoever made this pot was not him."
-    },
-    {
-      "id": "clue_whole_decoy",
-      "name": "Mended Decoy",
-      "summary": "Put back together, the broken amphora is a fake.",
-      "description": "Mended, the broken amphora is clearly not Master Meidias's prize. It is made of [b]pale[/b] clay, and its painted band shows a golden apple and the word [greek=for the fairest]kallisti[/greek]. It is a decoy, smashed on purpose so everyone would think the real amphora had broken."
+      "id": "clue_decoy_vase",
+      "name": "Reconstructed Decoy Amphora",
+      "description": "The smashed shards rebuild into a clumsy pale-clay decoy painted with a chicken—proving the real Panathenaic Amphora was stolen toward the Agora."
     }
   ]
 }

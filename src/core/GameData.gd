@@ -44,6 +44,7 @@ const LINES_SUCCESS := "success"  ## USE_TARGET: the right item was used
 const LINES_WRONG_ITEM := "wrong_item"  ## any hotspot: an item that does nothing here
 const LINES_LOCKED := "locked"  ## required_flag is not met yet
 const LINES_DONE := "done"  ## the hotspot's sets_flag was already set (repeat visits)
+const LINES_SENSED := "sensed"  ## Driada Sense reached it for the first time (Stage 7)
 
 ## Keys of "fallback_lines" in combinations.json.
 const FALLBACK_ITEM_WITH_ITEM := "item_with_item"

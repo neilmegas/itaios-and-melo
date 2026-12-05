@@ -9,9 +9,29 @@
     "blip": "melo",
     "blip_pitch": 1.0
   },
+  "mother": {
+    "name": "Mother",
+    "blip": "npc",
+    "blip_pitch": 1.25
+  },
   "meidias": {
-    "name": "Master Meidias",
+    "name": "Meidias",
     "blip": "npc",
     "blip_pitch": 0.9
+  },
+  "hector": {
+    "name": "Guard Hector",
+    "blip": "npc",
+    "blip_pitch": 0.75
+  },
+  "exekias": {
+    "name": "Exekias",
+    "blip": "npc",
+    "blip_pitch": 0.85
+  },
+  "sarpedon": {
+    "name": "Sarpedon",
+    "blip": "npc",
+    "blip_pitch": 1.1
   }
 }

@@ -112,7 +112,8 @@ func _next_line() -> void:
 		_end()
 		return
 	_current = _queue.pop_front()
-	var text := String(_current.get("text", ""))
+	# A plain Label: the [greek=meaning] tag becomes "word (meaning)" and other tags go (Stage 7).
+	var text := TextFormat.to_plain(String(_current.get("text", "")))
 	var speaker := String(_current.get("speaker", ""))
 	_label.text = text
 	_label.label_settings.font_color = SPEAKER_COLORS.get(speaker, OTHER_SPEAKER_COLOR)

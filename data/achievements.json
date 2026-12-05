@@ -51,8 +51,8 @@
     {
       "id": "ch1_clear",
       "name": "The Decoy Uncovered",
-      "description": "Solve Chapter 1: The Case of the Decoy Amphora.",
-      "trigger": {"type": "flag", "when": "ch1_case_solved"}
+      "description": "Solve Chapter 1: The Case of the Backwards Stamp.",
+      "trigger": {"type": "flag", "when": "ch1_complete"}
     },
     {
       "id": "ch1_all_clues",

@@ -1,0 +1,63 @@
+{
+  "conversation_id": "ch1_meidias_gate",
+  "conditional_starts": [
+    {"required_flag": "ch1_complete", "node": "after_case"},
+    {"required_flag": "ch1_met_meidias_gate", "node": "again"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "meidias"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch1_meidias_gate_0001", "speaker": "meidias", "expression": "happy", "text": "Ah, Itaios! And dear Melodeia! Don't worry about me—the stone bench here is surprisingly cozy, and this pigeon has magnificent posture. Wait... why did Hector invite me here again?", "set_flag": "ch1_met_meidias_gate"},
+      {"line_id": "ch1_meidias_gate_0002", "speaker": "melo", "expression": "worried", "text": "He [i]arrested[/i] you, Meidias! We're here to get you out before you start painting portraits of the prison mice."}
+    ],
+    "again": [
+      {"line_id": "ch1_meidias_gate_0003", "speaker": "meidias", "expression": "happy", "text": "Ah, Itaios! And dear Melodeia! Don't worry about me—the stone bench here is surprisingly cozy, and this pigeon has magnificent posture. Wait... why did Hector invite me here again?"}
+    ],
+    "menu": [],
+    "last_night": [],
+    "where": [
+      {"line_id": "ch1_meidias_gate_0004", "speaker": "meidias", "expression": "happy", "text": "Fast asleep in my cot right behind the workshop! Well, after I spent half an hour looking for my nightcap—which turned out to be on my head the whole time—and then nearly tripped over an olive-oil jug trying to blow out a lamp that wasn't even lit!"}
+    ],
+    "stamp": [
+      {"line_id": "ch1_meidias_gate_0005", "speaker": "itaios", "expression": "thinking", "text": "Guard Hector says the shards at the Pavilion carry your signature stamp. Did you lend your wooden kiln-stamp to anyone—maybe Exekias?", "pronunciation_notes": {"Exekias": "ek-seh-KEE-ahs"}},
+      {"line_id": "ch1_meidias_gate_0006", "speaker": "meidias", "expression": "surprised", "text": "Lend my stamp to Exekias?! [greek=no]Ochi[/greek]! That man paints black-figure like it's still our grandfather's era—though I admit his Achilles amphora is lovely... Wait! My stamp isn't missing at all! Look—it's right here in my belt pouch!"},
+      {"line_id": "ch1_meidias_gate_0007", "speaker": "itaios", "expression": "surprised", "text": "Meidias, that's huge! Can I borrow it? If nobody stole your stamp, then whoever made that shard at the Pavilion had to [i]fake[/i] it!"},
+      {"line_id": "ch1_meidias_gate_0008", "speaker": "meidias", "expression": "happy", "text": "Of course, my boy! Take it. A real potter's eye can always tell a true stamp from a clumsy copy.", "set_flag": "ch1_has_real_stamp", "add_item": "item_kiln_stamp"}
+    ],
+    "suspicious": [
+      {"line_id": "ch1_meidias_gate_0009", "speaker": "meidias", "expression": "thinking", "text": "Hmm... nobody in the [greek]Kerameikos[/greek] would ever risk [greek=blasphemy]asebeia[/greek] against Athena.", "pronunciation_notes": {"Kerameikos": "keh-rah-mee-KOHS"}},
+      {"line_id": "ch1_meidias_gate_0010", "speaker": "meidias", "expression": "thinking", "text": "Though yesterday evening, a [b]very tall fellow in a dark cloak[/b] stood outside my window staring at the amphora for ten whole minutes—never bought a single cup! Strange sort.", "set_flag": "ch1_heard_cloaked_stranger"},
+      {"line_id": "ch1_meidias_gate_0011", "speaker": "melo", "expression": "suspicious", "text": "A tall stranger in a dark cloak? Now [i]that's[/i] a clue."}
+    ],
+    "rivalry": [
+      {"line_id": "ch1_meidias_gate_0012", "speaker": "meidias", "expression": "happy", "text": "Oh, Exekias is a brilliant artist, truly—the king of old-fashioned black-figure pottery! He just gets grumpy that my bright red-figure style won the [greek]Panathenaea[/greek] commission this time. He barks loud, Itaios, but he'd never commit blasphemy."}
+    ],
+    "after_case": [
+      {"line_id": "ch1_meidias_gate_0013", "speaker": "meidias", "expression": "happy", "text": "If anyone in Athens can untangle a mystery like that, it's you two. My workshop is always open if you need clay, tools, or a quiet place to think—just don't move my brushes! Now, if you'll excuse me, I need to go find my left sandal... wait—I'm wearing it. Never mind!"}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "About last night...", "next_node": "last_night"},
+      {"label": "Your kiln-stamp was on the ostraka (clay shards).", "next_node": "stamp", "hide_if_flag": "ch1_has_real_stamp"},
+      {"label": "Tell us about your rivalry with Exekias.", "next_node": "rivalry"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ],
+    "last_night": [
+      {"label": "Where were you last night?", "next_node": "where"},
+      {"label": "Did you see anyone suspicious near the workshop?", "next_node": "suspicious"},
+      {"label": "Back.", "next_node": "menu"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "again": "menu",
+    "where": "last_night",
+    "suspicious": "last_night",
+    "stamp": "menu",
+    "rivalry": "menu"
+  }
+}

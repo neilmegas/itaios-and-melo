@@ -3,22 +3,23 @@
     {
       "id": "ch1_vase_reconstruction",
       "scene": "VaseReconstructionMiniGame",
-      "title": "Mend the Broken Amphora",
+      "title": "Mend the Shattered Amphora",
       "instructions": "Drag the shards onto the outline!",
       "sets_flag": "ch1_vase_rebuilt",
-      "consumes_item": "painted_shards",
-      "follow_up_conversation": "ch1_vase_mended",
+      "consumes_item": "item_shard_bag",
+      "follow_up_conversation": "ch1_decoy_revealed",
       "settings": {
         "snap_tolerance": 16,
         "magnet_radius": 30,
         "rotation_default": false,
-        "row_splits": [1, 2, 2, 2]
+        "row_splits": [1, 2, 2, 2],
+        "motif": "chicken"
       },
       "lines": {
         "intro": [
           [
-            {"line_id": "ch1_mg_vase_0001", "speaker": "itaios", "text": "Every piece has its place. Let's mend this amphora!"},
-            {"line_id": "ch1_mg_vase_0002", "speaker": "melo", "text": "Drag a shard near its spot on the outline, and it'll click in by itself."}
+            {"line_id": "ch1_mg_vase_0001", "speaker": "itaios", "text": "Alright, let's see what the cloaked thief actually smashed. Ready to puzzle this back together, Melo?"},
+            {"line_id": "ch1_mg_vase_0002", "speaker": "melo", "text": "Born ready! And if any shard gives you trouble, just tap my help button—I'll float a piece right into place."}
           ]
         ],
         "resume": [
@@ -34,7 +35,7 @@
             {"line_id": "ch1_mg_vase_0005", "speaker": "melo", "text": "Ooh, that one was tricky!"}
           ],
           [
-            {"line_id": "ch1_mg_vase_0006", "speaker": "itaios", "text": "Look, the painted band is coming together."}
+            {"line_id": "ch1_mg_vase_0006", "speaker": "itaios", "text": "Look, the painted belly is coming together."}
           ],
           [
             {"line_id": "ch1_mg_vase_0007", "speaker": "melo", "text": "We're getting good at this!"}
@@ -53,8 +54,8 @@
         ],
         "complete": [
           [
-            {"line_id": "ch1_mg_vase_0011", "speaker": "itaios", "text": "Done! Every last shard."},
-            {"line_id": "ch1_mg_vase_0012", "speaker": "melo", "text": "Wait... that isn't Master's prize amphora at all!"}
+            {"line_id": "ch1_mg_vase_0011", "speaker": "itaios", "text": "Every single piece fits... wait a minute! Look at the painting on the front of this amphora!"},
+            {"line_id": "ch1_mg_vase_0012", "speaker": "melo", "text": "No way! That's not Athena's wise sacred owl—that's a lopsided [b]chicken[/b] painted on cheap pale clay!"}
           ]
         ]
       }

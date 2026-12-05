@@ -1,0 +1,23 @@
+{
+  "conversation_id": "ch1_mother",
+  "conditional_starts": [
+    {"required_flag": "ch1_house_intro_done", "node": "again"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "mother"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch1_mother_0001", "speaker": "mother", "expression": "happy", "text": "[greek=good morning]Kalimera[/greek], Itaios! Are you [i]still[/i] staring at that cracked bowl? The sun's already over the Acropolis—Meidias is waiting!", "pronunciation_notes": {"Meidias": "MEE-thee-ahs"}},
+      {"line_id": "ch1_mother_0002", "speaker": "itaios", "expression": "happy", "text": "Just a second, [greek=mother]Mater[/greek]! Look—the clay turned black on one side and bright red-orange on the other. That's real Attic red-figure firing! You have to seal the kiln vents at [i]just[/i] the right moment so the smoke turns the slip glossy black, and—"},
+      {"line_id": "ch1_mother_0003", "speaker": "mother", "expression": "happy", "text": "[greek=come on]Ela[/greek], save the kiln lecture for Meidias! Take these figs with Mount Hymettus honey—proper Athenian breakfast—grab your satchel and apron, and [i]go[/i].", "add_item": "item_honey_figs", "direction": "Laughing"},
+      {"line_id": "ch1_mother_0004", "speaker": "melo", "expression": "happy", "text": "[greek=good morning]Kalimera[/greek], sleepyhead! Let me guess—you're lecturing a bowl in the middle of your [greek=house]oikos[/greek] again?", "direction": "Swooping through the window, bold & cheeky"},
+      {"line_id": "ch1_mother_0005", "speaker": "itaios", "expression": "thinking", "text": "It's an [i]observation[/i], Melo, not a lecture! And our [greek=house]oikos[/greek] happens to have great morning light for checking glaze. Wait... have you seen my satchel? And I might have tossed my apron onto the top ceiling beam last night..."},
+      {"line_id": "ch1_mother_0006", "speaker": "melo", "expression": "happy", "text": "Honestly, what would Athens' chattiest potter's apprentice do without me? Stand back—time to show you how a real [greek=tree nymph]Driada[/greek] finds lost things.", "set_flag": "ch1_house_intro_done", "direction": "Grinning confidently"}
+    ],
+    "again": [
+      {"line_id": "ch1_mother_0007", "speaker": "mother", "expression": "happy", "text": "[greek=come on]Ela[/greek], Itaios—Meidias is waiting! And don't forget your apron."}
+    ]
+  }
+}

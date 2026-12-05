@@ -13,6 +13,9 @@ extends Node2D
 
 ## Emitted once, when the ring first reaches a hotspot with mythic magic.
 signal magic_revealed(hotspot: Hotspot)
+## Emitted when the ring reaches any hotspot, magic or not, just before
+## [signal magic_revealed] for a magic one (Stage 7).
+signal hotspot_revealed(hotspot: Hotspot)
 ## Emitted when the effect has faded away.
 signal finished()
 
@@ -115,6 +118,8 @@ func _process(delta: float) -> void:
 			var palette := SparkleBurst.MAGIC if bool(target["magic"]) else SparkleBurst.GOLD
 			var burst := SparkleBurst.spawn(get_parent(), Vector2(rect.get_center()), palette, 8, 12.0)
 			burst.z_index = Z_INDEX + 1
+			if is_instance_valid(hotspot):
+				hotspot_revealed.emit(hotspot)
 			if bool(target["magic"]) and is_instance_valid(hotspot):
 				magic_revealed.emit(hotspot)
 	if _time >= DURATION:

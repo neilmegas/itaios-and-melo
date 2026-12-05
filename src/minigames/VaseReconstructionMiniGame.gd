@@ -65,6 +65,7 @@ const C_SLOT_LINE := Color(0.98, 0.93, 0.8, 0.22)
 const C_SHADOW := Color(0.08, 0.05, 0.03, 0.35)
 const C_WORKBENCH := Color("70482a")  ## the board under the outline: dark wood, so pale clay shows up
 const C_TRAY := Color("553520")
+const C_COMB := Color("c4472d")  ## the painted chicken's comb (Stage 7)
 
 ## The built-in amphora's half-width at a given row: [row, half width] pairs.
 const _PROFILE := [
@@ -92,6 +93,30 @@ const _APPLE := [
 	"yyyyyyd",
 	".yyyyd.",
 	"..ydd..",
+]
+## Stage 7: the Chapter 1 decoy's painting, a lopsided chicken ("motif": "chicken"
+## in the record's settings). g glaze, c cream, r red comb, y gold beak and legs.
+const _CHICKEN := [
+	".....r.r..............",
+	"....rrrrr.............",
+	"...ggggg..............",
+	"..ggcgggg.............",
+	"yyygggggg.............",
+	"..yggggg.......g.g.g..",
+	"...rggg.......ggggggg.",
+	"....gggg......gggggg..",
+	"....ggggggggggggggg...",
+	"...gggggggggggggggggg.",
+	"...ggggggcccggggggg...",
+	"...gggggcggggcgggggg..",
+	"....ggggggccccggggg...",
+	".....gggggggggggggg...",
+	"......ggggggggggggg...",
+	"........ggggggggg.....",
+	"..........y....y......",
+	"..........y.....y.....",
+	".........yyy...yyy....",
+	"........y.y.y.y..y....",
 ]
 
 var _picture: Image
@@ -733,7 +758,9 @@ func _load_picture() -> Image:
 
 ## The stand-in picture: a pale-clay amphora with handles, a black-glaze band
 ## with a tiny golden apple, "kallisti" in Greek letters under it, and rays
-## round the foot. Lit from the upper left.
+## round the foot. Lit from the upper left. With the setting "motif": "chicken"
+## (Stage 7) the belly shows a lopsided painted chicken instead of the apple and
+## the letters.
 func _make_builtin_amphora() -> Image:
 	var img_size := BUILTIN_SIZE
 	var image := Image.create(img_size.x, img_size.y, false, Image.FORMAT_RGBA8)
@@ -769,6 +796,11 @@ func _make_builtin_amphora() -> Image:
 			for y: int in [42, 56]:
 				if image.get_pixel(x, y).a > 0.5 and _glazed(image.get_pixel(x, y)):
 					image.set_pixel(x, y, C_CREAM)
+	if String((definition.get("settings", {}) as Dictionary).get("motif", "apple")) == "chicken":
+		_paint_chicken(image, int(cx) - 11, 62)
+		_paint_rays(image, cx)
+		_outline(image)
+		return image
 	# Eris's tiny golden apple in the middle of the band.
 	var apple_palette := {"y": C_GOLD, "d": C_GOLD_DARK, "w": C_GOLD_SHINE, "l": C_LEAF}
 	for row in _APPLE.size():
@@ -785,16 +817,33 @@ func _make_builtin_amphora() -> Image:
 				if line[column] == "#":
 					image.set_pixel(left + column, 61 + row, C_GLAZE)
 		left += 4
-	# Rays round the lower body.
+	_paint_rays(image, cx)
+	_outline(image)
+	return image
+
+
+## Rays round the lower body of the built-in amphora.
+func _paint_rays(image: Image, cx: float) -> void:
 	for ray in 10:
 		var base_x := int(cx) - 22 + ray * 5
 		for y in range(104, 120):
 			var half := floori(float(y - 104) / 6.0)
 			for x in range(base_x - half, base_x + half + 1):
-				if x >= 0 and x < img_size.x and image.get_pixel(x, y).a > 0.5:
+				if x >= 0 and x < image.get_width() and image.get_pixel(x, y).a > 0.5:
 					image.set_pixel(x, y, C_GLAZE)
-	_outline(image)
-	return image
+
+
+## The decoy's lopsided chicken (Stage 7), top-left corner at [param left], [param top].
+func _paint_chicken(image: Image, left: int, top: int) -> void:
+	var palette := {"g": C_GLAZE, "c": C_CREAM, "r": C_COMB, "y": C_GOLD}
+	for row in _CHICKEN.size():
+		var line: String = _CHICKEN[row]
+		for column in line.length():
+			var x := left + column
+			var y := top + row
+			if palette.has(line[column]) and x >= 0 and x < image.get_width() and y < image.get_height():
+				if image.get_pixel(x, y).a > 0.5:
+					image.set_pixel(x, y, palette[line[column]])
 
 
 func _profile_half_width(y: float) -> float:
