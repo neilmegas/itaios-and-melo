@@ -1,0 +1,15 @@
+{
+  "conversation_id": "ch3_sun_spark_prism",
+  "participants": {
+    "left": "itaios",
+    "right": "melo"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch3_prism_0001", "speaker": "itaios", "expression": "surprised", "text": "A [b]Sun-Spark Prism[/b]! Look, the moment I lifted it out, the second backwards shadow stopped! And wait—there was something lying right underneath it in the basin...", "set_flag": "ch3_lifted_prism", "direction": "lifts the Sun-Spark Prism from the pool; the golden beam vanishes"},
+      {"line_id": "ch3_prism_0002", "speaker": "itaios", "expression": "happy", "text": "A [b]Bronze Observatory Gear Key[/b]! Whoever hid the mirror must have dropped it right here in the dark!", "add_item": "item_gear_key", "direction": "picks up the Gear Key"},
+      {"line_id": "ch3_prism_0003", "speaker": "melo", "expression": "thinking", "text": "Three crime scenes, Itaios—and every single time, a mortal thief rigs a clever trick while an [b]actual god or goddess of chaos[/b] shows up to pour fuel on the fire.", "add_clue": "clue_mirror_prism", "set_flag": "ch3_found_mirror_prism"},
+      {"line_id": "ch3_prism_0004", "speaker": "melo", "expression": "thinking", "text": "We need to talk to [b]Zenon[/b] in his study—and check that Observatory!", "pronunciation_notes": {"Zenon": "ZEH-nohn"}}
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "conversation_id": "ch3_overlook_arrival",
+  "participants": {
+    "left": "itaios",
+    "right": "melo"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch3_overlook_0001", "speaker": "itaios", "expression": "surprised", "text": "Whoa... you can see all of Athens from up here—the [greek]Kerameikos[/greek], the [greek]Agora[/greek], and the [greek]Parthenon[/greek] right in the middle.", "set_flag": "ch3_overlook_arrived", "pronunciation_notes": {"Agora": "ah-goh-RAH", "Kerameikos": "keh-rah-mee-KOHS", "Parthenon": "par-theh-NOHN"}},
+      {"line_id": "ch3_overlook_0002", "speaker": "melo", "expression": "thinking", "text": "Look at the big picture, Itaios. Three districts, three stolen treasures—[b]Meidias's Owl Amphora[/b], [b]Kallias's Owl Coin Stamp[/b], and the [b]Owl Astrolabe[/b].", "pronunciation_notes": {"Kallias": "KAH-lee-ahs", "Meidias": "MEE-thee-ahs"}},
+      {"line_id": "ch3_overlook_0003", "speaker": "melo", "expression": "thinking", "text": "Whoever this mortal thief is, they're collecting Athena's owl symbols for something big beneath the Acropolis."},
+      {"line_id": "ch3_overlook_0004", "speaker": "itaios", "expression": "worried", "text": "And even worse—thanks to that [b]god or goddess of chaos[/b] dropping enchanted prisms and echo-pebbles behind them,"},
+      {"line_id": "ch3_overlook_0005", "speaker": "itaios", "expression": "worried", "text": "half of Athens thinks Athena, Hermes, and Apollo are actually cursing the city before tomorrow's [greek]Panathenaea[/greek]!", "pronunciation_notes": {"Hermes": "ER-mees", "Apollo": "ah-POH-lohn", "Panathenaea": "pah-nah-thee-NEH-ah"}},
+      {"line_id": "ch3_overlook_0006", "speaker": "melo", "expression": "thinking", "text": "Wait a second... If everyone in Athens is scared the Olympians are angry—why don't we go ask the Olympians ourselves? And find out [i]which[/i] immortal spirit of chaos has been meddling down here!"},
+      {"line_id": "ch3_overlook_0007", "speaker": "itaios", "expression": "surprised", "text": "Go to... [b]Mount Olympus[/b]?! Melo, I'm a potter's apprentice! How on earth do we climb Mount Olympus before sunset?"}
+    ]
+  }
+}

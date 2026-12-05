@@ -6,6 +6,7 @@
   "next": "Itaios and Melo will return in Chapter {next}!",
   "next_ready": "Their next case: Chapter {next}, {title}!",
   "next_chapter": "On to Chapter {next}!",
+  "next_teaser": "Their next adventure: Chapter {next}, {title}!",
   "keep_exploring": "Keep exploring",
   "play_again": "Play again"
 }

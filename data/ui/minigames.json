@@ -7,5 +7,8 @@
   "progress": "Pieces: {placed} of {total}",
   "all_done": "All mended!",
   "pipes_progress": "Echo: {placed} of {total} pipes",
-  "pipes_done": "The echo is through!"
+  "pipes_done": "The echo is through!",
+  "rings_progress": "Rings aligned: {placed} of {total}",
+  "rings_done": "The sky is aligned!",
+  "ring_hover": "Turn the {name} ring"
 }

@@ -11,9 +11,9 @@ stop and ask.
 
 | | |
 |---|---|
-| Current stage | **Stage 8, Full Chapter 2: complete** (see §15 and §23): "The Voice of the Herma" in five rooms, built from the owner's QA'd script and JSON pack, with the 30-tile Agora Pipe mini-game. Chapter 1's banner now leads into it. It builds on Stage 7 (Chapter 1, §22), which is unchanged apart from one bug fix (§15 Stage 8). |
-| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. (Its two-room Chapter 1 slice was replaced in Stage 7.) Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. Stage 7 (§22): **Chapter 1, "The Case of the Backwards Stamp", plays from start to finish** in seven blockout rooms, from Itaios's House to the Dipylon Gate, with the owner's script and placeholder art. The engine gained arrival cutscenes, item trades, Driada Sense discoveries, conditional Present Clue targets and NPCs who leave a room. Stage 8 (§23): **Chapter 2, "The Voice of the Herma", plays from start to finish** in five blockout rooms around the Agora, with the Agora Pipe mini-game (`AgoraPipeMiniGame`). The Chapter Complete banner gained **On to Chapter N!**, the City Map shows only the current chapter's rooms, and an item used on a mini-game hotspot can say its lines first. |
-| Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot (in Itaios's House since Stage 7), **Continue** picks up the last game. Chapter 2 starts from Chapter 1's banner (**On to Chapter 2!**, Stage 8). A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
+| Current stage | **Stage 9, Full Chapter 3: complete** (see §15 and §24): "The Backwards Sundial & The Sky Dome" in six rooms around the Philosophers' Grove, built from the owner's QA'd script and JSON pack, with the three-ring Constellation Dome mini-game. Chapter 2's banner now leads into it, and Chapter 3's banner names Chapter 4, Mount Olympus. Chapters 1 and 2 (§22, §23) are unchanged. |
+| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. (Its two-room Chapter 1 slice was replaced in Stage 7.) Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. Stage 7 (§22): **Chapter 1, "The Case of the Backwards Stamp", plays from start to finish** in seven blockout rooms, from Itaios's House to the Dipylon Gate, with the owner's script and placeholder art. The engine gained arrival cutscenes, item trades, Driada Sense discoveries, conditional Present Clue targets and NPCs who leave a room. Stage 8 (§23): **Chapter 2, "The Voice of the Herma", plays from start to finish** in five blockout rooms around the Agora, with the Agora Pipe mini-game (`AgoraPipeMiniGame`). The Chapter Complete banner gained **On to Chapter N!**, the City Map shows only the current chapter's rooms, and an item used on a mini-game hotspot can say its lines first. Stage 9 (§24): **Chapter 3, "The Backwards Sundial & The Sky Dome", plays from start to finish** in six blockout rooms, with the Constellation Dome mini-game (`ConstellationDomeMiniGame`). Hotspots gained `show_when_flag`, and the banner can name the next chapter before it is built (`next_title`). |
+| Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot (in Itaios's House since Stage 7), **Continue** picks up the last game. Chapter 2 starts from Chapter 1's banner (**On to Chapter 2!**, Stage 8), and Chapter 3 from Chapter 2's (**On to Chapter 3!**, Stage 9). A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
 | Engine target | Godot **4.3** stable (minimum), GL Compatibility renderer |
 
 ---
@@ -152,7 +152,8 @@ src/
                            TitleBackdrop.gd ✔ (the title screen's painted background, §21)
                            planned: a Pause menu
   minigames/               One script per mini-game scene, same name (owner-approved in Stage 5, §13 Q2):
-                           VaseReconstructionMiniGame.gd ✔, AgoraPipeMiniGame.gd ✔ (Stage 8, §23)
+                           VaseReconstructionMiniGame.gd ✔, AgoraPipeMiniGame.gd ✔ (Stage 8, §23),
+                           ConstellationDomeMiniGame.gd ✔ (Stage 9, §24)
 scenes/
   core/                    Diagnostics.tscn ✔, BaseRoom.tscn ✔, Itaios.tscn ✔, Melo.tscn ✔
   ui/                      One scene per src/ui script: GameUI ✔, SmartCursor ✔, HUD ✔,
@@ -166,7 +167,11 @@ scenes/
                            ch1_pigment_alley.tscn ✔
                            ch2 (Stage 8, §23): ch2_agora_square.tscn ✔, ch2_mint.tscn ✔, ch2_stoa_poikile.tscn ✔,
                            ch2_fountain_house.tscn ✔, ch2_bouleuterion.tscn ✔
-  minigames/               Mini-game scenes: VaseReconstructionMiniGame.tscn ✔, AgoraPipeMiniGame.tscn ✔ (Stage 8)
+                           ch3 (Stage 9, §24): ch3_sundial_courtyard.tscn ✔, ch3_scroll_library.tscn ✔,
+                           ch3_muses_garden.tscn ✔, ch3_astronomer_study.tscn ✔, ch3_observatory_dome.tscn ✔,
+                           ch3_starlight_overlook.tscn ✔
+  minigames/               Mini-game scenes: VaseReconstructionMiniGame.tscn ✔, AgoraPipeMiniGame.tscn ✔ (Stage 8),
+                           ConstellationDomeMiniGame.tscn ✔ (Stage 9)
 data/
   ui/                      Game-wide interface text: cursor.json ✔ (added in Stage 1, owner-approved),
                            hud.json ✔ (Stage 2), dialogue.json ✔, detective_scroll.json ✔, speakers.json ✔ (Stage 3),
@@ -180,6 +185,8 @@ data/
                            dialogue/ ✔ (§22 lists them)
                            ch2: every file except combinations.json and flashbacks.json (the chapter has
                            none) ✔ (Stage 8), and seven conversations in dialogue/ ✔ (§23 lists them)
+                           ch3: every file except combinations.json and flashbacks.json ✔ (Stage 9), and nine
+                           conversations in dialogue/ ✔ (§24 lists them)
 art/
   backgrounds/ characters/ portraits/ items/ ui/
 audio/
@@ -233,6 +240,11 @@ story flags got the `ch1_` prefix (`has_real_impression` is `ch1_has_real_impres
 **Chapter 2's IDs (Stage 8)** follow the same pattern: `item_olive_oil`, `clue_hollow_herma`, `myth_agora`, the
 close-up `inspect_herma_base` and its detail `hs_herma_mortar`, as the pack gives them (§13 Q37 covers both
 chapters). Its two unprefixed flags got the `ch2_` prefix (`inspected_herma_base` is `ch2_inspected_herma_base`).
+
+**Chapter 3's IDs (Stage 9)** follow the same pattern: `item_gear_key`, `clue_mirror_prism`, `myth_pegasus`, the
+close-up `inspect_sundial_base` and its detail `hs_reflected_beam`, as the pack gives them (§13 Q37). Its four unprefixed
+flags got the `ch3_` prefix (`inspected_sundial`, `found_mirror_prism`, `eudoxus_cleared` and `saw_three_owls_sketch`
+became `ch3_inspected_sundial` and so on).
 
 ---
 
@@ -332,6 +344,8 @@ AssetLoader.load_font(path) -> Font                         # Stage 6: null if a
   and mini-game remarks play their voice clips on Voice with their own players, like Potter's Eye.
 - Stage 6's sounds (`ui_achievement`, `ui_menu_select`, `ui_menu_back` in `audio/sfx/`) play through
   `AudioManager.play_ui()` on SFX, with built-in chimes while missing. The title screen plays `audio/music/mus_title.ogg`.
+- Stage 9's ring chords (`sfx_star_chord_1` … `_3` in `audio/sfx/`, `AudioManager.SOUND_STAR_CHORDS`) play through
+  `AudioManager.play_ui()` on SFX when a Sky Dome ring locks, with built-in lyre-like chords (C, F and G major) while missing.
 - The Settings volume sliders (Master, Music, Sound effects) call `AudioManager.set_bus_volume(bus, 0.0–1.0)` through
   `SaveManager`, which stores them in `settings.cfg` and applies them at start-up (§21). There is no Voice slider yet; the
   Voice bus follows Master. Ducking music under voice is AudioManager's job (planned, with voice acting). No bus effects yet.
@@ -585,6 +599,22 @@ entry, and that entry (or key) is skipped.
 - A hotspot whose `required_item_id` opens a mini-game may now have `success` lines and a `sets_flag`: the first use
   says the lines, then opens the mini-game (§17).
 
+**Stage 9 additions.** Same rules, and `tools/validate_data.py` checks all of them. §24 shows them in use.
+
+- `chapter.json` may add `next_title`: the next chapter's name before that chapter is built. While the next chapter has
+  no `first_room`, the banner says "Their next adventure: Chapter N, <next_title>!" instead of "will return in
+  Chapter N" (§20). Chapter 3 names "Mount Olympus".
+- `data/ui/chapter_complete.json` gains `next_teaser` (`{next}`, `{title}`).
+- `data/ui/minigames.json` gains `rings_progress` (`{placed}`, `{total}`), `rings_done` and `ring_hover` (`{name}`),
+  for the Constellation Dome.
+- The Constellation Dome mini-game's `settings` (§20): `steps` (how many places a ring stops at in one turn, default
+  12), `help_order` (the rings Melo turns first, 0 = the inner ring) and `rings` (1 to 3, from the inside out), each
+  `{"start": <step, not 0>, "constellations": [{"id", "name", "angle"}]}`. `id` picks the star pattern drawn in
+  code (`ursa_major`, `lyra`, `pegasus`, `orion`), `name` is shown on the scroll and the cursor, and `angle` is where
+  it belongs, in degrees clockwise from the top.
+- A room scene's Hotspot may set `show_when_flag` (§17): hidden until that condition holds. The validator checks its
+  flags like `hide_when_flag`'s.
+
 ---
 
 ## 11. GDScript Standards
@@ -643,6 +673,15 @@ entry, and that entry (or key) is skipped.
         idle sprites for `eleni`, `kallias`, `philon` and `kleon`, plus portraits for them and for `herma`, `argos` and
         `shoppers` (the three speak in conversations). The Agora Pipe puzzle is drawn in code and needs no art.
   - [ ] Chapter 2's sounds exist: `sfx_silver_clink`, `sfx_dog_bark`, `sfx_water_splash` and `sfx_water_drip`.
+  - [ ] The owner approves the 31 connecting lines (and a few labels) that Stage 9 wrote where the Chapter 3 script
+        has none (§24, §13 Q38), or replaces them.
+  - [ ] Chapter 3's art is drawn: the six backgrounds (`bg_ch3_<room>.png`), the close-up
+        `insp_inspect_sundial_base.png`, the three item icons and three clue pictures (`art/items/README.md`), idle
+        sprites for `thales`, `kleobulina`, `zenon` and `eudoxus` (48×64) and `pegasus` (96×72, §13 Q60), and
+        portraits for all five. The Constellation Dome is drawn in code and needs no art.
+  - [ ] Chapter 3's sounds exist: `sfx_scroll_rustle`, `sfx_sphere_whirr`, `sfx_tube_squeak` and `sfx_star_chord_1` … `_3`.
+  - [ ] The 25 Chapter 1 conversation lines that are too long for the DialogueBox in Godot's own font are split
+        (§13 Q55), so a full playthrough logs no red "too long" errors.
   - [ ] Every flashback panel (`fb_*.png`) and mini-game picture (`mg_*.png`) has its art.
   - [ ] Export with a **release** template, then check that F9 and `` ` `` do nothing (the DebugConsole removes itself when `OS.is_debug_build()` is false).
   - [ ] The title background (`art/backgrounds/bg_title.png`), the Settings gear (`ui_hud_settings.png`) and every
@@ -765,7 +804,8 @@ entry, and that entry (or key) is skipped.
 46. **The Herma close-up's picture.** The Chapter 2 pack names it `res://art/ui/inspect_herma_base.png`. Stage 8 keeps
     the §5 rule instead, `art/backgrounds/insp_inspect_herma_base.png` (256×192), like Chapter 1's close-up, so one
     rule covers every close-up. Until it is drawn, a pixel stand-in (a marble base with a fresh clay seam) shows. Keep
-    the §5 name?
+    the §5 name? *Stage 9* does the same for Chapter 3's sundial: the pack's `res://art/ui/inspect_sundial_base.png`
+    is `art/backgrounds/insp_inspect_sundial_base.png`, with its own pixel stand-in until it is drawn.
 47. **The pipe grid's shape.** The request says "30 tiles, 5x6 grid". Stage 8 built **6 columns × 5 rows**, because a
     wide board fits the 16:9 screen and leaves room for the Bouleuterion on the left and the Herma on the right. The
     tiles are 32×32 pixels. `columns` and `rows` in `data/ch2/minigames.json` can make it 5 wide and 6 tall instead
@@ -773,12 +813,13 @@ entry, and that entry (or key) is skipped.
 48. **What carries over into Chapter 2.** **On to Chapter 2!** takes the partners to the Agora with the clues, stories,
     flags, achievements and play time of Chapter 1. The Chapter 1 satchel items are left behind (none is used again),
     so the satchel starts empty. The Detective Scroll keeps Chapter 1's clues and suspects too. Keep that, or should the
-    Scroll show only the current chapter?
+    Scroll show only the current chapter? (**On to Chapter 3!** works the same way since Stage 9.)
 49. **The City Map per chapter.** Since Stage 8 the map shows only the current chapter's rooms, so in Chapter 2 the
     partners cannot travel back to Chapter 1's rooms. Should a finished chapter's rooms stay reachable (for example on a
     second map page)?
 50. **Chapter 2 achievement.** The pack has none, so Stage 8 adds none. Should there be a `ch2_clear` ("The Voice
-    Silenced"?) like `ch1_clear`? (It needs a Steam and Epic entry too, §12.)
+    Silenced"?) like `ch1_clear`? (It needs a Steam and Epic entry too, §12.) The Chapter 3 pack has none either, so
+    Stage 9 adds no `ch3_clear`.
 51. **The olive oil stays.** The pack does not say, so the Olive Oil Flask stays in the satchel after it oils the grate.
     Should it be used up?
 52. **How Chapter 2's rooms join.** The Agora is the hub, with a door to each of the other four rooms. Each door opens
@@ -789,12 +830,52 @@ entry, and that entry (or key) is skipped.
     Fountain House arrival and Kleon in the Bouleuterion all start by themselves the first time the room fades in.
     Is that how the owner pictured them?
 54. **"Play again" after Chapter 2.** It starts the whole game again in Itaios's House (Chapter 1), like Chapter 1's
-    banner. Should it restart Chapter 2 instead? (See Q28 and Q34.)
-55. **Two Chapter 1 lines are slightly too long.** In Godot's own font, two of Mother's conversation lines in
-    `ch1_mother` ("Just a second, Mater (mother)!…" and "It's an observation, Melo, not a lecture!…") need 56 pixels in a
-    51-pixel box. They still play, but each logs a red "too long" error, so a full playthrough is not yet free of red
-    errors (§12). Stage 7 measured them with a similar font. Stage 8 did not change Chapter 1's data. May they be split at a sentence end into two lines
-    each, word for word, as Stage 7 and 8 did with other long lines? (Their `line_id`s would be renumbered.)
+    banner. Should it restart Chapter 2 instead? (See Q28 and Q34.) Chapter 3's **Play again** does the same.
+55. **Chapter 1 lines too long for the box.** Stage 9 measured every conversation line of Chapters 1–3 in the real
+    DialogueBox, in Godot's own font at the default 3× window. Every Chapter 2 and 3 line fits. **25 Chapter 1 lines**
+    need 56 pixels in a 51-pixel box (one row too many), not only the two of Mother's that Stage 8 saw (it played only
+    Chapter 1's opening): `ch1_arrest_0002`, `_0004`, `_0008`, `_0011`; `ch1_decoy_revealed_0001`; `ch1_exekias_0001`,
+    `_0004`, `_0013`, `_0015`; `ch1_hector_0012`, `_0015`, `_0025`, `_0031`, `_0032`; `ch1_lane_shrine_0001`, `_0005`;
+    `ch1_meidias_gate_0004`, `_0006`, `_0012`, `_0013`; `ch1_mother_0002`, `_0005`; `ch1_sarpedon_0012`, `_0014`,
+    `_0016`. They still play (the last row is cut off), but each logs a red "too long" error, so a full playthrough is
+    not yet free of red errors (§12). Stages 8 and 9 did not change Chapter 1's data. May they be split at a sentence end
+    into two lines each, word for word, as Stages 7–9 did with other long lines? (Their `line_id`s would be renumbered.)
+56. **Thales's and Kleobulina's four topics.** The DialogueBox fits four choices, and four topics plus "We'll be back
+    soon!" make five. So two topics share a submenu each: Thales's first two ("About philosophers...") and Kleobulina's
+    middle two ("About the theft..."), with "Back to the case." The topics keep the script's exact order. Keep that,
+    or leave out the goodbye in those two menus?
+57. **How Chapter 3's rooms join and open.** The Sundial Courtyard is the hub. The Scroll Library and the Muses' Garden
+    open after the sundial close-up; the hill path to Zenon's Study once the prism is found; the stairs from the study up
+    to the Observatory Dome once Zenon names Eudoxus; and the Dome's terrace door to the Starlight Overlook once the sky
+    is aligned. Each says why until then. Kleobulina's library is not needed to finish (Melo's hints suggest it before
+    the garden). The City Map pins follow that layout (§24). Is that the intended order?
+58. **Which Chapter 3 items are used up.** The Gear Key is used up at the star table, and the Golden Scroll when the
+    sky is aligned (it goes back to Kleobulina). Nothing uses the Bronze Mirror, so it stays in the satchel. Should it be
+    used for something, or left behind?
+59. **Eudoxus after the alignment.** He runs off to tell Kleobulina ("I'll run tell Kleobulina…"), so he leaves the
+    Dome and is not seen again. Should he appear beside Kleobulina in the library afterwards, with a thank-you line?
+60. **Pegasus's size.** A winged horse does not fit the 48×64 character canvas, so his in-world frames are **96×72**
+    (the `frame_size` of his `Npc` node). His portrait is the usual 64×64. Is that size right for the artist?
+61. **The summoning.** Pegasus and the Cloud-Bridge simply appear when Itaios says "By Zeus... he's real!" (that line
+    sets `ch3_pegasus_summoned`). Melo's charm glowing in the beam, the bridge unfurling and Pegasus descending are kept
+    as the line's stage direction but not animated. Should a later stage animate them (for example as a flashback-style
+    storybook panel, or a short scripted animation in the room)?
+62. **Pegasus's whinny.** The script gives Pegasus one "line" that is a stage direction ("(gives a gentle, proud
+    whinny…)"). It is shown in italics with his name plate and portrait, like the Herma's lines in Chapter 2. Should it
+    be a sound (`sfx_pegasus_whinny`) instead, with no portrait?
+63. **The name on Chapter 3's banner.** Chapter 4 is not built, so the banner says "Their next adventure: Chapter 4,
+    Mount Olympus!" (`next_title` in `data/ch3/chapter.json`) with two buttons. Once Chapter 4's `chapter.json` names a
+    `first_room`, **On to Chapter 4!** appears by itself with Chapter 4's real title. Is "Mount Olympus" the right name?
+64. **The sky puzzle's layout.** The Great Bear is on the inner ring, Lyra and Pegasus face each other on the middle
+    ring, and Orion is on the outer ring; a ring stops at 12 places, and they start 5, 8 and 3 places from home. **Ask
+    Melo for Help** locks one ring per press, the outer ring first. A left click turns a ring clockwise, a right click
+    or R turns it back. Is that what the owner meant by "3 rings, 4 constellations"? (`data/ch3/minigames.json` can
+    move any of it.)
+65. **Editor warnings in Stage 6 scripts.** With every GDScript warning shown, the editor marks six lines that this
+    stage did not write: `SaveManager.gd` 499 and 528, `GameUI.gd` 212 and 220, and `TitleScreen.gd` 527 and 642 (a
+    ternary with two types, a local named `name`, a parameter named `text`, and a static function called through the
+    autoload). They do nothing
+    in play and are not red errors. May a later stage tidy them?
 
 ---
 
@@ -825,6 +906,9 @@ At the end of **every** stage:
 > **Since Stage 8,** Chapter 1's banner (Stage 7, step 27) says "Their next case: Chapter 2, The Voice of the Herma!"
 > and has a third button, **On to Chapter 2!**. In the workshop, the Chicken Decoy Amphora appears only once the vase is
 > mended (a Stage 7 bug, fixed in Stage 8).
+>
+> **Since Stage 9,** Chapter 2's banner (Stage 8, step 25) says "Their next case: Chapter 3, The Backwards Sundial &
+> The Sky Dome!" and has a third button, **On to Chapter 3!**.
 
 - [x] **Stage 0: Foundation** (project setup only, no gameplay)
   - **Delivered:**
@@ -2068,17 +2152,224 @@ At the end of **every** stage:
   33. **Console:** press **F9**, then try `room ch2_fountain_house`, `item item_olive_oil`, `minigame ch2_agora_pipes`,
       `minigame solve` and `chapter`.
 
+- [x] **Stage 9: Full Chapter 3, "The Backwards Sundial & The Sky Dome"** (the owner's QA'd script and JSON pack)
+  - Built on Stage 8. Chapters 1 and 2 play as before; their data is unchanged.
+  - **Owner decisions in the request:**
+    - Six Chapter 3 rooms in `scenes/rooms/ch3/`, each inheriting `BaseRoom.tscn`, around the Philosophers' Grove.
+    - The Constellation Dome mini-game (`scenes/minigames/ConstellationDomeMiniGame.tscn` +
+      `src/minigames/ConstellationDomeMiniGame.gd`): three rotating bronze star-rings that line up Orion, Pegasus, Lyra
+      and the Great Bear with the North Star, with the Golden Scroll as the guide, a chord when a ring locks, and **Ask
+      Melo for Help**, which snaps one ring into place.
+    - The `data/ch3/` files filled in from the pack, and the whole script in `data/ch3/dialogue/`, word for word.
+    - Chapter 2's Chapter Complete banner leads into `ch3_sundial_courtyard`.
+  - **Delivered:**
+    - **Six rooms**, drawn as blockouts in the Stage 1 style (§24 has the map and the hotspots):
+      - the Olive Grove & Sundial Courtyard (640 wide, scrolls), with Thales, the Sundial of Apollo, the ancient olive
+        tree and the stone well
+      - the Open-Air Scroll Library, with Kleobulina, the empty scroll stand and the riddle scrolls
+      - the Muses' Garden, with the bronze mirror on the arch, the reflecting pool, the bay laurel and Urania's statue
+      - Zenon's Study, dark and shuttered, with flickering oil lamps, Zenon's desk and the brass celestial sphere
+      - the Hilltop Observatory Dome, with Eudoxus, the star-ring table, the constellation mural and the sighting tube
+      - the Starlight Overlook, with the Shrine of Pegasus, where Pegasus appears
+    - **The Constellation Dome mini-game:**
+      - the dome on the left: three bronze rings around the North Star, painted with the Great Bear (inner ring), Lyra
+        and Pegasus (middle ring) and Orion (outer ring) on a night sky;
+      - Kleobulina's **Golden Scroll** on the right, showing where every constellation belongs, with their names;
+      - a left click turns a ring one step clockwise; a right click, or **R**, turns it back. Hovering a ring names it
+        ("Turn the Lyra & Pegasus ring");
+      - when a ring matches the scroll it locks with a gold rim, strums its own lyre chord (C, F, then G major), and gold
+        lines join its stars to the North Star. A locked ring no longer turns;
+      - **Ask Melo for Help** turns one ring into place and locks it (the outer ring first), so three presses finish it;
+      - Leave keeps the rings as they are (also in the save);
+      - everything is drawn in code, so it needs no art.
+    - **Data:** `data/ch3/` `chapter.json`, `items.json`, `clues.json`, `suspects.json`, `myths.json`,
+      `inspections.json`, `minigames.json`, `hints.json` and `rooms.json`:
+      - 3 items, 3 clues, 4 suspects and 4 Myth & History entries;
+      - the close-up `inspect_sundial_base`, with a pixel stand-in picture in `PottersEyeOverlay.tscn`;
+      - 8 hint objectives;
+      - 30 hotspots with their lines.
+    - **Nine conversations** (94 lines) from the script, listed in §24. New speakers in `data/ui/speakers.json`:
+      Thales, Kleobulina, Zenon, Eudoxus and Pegasus.
+    - **Chapter 2 → Chapter 3:** Chapter 2's banner now says "Their next case: Chapter 3, The Backwards Sundial & The
+      Sky Dome!" and has **On to Chapter 3!**. It takes the partners to the Sundial Courtyard, leaving Chapter 2's
+      satchel items behind. Chapter 3's own banner says "Their next adventure: Chapter 4, Mount Olympus!" (§13 Q63).
+    - **Engine additions** (small, and every Stage 1–8 feature works as before):
+      - `Hotspot.show_when_flag`: a hotspot and its props stay hidden until a flag condition holds (§17). The Muses'
+        pool appears once the mirror is taken, and Pegasus once he is summoned.
+      - `chapter.json`'s `next_title` and the banner's `next_teaser` line (§20).
+      - `AudioManager.SOUND_STAR_CHORDS`: three built-in lyre chords while `sfx_star_chord_1` … `_3` are missing (§8).
+      - `MiniGame` and `tools/validate_data.py`: the new UI text keys, `next_title` and `show_when_flag`.
+      - `DebugConsole`: the Flags tab also lists the flags of `show_when_flag`.
+  - **Choices made in this stage** (please confirm or change; see §13 Q55–Q65):
+    - IDs are used as the pack gives them. Its four unprefixed flags got the `ch3_` prefix.
+    - 31 connecting lines and a few labels were written where the script has none (§24 lists them).
+    - Thales's and Kleobulina's four topics share a submenu each, so no menu shows more than four choices.
+    - The Sundial Courtyard is the hub. Each door opens at a story step and says why until then.
+    - Six arrival cutscenes start when their room fades in (Thales, Kleobulina, the garden, Zenon, Eudoxus and the
+      Overlook).
+    - The Gear Key and the Golden Scroll are used up; the Bronze Mirror stays. Eudoxus leaves the Dome after the
+      alignment.
+    - Pegasus's in-world frames are 96×72. His whinny is an italic line with his name plate.
+    - **Never stuck:**
+      - Every locked door or hotspot says what is missing.
+      - Melo's hints cover every step.
+      - Once the Gear Key is in, a plain click on the star table reopens the puzzle.
+      - Ask Melo for Help can finish the puzzle.
+      - Eudoxus's Clue button is there from his first menu, and a wrong clue costs nothing.
+  - **How it was verified:** this stage **ran in the official Godot 4.3 build** (Linux, GL Compatibility on a
+    virtual display), with real input to the game's own functions:
+    - `python3 tools/validate_data.py`: **66 files, 0 errors, 0 warnings**.
+    - A scripted playthrough of the whole chapter. **All 105 checks passed**, including:
+      - Chapter 1's banner still offering Chapter 2, Chapter 2's banner offering Chapter 3, and **On to Chapter 3!**
+        landing in the courtyard with an empty satchel and Chapter 2's clues kept;
+      - every arrival scene, every locked door's reason, and every conversation topic, in the script's order;
+      - the sundial close-up and its clue; the mirror, Driada Sense at the pool, the prism and the Gear Key;
+      - Zenon's desk and his third topic appearing; Eudoxus's two wrong-clue reactions and the prism's "Aha!";
+      - the star table, the puzzle (turning both ways, locking, Help, Leave and reopening, saving and loading halfway,
+        solving), the Golden Scroll used up, Eudoxus leaving and the Overlook door opening;
+      - the shrine, Pegasus appearing, `ch3_complete`, and the banner's "Chapter 4, Mount Olympus" line with two buttons;
+      - saving and loading at the end.
+    - The dome puzzle on its own. **All 21 checks passed**: the start positions, both turning directions, locking,
+      locked rings not turning, Help in order, `minigame solve`, and the saved progress going through SaveManager's
+      encode and decode and back.
+    - Chapters 1 and 2 again. **All 38 checks passed**: Chapter 1's opening (Mother, Driada Sense, the satchel, the
+      apron, the locked doors, the flashback), then all of Chapter 2 (Eleni, the Herma close-up, Kallias, the anvil,
+      the pipe puzzle, the Echo-Pebble, Kleon's wrong clue and the ostrakon), Chapter 2's banner and **On to Chapter 3!**.
+    - Every Chapter 3 conversation line was measured in the real DialogueBox. Long script speeches were split at
+      sentence ends into two lines (one into three) by the same speaker, word for word. **No Chapter 2 or Chapter 3
+      line is too long.**
+    - Each room was screenshotted with its hotspots and walk markers drawn over it, and checked by eye.
+    - All 23 scenes (every room of Chapters 1–3, the three mini-games, the title screen and Diagnostics) run on their
+      own (F6) with no red errors. The new mini-game script has no GDScript warnings with every warning raised to an
+      error.
+    - **Known issue (not new):** measuring all three chapters showed that **25** Chapter 1 lines, not two, are one row
+      too long for the box in Godot's own font (§13 Q55). Chapter 1's data was not changed.
+    - **Not yet tried:** listening by ear (the test machine has no sound card), Windows, macOS, gamepads and an
+      exported build.
+
+  **Manual test: about 30 minutes. Open the project in Godot 4.3+ and press F5.**
+
+  > The quickest way in is the console: start a **New Adventure**, press **F9** and type `room ch2_agora_square`. Click
+  > through the Agora's opening scene, press **F9** again and type `chapter`: Chapter 2's banner opens. (Or finish
+  > Chapter 2 as in Stage 8.) Press **H** at any time: Melo's hint always names the next step. Every room is a blockout
+  > with checkerboard figures; that is expected until the art exists.
+
+  *Chapter 2 leads on*
+
+  1. **The banner.** Chapter 2's banner says **"Their next case: Chapter 3, The Backwards Sundial & The Sky Dome!"**,
+     with three buttons: **Keep exploring**, **On to Chapter 3!** in the middle, and **Play again**.
+  2. Click **On to Chapter 3!**. The screen fades into the **Olive Grove & Sundial Courtyard**, and the satchel is empty.
+
+  *The Sundial Courtyard*
+
+  3. **Thales starts by himself.** He argues with the sundial's two shadows, then his menu appears, in this order:
+     **About philosophers...**, **Why do people think Apollo is angry?**, **What's actually wrong with the sundial?**
+     and **We'll be back soon!**.
+     - **About philosophers...** opens *Aren't you the philosopher who measured Egypt's pyramids?* and *What does
+       'philosopher' actually mean?* (a story note, **Philosophia & Thales of Miletus**), and *Back to the case.*
+     - Pick **What's actually wrong with the sundial?**, then **We'll be back soon!**.
+  4. **Locked doors say why.** Click the Scroll Library door (far left), the Muses' Garden gate (right) and the hill path
+     to Zenon's Study (far right, the room scrolls): each says why not yet.
+  5. **Potter's Eye.** Click the **Sundial of Apollo** (the cursor says **Inspect Sundial of Apollo**). The close-up shows
+     the sundial's base. Click the **low, reflected sunbeam**: clue **Reflected Sunbeam**, and the partners decide
+     someone is playing tricks with a mirror. Close the close-up.
+  6. Optional: the **Ancient Grove Olive Tree** and the **Stone Well** (a gag with a splash).
+
+  *The Scroll Library (optional, but the hints suggest it)*
+
+  7. Take the library door (far left). **Kleobulina starts by herself**, then her menu: **Who are the Nine Muses?** (a story note,
+     **Apollo, Helios & The Nine Muses**), **About the theft...** (*What was stolen from the library?* and *Who around
+     here uses blue-green chalk?*), **Can you give us one of your famous riddles?** and **We'll be back soon!**.
+  8. Optional: the **Empty Gilded Scroll Stand** and the **Stack of Scrambled Riddle Scrolls** (a gag).
+
+  *The Muses' Garden*
+
+  9. Back in the courtyard, take the garden gate (right). **The partners spot a flash** on the marble arch by themselves.
+  10. **Send Melo.** Hover the arch: **Send Melo to Bronze Mirror on the Arch**. Melo flies up in sparkles, and the
+      **Polished Bronze Mirror** goes into the satchel. Now the **Bronze Reflecting Pool** appears below.
+  11. Click the pool: Melo wants to use her Driada Sense first.
+  12. **Real magic.** Press **Tab**: the pool glows **purple and gold**, and Melo's wings tingle.
+  13. Click the **pool** again. Itaios lifts out a **Sun-Spark Prism** (the second shadow stops) and finds the **Bronze
+      Observatory Gear Key**. Clue **Bronze Mirror & Sun-Spark Prism**. Melo says to visit Zenon.
+  14. Optional: the **Bay Laurel Tree** and the **Statue of Urania** (a gag).
+
+  *Zenon's Study*
+
+  15. Back in the courtyard, take the hill path (far right). The study is **dark**, with **flickering lamps**.
+      **Zenon starts by himself**, then his topics: *What was stolen from the Observatory?*, *Who do you think took it?*
+      and **We'll be back soon!**. Ask both.
+  16. Click **Zenon's Cluttered Desk**: clue **Three Owls Margin Sketch**. Talk to Zenon again: a new topic, *What is
+      that sketch of three owls on your desk?*.
+  17. Optional: the **Brass Celestial Sphere** (a gag with a whirr).
+
+  *The Observatory Dome*
+
+  18. Take the stairs. **Eudoxus starts by himself**, nervous. His topics: **Observatory Dome**, **Blue-green chalk**,
+      **Who jammed the dome** and **We'll be back soon!**. A gold **Clue** button is above the box.
+  19. **The contradiction.**
+      - Click **Clue** and present **Reflected Sunbeam**: "Hmm…" and *"Um... that's interesting, but it doesn't explain
+        the laugh in the ceiling!"*. Present another wrong clue: a different reaction.
+      - Present **Bronze Mirror & Sun-Spark Prism**: **"Aha!"**. Eudoxus is cleared and gives the **Golden Scroll of the
+        Muses**.
+  20. Click the **Brass Star-Ring Table** empty-handed: Itaios suggests the Gear Key. Press **I**, click the **Gear Key**,
+      then the table. *"Click! The Gear Key fits…"*, the key is used up, and **"Align the Sky Dome"** opens:
+      - the dome on the left with three bronze rings around the North Star; the **Golden Scroll** on the right showing
+        where the Great Bear, Lyra, Pegasus and Orion belong; "Rings aligned: 0 of 3" at the top;
+      - hover a ring: the cursor names it. **Left-click** a ring to turn it one step, **right-click** (or **R**) to turn
+        it back;
+      - when a ring matches the scroll it gets a **gold rim**, a lyre chord plays, gold lines join its stars to the
+        North Star, and it stops turning. Each ring has its own chord;
+      - click **Ask Melo for Help**: the outer ring glides into place and locks;
+      - press **Esc** (Leave), then click the **table** again (no key needed): Melo says *"Welcome back!"* and the rings
+        are as you left them;
+      - when all three are locked: **"The sky is aligned!"** and Melo's last remark. Click **Continue**.
+  21. A beam of starlight shoots out to the old **Shrine of Pegasus**. Eudoxus runs off, and his figure leaves the Dome.
+      The Golden Scroll has left the satchel.
+  22. Optional: the **Constellation Wall Mural** (a story note, **Greek Constellations & Star-Charts**) and the **Squeaky
+      Bronze Sighting Tube** (a gag).
+
+  *The Starlight Overlook*
+
+  23. Take the terrace door. **The partners talk by themselves**, looking out over Athens: three districts, three stolen
+      owl treasures, and Melo's idea to go to **Mount Olympus**.
+  24. Click the **Shrine of Pegasus**. Itaios reads the inscription, Melo's charm meets the starlight, and **Pegasus
+      appears** (a wide checkerboard figure) with the Cloud-Bridge. A story note, **Pegasus, The Winged Steed**. His
+      whinny is shown in italics with his name plate. Melo ends with *"Next stop: Mount Olympus!"*.
+  25. **Chapter Complete.** A fanfare, and the banner: **"Chapter 3 Complete!"**, **"The Backwards Sundial & The Sky
+      Dome"**, **"Clues found: 3 of 3"** (if you checked Zenon's desk), **"Stories found: 4 of 4"** (if you asked Thales
+      what a philosopher is, asked Kleobulina about the Muses and read the Dome's mural), and **"Their next adventure:
+      Chapter 4, Mount Olympus!"**, with two buttons.
+      - Click **Keep exploring**. Click Pegasus: his whinny. Click the shrine: *"Hold on tight, partner!…"*. Press **H**:
+        Melo is ready for Mount Olympus.
+  26. **City Map:** press **M**. Only Chapter 3's rooms have pins (all six, if you visited the library).
+  27. **Output panel:** only yellow `AssetLoader: missing …` lines, and **no red** (except the Chapter 1 lines of §13
+      Q55, if you played Chapter 1).
+
+  *Optional checks*
+
+  28. **Chapters 1 and 2 still work:** play Stage 7's and Stage 8's steps. Chapter 2's banner now has the third button
+      (step 1 above).
+  29. **Saving:** in the middle of Chapter 3, go back to the title (Esc, **Title screen**) and click **Continue**: you
+      are back in the same Chapter 3 room, with the same satchel and clues. A half-aligned dome keeps its rings.
+  30. **Data check:** in a terminal, run `python3 tools/validate_data.py`. It ends with `0 error(s), 0 warning(s)`.
+  31. **Each room on its own:** open any room in `scenes/rooms/ch3/` and press **F6**. It opens with no red errors and
+      starts its arrival scene. `scenes/minigames/ConstellationDomeMiniGame.tscn` with **F6** starts the puzzle by
+      itself.
+  32. **Console:** press **F9**, then try `room ch3_observatory_dome`, `item item_gear_key`,
+      `minigame ch3_constellation_dome`, `minigame solve` and `chapter`.
+
 ### Next stage (proposed, waiting for the owner's go-ahead)
-- **Stage 9, Chapter 3 and the Pause menu:**
+- **Stage 10, Chapter 4 (Mount Olympus) and the Pause menu:**
   - The owner's answers to §13 Q1 (store SDKs), Q28 / Q34 (after the banner), Q32 (Readable font), Q37–Q45
-    (Chapter 1) and Q46–Q55 (Chapter 2).
-  - Chapter 3, the Philosophers' Grove, from the owner's script, so Chapter 2's banner can lead on.
+    (Chapter 1), Q46–Q55 (Chapter 2, and the 25 long Chapter 1 lines) and Q56–Q65 (Chapter 3).
+  - Chapter 4 on Mount Olympus, from the owner's script. Its `chapter.json` naming a `first_room` makes Chapter 3's
+    banner offer **On to Chapter 4!** by itself.
   - A Pause menu (Resume, Settings, Detective Scroll, Title screen) on layer 40, if wanted instead of Esc opening Settings.
   - AudioManager: ducking music under voice, ready for voice acting.
 
 ---
 
-## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–8)
+## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–9)
 
 **Making a room.** Scene → *New Inherited Scene* from `scenes/core/BaseRoom.tscn`, save it as `scenes/rooms/chN/<room_id>.tscn`, then set:
 - `room_id`. The background loads from `art/backgrounds/bg_<room_id>.png`, or from `background_path` if set. The room also needs an entry in `data/chN/rooms.json` (§10) before doors and the City Map can reach it.
@@ -2090,10 +2381,10 @@ At the end of **every** stage:
 
 | Node | What to do with it |
 |---|---|
-| `Background` | Nothing; BaseRoom loads it. Placeholder geometry goes in a child node in the **`blockout` group**. It shows only while the background art is missing, and hides the checkerboard. Since Stage 8, a blockout prop listed in a hotspot's `linked_visuals` stays hidden while the hotspot's `hide_when_flag` holds, also when the room reloads (`BaseRoom.is_blockout_shown()`). |
+| `Background` | Nothing; BaseRoom loads it. Placeholder geometry goes in a child node in the **`blockout` group**. It shows only while the background art is missing, and hides the checkerboard. Since Stage 8, a blockout prop listed in a hotspot's `linked_visuals` stays hidden while the hotspot's `hide_when_flag` holds, also when the room reloads (`BaseRoom.is_blockout_shown()`). Since Stage 9 it also stays hidden until the hotspot's `show_when_flag` holds. A blockout may animate itself with an `AnimationPlayer` (Chapter 3's study lamps flicker), because it holds no art. |
 | `WalkableArea` | Draw the floor **outline** in its NavigationPolygon. Add a `NavigationObstacle2D` child (with *Affect Navigation Mesh* on) over each piece of furniture on the floor. BaseRoom re-bakes the floor on load, so it never goes stale. |
 | `DepthBounds/TopY`, `BottomY` | Put TopY where the floor meets the back wall and BottomY at the front edge of the floor. Only their y matters. |
-| `YSortEntities` | Itaios, Melo, NPCs, and props people can walk behind. Each prop's origin goes at its base on the floor. An NPC is a `Node2D` with `src/core/Npc.gd` and its `npc_id` set, with its origin at the feet (art: `art/characters/<npc_id>/<npc_id>_idle.png`). Since Stage 7 its `hide_when_flag` hides it while a flag condition holds, for someone who leaves after a cutscene; hide its hotspot with the same flag. |
+| `YSortEntities` | Itaios, Melo, NPCs, and props people can walk behind. Each prop's origin goes at its base on the floor. An NPC is a `Node2D` with `src/core/Npc.gd` and its `npc_id` set, with its origin at the feet (art: `art/characters/<npc_id>/<npc_id>_idle.png`). Since Stage 7 its `hide_when_flag` hides it while a flag condition holds, for someone who leaves after a cutscene; hide its hotspot with the same flag. Start the condition with `!` for someone who arrives later (Chapter 3's Pegasus: `!ch3_pegasus_summoned`). Its `frame_size` (default 48×64) is the art's frame size; Pegasus is 96×72 (§13 Q60). |
 | `ForegroundProps` | Things always in front of the characters. |
 | `Hotspots` | `Area2D` nodes with `src/core/Hotspot.gd` and a collision shape. Set `hotspot_id` (it must exist in `rooms.json`), `interaction_type` and `walk_marker_offset` (where Itaios stands, or where Melo flies for `MELO_REACH`; the editor draws it as a dashed line and a dot). The other properties are in §17. A `TALK` hotspot with a `conversation_id` starts that conversation (§18). |
 | `EntryMarkers` | One `EntryMarker` per way in. `Default` is used for the City Map, the console and fresh starts; add one named after each neighbouring room ID for its door. Tick `facing_left` to have the partners look left on arrival. |
@@ -2113,7 +2404,7 @@ At the end of **every** stage:
 - Off the floor (walls): walk to the closest floor point.
 - While an item is held: a hotspot gets the item used on it. Anywhere else, the item is put back and nobody walks.
 - While a line is on screen: the click only skips the line.
-- Hidden hotspots (`hide_when_flag`) cannot be hovered or clicked.
+- Hidden hotspots (`hide_when_flag`, and since Stage 9 `show_when_flag`) cannot be hovered or clicked.
 - While a conversation, the Detective Scroll, Potter's Eye, a flashback, a mini-game, the chapter banner or (since Stage 6) the Settings menu is open, the room ignores clicks and the cursor is the plain arrow (`BaseRoom.is_world_input_blocked()`, `GameUI.is_modal_open()`).
 - Since Stage 6, a hotspot reached (not a door) counts once towards the `hotspots_used` achievement statistic, and Driada Sense and magic found count too (§21).
 
@@ -2187,6 +2478,9 @@ It reports duplicate IDs and unknown items as red errors.
   - `display_name`: empty means the name in `rooms.json`, or the target room's name for a door.
   - `required_flag`: until it is met, the `locked` lines play instead.
   - `hide_when_flag`: when it is met, the hotspot and its `linked_visuals` disappear. For example, the workshop's fresh clay hides on `ch1_took_soft_clay` once it is picked up.
+  - `show_when_flag` (Stage 9): the opposite. The hotspot and its `linked_visuals` stay hidden **until** it is met.
+    With `hide_when_flag` as well, something can appear at one story step and go at a later one: Chapter 3's
+    reflecting pool shows on `ch3_took_mirror` and hides again on `ch3_found_mirror_prism`.
   - `sets_flag`: set when the action completes.
   - `linked_visuals`: blockout or prop nodes that belong to it.
   - `hover_priority`: wins when hotspots overlap.
@@ -2523,6 +2817,27 @@ finds, and Send Melo to the rafters for the scroll scrap (§22).
 - Leaving keeps the tile turns and locks (`get_progress()`), in the save too. Line situations: `intro`, `resume`,
   `help` and `complete`.
 
+**The Constellation Dome** (`ch3_constellation_dome`, Stage 9, `ConstellationDomeMiniGame`).
+- Layout: the title, "Rings aligned: N of M" and the instructions along the top; the Sky Dome on the left (three bronze
+  rings around the North Star, on a night sky); Kleobulina's **Golden Scroll** on the right, a star chart showing where
+  each constellation belongs, with its name; the remark strip at the bottom left; and **Ask Melo for Help** and
+  **Leave** (then **Continue**) at the bottom right.
+- Everything is drawn in code (the bronze rings, the twinkling stars, the scroll), so it needs no picture. The Golden
+  Scroll's heading is the item's name from `items.json`.
+- `rings` lists 1 to 3 rings, from the inside out. Each carries constellations (`ursa_major`, `lyra`, `pegasus` and
+  `orion` are drawn in code) and starts `start` steps away from home; one turn is `steps` steps (12, so 30° each).
+- A left click on a ring turns it one step clockwise; a right click, or **R** over a ring, turns it back. The turn
+  animates, and every star is drawn at a whole pixel (§3). A turn plays `sfx_piece_lift`, and hovering a ring names it
+  ("Turn the Lyra & Pegasus ring").
+- When a ring is back home it **locks**: a gold rim, gold lines from its stars to the North Star, sparkles, its own
+  chord (`AudioManager.SOUND_STAR_CHORDS`: C, F, then G major) and a `snap` remark (Melo's `help` remark when she
+  turned it). A locked ring no longer turns.
+- **Ask Melo for Help** turns the next ring in `help_order` (the outer ring first in Chapter 3) the short way home and
+  locks it.
+- When every ring is locked: the "Aha!" chime, "The sky is aligned!", the `complete` lines, and Leave becomes Continue.
+- Leaving keeps each ring's turn and lock (`get_progress()`), in the save too. Line situations: `intro`, `resume`,
+  `snap`, `help` and `complete`.
+
 **Chapter Complete.**
 - `data/chN/chapter.json` names the chapter's `complete_flag`. When that flag becomes set, `GameUI` waits until no
   conversation, overlay, City Map or room fade is in the way, then shows the banner with `ui_chapter_complete`. It shows once per game.
@@ -2536,11 +2851,14 @@ finds, and Send Melo to the rafters for the scroll scrap (§22).
   (`next_chapter_requested`). `GameUI` then removes the satchel items of other chapters and takes the partners to that
   room; the auto-save after the room change saves the new chapter. Otherwise it says "Itaios and Melo will return in
   Chapter N!" with the two buttons.
+- Since Stage 9, a chapter's `chapter.json` may name the next chapter before it is built (`next_title`). While the next
+  chapter has no `first_room`, the banner then says "Their next adventure: Chapter N, <next_title>!" (`next_teaser`)
+  with the two buttons. Chapter 3 names "Mount Olympus".
 - Since Stage 6, completing the chapter also counts as a solved puzzle (an auto-save), and **Play again** keeps the
   same profile slot, so the fresh game replaces the finished one at the next auto-save (§13 Q34). Achievements are kept.
 
 **The Chapter 1 vertical slice** that Stage 5 built was replaced in Stage 7 by the full chapter. §22 has its walkthrough,
-and §23 has Chapter 2's.
+§23 has Chapter 2's and §24 Chapter 3's.
 
 **`tools/validate_data.py`** (Python 3 standard library only, in `tools/`, which Godot ignores).
 - Run `python3 tools/validate_data.py` from the project folder after every data change. It prints one line per problem
@@ -2971,3 +3289,138 @@ Council...", "Stoa Poikile & water pipes...", "Back to the case.", "We'll be bac
 the Echo-Pipe" and instructions "Click a pipe to turn it!", the hotspot name "Clay Pipe Elbow", the four suspects'
 alibis, and the UI texts "Echo: {placed} of {total} pipes", "The echo is through!", "Their next case: Chapter {next},
 {title}!" and "On to Chapter {next}!".
+
+---
+
+## 24. Chapter 3: The Backwards Sundial & The Sky Dome (built in Stage 9)
+
+Chapter 3 is the owner's QA'd script and JSON pack, in six rooms around the Philosophers' Grove. Its data is in
+`data/ch3/` (`data/ch3/README.md` lists the files) and its rooms are in `scenes/rooms/ch3/`. As in Chapters 1 and 2, the
+script's words are used exactly: long speeches are split at sentence ends into two lines by the same speaker (one of
+Eudoxus's into three). A line that says a word from the chapter's `pronunciation_guide` carries it in its
+`pronunciation_notes`, and the pack's stage directions are kept as `direction` (§10). The pack's hints had no speaker,
+so each tier was given to Itaios or Melo.
+
+The chapter starts from Chapter 2's banner (**On to Chapter 3!**, §20): `chapter.json`'s `first_room` is
+`ch3_sundial_courtyard`. Chapter 2's satchel items stay behind; clues, stories, flags and achievements carry over
+(§13 Q48). Its own `next_title` is "Mount Olympus", so its banner names Chapter 4 before Chapter 4 exists (§13 Q63).
+
+**The rooms.** The Sundial Courtyard is the hub (§13 Q57). Each room joins the City Map the first time the partners walk
+in, and the map shows only Chapter 3's rooms (§13 Q49).
+
+| Room (`room_id`) | Map pin | Ways out | Hotspots (type) | Notes |
+|---|---|---|---|---|
+| Olive Grove & Sundial Courtyard (`ch3_sundial_courtyard`) | 304, 98 | Scroll Library (far left, needs `ch3_inspected_sundial`); Muses' Garden (right, needs `ch3_inspected_sundial`); Zenon's Study (far right, the hill path, needs `ch3_found_mirror_prism`) | Thales (TALK), Sundial of Apollo (INSPECT_ZOOM), Ancient Grove Olive Tree, Stone Well (GAG) | 640 wide. Arrival cutscene `ch3_thales` |
+| Open-Air Scroll Library (`ch3_scroll_library`) | 282, 110 | Courtyard (right) | Kleobulina (TALK), Empty Gilded Scroll Stand, Stack of Scrambled Riddle Scrolls (GAG) | Arrival cutscene `ch3_kleobulina`. Not needed to finish |
+| The Muses' Garden (`ch3_muses_garden`) | 328, 110 | Courtyard (left) | Bronze Mirror on the Arch (MELO_REACH), Bronze Reflecting Pool (EXAMINE, real magic; shown once the mirror is taken), Bay Laurel Tree, Statue of Urania (GAG) | Arrival cutscene `ch3_garden_arrival` |
+| Zenon's Study (`ch3_astronomer_study`) | 300, 78 | Courtyard (left); Observatory Dome (the stairs, right, needs `ch3_asked_zenon_suspect`) | Zenon (TALK), Zenon's Cluttered Desk (EXAMINE, a clue), Brass Celestial Sphere (GAG) | Dark and shuttered; its blockout lamps flicker (an `AnimationPlayer` in the blockout). Arrival cutscene `ch3_zenon` |
+| Hilltop Observatory Dome (`ch3_observatory_dome`) | 318, 62 | Study (left); Starlight Overlook (the terrace, right, needs `ch3_dome_aligned`) | Eudoxus (TALK), Brass Star-Ring Table (USE_TARGET, the mini-game), Constellation Wall Mural (a story), Squeaky Bronze Sighting Tube (GAG) | Arrival cutscene `ch3_eudoxus`. Eudoxus leaves after the alignment (§13 Q59) |
+| The Starlight Overlook (`ch3_starlight_overlook`) | 340, 76 | Dome (left) | Shrine of Pegasus (EXAMINE, conversation), Pegasus (EXAMINE; shown once he is summoned) | Arrival cutscene `ch3_overlook_arrival`. Pegasus's NPC frames are 96×72 (§13 Q60) |
+
+**Walkthrough.** Melo's hints (`data/ch3/hints.json`, 8 objectives) follow this order. Kleobulina's library (steps 4–5)
+is optional; the hints suggest it only until the prism is found. The optional story topics can come at any time.
+
+| # | Where | How | What it gives | Flag set |
+|---|---|---|---|---|
+| 1 | Courtyard | Arriving: `ch3_thales` starts by itself | | `ch3_met_thales` |
+| 2 | Courtyard | Thales: "What's actually wrong with the sundial?" | The sundial can be inspected | `ch3_asked_thales_sundial` |
+| 3 | Courtyard | Sundial (`INSPECT_ZOOM`, `required_flag = ch3_asked_thales_sundial`, close-up `inspect_sundial_base`): detail `hs_reflected_beam` | Clue `clue_reflected_sunbeam`; the library and the garden open | `ch3_inspected_sundial` |
+| 4 | Library | Arriving: `ch3_kleobulina` starts by itself | | `ch3_met_kleobulina` |
+| 5 | Library | Kleobulina: "About the theft..." → "What was stolen from the library?" and "Who around here uses blue-green chalk?" | Eudoxus is covered in blue-green chalk | `ch3_asked_kleobulina_scroll`, `ch3_asked_kleobulina_chalk` |
+| 6 | Garden | Arriving: `ch3_garden_arrival` starts by itself | | `ch3_garden_arrived` |
+| 7 | Garden | Mirror (`MELO_REACH`) | Item `item_bronze_mirror`; the pool appears (`show_when_flag`) | `ch3_took_mirror` |
+| 8 | Garden | Driada Sense reaches the pool (`has_mythic_magic`) | Its `sensed` lines | `ch3_sensed_pool_magic` |
+| 9 | Garden | Pool (`EXAMINE`, `required_flag = ch3_sensed_pool_magic`, conversation `ch3_sun_spark_prism`) | Item `item_gear_key`, clue `clue_mirror_prism`; the pool hides; the hill path opens | `ch3_lifted_prism`, `ch3_found_mirror_prism` |
+| 10 | Study | Arriving: `ch3_zenon` starts by itself | | `ch3_met_zenon` |
+| 11 | Study | Zenon: "Who do you think took it?" | The stairs to the Dome open | `ch3_asked_zenon_suspect` |
+| 12 | Study | Desk (`EXAMINE`) | Clue `clue_three_owls_sketch` (needed for "3 of 3", not to finish); Zenon's third topic | `ch3_saw_three_owls_sketch` |
+| 13 | Dome | Arriving: `ch3_eudoxus` starts by itself | | `ch3_met_eudoxus` |
+| 14 | Dome | Eudoxus: present `clue_mirror_prism` (target while `!ch3_eudoxus_cleared`) | "Aha!"; item `item_muses_scroll` | `ch3_eudoxus_cleared` |
+| 15 | Dome | Use `item_gear_key` on the star table (`USE_TARGET`, `required_flag = ch3_eudoxus_cleared`, `minigame_id = ch3_constellation_dome`; the key is used up): its `success` lines, then the mini-game (§17) | The Constellation Dome | `ch3_star_table_unlocked` |
+| 16 | Dome | Solve the puzzle (a click on the table reopens it) | Uses up `item_muses_scroll`; the follow-up `ch3_dome_starlight`; Eudoxus leaves; the terrace opens | `ch3_dome_aligned`, `ch3_eudoxus_left` |
+| 17 | Overlook | Arriving: `ch3_overlook_arrival` starts by itself | | `ch3_overlook_arrived` |
+| 18 | Overlook | Shrine (`EXAMINE`, conversation `ch3_pegasus`) | Myth `myth_pegasus`; Pegasus appears | `ch3_pegasus_summoned`, `ch3_complete` |
+| 19 | – | `chapter.json`'s `complete_flag` is `ch3_complete` | The Chapter Complete banner ("Their next adventure: Chapter 4, Mount Olympus!") | |
+
+- Clues: 2 are needed to finish, and Zenon's desk is the third. Stories: 3 are optional topics or hotspots: Thales's
+  "What does 'philosopher' actually mean?" (`myth_philosophia`), Kleobulina's "Who are the Nine Muses?" (`myth_muses`)
+  and the Dome's mural (`myth_constellations`). The fourth, `myth_pegasus`, comes on the way.
+- Chapter 3 has no `combinations.json`: two items that don't combine play Chapter 1's fallback lines (§10).
+- **Never stuck.** Every locked door or hotspot says what is missing. Melo's tier-3 hint always names the exact next
+  click. Once the Gear Key is in, the puzzle reopens without it, and Ask Melo for Help can finish it. Eudoxus's Clue
+  button is there from his first menu, and a wrong clue costs nothing.
+
+**The conversations** (`data/ch3/dialogue/`):
+
+| Conversation | Where and when | Notes |
+|---|---|---|
+| `ch3_thales` | Courtyard: arriving, then Thales | Scene 1: 4 topics in the script's order, the first two in a submenu ("About philosophers...", §13 Q56) |
+| `ch3_kleobulina` | Library: arriving, then Kleobulina | Scene 2: 4 topics, the middle two in a submenu ("About the theft...") |
+| `ch3_garden_arrival` | Garden: arriving the first time | Scene 3, lines 1–2 |
+| `ch3_sun_spark_prism` | Garden: the reflecting pool | Scene 3: the prism and the Gear Key |
+| `ch3_zenon` | Study: arriving, then Zenon | Scene 4: 3 topics; the owls topic once the desk is seen |
+| `ch3_eudoxus` | Dome: arriving, then Eudoxus | Scene 5: 3 topics, Present Clue with two wrong-clue reactions, cleared by the prism |
+| `ch3_dome_starlight` | After the Constellation Dome (`follow_up_conversation`) | The starlight beam; Eudoxus runs to tell Kleobulina |
+| `ch3_overlook_arrival` | Overlook: arriving the first time | Scene 6: the view over Athens and the idea of Mount Olympus |
+| `ch3_pegasus` | Overlook: the Shrine of Pegasus | Scene 6: the inscription, the summoning (§13 Q61), Pegasus's whinny (speaker `pegasus`, in italics, §13 Q62); `after_case` |
+
+The sundial close-up's lines are in `inspections.json`, the mini-game's in `minigames.json`, and the optional hotspots'
+lines in `rooms.json`.
+
+**Engine additions** (all optional, so earlier content works unchanged):
+
+| Where | What | See |
+|---|---|---|
+| `Hotspot` | `show_when_flag`: hidden until a flag condition holds | §17 |
+| `chapter.json`, `GameData`, `ChapterComplete` | `next_title`; the banner's `next_teaser` line | §10, §20 |
+| `AudioManager` | `SOUND_STAR_CHORDS` and three built-in lyre chords | §8 |
+| `ConstellationDomeMiniGame` | The Sky Dome and its `settings` | §10, §20 |
+| `PottersEyeOverlay.tscn` | The `inspect_sundial_base` pixel stand-in | §19 |
+| `MiniGame`, `DebugConsole`, `tools/validate_data.py` | The new UI text keys; `show_when_flag` flags; `next_title` | §20 |
+
+**Lines not in the script** (§13 Q38). The game needs these 31 lines, and the script does not have them. Their
+`line_id`s are in `data/ch3/` like every other line. Please approve or rewrite them.
+
+| # | Where | Line |
+|---|---|---|
+| 1 | Courtyard, sundial before Thales's answer | **Itaios:** Let's ask Thales what's going on with his sundial first. |
+| 2 | Courtyard, library door before the close-up | **Itaios:** The library can wait. First, let's figure out why that sundial has two shadows! |
+| 3 | Courtyard, garden gate before the close-up | **Melo:** Ooh, a garden! But let's figure out this backwards sundial first. |
+| 4 | Courtyard, hill path before the prism | **Itaios:** That path climbs up to the astronomers' study. Let's solve the sundial mystery first. |
+| 5 | Garden, pool before Driada Sense | **Melo:** That water is glowing like it swallowed the sun... Let me use my Driada Sense first! |
+| 6 | Study, stairs before Zenon's answer | **Itaios:** Let's hear what Zenon has to say before we climb up to the Observatory. |
+| 7 | Dome, star table, empty-handed | **Itaios:** Three bronze star-rings, all jammed out of place. Let's try the Gear Key on this star table! |
+| 8 | Dome, star table before Eudoxus is cleared | **Itaios:** Something is jammed inside these gears. Let's ask Eudoxus what happened up here last night. |
+| 9 | Dome, star table with the Gear Key | **Itaios:** Click! The Gear Key fits. Now let's set the stars right, just like the Golden Scroll shows! |
+| 10 | Dome, star table after the alignment | **Melo:** Orion, Pegasus, Lyra and the Great Bear—all lined up with the North Star! |
+| 11 | Dome, terrace door before the alignment | **Melo:** Let's fix the Sky Dome before we go wandering out onto that terrace! |
+| 12 | Eudoxus, wrong clue 1 | **Eudoxus:** Um... that's interesting, but it doesn't explain the laugh in the ceiling! |
+| 13 | Eudoxus, wrong clue 2 | **Eudoxus:** I don't see how that helps! The stars are still spinning backwards in my head! |
+| 14 | Potter's Eye intro (the sundial) | **Itaios:** Potter's Eye time! One sun, but two shadows on the Sundial of Apollo... let's find where the second one comes from. |
+| 15 | Mini-game, intro | **Itaios:** The Golden Scroll shows where every constellation belongs around the North Star. Let's turn the three bronze rings until the dome matches it! |
+| 16 | Mini-game, resume | **Melo:** Welcome back! The stars waited for us. |
+| 17 | Mini-game, snap | **Melo:** Listen! That ring is singing! |
+| 18 | Mini-game, snap | **Itaios:** Locked in—just like on the scroll! |
+| 19 | Mini-game, help | **Melo:** Let me give this ring a little Dryad push... there! |
+| 20 | Mini-game, help | **Melo:** Whoosh! One more ring right where the scroll says. |
+| 21 | Mini-game, complete | **Melo:** All three rings are singing together! The sky is back in place! |
+| 22 | Hint: Thales 1 | **Melo:** That philosopher is arguing with a shadow! Let's find out what's bothering him. |
+| 23 | Hint: Thales 2 | **Itaios:** Thales knows this sundial better than anyone. He can tell us what's wrong with it. |
+| 24 | Hint: Thales 3 | **Melo:** Talk to Thales and ask: "What's actually wrong with the sundial?" |
+| 25 | Hint: Kleobulina 1 | **Itaios:** Thales said the Golden Scroll of the Muses vanished from the library. Let's ask the librarian about it! |
+| 26 | Hint: Kleobulina 2 | **Melo:** Kleobulina loves riddles—but right now she's stuck in a real one. Who leaves blue-green chalk behind? |
+| 27 | Hint: Kleobulina 3 | **Melo:** In the Scroll Library, ask Kleobulina about the theft, then: "Who around here uses blue-green chalk?" |
+| 28 | Hint: Zenon 1 | **Melo:** Mirrors, prisms, a stolen scroll... Somebody up at the Observatory must know something! |
+| 29 | Hint: Zenon 2 | **Itaios:** The astronomers' study is up the hill path from the courtyard. Zenon is the Head Astronomer. |
+| 30 | Hint: Zenon 3 | **Melo:** Go up the hill path to Zenon's Study, talk to Zenon and ask: "Who do you think took it?" |
+| 31 | Driada Sense, later magic | **Melo:** My wings are still tingling! That giggly, chaotic magic was hiding right in that glowing pool... |
+
+Script lines used twice: Melo's last line of the chapter (*"Hold on tight, partner! Next stop: Mount Olympus! Pame!"*:
+the summoning's end, the shrine after the case, and the hints' `all_done`), and Pegasus's whinny (the summoning, and a
+click on Pegasus afterwards).
+
+Other text written for Stage 9: the submenu labels ("About philosophers...", "About the theft...", "Back to the case.",
+"We'll be back soon!"), the mini-game's title "Align the Sky Dome" and instructions "Turn the rings to match the
+scroll!", the hotspot names "Bronze Mirror on the Arch", "Bronze Reflecting Pool" and "Brass Star-Ring Table", the four
+suspects' alibis, and the UI texts "Rings aligned: {placed} of {total}", "The sky is aligned!", "Turn the {name} ring"
+and "Their next adventure: Chapter {next}, {title}!".

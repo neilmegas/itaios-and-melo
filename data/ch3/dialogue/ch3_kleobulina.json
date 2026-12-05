@@ -1,0 +1,61 @@
+{
+  "conversation_id": "ch3_kleobulina",
+  "conditional_starts": [
+    {"required_flag": "ch3_met_kleobulina", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "kleobulina"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch3_kleobulina_0001", "speaker": "kleobulina", "expression": "worried", "text": "[i]'The owl sings underwater while the lyre eats figs...'[/i] [greek=no]Ochi[/greek], no, no! Every single riddle-scroll on this shelf has been swapped with complete nonsense!", "set_flag": "ch3_met_kleobulina"},
+      {"line_id": "ch3_kleobulina_0002", "speaker": "itaios", "expression": "happy", "text": "[greek=good morning]Kalimera[/greek]! Are you [b]Kleobulina[/b]? Thales sent us—he said something precious vanished from the library right when the sundial went haywire.", "pronunciation_notes": {"Thales": "THAH-lees", "Kleobulina": "kleh-oh-voo-LEE-nah"}},
+      {"line_id": "ch3_kleobulina_0003", "speaker": "kleobulina", "expression": "happy", "text": "Ah, a curious boy and a [greek=tree nymph]Driada[/greek]! Welcome to the [greek=library]Bibliotheke[/greek]. Tell me—do either of you enjoy a good riddle? Because right now I'm stuck in the worst one of my life."},
+      {"line_id": "ch3_kleobulina_0004", "speaker": "melo", "expression": "happy", "text": "Try us! We just outsmarted a talking marble [greek]Herma[/greek] down in the Agora.", "pronunciation_notes": {"Agora": "ah-goh-RAH", "Herma": "ER-mah"}}
+    ],
+    "menu": [],
+    "theft": [],
+    "muses": [
+      {"line_id": "ch3_kleobulina_0005", "speaker": "itaios", "expression": "thinking", "text": "I see nine little marble alcoves along your wall, Kleobulina—those are for the [b]Nine Muses[/b], right?", "pronunciation_notes": {"Kleobulina": "kleh-oh-voo-LEE-nah"}},
+      {"line_id": "ch3_kleobulina_0006", "speaker": "kleobulina", "expression": "happy", "text": "Exactly! Daughters of Zeus and Mnemosyne—the goddess of memory! Each Muse inspires a different art or science: music, history, comedy, tragedy, poetry, dance, and [b]Urania[/b], the Muse of [b]astronomy[/b]!", "add_myth_entry": "myth_muses", "pronunciation_notes": {"Mnemosyne": "mnee-moh-SEE-nee", "Urania": "oo-rah-NEE-ah"}},
+      {"line_id": "ch3_kleobulina_0007", "speaker": "kleobulina", "expression": "happy", "text": "Without them, poets and stargazers wouldn't have a single bright idea! That's actually why a temple of learning and art is called a [b]Mouseion[/b]—the very word that gives us 'museum'—a place where the Muses inspire!", "pronunciation_notes": {"Mouseion": "moo-SAY-ohn"}}
+    ],
+    "stolen": [
+      {"line_id": "ch3_kleobulina_0008", "speaker": "kleobulina", "expression": "worried", "text": "Our prized [b]Golden Scroll of the Muses[/b]! It holds the sacred musical-constellation cipher that aligns the [b]Hilltop Observatory Dome[/b].", "set_flag": "ch3_asked_kleobulina_scroll"},
+      {"line_id": "ch3_kleobulina_0009", "speaker": "kleobulina", "expression": "worried", "text": "Worse, whoever took it scrambled all my scrolls—and left bright smudges of [b]blue-green mineral chalk[/b] right on the empty stand!"},
+      {"line_id": "ch3_kleobulina_0010", "speaker": "melo", "expression": "surprised", "text": "Blue-green chalk again! Strike three!"}
+    ],
+    "chalk": [
+      {"line_id": "ch3_kleobulina_0011", "speaker": "kleobulina", "expression": "thinking", "text": "Well... almost everyone up here writes on dark slate boards, of course.", "set_flag": "ch3_asked_kleobulina_chalk"},
+      {"line_id": "ch3_kleobulina_0012", "speaker": "kleobulina", "expression": "thinking", "text": "Our Head Astronomer [b]Zenon[/b] uses fine white chalk, while his enthusiastic young student [b]Eudoxus[/b] is practically [i]covered[/i] in blue-green chalk from head to sandals!", "pronunciation_notes": {"Zenon": "ZEH-nohn", "Eudoxus": "ef-THOHK-sohs"}},
+      {"line_id": "ch3_kleobulina_0013", "speaker": "kleobulina", "expression": "worried", "text": "He was up in the Observatory late last night—though I truly hope he didn't do anything foolish."}
+    ],
+    "riddle": [
+      {"line_id": "ch3_kleobulina_0014", "speaker": "kleobulina", "expression": "happy", "text": "Oh, I never turn down a riddle!"},
+      {"line_id": "ch3_kleobulina_0015", "speaker": "kleobulina", "expression": "happy", "text": "Listen closely: [i]'One father has twelve children, and each child has thirty daughters—half dressed in bright white, half dressed in dark black, forever fading away yet never truly gone.'[/i] What am I describing?"},
+      {"line_id": "ch3_kleobulina_0016", "speaker": "itaios", "expression": "thinking", "text": "Twelve children... thirty daughters... half white, half black... A [b]year[/b]! Twelve months, thirty days and thirty nights!"},
+      {"line_id": "ch3_kleobulina_0017", "speaker": "kleobulina", "expression": "happy", "text": "[greek]Bravo[/greek], [greek=kid]paidi[/greek]! Sharp as an owl!"}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "Who are the Nine Muses?", "next_node": "muses"},
+      {"label": "About the theft...", "next_node": "theft"},
+      {"label": "Can you give us one of your famous riddles?", "next_node": "riddle"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ],
+    "theft": [
+      {"label": "What was stolen from the library?", "next_node": "stolen"},
+      {"label": "Who around here uses blue-green chalk?", "next_node": "chalk"},
+      {"label": "Back to the case.", "next_node": "menu"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "muses": "menu",
+    "stolen": "theft",
+    "chalk": "theft",
+    "riddle": "menu"
+  }
+}

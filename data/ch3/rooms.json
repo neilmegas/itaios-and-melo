@@ -1,0 +1,350 @@
+{
+  "start_room": "ch3_sundial_courtyard",
+  "rooms": [
+    {
+      "id": "ch3_sundial_courtyard",
+      "name": "Olive Grove & Sundial Courtyard",
+      "region": "athens",
+      "map_position": [304, 98],
+      "unlocked_at_start": true,
+      "hotspots": [
+        {
+          "id": "ch3_courtyard_thales",
+          "name": "Thales",
+          "lines": {}
+        },
+        {
+          "id": "ch3_courtyard_sundial",
+          "name": "Sundial of Apollo",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch3_courtyard_sundial_0001", "speaker": "itaios", "text": "Let's ask Thales what's going on with his sundial first.", "pronunciation_notes": {"Thales": "THAH-lees"}}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_courtyard_olive_tree",
+          "name": "Ancient Grove Olive Tree",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch3_courtyard_olive_tree_0001", "speaker": "melo", "text": "Ooh, this old [greek=olive tree]elia[/greek] remembers the [b]Persian fire[/b]—when the Acropolis burned and Athena's sacred olive tree sprouted a brand-new green shoot the very next morning!"},
+                {"line_id": "ch3_courtyard_olive_tree_0002", "speaker": "melo", "text": "She says someone tall in a dark cloak hurried past here before dawn."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_courtyard_well",
+          "name": "Stone Well",
+          "sfx": "sfx_water_splash",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch3_courtyard_well_0001", "speaker": "itaios", "text": "Yep—there's still a floating sandal at the bottom of the well!"},
+                {"line_id": "ch3_courtyard_well_0002", "speaker": "melo", "text": "Note to self: look [i]down[/i] while stargazing."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_courtyard_door_library",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch3_courtyard_door_library_0001", "speaker": "itaios", "text": "The library can wait. First, let's figure out why that sundial has two shadows!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_courtyard_door_garden",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch3_courtyard_door_garden_0001", "speaker": "melo", "text": "Ooh, a garden! But let's figure out this backwards sundial first."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_courtyard_door_study",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch3_courtyard_door_study_0001", "speaker": "itaios", "text": "That path climbs up to the astronomers' study. Let's solve the sundial mystery first."}
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch3_scroll_library",
+      "name": "Open-Air Scroll Library",
+      "region": "athens",
+      "map_position": [282, 110],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch3_library_kleobulina",
+          "name": "Kleobulina",
+          "lines": {}
+        },
+        {
+          "id": "ch3_library_scroll_stand",
+          "name": "Empty Gilded Scroll Stand",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch3_library_scroll_stand_0001", "speaker": "itaios", "text": "Blue-green chalk dust right on the rim—and look, a tiny torn corner of papyrus that matches the star-and-olive scrap Melo found in the [greek]Kerameikos[/greek]!", "pronunciation_notes": {"Kerameikos": "keh-rah-mee-KOHS"}}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_library_riddle_scrolls",
+          "name": "Stack of Scrambled Riddle Scrolls",
+          "sfx": "sfx_scroll_rustle",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch3_library_riddle_scrolls_0001", "speaker": "melo", "text": "[i]'Why did the Minotaur bring a spoon to the maze? In case he ran into a cereal killer!'[/i] Okay, whoever scrambled these definitely has questionable humor."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_library_door_courtyard",
+          "lines": {}
+        }
+      ]
+    },
+    {
+      "id": "ch3_muses_garden",
+      "name": "The Muses' Garden",
+      "region": "athens",
+      "map_position": [328, 110],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch3_garden_mirror",
+          "name": "Bronze Mirror on the Arch",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch3_garden_mirror_0001", "speaker": "melo", "text": "Got it! One sneaky mirror, neutralized! Wait a second... why is there [i]still[/i] a weird golden beam shooting out of this garden toward the sundial?!"},
+                {"line_id": "ch3_garden_mirror_0002", "speaker": "itaios", "text": "Look at the water in that basin, Melo! Even without the mirror, the water is glowing like liquid sunlight!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_garden_pool",
+          "name": "Bronze Reflecting Pool",
+          "lines": {
+            "sensed": [
+              [
+                {"line_id": "ch3_garden_pool_0001", "speaker": "melo", "text": "Whoa—there it is again! Stronger than ever! It's that same [b]immortal presence of chaos and strife[/b]—just like the rafters in the [greek]Kerameikos[/greek] and the Echo-Pebble in the [greek]Agora[/greek]!", "pronunciation_notes": {"Agora": "ah-goh-RAH", "Kerameikos": "keh-rah-mee-KOHS"}}
+              ]
+            ],
+            "locked": [
+              [
+                {"line_id": "ch3_garden_pool_0002", "speaker": "melo", "text": "That water is glowing like it swallowed the sun... Let me use my Driada Sense first!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_garden_laurel",
+          "name": "Bay Laurel Tree",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch3_garden_laurel_0001", "speaker": "itaios", "text": "Look at those glossy green leaves—[greek=bay laurel]dafni[/greek], Apollo's sacred tree! Winners of poetry, music, and athletic contests at Delphi wear wreaths woven right from laurel branches!", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}},
+                {"line_id": "ch3_garden_laurel_0002", "speaker": "melo", "text": "Still not as useful as an [greek=olive tree]elia[/greek]—try pressing oil out of a laurel leaf!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_garden_urania",
+          "name": "Statue of Urania",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch3_garden_urania_0001", "speaker": "melo", "text": "Quick, Itaios—do I look like the Tenth Muse? Muse of Cheeky Flying?"},
+                {"line_id": "ch3_garden_urania_0002", "speaker": "itaios", "text": "Definitely Muse of Not Standing Still for More Than Two Seconds."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_garden_door_courtyard",
+          "lines": {}
+        }
+      ]
+    },
+    {
+      "id": "ch3_astronomer_study",
+      "name": "Zenon's Study",
+      "region": "athens",
+      "map_position": [300, 78],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch3_study_zenon",
+          "name": "Zenon",
+          "lines": {}
+        },
+        {
+          "id": "ch3_study_desk",
+          "name": "Zenon's Cluttered Desk",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch3_study_desk_0001", "speaker": "itaios", "text": "Huh... look at that margin sketch, Melo: an amphora, a coin, and a star-ring—all marked with owls—next to the words [i]'Gift Beneath the Acropolis'[/i]... and a tiny smudge of blue-green chalk!"},
+                {"line_id": "ch3_study_desk_0002", "speaker": "melo", "text": "Wait... [i]three[/i] owls?! Let's ask Zenon about that—and then go check on [b]Eudoxus[/b] in the Observatory!", "pronunciation_notes": {"Zenon": "ZEH-nohn", "Eudoxus": "ef-THOHK-sohs"}}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_study_sphere",
+          "name": "Brass Celestial Sphere",
+          "sfx": "sfx_sphere_whirr",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch3_study_sphere_0001", "speaker": "melo", "text": "[greek]Opa![/greek] Look at the tiny planets go!"},
+                {"line_id": "ch3_study_sphere_0002", "speaker": "itaios", "text": "Careful—if you fling Zeus's star across the room, Zenon will definitely lock us out!", "pronunciation_notes": {"Zenon": "ZEH-nohn"}}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_study_door_courtyard",
+          "lines": {}
+        },
+        {
+          "id": "ch3_study_door_dome",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch3_study_door_dome_0001", "speaker": "itaios", "text": "Let's hear what Zenon has to say before we climb up to the Observatory.", "pronunciation_notes": {"Zenon": "ZEH-nohn"}}
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch3_observatory_dome",
+      "name": "Hilltop Observatory Dome",
+      "region": "athens",
+      "map_position": [318, 62],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch3_dome_eudoxus",
+          "name": "Eudoxus",
+          "lines": {}
+        },
+        {
+          "id": "ch3_dome_star_table",
+          "name": "Brass Star-Ring Table",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch3_dome_star_table_0001", "speaker": "itaios", "text": "Three bronze star-rings, all jammed out of place. Let's try the Gear Key on this star table!"}
+              ]
+            ],
+            "locked": [
+              [
+                {"line_id": "ch3_dome_star_table_0002", "speaker": "itaios", "text": "Something is jammed inside these gears. Let's ask Eudoxus what happened up here last night.", "pronunciation_notes": {"Eudoxus": "ef-THOHK-sohs"}}
+              ]
+            ],
+            "success": [
+              [
+                {"line_id": "ch3_dome_star_table_0003", "speaker": "itaios", "text": "Click! The Gear Key fits. Now let's set the stars right, just like the Golden Scroll shows!"}
+              ]
+            ],
+            "done": [
+              [
+                {"line_id": "ch3_dome_star_table_0004", "speaker": "melo", "text": "Orion, Pegasus, Lyra and the Great Bear—all lined up with the North Star!", "pronunciation_notes": {"Pegasus": "PEH-gah-sohs"}}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_dome_mural",
+          "name": "Constellation Wall Mural",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch3_dome_mural_0001", "speaker": "itaios", "text": "Ancient Greek sailors and farmers read the night sky like a giant storybook—[i]Orion[/i] the hunter, [i]Lyra[/i] Apollo's golden harp, and [i]Pegasus[/i] the winged horse!", "pronunciation_notes": {"Apollo": "ah-POH-lohn", "Pegasus": "PEH-gah-sohs"}}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_dome_sighting_tube",
+          "name": "Squeaky Bronze Sighting Tube",
+          "sfx": "sfx_tube_squeak",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch3_dome_sighting_tube_0001", "speaker": "melo", "text": "Whoa, Itaios—you're suddenly tiny! Now you know how I used to feel!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_dome_door_study",
+          "lines": {}
+        },
+        {
+          "id": "ch3_dome_door_overlook",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch3_dome_door_overlook_0001", "speaker": "melo", "text": "Let's fix the Sky Dome before we go wandering out onto that terrace!"}
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch3_starlight_overlook",
+      "name": "The Starlight Overlook",
+      "region": "athens",
+      "map_position": [340, 76],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch3_overlook_shrine",
+          "name": "Shrine of Pegasus",
+          "lines": {}
+        },
+        {
+          "id": "ch3_overlook_pegasus",
+          "name": "Pegasus",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch3_overlook_pegasus_0001", "speaker": "pegasus", "text": "[i](gives a gentle, proud whinny and kneels gracefully so Itaios can climb aboard)[/i]"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch3_overlook_door_dome",
+          "lines": {}
+        }
+      ]
+    }
+  ]
+}

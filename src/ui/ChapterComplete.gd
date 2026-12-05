@@ -24,7 +24,8 @@ signal next_chapter_requested(chapter: String)
 
 const TEXT_PATH := "res://data/ui/chapter_complete.json"
 const TEXT_KEYS: PackedStringArray = [
-	"heading", "clues", "myths", "time", "next", "next_ready", "next_chapter", "keep_exploring", "play_again",
+	"heading", "clues", "myths", "time", "next", "next_ready", "next_chapter", "next_teaser", "keep_exploring",
+	"play_again",
 ]
 const SCROLL_SIZE := Vector2i(300, 226)
 const ACTION_CLOSE := &"pause_menu"
@@ -147,7 +148,11 @@ func _show_next_chapter(chapter: String, number: int) -> void:
 	if not first_room.is_empty() and GameData.has_room(first_room):
 		_next_chapter = next
 	var next_number := int(next_info.get("number", number + 1))
-	if _next_chapter.is_empty():
+	var teaser := TextFormat.to_plain(String(GameData.get_chapter_info(chapter).get("next_title", "")))
+	if _next_chapter.is_empty() and not teaser.is_empty():
+		# Stage 9: the next chapter is not built yet, but its name is known.
+		_next.text = String(_ui_text["next_teaser"]).format({"next": number + 1, "title": teaser})
+	elif _next_chapter.is_empty():
 		_next.text = String(_ui_text["next"]).format({"next": number + 1})
 	else:
 		_next.text = String(_ui_text["next_ready"]).format({

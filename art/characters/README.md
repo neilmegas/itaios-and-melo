@@ -20,6 +20,9 @@ Animations used now:
 | `<npc_id>/<npc_id>_idle.png` | An NPC stands in a room (for example `meidias/meidias_idle.png`) |
 
 NPCs who stand in rooms so far: Chapter 1 `mother`, `meidias`, `hector`, `exekias`, `sarpedon`; Chapter 2 (Stage 8)
-`eleni`, `kallias`, `philon`, `kleon`.
+`eleni`, `kallias`, `philon`, `kleon`; Chapter 3 (Stage 9) `thales`, `kleobulina`, `zenon`, `eudoxus`, and `pegasus`.
+
+**Pegasus is bigger:** his frames are **96x72 px** (the `frame_size` on his node in `ch3_starlight_overlook.tscn`), so a
+winged horse fits; the frame count is the strip width divided by 96. Everyone else keeps 48x64.
 
 See `CLAUDE.md` at the project root for the full contract.

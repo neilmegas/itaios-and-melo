@@ -68,5 +68,30 @@
     "name": "Shoppers",
     "blip": "npc",
     "blip_pitch": 1.15
+  },
+  "thales": {
+    "name": "Thales",
+    "blip": "npc",
+    "blip_pitch": 0.95
+  },
+  "kleobulina": {
+    "name": "Kleobulina",
+    "blip": "npc",
+    "blip_pitch": 1.25
+  },
+  "zenon": {
+    "name": "Zenon",
+    "blip": "npc",
+    "blip_pitch": 0.8
+  },
+  "eudoxus": {
+    "name": "Eudoxus",
+    "blip": "npc",
+    "blip_pitch": 1.15
+  },
+  "pegasus": {
+    "name": "Pegasus",
+    "blip": "npc",
+    "blip_pitch": 1.5
   }
 }

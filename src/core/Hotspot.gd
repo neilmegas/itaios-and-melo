@@ -95,6 +95,10 @@ const _MARKER_COLOR_MELO := Color(0.6, 0.85, 0.3)
 ## The hotspot (and its linked_visuals) disappears while this flag is set.
 ## Start with "!" to hide it UNTIL the flag is set. Empty = never hidden.
 @export var hide_when_flag: String = ""
+## Stage 9: the hotspot (and its linked_visuals) is also hidden UNTIL this flag
+## condition holds. Together with hide_when_flag, something can appear at one
+## step of the story and disappear at a later one. Empty = no such condition.
+@export var show_when_flag: String = ""
 ## TALK (and since Stage 7 EXAMINE): the conversation to start on arrival
 ## (data/chN/dialogue/<id>.json, run by DialogueManager). Empty = play this
 ## hotspot's lines as subtitles.
@@ -282,6 +286,8 @@ func has_sensed_lines() -> bool:
 ## Re-checks hide_when_flag. Runs by itself whenever a flag changes.
 func refresh_state() -> void:
 	var gone := not hide_when_flag.strip_edges().is_empty() and GameState.check_condition(hide_when_flag)
+	if not show_when_flag.strip_edges().is_empty() and not GameState.check_condition(show_when_flag):
+		gone = true
 	_active = not gone
 	collision_layer = 0 if gone else 1 << (COLLISION_LAYER - 1)
 	# A linked blockout prop also stays hidden once the room has real art (Stage 8).

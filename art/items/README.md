@@ -9,5 +9,7 @@
 - Requested by Chapter 2 (Stage 8): `olive_oil.png`, `silver_coin.png`, `scroll_weight.png`, `pipe_blueprint.png`,
   and the clue pictures `clue_hollow_herma.png`, `clue_mint_chalk.png`, `clue_echo_pebble.png`,
   `clue_kleon_ostrakon.png`.
+- Requested by Chapter 3 (Stage 9): `bronze_mirror.png`, `gear_key.png`, `muses_scroll.png`, and the clue pictures
+  `clue_reflected_sunbeam.png`, `clue_mirror_prism.png`, `clue_three_owls_sketch.png`.
 
 See `CLAUDE.md` at the project root for the full contract.

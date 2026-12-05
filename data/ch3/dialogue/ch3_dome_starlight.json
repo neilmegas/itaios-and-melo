@@ -1,0 +1,14 @@
+{
+  "conversation_id": "ch3_dome_starlight",
+  "participants": {
+    "left": "itaios",
+    "right": "eudoxus"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch3_dome_0001", "speaker": "itaios", "expression": "happy", "text": "[greek]Opa![/greek] Look at that—the aligned dome just bounced a beam of golden starlight straight out onto the [b]Starlight Overlook[/b]!"},
+      {"line_id": "ch3_dome_0002", "speaker": "eudoxus", "expression": "surprised", "text": "By the Nine Muses! That's the ancient [b]Shrine of Pegasus[/b]—the old scrolls say it hasn't opened in a hundred years! Go look, Itaios—I'll run tell Kleobulina we found her Golden Scroll!", "set_flag": "ch3_eudoxus_left", "pronunciation_notes": {"Kleobulina": "kleh-oh-voo-LEE-nah", "Pegasus": "PEH-gah-sohs"}},
+      {"line_id": "ch3_dome_0003", "speaker": "melo", "expression": "surprised", "text": "Did he just say [b]Pegasus[/b]?! [greek=let's go]Pame[/greek], Itaios!", "pronunciation_notes": {"Pegasus": "PEH-gah-sohs"}}
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "conversation_id": "ch3_thales",
+  "conditional_starts": [
+    {"required_flag": "ch3_met_thales", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "thales"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch3_thales_0001", "speaker": "melo", "expression": "happy", "text": "Ahh! Smell those ancient [greek=olive trees]elies[/greek], Itaios! After all that noisy marketplace dust, this grove feels like home!", "set_flag": "ch3_met_thales"},
+      {"line_id": "ch3_thales_0002", "speaker": "itaios", "expression": "surprised", "text": "Whoa—look how quiet it is up here compared to the [greek]Agora[/greek]. And look at that huge marble sundial right in the center... wait a second. Why is that older gentleman arguing with a shadow?", "pronunciation_notes": {"Agora": "ah-goh-RAH"}},
+      {"line_id": "ch3_thales_0003", "speaker": "thales", "expression": "worried", "text": "Impossible! Absurd! By geometry itself, a shadow [i]cannot[/i] walk backwards—and there certainly cannot be [i]two[/i] of them! Unless... unless [b]Helios[/b] drove his sun chariot in reverse!", "pronunciation_notes": {"Helios": "EE-lee-ohs"}},
+      {"line_id": "ch3_thales_0004", "speaker": "melo", "expression": "happy", "text": "[greek=good morning]Kalimera[/greek]! Or should I say [greek=good night]kalinichta[/greek], since your clock is running backwards?"},
+      {"line_id": "ch3_thales_0005", "speaker": "thales", "expression": "happy", "text": "Fascinating! A talking [greek=tree nymph]Driada[/greek] and a young boy—just the fresh minds I need! Tell me, have either of you seen the sun hiccup today?"}
+    ],
+    "menu": [],
+    "philosophers": [],
+    "pyramids": [
+      {"line_id": "ch3_thales_0006", "speaker": "itaios", "expression": "surprised", "text": "Wait—Thales! Are you the [i]same[/i] Thales who figured out how tall the Great Pyramid of Egypt was using only a wooden stick?!", "pronunciation_notes": {"Thales": "THAH-lees"}},
+      {"line_id": "ch3_thales_0007", "speaker": "thales", "expression": "happy", "text": "Ha! Word travels fast! Simple shadows, really—I waited until the exact moment of day when my own shadow was the same length as my height, and then measured the pyramid's shadow!"},
+      {"line_id": "ch3_thales_0008", "speaker": "thales", "expression": "happy", "text": "Of course... last week I stared so hard at the stars that I walked straight into that stone well behind me. Win some, lose some!"}
+    ],
+    "philosopher": [
+      {"line_id": "ch3_thales_0009", "speaker": "itaios", "expression": "thinking", "text": "Everyone in Athens talks about the thinkers up here in the Philosophers' Grove. What does [greek=philosopher]philosophos[/greek] literally mean?"},
+      {"line_id": "ch3_thales_0010", "speaker": "thales", "expression": "happy", "text": "Two beautiful Greek words, my boy: [b][greek=love]philo[/greek][/b] and [b][greek=wisdom]sophia[/greek][/b]! A philosopher is simply someone who loves asking 'why?'—about the stars, the ocean, numbers, and how to live a good life.", "add_myth_entry": "myth_philosophia"},
+      {"line_id": "ch3_thales_0011", "speaker": "thales", "expression": "happy", "text": "We gather right here under the olive trees because shade is much better for thinking than a hot stone room!"}
+    ],
+    "apollo": [
+      {"line_id": "ch3_thales_0012", "speaker": "thales", "expression": "worried", "text": "Because this grove honors [b]Apollo[/b]—god of light, music, poetry, and truth—along with the [b]Nine Muses[/b]!", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}},
+      {"line_id": "ch3_thales_0013", "speaker": "thales", "expression": "worried", "text": "And right when the shadows went crazy, the [b]Golden Scroll of the Muses[/b] vanished from our library! Kleobulina is beside herself!", "pronunciation_notes": {"Kleobulina": "kleh-oh-voo-LEE-nah"}},
+      {"line_id": "ch3_thales_0014", "speaker": "melo", "expression": "suspicious", "text": "Another fake 'divine curse' right next to a missing treasure? Color me shocked."}
+    ],
+    "sundial": [
+      {"line_id": "ch3_thales_0015", "speaker": "thales", "expression": "thinking", "text": "Normally, as the sun arcs across the sky from east to west, the bronze pointer—called a [greek]gnomon[/greek]—casts one crisp shadow showing the exact hour.", "pronunciation_notes": {"Gnomon": "NOH-mohn"}},
+      {"line_id": "ch3_thales_0016", "speaker": "thales", "expression": "worried", "text": "Yet since sunrise, this dial has cast [b]two shadows[/b] creeping the wrong way! Half the grove is convinced Apollo is furious with us!", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}},
+      {"line_id": "ch3_thales_0017", "speaker": "itaios", "expression": "thinking", "text": "Two shadows means two light sources... Mind if I take a closer look at the sundial?", "set_flag": "ch3_asked_thales_sundial"}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "About philosophers...", "next_node": "philosophers"},
+      {"label": "Why do people think Apollo is angry?", "next_node": "apollo"},
+      {"label": "What's actually wrong with the sundial?", "next_node": "sundial"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ],
+    "philosophers": [
+      {"label": "Aren't you the philosopher who measured Egypt's pyramids?", "next_node": "pyramids"},
+      {"label": "What does 'philosopher' actually mean?", "next_node": "philosopher"},
+      {"label": "Back to the case.", "next_node": "menu"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "pyramids": "philosophers",
+    "philosopher": "philosophers",
+    "apollo": "menu",
+    "sundial": "end"
+  }
+}
