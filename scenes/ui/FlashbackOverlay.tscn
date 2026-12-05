@@ -1,0 +1,99 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/FlashbackOverlay.gd" id="1_flashback"]
+
+[node name="FlashbackOverlay" type="CanvasLayer"]
+layer = 30
+visible = false
+script = ExtResource("1_flashback")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0705882, 0.0784314, 0.141176, 0.95)
+
+[node name="Title" type="Label" parent="Backdrop"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 120.0
+offset_top = 2.0
+offset_right = 360.0
+offset_bottom = 15.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Help" type="Label" parent="Backdrop"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 118.0
+offset_bottom = 14.0
+vertical_alignment = 1
+
+[node name="SkipButton" type="Button" parent="Backdrop"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 432.0
+offset_top = 2.0
+offset_right = 476.0
+offset_bottom = 14.0
+
+[node name="PanelFrame" type="TextureRect" parent="Backdrop"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 78.0
+offset_top = 16.0
+offset_right = 402.0
+offset_bottom = 200.0
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="Backdrop"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 80.0
+offset_top = 18.0
+offset_right = 400.0
+offset_bottom = 198.0
+mouse_filter = 2
+stretch_mode = 2
+
+[node name="Dots" type="Control" parent="Backdrop"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 78.0
+offset_top = 202.0
+offset_right = 402.0
+offset_bottom = 207.0
+mouse_filter = 2
+
+[node name="Caption" type="PanelContainer" parent="Backdrop"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 64.0
+offset_top = 210.0
+offset_right = 416.0
+offset_bottom = 265.0
+mouse_filter = 2
+
+[node name="CaptionText" type="RichTextLabel" parent="Backdrop/Caption"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+scroll_active = false
+
+[node name="NextArrow" type="TextureRect" parent="Backdrop"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 404.0
+offset_top = 255.0
+offset_right = 411.0
+offset_bottom = 260.0
+mouse_filter = 2

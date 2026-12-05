@@ -1,0 +1,32 @@
+{
+  "flashbacks": [
+    {
+      "id": "ch1_origin_memory",
+      "title": "How We Met",
+      "sets_flag": "ch1_saw_origin_flashback",
+      "myth": "myth_dryads",
+      "panels": [
+        {
+          "lines": [
+            {"line_id": "ch1_flashback_origin_0001", "speaker": "narrator", "text": "One stormy night, two summers ago, wild winds howled through the Kerameikos."},
+            {"line_id": "ch1_flashback_origin_0002", "speaker": "itaios", "text": "A little olive sapling, all alone by the old tree! The wind will tear it right out!"}
+          ]
+        },
+        {
+          "lines": [
+            {"line_id": "ch1_flashback_origin_0003", "speaker": "narrator", "text": "Itaios ran for his clay. Handful by handful, he built a wall around the shivering sapling."},
+            {"line_id": "ch1_flashback_origin_0004", "speaker": "itaios", "text": "Hold on, little tree! I won't let go. Not until the storm does."}
+          ]
+        },
+        {
+          "lines": [
+            {"line_id": "ch1_flashback_origin_0005", "speaker": "narrator", "text": "At dawn the storm was gone. The sapling glowed, and out stepped a Dryad with olive-leaf wings."},
+            {"line_id": "ch1_flashback_origin_0006", "speaker": "melo", "text": "You saved my tree. And me! I'm Melodeia... but my friends call me Melo."},
+            {"line_id": "ch1_flashback_origin_0007", "speaker": "itaios", "text": "Then we'll be friends. No, better: partners!"},
+            {"line_id": "ch1_flashback_origin_0008", "speaker": "melo", "text": "Partners. Always."}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@ extends CanvasLayer
 ##   Scroll button wears a small red badge with the number of unread Myth &
 ##   History entries.
 ## - Top right: the Melo button. Left-click = a hint (H), right-click = Driada
-##   Sense (Space or Tab). Three small pips under it show how many hints she has
+##   Sense (Tab). Three small pips under it show how many hints she has
 ##   given for the current objective (they empty again when progress is made).
 ## - A "toast" note at the top middle for clues and myths found outside a
 ##   conversation ([method show_toast]).

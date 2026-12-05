@@ -38,6 +38,13 @@ const SOUND_DRIADA_SENSE := "res://audio/sfx/ui_driada_sense.ogg"
 const SOUND_MYTHIC_MAGIC := "res://audio/sfx/ui_mythic_magic.ogg"
 const SOUND_SPARKLE := "res://audio/sfx/ui_sparkle.ogg"
 const SOUND_POTTERS_EYE := "res://audio/sfx/ui_potters_eye.ogg"
+## Stage 5: flashbacks, mini-games and the end of a chapter.
+const SOUND_ITEM_GET := "res://audio/sfx/ui_item_get.ogg"
+const SOUND_FLASHBACK := "res://audio/sfx/ui_flashback.ogg"
+const SOUND_PAGE_TURN := "res://audio/sfx/ui_page_turn.ogg"
+const SOUND_CLAY_CLINK := "res://audio/sfx/sfx_clay_clink.ogg"
+const SOUND_PIECE_LIFT := "res://audio/sfx/sfx_piece_lift.ogg"
+const SOUND_CHAPTER_COMPLETE := "res://audio/sfx/ui_chapter_complete.ogg"
 
 ## Text blip voices. Every speaker uses one of these (data/ui/speakers.json).
 const BLIP_ITAIOS := &"itaios"
@@ -109,6 +116,34 @@ const _BUILTIN_CHIMES := {
 	"res://audio/sfx/ui_potters_eye.ogg": [  # a bright glint of the golden glass
 		[0.00, 880.0, 1318.51, 0.22, 0.20],
 		[0.08, 1318.51, 1760.0, 0.30, 0.10],
+	],
+	"res://audio/sfx/ui_flashback.ogg": [  # a dreamy harp run up into a memory
+		[0.00, 392.0, 392.0, 0.60, 0.10],
+		[0.08, 493.88, 493.88, 0.60, 0.10],
+		[0.16, 587.33, 587.33, 0.60, 0.08],
+		[0.24, 783.99, 783.99, 0.70, 0.06],
+		[0.32, 987.77, 987.77, 0.80, 0.05],
+	],
+	"res://audio/sfx/ui_page_turn.ogg": [  # a soft papery swish
+		[0.00, 260.0, 520.0, 0.12, 0.45],
+		[0.05, 700.0, 380.0, 0.10, 0.45],
+	],
+	"res://audio/sfx/sfx_clay_clink.ogg": [  # a bright little clay "tink" with a soft knock
+		[0.00, 196.0, 174.61, 0.05, 0.55],
+		[0.00, 1567.98, 1520.0, 0.09, 0.40],
+		[0.02, 2349.32, 2300.0, 0.12, 0.25],
+	],
+	"res://audio/sfx/sfx_piece_lift.ogg": [  # a tiny wooden tick
+		[0.00, 880.0, 784.0, 0.04, 0.50],
+	],
+	"res://audio/sfx/ui_chapter_complete.ogg": [  # a happy fanfare: C E G, then a bright C chord
+		[0.00, 523.25, 523.25, 0.20, 0.25],
+		[0.12, 659.25, 659.25, 0.20, 0.25],
+		[0.24, 783.99, 783.99, 0.20, 0.25],
+		[0.40, 523.25, 523.25, 0.90, 0.20],
+		[0.40, 659.25, 659.25, 0.90, 0.18],
+		[0.40, 783.99, 783.99, 0.90, 0.16],
+		[0.40, 1046.5, 1046.5, 1.00, 0.10],
 	],
 }
 const _CHIME_VOLUME := 0.17

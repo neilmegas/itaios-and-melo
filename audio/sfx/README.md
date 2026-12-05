@@ -13,6 +13,16 @@ Requested so far (all missing for now):
 | `ui_clue_added.ogg` | A new clue or myth is found in a conversation (Stage 3) | Built-in sparkle |
 | `ui_aha.ogg` | The right clue is presented (Stage 3) | Built-in rising "Aha!" chime |
 | `ui_wrong_clue.ogg` | A clue that does not fit is presented (Stage 3) | Built-in gentle "bwoop bwoop" |
+| `ui_hint.ogg` | Melo gives a hint, or helps in a mini-game (Stage 4) | Built-in chime |
+| `ui_driada_sense.ogg` | Driada Sense starts (Stage 4) | Built-in chime |
+| `ui_mythic_magic.ogg` | Driada Sense finds real magic (Stage 4) | Built-in shimmer |
+| `ui_sparkle.ogg` | Sparkles: Send Melo, a Potter's Eye detail (Stage 4) | Built-in sparkle |
+| `ui_potters_eye.ogg` | A Potter's Eye close-up opens (Stage 4) | Built-in chime |
+| `ui_flashback.ogg` | A storybook flashback opens (Stage 5) | Built-in harp-like chime |
+| `ui_page_turn.ogg` | A flashback turns to its next panel (Stage 5) | Built-in soft swish |
+| `sfx_piece_lift.ogg` | A mini-game shard is picked up or turned (Stage 5) | Built-in tick |
+| `sfx_clay_clink.ogg` | A shard clicks into its spot (Stage 5) | Built-in clay clink |
+| `ui_chapter_complete.ogg` | The "Chapter complete!" banner (Stage 5) | Built-in fanfare |
 
 Dialogue text blips are generated in code and need no files.
 

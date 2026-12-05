@@ -16,7 +16,7 @@ const ACTION_TOGGLE := &"toggle_debug_console"
 const ACTION_CLOSE := &"pause_menu"
 const DIAGNOSTICS_SCENE := "res://scenes/core/Diagnostics.tscn"
 const OUTPUT_LINES := 3
-const HELP_TEXT := "room <id> | item <id> | drop <id> | clue <id> | unclue <id> | flag <name> [true|false|number] | unflag <name> | unlock <id|all> | myth <id> | unmyth <id> | suspect <id> | inspect <id> | uninspect <id> | hint | sense | reset | state | help"
+const HELP_TEXT := "room <id> | item <id> | drop <id> | clue <id> | unclue <id> | flag <name> [true|false|number] | unflag <name> | unlock <id|all> | myth <id> | unmyth <id> | suspect <id> | inspect <id> | uninspect <id> | hint | sense | flashback <id> | minigame <id|solve> | chapter | reset | state | help"
 
 const COLOR_PANEL := Color(0.07, 0.08, 0.13, 0.94)
 const COLOR_BUTTON := Color(0.17, 0.2, 0.3)
@@ -152,6 +152,14 @@ func run_command(text: String) -> String:
 			var ui := SceneRouter.get_ui()
 			close()
 			reply = "Driada Sense!" if ui != null and ui.use_driada_sense() else "Driada Sense cannot start right now."
+		"flashback":
+			reply = _open_flashback(argument)
+		"minigame":
+			reply = _minigame_command(argument)
+		"chapter":
+			var ui := SceneRouter.get_ui()
+			close()
+			reply = "Chapter banner shown." if ui != null and ui.show_chapter_complete() else "The chapter banner cannot show right now."
 		"reset":
 			reply = _reset_state()
 		"state":
@@ -223,6 +231,36 @@ func _open_inspection(inspection_id: String) -> String:
 	if ui == null or not ui.open_potters_eye(inspection_id):
 		return "Potter's Eye cannot open right now (no room, or a conversation is running)."
 	return "Potter's Eye: %s." % inspection_id
+
+
+func _open_flashback(flashback_id: String) -> String:
+	if not GameData.has_flashback(flashback_id):
+		return "No flashback '%s'. Flashbacks: %s" % [flashback_id, ", ".join(GameData.get_flashback_ids())]
+	var ui := SceneRouter.get_ui()
+	close()
+	if ui == null or not ui.open_flashback(flashback_id):
+		return "The flashback cannot open right now (no room, or something else is open)."
+	return "Flashback: %s." % flashback_id
+
+
+## "minigame <id>" opens one; "minigame solve" finishes the open one at once.
+func _minigame_command(argument: String) -> String:
+	var ui := SceneRouter.get_ui()
+	if ui == null:
+		return "No game UI."
+	if argument == "solve":
+		var game: MiniGame = ui.minigames.get_game()
+		if game == null:
+			return "No mini-game is open."
+		game.solve_instantly()
+		close()
+		return "Mini-game %s solved." % game.minigame_id
+	if not GameData.has_minigame(argument):
+		return "No mini-game '%s'. Mini-games: %s" % [argument, ", ".join(GameData.get_minigame_ids())]
+	close()
+	if not ui.open_minigame(argument):
+		return "The mini-game cannot open right now (no room, or something else is open)."
+	return "Mini-game: %s." % argument
 
 
 func _give_hint() -> String:

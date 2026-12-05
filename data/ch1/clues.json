@@ -3,8 +3,8 @@
     {
       "id": "clue_backwards_stamp",
       "name": "Backwards Kiln-Stamp",
-      "summary": "A potter's stamp that prints the wrong way round.",
-      "description": "A broken piece of a prize amphora, found by the kiln. Its potter's stamp prints [b]backwards[/b]. A real stamp is carved back-to-front so its print reads the right way, so this one came from a copy carved by someone who is not a potter."
+      "summary": "The shard's stamp prints the wrong way round.",
+      "description": "The stamp on the shard by the kiln reads [b]backwards[/b], but our test print with Master Meidias's real stamp reads the right way round. A real stamp is carved back-to-front, so this shard was stamped with a copy, carved by someone who is not a potter."
     },
     {
       "id": "clue_dust_ring",
@@ -22,13 +22,25 @@
       "id": "clue_fresh_break",
       "name": "Fresh Break",
       "summary": "The broken amphora cracked this very morning.",
-      "description": "The broken edges of the amphora on the workshop floor are bright orange, not grey with dust and soot. It broke [b]today[/b], at about the same time the prize amphora vanished."
+      "description": "The broken edges of the amphora on the workshop floor are clean and bright, not grey with dust and soot. It broke [b]today[/b], at about the same time the prize amphora vanished."
     },
     {
       "id": "clue_golden_apple",
       "name": "Golden Apple Mark",
       "summary": "A tiny golden apple, painted where nobody would look.",
       "description": "Under the handle of the broken amphora, someone painted a tiny [b]golden apple[/b]. Master Meidias never paints apples. In the old stories, a golden apple was the calling card of Eris, the goddess of quarrels."
+    },
+    {
+      "id": "clue_pale_clay",
+      "name": "Pale Clay",
+      "summary": "The stamped shard is pale clay, not red.",
+      "description": "Inside its broken edge, the stamped shard is pale, almost white. Master Meidias only ever uses rich red Kerameikos clay, so whoever made this pot was not him."
+    },
+    {
+      "id": "clue_whole_decoy",
+      "name": "Mended Decoy",
+      "summary": "Put back together, the broken amphora is a fake.",
+      "description": "Mended, the broken amphora is clearly not Master Meidias's prize. It is made of [b]pale[/b] clay, and its painted band shows a golden apple and the word [greek=for the fairest]kallisti[/greek]. It is a decoy, smashed on purpose so everyone would think the real amphora had broken."
     }
   ]
 }

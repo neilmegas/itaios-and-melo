@@ -101,6 +101,42 @@
           }
         },
         {
+          "id": "ch1_workshop_stamped_shard",
+          "name": "Stamped Shard",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch1_workshop_shard_0001", "speaker": "itaios", "text": "A shard with Master's stamp on it... I think."},
+                {"line_id": "ch1_workshop_shard_0002", "speaker": "melo", "text": "We need a real print from his real stamp to compare it with."}
+              ],
+              [
+                {"line_id": "ch1_workshop_shard_0003", "speaker": "melo", "text": "Let's ask Master if we may borrow his kiln-stamp. Then we can make a test print!"}
+              ]
+            ],
+            "wrong_item": [
+              [
+                {"line_id": "ch1_workshop_shard_0004", "speaker": "itaios", "text": "That won't help. Let's just take a really close look at the shard."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_workshop_mended_amphora",
+          "name": "Mended Decoy",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_workshop_mended_0001", "speaker": "melo", "text": "Our mended decoy. Pale clay, a golden apple and [greek=for the fairest]kallisti[/greek]."},
+                {"line_id": "ch1_workshop_mended_0002", "speaker": "itaios", "text": "Let's show Master Meidias what it really is."}
+              ],
+              [
+                {"line_id": "ch1_workshop_mended_0003", "speaker": "itaios", "text": "Not a single piece missing. We make a good team!"},
+                {"line_id": "ch1_workshop_mended_0004", "speaker": "melo", "text": "The BEST team."}
+              ]
+            ]
+          }
+        },
+        {
           "id": "ch1_workshop_street_door"
         },
         {
@@ -187,9 +223,63 @@
           "lines": {
             "default": [
               [
-                {"line_id": "ch1_courtyard_olive_0001", "speaker": "melo", "text": "Hello, cousin!"},
-                {"line_id": "ch1_courtyard_olive_0002", "speaker": "itaios", "text": "You're related to a tree?"},
-                {"line_id": "ch1_courtyard_olive_0003", "speaker": "melo", "text": "Every Dryad is related to a tree. This one is my favourite cousin."}
+                {"line_id": "ch1_courtyard_olive_0001", "speaker": "melo", "text": "Oh! This old olive tree, by the clay tub..."},
+                {"line_id": "ch1_courtyard_olive_0002", "speaker": "itaios", "text": "It's the one, isn't it? Melo, do you remember the stormy night we met?"}
+              ]
+            ],
+            "done": [
+              [
+                {"line_id": "ch1_courtyard_olive_0003", "speaker": "melo", "text": "Hello, cousin!"},
+                {"line_id": "ch1_courtyard_olive_0004", "speaker": "itaios", "text": "You're related to a tree?"},
+                {"line_id": "ch1_courtyard_olive_0005", "speaker": "melo", "text": "Every Dryad is related to a tree. This one is my favourite cousin."}
+              ],
+              [
+                {"line_id": "ch1_courtyard_olive_0006", "speaker": "itaios", "text": "Partners. Always."},
+                {"line_id": "ch1_courtyard_olive_0007", "speaker": "melo", "text": "Always!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_courtyard_clay_tub",
+          "name": "Clay Tub",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_courtyard_tub_0001", "speaker": "itaios", "text": "Master's clay tub. A good handful of soft red clay..."},
+                {"line_id": "ch1_courtyard_tub_0002", "speaker": "melo", "text": "...ready for a test print!"}
+              ]
+            ],
+            "locked": [
+              [
+                {"line_id": "ch1_courtyard_tub_0003", "speaker": "itaios", "text": "Master's clay tub, under the old olive tree."},
+                {"line_id": "ch1_courtyard_tub_0004", "speaker": "melo", "text": "This tree... it feels so familiar. Itaios, look at the tree first!"}
+              ]
+            ],
+            "done": [
+              [
+                {"line_id": "ch1_courtyard_tub_0005", "speaker": "itaios", "text": "We have plenty of red clay already."}
+              ],
+              [
+                {"line_id": "ch1_courtyard_tub_0006", "speaker": "melo", "text": "If we take any more, Master will need a new tub!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch1_courtyard_amphora_mouth",
+          "name": "Top of the Giant Amphora",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch1_courtyard_mouth_0001", "speaker": "melo", "text": "Inside! A bundle wrapped in purple cloth, full of painted shards!"},
+                {"line_id": "ch1_courtyard_mouth_0002", "speaker": "melo", "text": "And something big and heavy is right at the bottom. Much too heavy for me to lift."},
+                {"line_id": "ch1_courtyard_mouth_0003", "speaker": "itaios", "text": "Painted shards... I bet they belong to the broken amphora in the workshop!"}
+              ]
+            ],
+            "done": [
+              [
+                {"line_id": "ch1_courtyard_mouth_0004", "speaker": "melo", "text": "Only that big, heavy something is left down there. What could it be?"}
               ]
             ]
           }

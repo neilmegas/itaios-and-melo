@@ -6,6 +6,10 @@ Textures are assigned at runtime through `AssetLoader`, never baked into the sce
 Written:
 - `GameUI.tscn`: instances everything below except the DialogueBox. SceneRouter creates it once and keeps it across room changes, so rooms no longer contain a cursor or overlays.
 - `SmartCursor.tscn`, `HUD.tscn`, `Subtitles.tscn`, `ItemSatchel.tscn`, `DetectiveScroll.tscn`, `DebugConsole.tscn`.
+- `PottersEyeOverlay.tscn`: also holds one `PixelBlockout` stand-in picture per inspection (under `Blockouts`), shown only
+  while `art/backgrounds/insp_<inspection_id>.png` is missing.
+- `FlashbackOverlay.tscn` and `ChapterComplete.tscn` (Stage 5). `GameUI.tscn` also has a `MiniGameManager` node
+  (CanvasLayer 30) that loads mini-game scenes from `scenes/minigames/`.
 - `CityMap.tscn`: also holds the map's parchment **blockout** (nodes in the `blockout` group), shown only while `art/ui/ui_city_map.png` is missing.
   Region names are Labels under `Root/RegionLabels`, named by region ID; their text comes from `data/ui/hud.json`.
 - `DialogueBox.tscn`: created once by the DialogueManager autoload, so it is shared by every room.

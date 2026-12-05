@@ -194,6 +194,9 @@ func combine(item_a: String, item_b: String) -> bool:
 		GameState.remove_item(item_id)
 	var result := String(combination["result"])
 	GameState.add_item(result)
+	var flag := String(combination.get("sets_flag", ""))
+	if not flag.is_empty():
+		GameState.set_flag(flag, true)
 	var ui := SceneRouter.get_ui()
 	if ui != null:
 		ui.play_sound(ITEM_GET_SOUND)

@@ -5,7 +5,8 @@ extends Node
 ##
 ## Children, each on its own CanvasLayer (CLAUDE.md section 3):
 ## HUD (10), Subtitles (20), ItemSatchel (30), CityMap (30), DetectiveScroll (30),
-## PottersEyeOverlay (30), DebugConsole (100, debug builds only), SmartCursor (110).
+## PottersEyeOverlay (30), FlashbackOverlay (30), MiniGameManager (30),
+## ChapterComplete (40), DebugConsole (100, debug builds only), SmartCursor (110).
 ## The DialogueBox (20) is not here: the DialogueManager autoload owns it.
 ##
 ## - Shown only while a room is on screen ([method set_room_active]); other
@@ -14,13 +15,16 @@ extends Node
 ##   satchel item, or what the room says is under the mouse.
 ## - Handles the overlay hotkeys: M (map), I (satchel), J (Detective Scroll),
 ##   E (reopen the last Potter's Eye close-up), Esc (close the map), Space /
-##   Enter (skip a subtitle line). The open Scroll and Potter's Eye handle their
-##   own keys.
+##   Enter (skip a subtitle line, and nothing else). The open Scroll, Potter's
+##   Eye, flashback and mini-game handle their own keys.
 ## - Melo's toolkit: H or a left-click on the HUD's Melo button asks for a hint
-##   ([HintSystem], tiers shown as pips); Space (when no line is showing), Tab or
-##   a right-click on the Melo button starts Driada Sense in the room.
+##   ([HintSystem], tiers shown as pips); Tab or a right-click on the Melo button
+##   starts Driada Sense in the room. Space never does: it is for dialogue only.
 ## - [method award_clue] and [method award_myth] record a find outside a
 ##   conversation with a HUD note and a sound.
+## - Stage 5: [method open_flashback] (a storybook memory), [method open_minigame]
+##   (a puzzle overlay) and the "Chapter complete!" banner, shown once the
+##   chapter's complete_flag is set and nothing else is open.
 ## - Only one overlay is open at a time. While a conversation runs, the hotkeys
 ##   do nothing, and the HUD and satchel are hidden (group hide_during_dialogue).
 
@@ -42,6 +46,9 @@ const ACTION_POTTERS_EYE := &"potters_eye"
 @onready var city_map: CityMap = $CityMap
 @onready var scroll: DetectiveScroll = $DetectiveScroll
 @onready var potters_eye: PottersEyeOverlay = $PottersEyeOverlay
+@onready var flashback: FlashbackOverlay = $FlashbackOverlay
+@onready var minigames: MiniGameManager = $MiniGameManager
+@onready var chapter_complete: ChapterComplete = $ChapterComplete
 @onready var cursor: SmartCursor = $SmartCursor
 ## Null in release builds (the console removes itself).
 @onready var debug_console: DebugConsole = get_node_or_null("DebugConsole") if OS.is_debug_build() else null
@@ -51,6 +58,7 @@ var hints: HintSystem
 
 var _room_active: bool = false
 var _last_inspection: String = ""
+var _chapter_complete_pending: String = ""  # chapter waiting to show its banner
 
 
 func _ready() -> void:
@@ -72,8 +80,19 @@ func _ready() -> void:
 	scroll.examine_requested.connect(open_potters_eye)
 	potters_eye.opened.connect(_on_overlay_opened)
 	potters_eye.closed.connect(_restore_satchel)
+	flashback.opened.connect(_on_overlay_opened)
+	flashback.closed.connect(_on_modal_closed)
+	minigames.opened.connect(_on_overlay_opened)
+	minigames.closed.connect(_on_modal_closed)
+	chapter_complete.opened.connect(_on_overlay_opened)
+	chapter_complete.closed.connect(_restore_satchel)
+	chapter_complete.play_again_requested.connect(_on_play_again_requested)
 	SceneRouter.room_change_started.connect(_on_room_change_started)
+	SceneRouter.room_change_finished.connect(_on_room_change_finished)
 	DialogueManager.conversation_started.connect(_on_conversation_started)
+	DialogueManager.conversation_ended.connect(_on_conversation_ended)
+	GameState.flags_changed.connect(_on_flags_changed)
+	GameState.state_reset.connect(_on_state_reset)
 	set_room_active(false)
 
 
@@ -101,7 +120,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		subtitles.skip_line()
 	elif event.is_action_pressed(ACTION_HINT):
 		request_hint()
-	elif event.is_action_pressed(ACTION_SENSE) or _is_space(event):
+	elif event.is_action_pressed(ACTION_SENSE):
 		use_driada_sense()
 	elif event.is_action_pressed(ACTION_POTTERS_EYE):
 		if _last_inspection.is_empty():
@@ -125,6 +144,9 @@ func set_room_active(active: bool) -> void:
 		city_map.close()
 		scroll.close()
 		potters_eye.close()
+		flashback.close()
+		minigames.close()
+		chapter_complete.close()
 		subtitles.stop()
 		satchel.deselect()
 	cursor.set_active(active)
@@ -177,9 +199,43 @@ func is_potters_eye_open() -> bool:
 
 
 ## True while an overlay that takes over the mouse is open: the Detective
-## Scroll or Potter's Eye. The room ignores clicks meanwhile.
+## Scroll, Potter's Eye, a flashback, a mini-game or the chapter banner. The
+## room ignores clicks meanwhile.
 func is_modal_open() -> bool:
-	return scroll.is_open() or potters_eye.is_open()
+	return scroll.is_open() or potters_eye.is_open() or flashback.is_open() or minigames.is_open() \
+		or chapter_complete.is_open()
+
+
+## Opens the storybook flashback [param flashback_id] (data/chN/flashbacks.json),
+## closing the map and the Scroll first. Returns false if it cannot open now.
+func open_flashback(flashback_id: String) -> bool:
+	if SceneRouter.is_transitioning() or DialogueManager.is_active() or not _room_active:
+		return false
+	_close_overlays()
+	return flashback.open_flashback(flashback_id)
+
+
+## Opens the mini-game [param minigame_id] (data/chN/minigames.json) as a modal
+## overlay, closing the map and the Scroll first. Returns false if it cannot open now.
+func open_minigame(minigame_id: String) -> bool:
+	if SceneRouter.is_transitioning() or DialogueManager.is_active() or not _room_active:
+		return false
+	_close_overlays()
+	satchel.deselect()
+	return minigames.launch(minigame_id)
+
+
+## Shows the "Chapter complete!" banner for [param chapter] now (the console's
+## "chapter" command; normally it appears by itself).
+func show_chapter_complete(chapter: String = "") -> bool:
+	if chapter.is_empty():
+		chapter = GameState.current_chapter
+	if GameData.get_chapter_info(chapter).is_empty() or not _room_active:
+		return false
+	_chapter_complete_pending = ""
+	_close_overlays()
+	chapter_complete.show_chapter(chapter)
+	return true
 
 
 ## Melo's next hint for the current objective, said as subtitles (H or a
@@ -200,8 +256,8 @@ func request_hint() -> void:
 	room.say_beat(hint["beat"], null, func() -> void: subtitles.remove_meta(&"hint_playing"))
 
 
-## Melo's Driada Sense in the current room (Space, Tab or a right-click on the
-## Melo button). Returns false if it cannot start now.
+## Melo's Driada Sense in the current room (Tab, gamepad LB or a right-click on
+## the Melo button). Returns false if it cannot start now.
 func use_driada_sense() -> bool:
 	var room := SceneRouter.get_current_room()
 	if room == null or not _can_use_melo():
@@ -243,6 +299,16 @@ func play_sound(path: String) -> void:
 # --- Cursor -------------------------------------------------------------------
 
 func _update_cursor() -> void:
+	if minigames.is_open():
+		var hovered_control := get_viewport().gui_get_hovered_control() as Button
+		if hovered_control != null:
+			cursor.show_target(SmartCursor.VERB_DEFAULT, _ui_label(hovered_control), SmartCursor.TargetKind.UI)
+		else:
+			cursor.show_target(minigames.get_cursor_verb(), minigames.get_hover_label(), SmartCursor.TargetKind.UI)
+		return
+	if flashback.is_open() or chapter_complete.is_open():
+		cursor.show_target(SmartCursor.VERB_DEFAULT, "", SmartCursor.TargetKind.UI)
+		return
 	if potters_eye.is_open():
 		if potters_eye.is_mouse_over_picture():
 			cursor.show_target(SmartCursor.VERB_INSPECT, potters_eye.get_hover_label(), SmartCursor.TargetKind.UI)
@@ -289,13 +355,6 @@ func _is_alt_enter(event: InputEvent) -> bool:
 	return key != null and key.alt_pressed
 
 
-## Space (the key itself, not Enter or a gamepad button) starts Driada Sense
-## when no line is showing.
-func _is_space(event: InputEvent) -> bool:
-	var key := event as InputEventKey
-	return key != null and key.pressed and not key.echo and key.physical_keycode == KEY_SPACE
-
-
 ## Melo's hint and Driada Sense work in a room with nothing else going on.
 func _can_use_melo() -> bool:
 	return _room_active and not SceneRouter.is_transitioning() and not DialogueManager.is_active() \
@@ -309,6 +368,18 @@ func _on_travel_requested(room_id: String) -> void:
 func _on_room_change_started(_room_id: String) -> void:
 	subtitles.stop()
 	satchel.deselect()
+	_close_overlays()
+	flashback.close()
+	minigames.close()
+	chapter_complete.close()
+
+
+func _on_room_change_finished(_room_id: String) -> void:
+	_try_show_chapter_complete.call_deferred()
+
+
+## Closes the map, the Scroll and Potter's Eye (one overlay at a time).
+func _close_overlays() -> void:
 	city_map.close()
 	scroll.close()
 	potters_eye.close()
@@ -326,8 +397,55 @@ func _restore_satchel() -> void:
 	satchel.visible = _room_active and not DialogueManager.is_active() and not city_map.is_open() and not is_modal_open()
 
 
+## A flashback or mini-game closed: the satchel comes back, and the chapter
+## banner shows if it was waiting.
+func _on_modal_closed() -> void:
+	_restore_satchel()
+	_try_show_chapter_complete.call_deferred()
+
+
 func _on_conversation_started(_conversation_id: String) -> void:
 	subtitles.stop()
 	satchel.deselect()
 	city_map.close()
 	potters_eye.close()
+	flashback.close()
+	minigames.close()
+
+
+func _on_conversation_ended(_conversation_id: String) -> void:
+	_try_show_chapter_complete.call_deferred()
+
+
+## Remembers that a chapter was just completed (its complete_flag became set).
+func _on_flags_changed(flag_name: String, value: Variant) -> void:
+	var chapter := GameState.current_chapter
+	var info := GameData.get_chapter_info(chapter)
+	if info.is_empty() or flag_name != String(info["complete_flag"]) or not GameState.is_flag_set(flag_name):
+		return
+	if value == null:
+		return
+	_chapter_complete_pending = chapter
+	_try_show_chapter_complete.call_deferred()
+
+
+## Shows the waiting chapter banner once nothing else is open.
+func _try_show_chapter_complete() -> void:
+	if _chapter_complete_pending.is_empty() or not _room_active or SceneRouter.is_transitioning():
+		return
+	if DialogueManager.is_active() or is_modal_open() or city_map.is_open():
+		return
+	show_chapter_complete(_chapter_complete_pending)
+
+
+func _on_state_reset() -> void:
+	_chapter_complete_pending = ""
+	chapter_complete.close()
+
+
+## "Play again" on the chapter banner: a fresh game from the first room.
+func _on_play_again_requested() -> void:
+	GameState.reset()
+	var start_room := GameData.get_start_room()
+	if not start_room.is_empty():
+		SceneRouter.go_to_room(start_room)

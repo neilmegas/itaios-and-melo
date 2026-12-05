@@ -29,6 +29,12 @@ const ITEM_ICON_PATH := "res://art/items/%s.png"
 const CLUE_ICON_PATH := "res://art/items/%s.png"
 ## Potter's Eye close-up art: art/backgrounds/insp_<inspection_id>.png.
 const INSPECTION_IMAGE_PATH := "res://art/backgrounds/insp_%s.png"
+## Flashback panels (Stage 5): fb_<flashback_id>_<panel number from 1>.png, 320x180.
+const FLASHBACK_IMAGE_PATH := "res://art/backgrounds/fb_%s_%d.png"
+## Mini-game pictures (Stage 5): mg_<minigame_id>.png. Each mini-game says what it needs.
+const MINIGAME_IMAGE_PATH := "res://art/backgrounds/mg_%s.png"
+const MINIGAME_SCENE_PATH := "res://scenes/minigames/%s.tscn"
+const CHAPTER_INFO_FILE := "chapter"
 const SFX_PATH := "res://audio/sfx/%s.ogg"
 const VOICE_PATH := "res://audio/voice/%s/%s.ogg"
 
@@ -59,7 +65,7 @@ static var _item_order: Array[String] = []
 static var _rooms: Dictionary = {}  # room_id -> {id, name, chapter, region, map_position, unlocked_at_start}
 static var _room_order: Array[String] = []
 static var _hotspots: Dictionary = {}  # hotspot_id -> {id, room_id, name, sfx, lines: {situation: beats}}
-static var _combinations: Array[Dictionary] = []  # {id, items, result, consumes, beats, chapter}
+static var _combinations: Array[Dictionary] = []  # {id, items, result, consumes, sets_flag, beats, chapter}
 static var _fallbacks: Dictionary = {}  # chapter -> {kind: beats}
 static var _clues: Dictionary = {}  # clue_id -> {id, name, description, chapter}
 static var _clue_order: Array[String] = []
@@ -72,6 +78,9 @@ static var _inspections: Dictionary = {}  # inspection_id -> {id, title, image_p
 static var _inspection_order: Array[String] = []
 static var _clue_inspections: Dictionary = {}  # clue_id -> inspection_id whose detail gives it
 static var _hints: Dictionary = {}  # chapter -> {objectives: Array[Dictionary], all_done: beats, driada: {key: beats}}
+static var _flashbacks: Dictionary = {}  # flashback_id -> {id, title, sets_flag, myth, panels, chapter}
+static var _minigames: Dictionary = {}  # minigame_id -> {id, scene_path, title, image_path, ...}
+static var _chapters: Dictionary = {}  # chapter -> {id, number, title, complete_flag}
 static var _start_room: String = ""
 static var _ui_text: Dictionary = {}
 
@@ -112,7 +121,7 @@ static func get_item_icon(item_id: String) -> Texture2D:
 
 
 ## The combination for two items (in either order), or {} if they don't combine.
-## Keys: id, items, result, consumes (Array[String]), beats.
+## Keys: id, items, result, consumes (Array[String]), sets_flag ("" for none), beats.
 static func find_combination(item_a: String, item_b: String) -> Dictionary:
 	_ensure_loaded()
 	for combination: Dictionary in _combinations:
@@ -341,6 +350,96 @@ static func get_inspection(inspection_id: String) -> Dictionary:
 	return _inspections.get(inspection_id, {})
 
 
+# --- Flashbacks, mini-games and chapters (Stage 5) -------------------------------
+
+## True if [param flashback_id] is defined in some data/chN/flashbacks.json.
+static func has_flashback(flashback_id: String) -> bool:
+	_ensure_loaded()
+	return _flashbacks.has(flashback_id)
+
+
+## Every flashback ID.
+static func get_flashback_ids() -> Array[String]:
+	_ensure_loaded()
+	var ids: Array[String] = []
+	for key: Variant in _flashbacks:
+		ids.append(String(key))
+	return ids
+
+
+## The flashback's record, or {} if unknown. Keys: id, title, sets_flag, myth,
+## panels (Array of {image_path, lines: Array of line Dictionaries}).
+static func get_flashback(flashback_id: String) -> Dictionary:
+	_ensure_loaded()
+	return _flashbacks.get(flashback_id, {})
+
+
+## True once the flashback's sets_flag is set (it has been watched to the end).
+static func is_flashback_seen(flashback_id: String) -> bool:
+	var flag := String(get_flashback(flashback_id).get("sets_flag", ""))
+	return not flag.is_empty() and GameState.is_flag_set(flag)
+
+
+## True if [param minigame_id] is defined in some data/chN/minigames.json.
+static func has_minigame(minigame_id: String) -> bool:
+	_ensure_loaded()
+	return _minigames.has(minigame_id)
+
+
+## Every mini-game ID.
+static func get_minigame_ids() -> Array[String]:
+	_ensure_loaded()
+	var ids: Array[String] = []
+	for key: Variant in _minigames:
+		ids.append(String(key))
+	return ids
+
+
+## The mini-game's record, or {} if unknown. Keys: id, chapter, scene_path,
+## title, instructions, image_path, sets_flag, consumes_item, gives_clue,
+## gives_myth, follow_up_conversation, settings (Dictionary), lines
+## ({situation: beats}).
+static func get_minigame(minigame_id: String) -> Dictionary:
+	_ensure_loaded()
+	return _minigames.get(minigame_id, {})
+
+
+## The first mini-game (in chapter order) whose scene is [param scene_path], or "".
+static func find_minigame_for_scene(scene_path: String) -> String:
+	_ensure_loaded()
+	for minigame_id: String in _minigames:
+		if String(_minigames[minigame_id]["scene_path"]) == scene_path:
+			return minigame_id
+	return ""
+
+
+## data/chN/chapter.json: {id, number, title, complete_flag}, or {} if the
+## chapter has none.
+static func get_chapter_info(chapter: String) -> Dictionary:
+	_ensure_loaded()
+	return _chapters.get(chapter, {})
+
+
+## The clue IDs defined in [param chapter]'s clues.json, in file order.
+static func get_chapter_clue_ids(chapter: String) -> Array[String]:
+	_ensure_loaded()
+	var ids: Array[String] = []
+	for clue_id: String in _clue_order:
+		if _clues[clue_id]["chapter"] == chapter:
+			ids.append(clue_id)
+	return ids
+
+
+## The myth and history IDs defined in [param chapter]'s myths.json, in file order.
+static func get_chapter_myth_ids(chapter: String) -> Array[String]:
+	_ensure_loaded()
+	var ids: Array[String] = []
+	for myth_id: String in _myth_order:
+		if _myths[myth_id]["chapter"] == chapter:
+			ids.append(myth_id)
+	return ids
+
+
 # --- Melo's hints and Driada Sense ----------------------------------------------
 
 ## The hint objectives of [param chapter] in file order: Array of {id,
@@ -474,6 +573,9 @@ static func _ensure_loaded() -> void:
 	_inspection_order.clear()
 	_clue_inspections.clear()
 	_hints.clear()
+	_flashbacks.clear()
+	_minigames.clear()
+	_chapters.clear()
 	_start_room = ""
 	for chapter: String in CHAPTERS:
 		_load_items(chapter)
@@ -485,6 +587,9 @@ static func _ensure_loaded() -> void:
 		_load_hints(chapter)
 	for chapter: String in CHAPTERS:
 		_load_inspections(chapter)  # after every chapter's clues and myths
+		_load_flashbacks(chapter)
+		_load_minigames(chapter)
+		_load_chapter_info(chapter)
 	_ui_text = DataLoader.load_dictionary(UI_TEXT_PATH)
 	_load_speakers()
 	_check_references()
@@ -576,6 +681,7 @@ static func _load_combinations(chapter: String) -> void:
 			"items": items,
 			"result": String(entry.get("result", "")),
 			"consumes": consumes,
+			"sets_flag": _text(entry, "sets_flag", "", "%s (combination %s)" % [path, entry["id"]]),
 			"beats": _parse_beats(entry.get("lines", []), "%s: combination '%s' lines" % [path, entry["id"]]),
 		})
 	var raw_fallbacks: Variant = data.get("fallback_lines", {})
@@ -775,6 +881,135 @@ static func _load_hints(chapter: String) -> void:
 	else:
 		_error("%s: \"driada_sense\" must be an object { ... }." % path)
 	_hints[chapter] = {"objectives": objectives, "lines": lines, "driada": driada}
+
+
+## data/chN/flashbacks.json: {"flashbacks": [{"id", "title", "sets_flag"?,
+## "myth"?, "panels": [{"image"?, "lines": [line, ...]}]}]}.
+static func _load_flashbacks(chapter: String) -> void:
+	var path := DATA_PATH % [chapter, "flashbacks"]
+	for entry: Dictionary in _records(DataLoader.load_optional_dictionary(path), "flashbacks", path):
+		var flashback_id := String(entry["id"])
+		var where := "%s (flashback %s)" % [path, flashback_id]
+		if _flashbacks.has(flashback_id):
+			_error("%s: flashback '%s' is defined twice." % [path, flashback_id])
+			continue
+		var raw_panels: Variant = entry.get("panels", [])
+		if typeof(raw_panels) != TYPE_ARRAY or (raw_panels as Array).is_empty():
+			_error("%s: needs \"panels\": a list of { \"lines\": [...] }." % where)
+			continue
+		var panels: Array[Dictionary] = []
+		var number := 0
+		for raw_panel: Variant in raw_panels:
+			number += 1
+			var here := "%s panel %d" % [where, number]
+			if typeof(raw_panel) != TYPE_DICTIONARY:
+				_error("%s: must be an object { \"lines\": [...] }." % here)
+				continue
+			var panel: Dictionary = raw_panel
+			var lines: Array[Dictionary] = []
+			for beat: Array in _parse_beats(panel.get("lines", []), here + " lines"):
+				for line: Dictionary in beat:
+					lines.append(line)
+			if lines.is_empty():
+				_error("%s: needs at least one caption line in \"lines\"." % here)
+				continue
+			var image := _text(panel, "image", "", here)
+			panels.append({
+				"image_path": image if not image.is_empty() else FLASHBACK_IMAGE_PATH % [flashback_id, number],
+				"lines": lines,
+			})
+		if panels.is_empty():
+			continue
+		var myth_id := _text(entry, "myth", "", where)
+		if not myth_id.is_empty() and not _myths.has(myth_id):
+			_error("%s: unknown myth '%s' (add it to data/chN/myths.json)." % [where, myth_id])
+			myth_id = ""
+		_flashbacks[flashback_id] = {
+			"id": flashback_id,
+			"chapter": chapter,
+			"title": _text(entry, "title", "", where),
+			"sets_flag": _text(entry, "sets_flag", "", where),
+			"myth": myth_id,
+			"panels": panels,
+		}
+
+
+## data/chN/minigames.json: {"minigames": [{"id", "scene", "title",
+## "instructions"?, "image"?, "sets_flag"?, "consumes_item"?, "gives_clue"?,
+## "gives_myth"?, "follow_up_conversation"?, "settings"?, "lines"?}]}.
+static func _load_minigames(chapter: String) -> void:
+	var path := DATA_PATH % [chapter, "minigames"]
+	for entry: Dictionary in _records(DataLoader.load_optional_dictionary(path), "minigames", path):
+		var minigame_id := String(entry["id"])
+		var where := "%s (mini-game %s)" % [path, minigame_id]
+		if _minigames.has(minigame_id):
+			_error("%s: mini-game '%s' is defined twice." % [path, minigame_id])
+			continue
+		var scene_name := _text(entry, "scene", "", where)
+		var scene_path := MINIGAME_SCENE_PATH % scene_name
+		if scene_name.is_empty() or not ResourceLoader.exists(scene_path):
+			_error("%s: \"scene\" must name a scene in scenes/minigames/ (without .tscn); '%s' was not found." % [where, scene_name])
+			continue
+		var clue_id := _text(entry, "gives_clue", "", where)
+		if not clue_id.is_empty() and not _clues.has(clue_id):
+			_error("%s: unknown clue '%s' (add it to data/chN/clues.json)." % [where, clue_id])
+			clue_id = ""
+		var myth_id := _text(entry, "gives_myth", "", where)
+		if not myth_id.is_empty() and not _myths.has(myth_id):
+			_error("%s: unknown myth '%s' (add it to data/chN/myths.json)." % [where, myth_id])
+			myth_id = ""
+		var item_id := _text(entry, "consumes_item", "", where)
+		if not item_id.is_empty() and not _items.has(item_id):
+			_error("%s: unknown item '%s' in \"consumes_item\"." % [where, item_id])
+			item_id = ""
+		var settings: Variant = entry.get("settings", {})
+		if typeof(settings) != TYPE_DICTIONARY:
+			_error("%s: \"settings\" must be an object { ... }." % where)
+			settings = {}
+		var lines: Dictionary = {}
+		var raw_lines: Variant = entry.get("lines", {})
+		if typeof(raw_lines) == TYPE_DICTIONARY:
+			for key: Variant in raw_lines:
+				lines[String(key)] = _parse_beats(raw_lines[key], "%s lines.%s" % [where, key])
+		else:
+			_error("%s: \"lines\" must be an object { \"intro\": [...], ... }." % where)
+		var image := _text(entry, "image", "", where)
+		_minigames[minigame_id] = {
+			"id": minigame_id,
+			"chapter": chapter,
+			"scene_path": scene_path,
+			"title": _text(entry, "title", minigame_id, where),
+			"instructions": _text(entry, "instructions", "", where),
+			"image_path": image if not image.is_empty() else MINIGAME_IMAGE_PATH % minigame_id,
+			"sets_flag": _text(entry, "sets_flag", "", where),
+			"consumes_item": item_id,
+			"gives_clue": clue_id,
+			"gives_myth": myth_id,
+			"follow_up_conversation": _text(entry, "follow_up_conversation", "", where),
+			"settings": settings,
+			"lines": lines,
+		}
+
+
+## data/chN/chapter.json: {"id", "number", "title", "complete_flag"}.
+static func _load_chapter_info(chapter: String) -> void:
+	var path := DATA_PATH % [chapter, CHAPTER_INFO_FILE]
+	var data := DataLoader.load_optional_dictionary(path)
+	if data.is_empty():
+		return
+	var number: Variant = data.get("number", 0)
+	if typeof(number) != TYPE_INT and typeof(number) != TYPE_FLOAT:
+		_error("%s: \"number\" must be a number." % path)
+		number = 0
+	var complete_flag := _text(data, "complete_flag", "", path)
+	if complete_flag.is_empty():
+		_error("%s: needs \"complete_flag\" (the flag that means the chapter is solved)." % path)
+	_chapters[chapter] = {
+		"id": chapter,
+		"number": int(number),
+		"title": _text(data, "title", chapter, path),
+		"complete_flag": complete_flag,
+	}
 
 
 ## A condition value from hints.json: one flag condition, or a list of them that

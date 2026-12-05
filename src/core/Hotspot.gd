@@ -20,6 +20,9 @@ extends Area2D
 ##
 ## Any type can also give a clue (gives_clue_id). has_mythic_magic marks real
 ## magic for Melo's Driada Sense (BaseRoom.use_driada_sense).
+## Stage 5: any type but DOOR can also play a storybook flashback after its lines
+## (flashback_id), or open a mini-game (minigame_id) on a click, or when its
+## required_item_id is used on it.
 ##
 ## Using a held satchel item on any hotspot that does not want it plays its
 ## "wrong_item" lines, or the chapter's witty fallback lines.
@@ -96,6 +99,14 @@ const _MARKER_COLOR_MELO := Color(0.6, 0.85, 0.3)
 ## INSPECT_ZOOM: the Potter's Eye close-up to open (data/chN/inspections.json).
 ## Empty = it acts like EXAMINE.
 @export var inspection_id: String = ""
+## A storybook flashback (data/chN/flashbacks.json) that opens after this
+## hotspot's lines, until it has been watched. After that the "done" lines play
+## (if there are any). Any type except DOOR. (Stage 5)
+@export var flashback_id: String = ""
+## A mini-game (data/chN/minigames.json). With a required_item_id, using that
+## item here opens it; without one, a normal click does. Any type except DOOR.
+## (Stage 5)
+@export var minigame_id: String = ""
 
 @export_group("More")
 ## PICKUP or MELO_REACH: the item put in the satchel.
@@ -141,6 +152,12 @@ func _ready() -> void:
 		push_error("Hotspot '%s': inspection_id '%s' is not in any data/chN/inspections.json." % [hotspot_id, inspection_id])
 	if not gives_clue_id.is_empty() and not GameData.has_clue(gives_clue_id):
 		push_error("Hotspot '%s': gives_clue_id '%s' is not in any data/chN/clues.json." % [hotspot_id, gives_clue_id])
+	if not flashback_id.is_empty() and not GameData.has_flashback(flashback_id):
+		push_error("Hotspot '%s': flashback_id '%s' is not in any data/chN/flashbacks.json." % [hotspot_id, flashback_id])
+	if not minigame_id.is_empty() and not GameData.has_minigame(minigame_id):
+		push_error("Hotspot '%s': minigame_id '%s' is not in any data/chN/minigames.json." % [hotspot_id, minigame_id])
+	if not required_item_id.is_empty() and not GameData.has_item(required_item_id):
+		push_error("Hotspot '%s': required_item_id '%s' is not in any data/chN/items.json." % [hotspot_id, required_item_id])
 	GameState.flags_changed.connect(_on_flags_changed)
 	refresh_state()
 
@@ -236,6 +253,18 @@ func refresh_state() -> void:
 
 func _do_action(room: BaseRoom, finished: Callable) -> void:
 	var already_done := not sets_flag.is_empty() and GameState.is_flag_set(sets_flag)
+	if _opens_minigame_on_click():
+		_give_clue()
+		_mark_done()
+		if finished.is_valid():
+			finished.call()
+		var minigame_ui := SceneRouter.get_ui()
+		if minigame_ui != null:
+			minigame_ui.open_minigame(minigame_id)
+		return
+	var plays_flashback := _has_unseen_flashback()
+	if not flashback_id.is_empty() and GameData.is_flashback_seen(flashback_id):
+		already_done = true
 	match interaction_type:
 		InteractionType.DOOR:
 			if target_room_id.is_empty():
@@ -264,7 +293,8 @@ func _do_action(room: BaseRoom, finished: Callable) -> void:
 				DialogueManager.start(conversation_id)
 				return
 		InteractionType.PICKUP:
-			if not gives_item_id.is_empty() and GameState.add_item(gives_item_id):
+			# Once its sets_flag is set, a pickup that is still there gives nothing more.
+			if not already_done and not gives_item_id.is_empty() and GameState.add_item(gives_item_id):
 				_play_sound(ITEM_GET_SOUND)
 		InteractionType.GAG_CLICKPOINT:
 			play_gag()
@@ -284,10 +314,23 @@ func _do_action(room: BaseRoom, finished: Callable) -> void:
 	var situation := GameData.LINES_DEFAULT
 	if already_done and not GameData.get_hotspot_beats(hotspot_id, GameData.LINES_DONE).is_empty():
 		situation = GameData.LINES_DONE
-	_say(room, situation, finished)
+	if plays_flashback:
+		_say(room, situation, _open_flashback.bind(finished))
+	else:
+		_say(room, situation, finished)
 
 
 func _use_item(room: BaseRoom, item_id: String, finished: Callable) -> void:
+	if not minigame_id.is_empty() and item_id == required_item_id and interaction_type != InteractionType.DOOR:
+		if not GameState.check_condition(required_flag):
+			_say(room, GameData.LINES_LOCKED, finished)
+			return
+		if finished.is_valid():
+			finished.call()
+		var ui := SceneRouter.get_ui()
+		if ui != null:
+			ui.open_minigame(minigame_id)
+		return
 	if interaction_type == InteractionType.USE_TARGET and item_id == required_item_id:
 		if not GameState.check_condition(required_flag):
 			_say(room, GameData.LINES_LOCKED, finished)
@@ -313,6 +356,26 @@ func _say(room: BaseRoom, situation: String, finished: Callable) -> void:
 ## complete it.
 func _waits_for_item() -> bool:
 	return interaction_type == InteractionType.USE_TARGET and not required_item_id.is_empty()
+
+
+## True if a normal click opens this hotspot's mini-game (it has no required item).
+func _opens_minigame_on_click() -> bool:
+	return not minigame_id.is_empty() and required_item_id.is_empty() and interaction_type != InteractionType.DOOR
+
+
+## True if this hotspot's flashback should play after its lines (not watched yet).
+func _has_unseen_flashback() -> bool:
+	return not flashback_id.is_empty() and interaction_type != InteractionType.DOOR \
+		and GameData.has_flashback(flashback_id) and not GameData.is_flashback_seen(flashback_id)
+
+
+## After the lead-in lines: opens the flashback, then lets the partner go.
+func _open_flashback(finished: Callable) -> void:
+	if finished.is_valid():
+		finished.call()
+	var ui := SceneRouter.get_ui()
+	if ui != null and is_inside_tree():
+		ui.open_flashback(flashback_id)
 
 
 func _mark_done() -> void:

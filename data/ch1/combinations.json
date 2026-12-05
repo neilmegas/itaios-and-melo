@@ -11,6 +11,20 @@
           {"line_id": "ch1_combine_soft_clay_0002", "speaker": "melo", "text": "...and squish, squish, squish! Now it's soft enough to shape."}
         ]
       ]
+    },
+    {
+      "id": "ch1_combine_test_print",
+      "items": ["kiln_stamp", "red_clay"],
+      "result": "test_print",
+      "consumes": ["red_clay"],
+      "sets_flag": "ch1_made_test_print",
+      "lines": [
+        [
+          {"line_id": "ch1_combine_test_print_0001", "speaker": "itaios", "text": "Press Master's stamp firmly into the soft red clay..."},
+          {"line_id": "ch1_combine_test_print_0002", "speaker": "melo", "text": "...and lift! A perfect test print. Look, the letters read the right way round."},
+          {"line_id": "ch1_combine_test_print_0003", "speaker": "itaios", "text": "Now let's compare it with that stamped shard by the kiln."}
+        ]
+      ]
     }
   ],
   "fallback_lines": {

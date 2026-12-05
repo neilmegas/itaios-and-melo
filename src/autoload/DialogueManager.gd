@@ -6,7 +6,7 @@ extends Node
 ## draws and reads input.
 ##
 ## [codeblock]
-## DialogueManager.start("ch1_meidias_test")
+## DialogueManager.start("ch1_meidias")
 ## [/codeblock]
 ##
 ## Text-first: lines are typed out with soft character blips (AudioManager).
@@ -42,13 +42,15 @@ const PARTNERS: PackedStringArray = ["itaios", "melo"]
 const PRESENT_REACTION_DELAY := 0.45
 
 const _TOP_KEYS: PackedStringArray = [
-	"conversation_id", "start_node", "participants", "music",
+	"conversation_id", "start_node", "conditional_starts", "participants", "music",
 	"present_clue_targets", "wrong_clue_nodes", "nodes", "choices", "next_nodes",
 ]
 const _LINE_KEYS: PackedStringArray = [
 	"line_id", "speaker", "side", "expression", "text", "set_flag", "add_clue", "add_myth_entry",
+	"add_item", "remove_item",
 ]
 const _CHOICE_KEYS: PackedStringArray = ["label", "next_node", "required_flag", "hide_if_flag"]
+const _START_KEYS: PackedStringArray = ["required_flag", "node"]
 
 var _box: DialogueBox
 var _cache: Dictionary = {}  # file path -> parsed conversation ({} if it cannot run)
@@ -72,6 +74,7 @@ func _ready() -> void:
 	_box.advance_requested.connect(_on_advance_requested)
 	_box.choice_selected.connect(_on_choice_selected)
 	_box.present_clue_requested.connect(_on_present_clue_requested)
+	GameState.state_reset.connect(_on_state_reset)
 
 
 # --- Public API -----------------------------------------------------------------
@@ -165,7 +168,16 @@ func _begin(conversation: Dictionary) -> void:
 		_music_before = AudioManager.get_current_music()
 		AudioManager.play_music(music)
 	conversation_started.emit(_conversation_id)
-	_enter_node(conversation["start"])
+	_enter_node(_pick_start(conversation))
+
+
+## The node a conversation opens on: the first "conditional_starts" entry whose
+## conditions all hold, otherwise start_node.
+func _pick_start(conversation: Dictionary) -> String:
+	for entry: Dictionary in conversation["conditional_starts"]:
+		if GameState.check_all_conditions(entry["when"]):
+			return entry["node"]
+	return conversation["start"]
 
 
 func _enter_node(node_id: String) -> void:
@@ -233,11 +245,11 @@ func _offer_choices(node_id: String) -> bool:
 	var all_choices: Array = choices.get(node_id, [])
 	_visible_choices.clear()
 	for choice: Dictionary in all_choices:
-		var required: String = choice["required_flag"]
-		var hide_flag: String = choice["hide_if_flag"]
-		if not GameState.check_condition(required):
+		var required: PackedStringArray = choice["required_flag"]
+		var hide_flags: PackedStringArray = choice["hide_if_flag"]
+		if not GameState.check_all_conditions(required):
 			continue
-		if not hide_flag.is_empty() and GameState.check_condition(hide_flag):
+		if not hide_flags.is_empty() and GameState.check_all_conditions(hide_flags):
 			continue
 		_visible_choices.append(choice)
 	if _visible_choices.is_empty():
@@ -317,6 +329,11 @@ func _apply_effects(line: Dictionary) -> void:
 		if GameState.unlock_myth(myth_id):
 			_box.notify_myth_added(GameData.get_myth_title(myth_id))
 			AudioManager.play_ui(AudioManager.SOUND_CLUE_ADDED)
+	for item_id: String in line["add_item"]:
+		if GameState.add_item(item_id):
+			AudioManager.play_sfx(AudioManager.SOUND_ITEM_GET)
+	for item_id: String in line["remove_item"]:
+		GameState.remove_item(item_id)
 
 
 ## Where a line goes when it gives no "side": the side the speaker is already on;
@@ -362,6 +379,11 @@ func _restore_hidden() -> void:
 
 ## Checks [param data] strictly and returns a clean conversation, or {} if it
 ## cannot run. Every problem is logged as a red error.
+## A new game forgets which choices were already picked.
+func _on_state_reset() -> void:
+	_visited.clear()
+
+
 func _parse(data: Dictionary, path: String) -> Dictionary:
 	if data.is_empty():
 		return {}  # DataLoader has already reported the file
@@ -468,6 +490,28 @@ func _parse(data: Dictionary, path: String) -> Dictionary:
 	var start_node := DEFAULT_START_NODE
 	if data.has("start_node"):
 		start_node = _get_string(data, "start_node", "the file", errors, true)
+	var conditional_starts: Array[Dictionary] = []
+	if data.has("conditional_starts"):
+		if typeof(data["conditional_starts"]) != TYPE_ARRAY:
+			errors.append("conditional_starts must be a list [ { \"required_flag\": ..., \"node\": ... } ]")
+		else:
+			var index := 0
+			for raw_start: Variant in data["conditional_starts"]:
+				index += 1
+				var where := "conditional_starts entry %d" % index
+				if typeof(raw_start) != TYPE_DICTIONARY:
+					errors.append("%s must be an object { ... }" % where)
+					continue
+				var entry: Dictionary = raw_start
+				for key: Variant in entry:
+					if not _START_KEYS.has(key):
+						errors.append("%s has an unknown key '%s'" % [where, key])
+				var when := _get_string_list(entry, "required_flag", where, errors)
+				var node := _get_string(entry, "node", where, errors, true)
+				if when.is_empty():
+					errors.append("%s needs a \"required_flag\" (one flag condition or a list)" % where)
+				elif not node.is_empty() and node != END_NODE and _check_node(node, where, known, errors):
+					conditional_starts.append({"when": when, "node": node})
 	var music := _get_string(data, "music", "the file", errors, false)
 	if not music.is_empty() and not music.begins_with("res://audio/music/"):
 		errors.append("music must be a path inside res://audio/music/")
@@ -487,6 +531,7 @@ func _parse(data: Dictionary, path: String) -> Dictionary:
 	return {
 		"id": file_id,
 		"start": start_node,
+		"conditional_starts": conditional_starts,
 		"participants": participants,
 		"music": music,
 		"targets": targets,
@@ -533,6 +578,11 @@ func _parse_line(raw: Variant, where: String, errors: PackedStringArray) -> Dict
 	for myth_id: String in myths:
 		if not GameData.has_myth(myth_id):
 			errors.append("%s: unknown myth entry '%s' (add it to data/chN/myths.json)" % [where, myth_id])
+	var items_added := _get_string_list(data, "add_item", where, errors)
+	var items_removed := _get_string_list(data, "remove_item", where, errors)
+	for item_id: String in items_added + items_removed:
+		if not GameData.has_item(item_id):
+			errors.append("%s: unknown item '%s' (add it to data/chN/items.json)" % [where, item_id])
 	return {
 		"line_id": line_id,
 		"speaker": speaker,
@@ -542,6 +592,8 @@ func _parse_line(raw: Variant, where: String, errors: PackedStringArray) -> Dict
 		"set_flag": _get_string_list(data, "set_flag", where, errors),
 		"add_clue": clues,
 		"add_myth_entry": myths,
+		"add_item": items_added,
+		"remove_item": items_removed,
 	}
 
 
@@ -561,8 +613,8 @@ func _parse_choice(raw: Variant, where: String, errors: PackedStringArray) -> Di
 	return {
 		"label": label,
 		"next_node": next_node,
-		"required_flag": _get_string(data, "required_flag", where, errors, false),
-		"hide_if_flag": _get_string(data, "hide_if_flag", where, errors, false),
+		"required_flag": _get_string_list(data, "required_flag", where, errors),
+		"hide_if_flag": _get_string_list(data, "hide_if_flag", where, errors),
 	}
 
 

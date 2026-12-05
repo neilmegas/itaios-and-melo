@@ -1,0 +1,187 @@
+{
+  "conversation_id": "ch1_meidias",
+  "start_node": "start",
+  "conditional_starts": [
+    {
+      "required_flag": "ch1_case_solved",
+      "node": "after_case"
+    },
+    {
+      "required_flag": "ch1_vase_rebuilt",
+      "node": "evidence_start"
+    },
+    {
+      "required_flag": "ch1_met_meidias",
+      "node": "again_start"
+    }
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "meidias"
+  },
+  "music": "res://audio/music/mus_ch1_meidias.ogg",
+  "present_clue_targets": {
+    "clue_whole_decoy": "proof_decoy",
+    "clue_backwards_stamp": "proof_stamp"
+  },
+  "wrong_clue_nodes": ["wrong_clue_1", "wrong_clue_2", "wrong_clue_3"],
+  "nodes": {
+    "start": [
+      {"line_id": "ch1_meidias_0001", "speaker": "meidias", "expression": "worried", "text": "Itaios! Melo! Thank the gods you are here. My prize amphora is broken!", "set_flag": "ch1_met_meidias"},
+      {"line_id": "ch1_meidias_0002", "speaker": "itaios", "expression": "surprised", "text": "The one for the [greek=Athena's great festival]Panathenaea[/greek]? It was on the top shelf yesterday!", "add_myth_entry": "myth_panathenaea"},
+      {"line_id": "ch1_meidias_0003", "speaker": "meidias", "expression": "worried", "text": "I went to the [greek=marketplace]agora[/greek] for bread at dawn. When I came back, there it lay in pieces on the floor."},
+      {"line_id": "ch1_meidias_0004", "speaker": "melo", "expression": "thinking", "text": "Hmm. And what's that shard by the kiln, with your stamp on it?"},
+      {"line_id": "ch1_meidias_0005", "speaker": "meidias", "text": "A piece of it, I suppose. Ask me anything you like, young detectives!"}
+    ],
+    "again_start": [
+      {"line_id": "ch1_meidias_0006", "speaker": "meidias", "expression": "thinking", "text": "Back again, young detectives? Ask me anything you like."}
+    ],
+    "menu": [],
+    "ask_shelf": [
+      {"line_id": "ch1_meidias_0007", "speaker": "meidias", "text": "Up on the top shelf, right where I could see it from my wheel. I dusted it myself every morning."},
+      {"line_id": "ch1_meidias_0008", "speaker": "melo", "expression": "thinking", "text": "I could fly up there and take a peek. Maybe someone left a clue behind.", "add_clue": "clue_dust_ring"}
+    ],
+    "ask_stamp": [
+      {"line_id": "ch1_meidias_0009", "speaker": "itaios", "expression": "thinking", "text": "That shard by the kiln has your stamp on it. May we borrow your real kiln-stamp to compare?"},
+      {"line_id": "ch1_meidias_0010", "speaker": "meidias", "expression": "surprised", "text": "My stamp? Well... I trust you two. Here it is. Guard it like Athena's own owl!", "add_item": "kiln_stamp", "set_flag": "ch1_got_kiln_stamp"},
+      {"line_id": "ch1_meidias_0011", "speaker": "meidias", "text": "For a test print, take soft red clay from my tub. It's out in the courtyard, under the old olive tree."},
+      {"line_id": "ch1_meidias_0012", "speaker": "melo", "expression": "happy", "text": "The old olive tree? Ooh, I know that tree!"}
+    ],
+    "ask_morning": [
+      {"line_id": "ch1_meidias_0013", "speaker": "meidias", "expression": "worried", "text": "The workshop was locked, and nobody came in. But the floor was covered in shards, and the air smelled... sweet. Like apples!"},
+      {"line_id": "ch1_meidias_0014", "speaker": "itaios", "expression": "thinking", "text": "Apples? In a pottery workshop? That's odd."}
+    ],
+    "goodbye": [
+      {"line_id": "ch1_meidias_0015", "speaker": "itaios", "expression": "happy", "text": "We'll be back soon, Master Meidias. Don't worry!"},
+      {"line_id": "ch1_meidias_0016", "speaker": "melo", "expression": "happy", "text": "We'll get to the bottom of this. That's a Dryad promise!"}
+    ],
+    "evidence_start": [
+      {"line_id": "ch1_meidias_0017", "speaker": "meidias", "expression": "surprised", "text": "You put my amphora back together? Let me see... Hmm. Something about it looks wrong."},
+      {"line_id": "ch1_meidias_0018", "speaker": "itaios", "expression": "thinking", "text": "That's because we found out a lot, Master. Let us show you our clues!"}
+    ],
+    "evidence_menu": [],
+    "hint_decoy": [
+      {"line_id": "ch1_meidias_0019", "speaker": "melo", "expression": "thinking", "text": "Let's start with the amphora we mended. Is it really Master's prize?"},
+      {"line_id": "ch1_meidias_0020", "speaker": "itaios", "expression": "happy", "text": "Click Clue and show him the Mended Decoy!"}
+    ],
+    "hint_mend": [
+      {"line_id": "ch1_meidias_0021", "speaker": "melo", "expression": "thinking", "text": "That broken amphora is still hiding something. Let's find all of its pieces and mend it first!"}
+    ],
+    "hint_stamp": [
+      {"line_id": "ch1_meidias_0022", "speaker": "melo", "expression": "thinking", "text": "Now, what about that stamped shard by the kiln? Did its stamp look right to you?"},
+      {"line_id": "ch1_meidias_0023", "speaker": "itaios", "expression": "happy", "text": "Let's show Master the clue about the stamp. Click Clue!"}
+    ],
+    "ask_stamp_late": [
+      {"line_id": "ch1_meidias_0024", "speaker": "itaios", "expression": "thinking", "text": "May we borrow your real kiln-stamp, Master? We want to compare it with the shard by the kiln."},
+      {"line_id": "ch1_meidias_0025", "speaker": "meidias", "text": "Of course. Take soft red clay from my tub under the olive tree for a test print.", "add_item": "kiln_stamp", "set_flag": "ch1_got_kiln_stamp"}
+    ],
+    "proof_decoy": [
+      {"line_id": "ch1_meidias_0026", "speaker": "itaios", "expression": "thinking", "text": "Look closely, Master. This amphora is made of pale clay, but you only ever use red Kerameikos clay."},
+      {"line_id": "ch1_meidias_0027", "speaker": "melo", "expression": "happy", "text": "And see the painted band? A golden apple and the word [greek=for the fairest]kallisti[/greek]. You never paint those!"},
+      {"line_id": "ch1_meidias_0028", "speaker": "meidias", "expression": "surprised", "text": "By Athena's owl... you're right! This is not my amphora at all!", "set_flag": "ch1_proved_decoy"},
+      {"line_id": "ch1_meidias_0029", "speaker": "itaios", "expression": "happy", "text": "It's a decoy. Someone smashed it on purpose, so you'd think your prize was broken."}
+    ],
+    "proof_stamp": [
+      {"line_id": "ch1_meidias_0030", "speaker": "itaios", "expression": "thinking", "text": "And here's our test print. Your real stamp prints the right way round."},
+      {"line_id": "ch1_meidias_0031", "speaker": "melo", "expression": "suspicious", "text": "But the stamp on that shard is [b]backwards[/b]! Someone carved a copy of your stamp, and got it wrong."},
+      {"line_id": "ch1_meidias_0032", "speaker": "meidias", "expression": "surprised", "text": "A copy of MY stamp? So the shard was never mine either. Someone wanted to fool me!", "set_flag": "ch1_proved_forged_stamp"}
+    ],
+    "finale": [
+      {"line_id": "ch1_meidias_0033", "speaker": "itaios", "expression": "happy", "text": "The broken amphora was a decoy, and the stamp was a copy. Nobody broke your prize amphora at all!"},
+      {"line_id": "ch1_meidias_0034", "speaker": "melo", "expression": "happy", "text": "Someone hid it! And I know where: at the bottom of the giant amphora in the courtyard. I felt something big and heavy in there!"},
+      {"line_id": "ch1_meidias_0035", "speaker": "meidias", "expression": "surprised", "text": "In the giant amphora? Wait here!"},
+      {"line_id": "ch1_meidias_0036", "speaker": "meidias", "expression": "happy", "text": "It's here! My prize amphora, safe and whole! Not a single scratch!", "set_flag": "ch1_found_prize_amphora"},
+      {"line_id": "ch1_meidias_0037", "speaker": "itaios", "expression": "happy", "text": "And here's your kiln-stamp back, Master. Thank you for trusting us with it.", "remove_item": "kiln_stamp"},
+      {"line_id": "ch1_meidias_0038", "speaker": "melo", "expression": "suspicious", "text": "But who would play a trick like this? Purple thread, a golden apple, real magic..."},
+      {"line_id": "ch1_meidias_0039", "speaker": "itaios", "expression": "thinking", "text": "Eris, the goddess of quarrels. I think she wants the potters of Athens squabbling before the festival."},
+      {"line_id": "ch1_meidias_0040", "speaker": "meidias", "expression": "happy", "text": "Then Athens is lucky to have its two finest detectives. Thank you, Itaios. Thank you, Melo!", "set_flag": "ch1_case_solved"}
+    ],
+    "goodbye_evidence": [
+      {"line_id": "ch1_meidias_0041", "speaker": "itaios", "expression": "happy", "text": "We'll be right back, Master. Don't go anywhere!"}
+    ],
+    "after_case": [
+      {"line_id": "ch1_meidias_0042", "speaker": "meidias", "expression": "happy", "text": "My prize amphora is safe, thanks to you two. Athena herself would be proud!"},
+      {"line_id": "ch1_meidias_0043", "speaker": "melo", "expression": "happy", "text": "Keep an eye out for golden apples, Master!"}
+    ],
+    "wrong_clue_1": [
+      {"line_id": "ch1_meidias_0044", "speaker": "meidias", "expression": "thinking", "text": "Hmm, that's interesting, but I don't see what it proves about my amphora."}
+    ],
+    "wrong_clue_2": [
+      {"line_id": "ch1_meidias_0045", "speaker": "meidias", "text": "A fine clue, young ones! But how does it help us here?"},
+      {"line_id": "ch1_meidias_0046", "speaker": "melo", "expression": "thinking", "text": "Hmm. Maybe another clue fits better."}
+    ],
+    "wrong_clue_3": [
+      {"line_id": "ch1_meidias_0047", "speaker": "meidias", "expression": "happy", "text": "If I squint very hard... no, I still don't see it. Try another!"}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {
+        "label": "Where did the amphora stand?",
+        "next_node": "ask_shelf"
+      },
+      {
+        "label": "May we borrow your kiln-stamp?",
+        "next_node": "ask_stamp",
+        "hide_if_flag": "ch1_got_kiln_stamp"
+      },
+      {
+        "label": "What happened this morning?",
+        "next_node": "ask_morning"
+      },
+      {
+        "label": "We'll be back soon!",
+        "next_node": "goodbye"
+      }
+    ],
+    "evidence_menu": [
+      {
+        "label": "Melo, what should we show him?",
+        "next_node": "hint_decoy",
+        "required_flag": ["ch1_vase_rebuilt", "!ch1_proved_decoy"]
+      },
+      {
+        "label": "Melo, what should we show him?",
+        "next_node": "hint_mend",
+        "required_flag": "!ch1_vase_rebuilt"
+      },
+      {
+        "label": "Melo, what should we show him?",
+        "next_node": "hint_stamp",
+        "required_flag": ["ch1_proved_decoy", "!ch1_proved_forged_stamp"]
+      },
+      {
+        "label": "We know what really happened!",
+        "next_node": "finale",
+        "required_flag": ["ch1_proved_decoy", "ch1_proved_forged_stamp"]
+      },
+      {
+        "label": "May we borrow your kiln-stamp?",
+        "next_node": "ask_stamp_late",
+        "hide_if_flag": "ch1_got_kiln_stamp"
+      },
+      {
+        "label": "We'll be right back.",
+        "next_node": "goodbye_evidence"
+      }
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "again_start": "menu",
+    "ask_shelf": "menu",
+    "ask_stamp": "menu",
+    "ask_morning": "menu",
+    "goodbye": "end",
+    "evidence_start": "evidence_menu",
+    "hint_decoy": "evidence_menu",
+    "hint_mend": "evidence_menu",
+    "hint_stamp": "evidence_menu",
+    "ask_stamp_late": "evidence_menu",
+    "proof_decoy": "evidence_menu",
+    "proof_stamp": "evidence_menu",
+    "finale": "end",
+    "goodbye_evidence": "end",
+    "after_case": "end"
+  }
+}

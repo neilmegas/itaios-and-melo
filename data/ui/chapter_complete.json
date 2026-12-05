@@ -1,0 +1,9 @@
+{
+  "heading": "Chapter {number} Complete!",
+  "clues": "Clues found: {found} of {total}",
+  "myths": "Stories found: {found} of {total}",
+  "time": "Time played: {time}",
+  "next": "Itaios and Melo will return in Chapter 2!",
+  "keep_exploring": "Keep exploring",
+  "play_again": "Play again"
+}
