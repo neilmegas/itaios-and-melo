@@ -1,6 +1,20 @@
 {
   "id": "ch1",
   "number": 1,
-  "title": "The Case of the Decoy Amphora",
-  "complete_flag": "ch1_case_solved"
+  "title": "The Case of the Backwards Stamp",
+  "complete_flag": "ch1_complete",
+  "pronunciation_guide": {
+    "Itaios": "ee-TEH-ohs",
+    "Melodeia": "meh-lo-THEE-ah",
+    "Meidias": "MEE-thee-ahs",
+    "Hector": "EK-tohr",
+    "Exekias": "ek-seh-KEE-ahs",
+    "Sarpedon": "sar-peh-THOHN",
+    "Kerameikos": "keh-rah-mee-KOHS",
+    "Dipylon": "DEE-pee-lohn",
+    "Panathenaea": "pah-nah-thee-NEH-ah",
+    "Athena": "ah-thee-NAH",
+    "Parthenon": "par-theh-NOHN",
+    "Archons": "AR-khohns"
+  }
 }

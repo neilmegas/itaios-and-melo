@@ -1,0 +1,21 @@
+{
+  "conversation_id": "ch1_lane_shrine",
+  "conditional_starts": [
+    {"required_flag": "ch1_heard_hector_shout", "node": "again"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "melo"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch1_lane_shrine_0001", "speaker": "itaios", "expression": "happy", "text": "Did you know Athena won the contest to name Athens by planting the very first [greek=olive tree]elia[/greek]? Poseidon struck the rock and gave them a saltwater spring—which sounds dramatic, sure, except you can't drink saltwater, and olive trees give food, wood, and lamp oil!", "add_myth_entry": "myth_athena_olive", "pronunciation_notes": {"Athena": "ah-thee-NAH"}},
+      {"line_id": "ch1_lane_shrine_0002", "speaker": "melo", "expression": "surprised", "text": "See? Even the Olympians knew tree spirits are the real MVPs. Wait—shh! Do you hear that?", "direction": "Teasing"},
+      {"line_id": "ch1_lane_shrine_0003", "speaker": "hector", "expression": "suspicious", "text": "Halt, Citizen Meidias! In the name of Zeus!", "pronunciation_notes": {"Hector": "EK-tohr"}, "direction": "Shouting from down the street"},
+      {"line_id": "ch1_lane_shrine_0004", "speaker": "melo", "expression": "surprised", "text": "Whoa—that's Guard Hector yelling right outside your workshop! [greek=let's go]Pame[/greek], Itaios!", "set_flag": "ch1_heard_hector_shout", "direction": "Bold, ready for action"}
+    ],
+    "again": [
+      {"line_id": "ch1_lane_shrine_0005", "speaker": "itaios", "expression": "happy", "text": "Did you know Athena won the contest to name Athens by planting the very first [greek=olive tree]elia[/greek]? Poseidon struck the rock and gave them a saltwater spring—which sounds dramatic, sure, except you can't drink saltwater, and olive trees give food, wood, and lamp oil!", "pronunciation_notes": {"Athena": "ah-thee-NAH"}}
+    ]
+  }
+}

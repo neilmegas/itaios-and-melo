@@ -6,7 +6,7 @@ extends Marker2D
 ## Put EntryMarkers under the room's EntryMarkers node, ON the walkable floor.
 ## SceneRouter picks one by entry ID:
 ## - A door sends the partners to the marker whose ID is the room they came
-##   FROM, for example "ch1_pottery_workshop" in the courtyard.
+##   FROM, for example "ch1_workshop" in the courtyard.
 ##   (A door's target_entry_id can ask for a different marker.)
 ## - City Map travel and reloads use "default".
 ## In the editor a small arrow shows which way Itaios will face.

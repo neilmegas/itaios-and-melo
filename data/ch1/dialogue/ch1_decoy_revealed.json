@@ -1,0 +1,13 @@
+{
+  "conversation_id": "ch1_decoy_revealed",
+  "participants": {
+    "left": "itaios",
+    "right": "melo"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch1_decoy_revealed_0001", "speaker": "itaios", "expression": "surprised", "text": "Of course! It's a [b]fake decoy amphora[/b]! The cloaked thief smashed a cheap decoy and planted the backwards stamp so the whole city would panic about an 'Owl Curse'—while they walked right out of the [greek]Kerameikos[/greek] with the [b]real[/b] Grand Panathenaic Amphora!"},
+      {"line_id": "ch1_decoy_revealed_0002", "speaker": "melo", "expression": "happy", "text": "[greek]Opa![/greek] Case cracked! Let's show Guard Hector this hilarious chicken amphora and get Meidias out of there! [greek=let's go]Pame[/greek]!", "set_flag": "ch1_decoy_revealed", "add_clue": "clue_decoy_vase"}
+    ]
+  }
+}

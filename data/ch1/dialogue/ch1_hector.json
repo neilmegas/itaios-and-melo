@@ -1,0 +1,111 @@
+{
+  "conversation_id": "ch1_hector",
+  "conditional_starts": [
+    {"required_flag": "ch1_complete", "node": "after_case"},
+    {"required_flag": "ch1_decoy_revealed", "node": "evidence_start"},
+    {"required_flag": "ch1_met_hector", "node": "again"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "hector"
+  },
+  "present_clue_targets": {
+    "clue_decoy_vase": [
+      {"required_flag": "!ch1_complete", "node": "finale"}
+    ]
+  },
+  "wrong_clue_nodes": ["wrong_clue_1", "wrong_clue_2"],
+  "nodes": {
+    "start": [
+      {"line_id": "ch1_hector_0001", "speaker": "hector", "expression": "suspicious", "text": "Halt! State your business at the [greek]Dipylon[/greek] Gate, apprentice—and keep that winged [greek=tree nymph]Driada[/greek] off my spear!", "set_flag": "ch1_met_hector", "pronunciation_notes": {"Dipylon": "DEE-pee-lohn"}},
+      {"line_id": "ch1_hector_0002", "speaker": "melo", "expression": "happy", "text": "Relax, bronze-boots. We're only here to visit Citizen Meidias—and maybe borrow a tiny bit of your brainpower."},
+      {"line_id": "ch1_hector_0003", "speaker": "itaios", "text": "Please, Guard Hector. I know you're only following Guard orders, and I promise we're not here to cause trouble. May we talk to him for a minute?"},
+      {"line_id": "ch1_hector_0004", "speaker": "hector", "text": "[greek=alright]Endaxi[/greek]. Five minutes. The Archons don't arrive until sundown anyway."}
+    ],
+    "again": [
+      {"line_id": "ch1_hector_0005", "speaker": "hector", "text": "[greek=alright]Endaxi[/greek]. Five minutes. The Archons don't arrive until sundown anyway."}
+    ],
+    "evidence_start": [
+      {"line_id": "ch1_hector_0006", "speaker": "hector", "expression": "suspicious", "text": "Back again, apprentice? Remember, the Guard requires undeniable evidence—"}
+    ],
+    "menu": [],
+    "athens": [],
+    "orders": [
+      {"line_id": "ch1_hector_0007", "speaker": "hector", "text": "Strict protocol! When sacred festival property is damaged, the Guard secures the suspect and guards the [b]Festival Display Pavilion[/b] until the magistrates review the evidence."},
+      {"line_id": "ch1_hector_0008", "speaker": "itaios", "expression": "surprised", "text": "Wait—so you're guarding the Pavilion [i]too[/i]? Can we take a look at the crime scene?"},
+      {"line_id": "ch1_hector_0009", "speaker": "hector", "expression": "thinking", "text": "Hmm... I'm short-handed today, actually. Tell you what: I won't stop you from [i]looking[/i] outside the Pavilion rope—just don't touch anything without a proper potter's reason!", "set_flag": "ch1_hector_allowed_pavilion"}
+    ],
+    "owl_curse": [
+      {"line_id": "ch1_hector_0010", "speaker": "hector", "expression": "worried", "text": "Because no mortal could sneak past the night guard without a sound! Besides... I swear I heard a weird [i]cackling[/i] echo near the rafters just before dawn. Gives me chills inside my breastplate."},
+      {"line_id": "ch1_hector_0011", "speaker": "melo", "expression": "thinking", "text": "Cackling? Owls don't cackle, Itaios. Keep that in mind!", "set_flag": "ch1_heard_cackling"}
+    ],
+    "gate": [
+      {"line_id": "ch1_hector_0012", "speaker": "itaios", "expression": "happy", "text": "Whoa—these double gates are massive! Did you know [greek]Dipylon[/greek] literally means 'Two Gates,' Melo? Every traveler coming from the [greek=Potter's Quarter]Kerameikos[/greek] or marching in the [greek]Panathenaea[/greek] parade passes right through here!"},
+      {"line_id": "ch1_hector_0013", "speaker": "hector", "expression": "happy", "text": "And [i]I[/i] keep every single chariot, donkey cart, and suspiciously chatty apprentice in line!"}
+    ],
+    "guard": [
+      {"line_id": "ch1_hector_0014", "speaker": "itaios", "expression": "thinking", "text": "Guard Hector, how does the Guard actually work? I know Athens doesn't have a king telling everyone what to do."},
+      {"line_id": "ch1_hector_0015", "speaker": "hector", "expression": "happy", "text": "Ah! A curious mind! In a [greek=democracy]demokratia[/greek], citizens elect officials called [greek]Archons[/greek] to run the [greek=city-state]polis[/greek]. The Guard—part of Athens' City Watch—answers to the magistrates to keep the gates, the [greek=marketplace]Agora[/greek], and big festivals safe and orderly!", "add_myth_entry": "myth_asebeia", "pronunciation_notes": {"Archons": "AR-khohns"}},
+      {"line_id": "ch1_hector_0016", "speaker": "melo", "expression": "happy", "text": "So basically, you're the official hall monitor of Athens."},
+      {"line_id": "ch1_hector_0017", "speaker": "hector", "expression": "suspicious", "text": "A [i]heroic[/i] hall monitor, [greek=tree nymph]Driada[/greek]!"}
+    ],
+    "jar": [
+      {"line_id": "ch1_hector_0018", "speaker": "itaios", "expression": "thinking", "text": "I get that the amphora was expensive, Hector... but why is everyone acting like the whole sky is about to fall?"},
+      {"line_id": "ch1_hector_0019", "speaker": "hector", "expression": "worried", "text": "Because a Panathenaic amphora isn't just a pretty prize, boy! It is filled with oil pressed from [b]Athena's sacred olive groves[/b] and dedicated straight to the goddess."},
+      {"line_id": "ch1_hector_0020", "speaker": "hector", "expression": "worried", "text": "Breaking a sacred offering on the eve of her festival is [greek=blasphemy]asebeia[/greek]—and in Athens, folks believe angering our patron goddess could curse the harvest, the ships, or the whole festival!"},
+      {"line_id": "ch1_hector_0021", "speaker": "melo", "expression": "thinking", "text": "Okay... now I see why everyone is panicking. Whoever staged this [i]wanted[/i] the whole city scared."}
+    ],
+    "melo_tip": [
+      {"line_id": "ch1_hector_0022", "speaker": "melo", "expression": "happy", "text": "Open the [b]Clue[/b] button and show Hector our rebuilt chicken amphora!"}
+    ],
+    "wrong_clue_1": [
+      {"line_id": "ch1_hector_0023", "speaker": "hector", "expression": "thinking", "text": "Hmm. Interesting, apprentice—but that won't convince the Archons!"}
+    ],
+    "wrong_clue_2": [
+      {"line_id": "ch1_hector_0024", "speaker": "hector", "expression": "suspicious", "text": "Rules are rules—evidence is evidence! And that isn't [i]undeniable[/i] evidence."}
+    ],
+    "finale": [
+      {"line_id": "ch1_hector_0025", "speaker": "itaios", "expression": "happy", "text": "And we brought it, Guard Hector! First: the kiln-stamp on the Pavilion [greek=clay shards]ostraka[/greek] is [b]backwards[/b]—forged from pale clay while Meidias never lost his real wooden stamp. Second: we rebuilt the smashed shards... take a look!"},
+      {"line_id": "ch1_hector_0026", "speaker": "hector", "expression": "surprised", "text": "By Zeus's thunderbolts! Is that... a [b]painted chicken[/b]?!"},
+      {"line_id": "ch1_hector_0027", "speaker": "melo", "expression": "happy", "text": "Unless Athena suddenly traded her sacred owl for a barnyard rooster, I think we can cancel the Owl Curse, bronze-boots.", "pronunciation_notes": {"Athena": "ah-thee-NAH"}},
+      {"line_id": "ch1_hector_0028", "speaker": "hector", "expression": "happy", "text": "A decoy! No [greek=blasphemy]asebeia[/greek] by Citizen Meidias—it was a mortal heist all along! I owe you an apology, Meidias—and my salute to you both! Unlock the gate at once!"},
+      {"line_id": "ch1_hector_0029", "speaker": "meidias", "expression": "happy", "text": "Oh! [greek]Bravo[/greek], Itaios! [greek]Bravo[/greek], Melodeia! What a lovely surprise—though I [i]was[/i] just starting to enjoy the shade. Wait... if my real Panathenaic Amphora wasn't smashed, where is it?"},
+      {"line_id": "ch1_hector_0030", "speaker": "itaios", "expression": "thinking", "text": "Exekias saw the tall cloaked thief running straight toward the [b][greek=marketplace]Agora[/greek][/b]—and we found this torn scroll with a star-and-olive symbol and rare blue-green chalk."},
+      {"line_id": "ch1_hector_0031", "speaker": "melo", "expression": "thinking", "text": "Plus, don't forget the weirdest part: Hector heard someone [i]cackling[/i] in the rafters before dawn, and my [greek=tree nymph]Driada[/greek] wings tingled with [b]real chaotic magic[/b] up there. A mortal thief... and an actual god or goddess of chaos?"},
+      {"line_id": "ch1_hector_0032", "speaker": "meidias", "expression": "happy", "text": "If anyone in Athens can untangle a mystery like that, it's you two. My workshop is always open if you need clay, tools, or a quiet place to think—just don't move my brushes! Now, if you'll excuse me, I need to go find my left sandal... wait—I'm wearing it. Never mind!"},
+      {"line_id": "ch1_hector_0033", "speaker": "itaios", "expression": "happy", "text": "Don't worry, Meidias—we'll bring your amphora back before the [greek]Panathenaea[/greek] begins! Ready, Melo?"},
+      {"line_id": "ch1_hector_0034", "speaker": "melo", "expression": "happy", "text": "Always! Next stop: [b]The Agora[/b]! [greek=let's go]Pame[/greek]!", "set_flag": "ch1_complete"}
+    ],
+    "after_case": [
+      {"line_id": "ch1_hector_0035", "speaker": "hector", "expression": "happy", "text": "And [i]I[/i] keep every single chariot, donkey cart, and suspiciously chatty apprentice in line!"}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "What are the Guard's orders?", "next_node": "orders", "hide_if_flag": "ch1_decoy_revealed"},
+      {"label": "Why do you think it's an Owl Curse?", "next_node": "owl_curse"},
+      {"label": "Tell us more about Athens...", "next_node": "athens"},
+      {"label": "Melo, what should we show him?", "next_node": "melo_tip", "required_flag": "ch1_decoy_revealed", "hide_if_flag": "ch1_complete"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ],
+    "athens": [
+      {"label": "Tell us about this Dipylon Gate.", "next_node": "gate"},
+      {"label": "How does the Kerameikos Guard work?", "next_node": "guard"},
+      {"label": "Why is a broken jar such a big deal?", "next_node": "jar"},
+      {"label": "Back to the case.", "next_node": "menu"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "again": "menu",
+    "evidence_start": "menu",
+    "orders": "menu",
+    "owl_curse": "menu",
+    "melo_tip": "menu",
+    "after_case": "menu",
+    "gate": "athens",
+    "guard": "athens",
+    "jar": "athens",
+    "finale": "end"
+  }
+}

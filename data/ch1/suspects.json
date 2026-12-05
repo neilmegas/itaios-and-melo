@@ -2,63 +2,58 @@
   "suspects": [
     {
       "id": "meidias",
-      "name": "Master Meidias",
-      "role": "Master potter of the Kerameikos. It is his prize amphora that vanished.",
-      "alibi": "Says he went to the agora to buy bread at dawn.",
-      "appears_when": "ch1_met_meidias",
+      "name": "Citizen Meidias",
+      "role": "Classical Red-Figure Potter (Framed)",
+      "alibi": "Fast asleep in his cot right behind the workshop.",
+      "appears_when": "ch1_saw_arrest",
       "notes": [
+        {"id": "base", "text": "Scatterbrained, kind Athenian vase painter. Detained by Guard Hector at the Dipylon Gate."},
+        {"id": "real_stamp", "text": "Still has his real wooden kiln-stamp—never lost it.", "required_flag": "ch1_has_real_stamp"},
         {
-          "id": "meidias_note_smashed",
-          "text": "Thinks his prize amphora fell and smashed while he was out buying bread."
-        },
-        {
-          "id": "meidias_note_lent_stamp",
-          "text": "He lent us his real kiln-stamp so we could make a test print.",
-          "required_flag": "ch1_got_kiln_stamp"
-        },
-        {
-          "id": "meidias_note_backwards_stamp",
-          "text": "But the stamp on the shard by the kiln is [b]backwards[/b]: a copy!",
-          "required_flag": "ch1_saw_backwards_stamp"
-        },
-        {
-          "id": "meidias_note_purple",
-          "text": "Purple thread on his shelf, but Meidias only ever wears plain brown wool.",
-          "required_flag": "ch1_found_purple_thread"
-        },
-        {
-          "id": "meidias_note_copied",
-          "text": "He was truly shocked to see the copy. Someone else made it.",
-          "required_flag": "ch1_proved_forged_stamp"
-        },
-        {
-          "id": "meidias_note_cleared",
-          "text": "Cleared! His real amphora was hidden in the giant jar all along.",
-          "required_flag": "ch1_case_solved"
+          "id": "cloaked_stranger",
+          "text": "Saw a tall fellow in a dark cloak staring at his amphora yesterday evening.",
+          "required_flag": "ch1_heard_cloaked_stranger"
         }
       ]
     },
     {
-      "id": "eris",
-      "name": "Eris",
-      "role": "Goddess of quarrels and mischief, from the old stories.",
-      "alibi": "Nobody has seen her. Gods hardly ever explain themselves!",
-      "appears_when": "ch1_found_golden_apple",
+      "id": "exekias",
+      "name": "Exekias",
+      "role": "Rival Black-Figure Potter",
+      "alibi": "Says he never set a single sandal near the Festival Pavilion.",
+      "appears_when": "ch1_met_exekias",
       "notes": [
+        {"id": "base", "text": "Proud rival potter in the Kerameikos Courtyard. Claims he never went near the Pavilion."},
         {
-          "id": "eris_note_apple",
-          "text": "A golden apple was painted on the broken amphora. That is Eris's favourite trick."
-        },
-        {
-          "id": "eris_note_magic",
-          "text": "Melo's wings tingled at the giant amphora in the courtyard: [b]real magic[/b], not a mortal's trick!",
-          "required_flag": "ch1_sensed_mythic_magic"
-        },
-        {
-          "id": "eris_note_kallisti",
-          "text": "The mended decoy says [greek=for the fairest]kallisti[/greek], just like her golden apple in the old story.",
-          "required_flag": "ch1_vase_rebuilt"
+          "id": "confessed",
+          "text": "Admitted sneaking in to peek at Meidias's brushwork; saw the tall cloaked thief flee toward the Agora.",
+          "required_flag": "ch1_exekias_confessed"
         }
+      ]
+    },
+    {
+      "id": "sarpedon",
+      "name": "Sarpedon",
+      "role": "Pigment & Clay Merchant",
+      "alibi": "Stayed late sweeping Pigment Alley.",
+      "appears_when": "ch1_met_sarpedon",
+      "notes": [
+        {"id": "base", "text": "Runs the pigment stall in Pigment Alley. Remembers every customer once fed."},
+        {
+          "id": "talked",
+          "text": "Sold pale clay and rare blue-green chalk to a tall cloaked stranger; saw Exekias at midnight with a heavy sack.",
+          "required_flag": "ch1_sarpedon_talked"
+        }
+      ]
+    },
+    {
+      "id": "hector",
+      "name": "Guard Hector",
+      "role": "Kerameikos Guard (City Watch)",
+      "alibi": "On duty at the Dipylon Gate and the Festival Pavilion.",
+      "appears_when": "ch1_saw_arrest",
+      "notes": [
+        {"id": "base", "text": "Rule-following, theatrical guard at the Dipylon Gate. Heard strange cackling near the Pavilion rafters before dawn."}
       ]
     }
   ]

@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CHAPTERS = ["ch%d" % n for n in range(1, 6)]
 
-LINE_SITUATIONS = {"default", "success", "wrong_item", "locked", "done"}
+LINE_SITUATIONS = {"default", "success", "wrong_item", "locked", "done", "sensed"}
 FALLBACK_KEYS = {"item_with_item", "item_on_hotspot"}
 EXPRESSIONS = {"neutral", "happy", "surprised", "thinking", "worried", "suspicious"}
 SIDES = {"left", "right"}
@@ -47,12 +47,15 @@ MYTH_KINDS = {"myth", "history"}
 INTERACTION_TYPES = ["EXAMINE", "PICKUP", "USE_TARGET", "TALK", "GAG_CLICKPOINT", "MELO_REACH", "INSPECT_ZOOM", "DOOR"]
 
 DIALOGUE_TOP_KEYS = {"conversation_id", "start_node", "conditional_starts", "participants", "music",
-                     "present_clue_targets", "wrong_clue_nodes", "nodes", "choices", "next_nodes"}
+                     "present_clue_targets", "wrong_clue_nodes", "nodes", "choices", "next_nodes",
+                     "item_starts"}
+# Notes for voice actors (Stage 7). Every kind of line may carry them; the game never shows them.
+VOICE_NOTE_KEYS = {"pronunciation_notes", "direction"}
 DIALOGUE_LINE_KEYS = {"line_id", "speaker", "side", "expression", "text", "set_flag", "add_clue",
-                      "add_myth_entry", "add_item", "remove_item"}
+                      "add_myth_entry", "add_item", "remove_item"} | VOICE_NOTE_KEYS
 CHOICE_KEYS = {"label", "next_node", "required_flag", "hide_if_flag"}
 START_KEYS = {"required_flag", "node"}
-SIMPLE_LINE_KEYS = {"line_id", "speaker", "text"}
+SIMPLE_LINE_KEYS = {"line_id", "speaker", "text"} | VOICE_NOTE_KEYS
 
 # Required string keys of the game-wide text files (data/ui/) added in Stages 5 and 6.
 UI_TEXT_KEYS = {
@@ -201,6 +204,18 @@ def check_markup(text: str, where: str) -> None:
             R.error(where, "[%s] and [/%s] do not match in: %s" % (tag, tag, text[:60]))
 
 
+def check_pronunciation(notes: object, where: str, key: str = "pronunciation_notes") -> None:
+    """Stage 7: {"Word": "how to say it"} for voice actors."""
+    if notes is None:
+        return
+    if not isinstance(notes, dict) or not notes:
+        R.error(where, "\"%s\" must be an object {\"Word\": \"WORD-said-like-this\"}" % key)
+        return
+    for word, sound in notes.items():
+        if not is_text(sound):
+            R.error(where, "%s '%s' must be text" % (key, word))
+
+
 def check_keys(entry: dict, allowed: set[str], where: str, error: bool = False) -> None:
     for key in entry:
         if key not in allowed:
@@ -282,6 +297,9 @@ class Index:
                 self.audio.append(("res://audio/voice/%s/%s.ogg" % (chapter, line_id), here))
         if isinstance(line.get("text"), str):
             check_markup(line["text"], here)
+        check_pronunciation(line.get("pronunciation_notes"), here)
+        if "direction" in line and not is_text(line["direction"]):
+            R.error(here, "\"direction\" must be text (an acting note for the voice actor)")
         self.lines.append((line, here, chapter))
         return line
 
@@ -647,7 +665,8 @@ def load_chapter(path: Path, data: object, chapter: str) -> None:
     if not isinstance(data, dict):
         R.error(where, "must be an object")
         return
-    check_keys(data, {"id", "number", "title", "complete_flag"}, where, error=True)
+    check_keys(data, {"id", "number", "title", "complete_flag", "pronunciation_guide"}, where, error=True)
+    check_pronunciation(data.get("pronunciation_guide"), where, "pronunciation_guide")
     if data.get("id") != chapter:
         R.error(where, "\"id\" must be '%s'" % chapter)
     if data.get("number") != int(chapter[2:]):
@@ -790,10 +809,35 @@ def load_dialogue(path: Path, data: object, chapter: str) -> None:
     if not isinstance(targets, dict):
         R.error(where, "\"present_clue_targets\" must be {\"clue_id\": \"node_id\"}")
         targets = {}
+    target_nodes: list[str] = []
     for clue_id, target in targets.items():
         here = "%s present_clue_targets.%s" % (where, clue_id)
         I.ref("clue", clue_id, here)
-        node_ref(target, here, allow_end=False)
+        if isinstance(target, list):  # Stage 7: [{"required_flag"?, "node"}], the first that holds
+            if not target:
+                R.error(here, "must name a node, or list at least one {\"required_flag\"?, \"node\"}")
+            for number, option in enumerate(target, 1):
+                option_here = "%s entry %d" % (here, number)
+                if not isinstance(option, dict):
+                    R.error(option_here, "must be an object {\"required_flag\"?, \"node\"}")
+                    continue
+                check_keys(option, START_KEYS, option_here, error=True)
+                I.use_flags(conditions(option.get("required_flag"), option_here, "required_flag"), option_here)
+                node_ref(option.get("node"), option_here, allow_end=False)
+                if isinstance(option.get("node"), str):
+                    target_nodes.append(option["node"])
+        else:
+            node_ref(target, here, allow_end=False)
+            if isinstance(target, str):
+                target_nodes.append(target)
+    item_starts = data.get("item_starts", {})
+    if not isinstance(item_starts, dict):
+        R.error(where, "\"item_starts\" must be {\"item_id\": \"node_id\"}")
+        item_starts = {}
+    for item_id, node in item_starts.items():
+        here = "%s item_starts.%s" % (where, item_id)
+        I.ref("item", item_id, here)
+        node_ref(node, here, allow_end=False)
     wrong = data.get("wrong_clue_nodes", [])
     if targets and (not isinstance(wrong, list) or not wrong):
         R.error(where, "has present_clue_targets, so it needs \"wrong_clue_nodes\" (a list of node IDs)")
@@ -804,7 +848,8 @@ def load_dialogue(path: Path, data: object, chapter: str) -> None:
     # Nodes nothing can reach are probably a typo.
     reachable = {data.get("start_node", "start")}
     reachable.update(s.get("node") for s in starts if isinstance(s, dict))
-    reachable.update(t for t in targets.values() if isinstance(t, str))
+    reachable.update(target_nodes)
+    reachable.update(n for n in item_starts.values() if isinstance(n, str))
     reachable.update(n for n in (wrong if isinstance(wrong, list) else []) if isinstance(n, str))
     for menu in choices.values():
         if isinstance(menu, list):
@@ -988,7 +1033,19 @@ def check_room_scenes() -> None:
             nodes = parse_tscn_nodes(scene)
             text = scene.read_text(encoding="utf-8")
             hotspot_script = re.search(r'\[ext_resource type="Script" path="res://src/core/Hotspot.gd" id="([^"]+)"\]', text)
+            npc_script = re.search(r'\[ext_resource type="Script" path="res://src/core/Npc.gd" id="([^"]+)"\]', text)
             room_id = tscn_string(nodes[0]["props"], "room_id") if nodes else ""
+            if nodes:  # Stage 7: a conversation that starts by itself on arrival
+                root = nodes[0]["props"]
+                I.ref("conversation", tscn_string(root, "arrival_conversation_id"), where + " arrival_conversation_id")
+                I.use_flags(conditions(tscn_string(root, "arrival_condition"), where, "arrival_condition"), where)
+            if npc_script is not None:
+                npc_ref = 'ExtResource("%s")' % npc_script.group(1)
+                for node in nodes:
+                    if node["props"].get("script") == npc_ref:
+                        here = "%s (Npc %s)" % (where, node["header"].get("name", "?"))
+                        I.ref("speaker", tscn_string(node["props"], "npc_id"), here)
+                        I.use_flags(conditions(tscn_string(node["props"], "hide_when_flag"), here, "hide_when_flag"), here)
             if room_id != scene.stem:
                 R.error(where, "room_id must equal the file name ('%s')" % scene.stem)
             if not I.has("room", scene.stem):
@@ -1015,6 +1072,9 @@ def check_room_scenes() -> None:
                 I.ref("item", tscn_string(props, "gives_item_id"), here)
                 I.ref("item", tscn_string(props, "required_item_id"), here)
                 I.ref("clue", tscn_string(props, "gives_clue_id"), here)
+                I.ref("clue", tscn_string(props, "sensed_clue_id"), here)
+                I.ref("myth", tscn_string(props, "gives_myth_id"), here)
+                I.set_flag(tscn_string(props, "sensed_flag"), here)
                 I.ref("inspection", tscn_string(props, "inspection_id"), here)
                 I.ref("conversation", tscn_string(props, "conversation_id"), here)
                 I.ref("flashback", tscn_string(props, "flashback_id"), here)
@@ -1030,7 +1090,7 @@ def check_room_scenes() -> None:
                     I.ref("room", target, here)
                 if kind == "INSPECT_ZOOM" and not tscn_string(props, "inspection_id"):
                     R.warn(here, "is INSPECT_ZOOM without an inspection_id (it acts like EXAMINE)")
-                if kind == "TALK" and tscn_string(props, "conversation_id") and tscn_string(props, "sets_flag"):
+                if kind in ("TALK", "EXAMINE") and tscn_string(props, "conversation_id") and tscn_string(props, "sets_flag"):
                     R.warn(here, "a TALK hotspot sets its flag before the conversation starts; "
                                  "set the flag in the conversation if conditional_starts depend on it")
             for hotspot_id in sorted(I.room_hotspots.get(scene.stem, set()) - seen):

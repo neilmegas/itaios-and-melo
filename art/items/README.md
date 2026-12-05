@@ -2,6 +2,9 @@
 
 - Canvas: **24x24 px**, transparent background. A 1px dark outline is recommended for readability.
 - File name = the item's ID from `data/chN/items.json` (or its `"icon"` value), for example `clay_shard.png`.
-- Requested by the Stage 2 samples: `clay_lump.png`, `damp_sponge.png`, `soft_clay.png`.
+- Requested by Chapter 1 (Stage 7, the `"icon"` values in `data/ch1/items.json`): `honey_figs.png`, `apron.png`,
+  `soft_clay.png`, `kiln_stamp.png`, `real_impression.png`, `scroll_scrap.png`, `shard_bag.png`.
+- Clue pictures for the Detective Scroll (24x24, named after the clue ID): `clue_backwards_stamp.png`,
+  `clue_eris_tingle.png`, `clue_chalk_scroll.png`, `clue_cloaked_buyer.png`, `clue_decoy_vase.png`.
 
 See `CLAUDE.md` at the project root for the full contract.

@@ -11,9 +11,9 @@ stop and ask.
 
 | | |
 |---|---|
-| Current stage | **Stage 6, Commercial Steam & Epic polish: complete** (see §15): saving with three named profiles, the title screen, Settings with accessibility options, achievements with Steam and Epic stubs, and `EXPORT_GUIDE.md`. It builds on Stage 5. |
-| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. **Chapter 1, "The Case of the Decoy Amphora", plays from start to finish** in the two placeholder rooms, with placeholder art and first-draft writing. Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. |
-| Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot, **Continue** picks up the last game. A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
+| Current stage | **Stage 7, Full Chapter 1: complete** (see §15 and §22): "The Case of the Backwards Stamp" in seven rooms, built from the owner's QA'd script and JSON pack, with a few small engine additions. It replaces the Stage 1–5 sample content and the Stage 5 slice, and builds on Stage 6. |
+| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. (Its two-room Chapter 1 slice was replaced in Stage 7.) Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. Stage 7 (§22): **Chapter 1, "The Case of the Backwards Stamp", plays from start to finish** in seven blockout rooms, from Itaios's House to the Dipylon Gate, with the owner's script and placeholder art. The engine gained arrival cutscenes, item trades, Driada Sense discoveries, conditional Present Clue targets and NPCs who leave a room. |
+| Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot (in Itaios's House since Stage 7), **Continue** picks up the last game. A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
 | Engine target | Godot **4.3** stable (minimum), GL Compatibility renderer |
 
 ---
@@ -132,7 +132,7 @@ src/
                            CharacterSprite.gd ✔ shared character renderer (equal partners)
                            Itaios.gd          ✔ walks on the floor (NavigationAgent2D)
                            Melo.gd            ✔ flies beside Itaios, or anywhere
-                           Npc.gd             ✔ a standing NPC, such as Master Meidias (minimal, §18)
+                           Npc.gd             ✔ a standing NPC, such as Guard Hector; can leave a room (§18, §22)
                            SparkleBurst.gd    ✔ whole-pixel star bursts (Send Melo, Potter's Eye, magic, §19)
                            HintSystem.gd      ✔ picks Melo's current hint objective and tier (§19)
                            DriadaSense.gd     ✔ the olive-leaf ring and hotspot outlines (§19)
@@ -161,9 +161,9 @@ scenes/
                            FlashbackOverlay ✔, ChapterComplete ✔, TitleScreen ✔ (the main scene),
                            SettingsMenu ✔ (Stage 6)
   rooms/ch1/ … ch5/        Room scenes, named by room ID; they inherit BaseRoom.tscn
-                           ch1_pottery_workshop.tscn ✔ (Master Meidias, the broken amphora, the stamped
-                           shard and the mended decoy), ch1_kerameikos_courtyard.tscn ✔ (the olive tree,
-                           the clay tub and the top of the giant amphora)
+                           ch1 (Stage 7, §22): ch1_house.tscn ✔, ch1_olive_lane.tscn ✔, ch1_workshop.tscn ✔,
+                           ch1_courtyard.tscn ✔, ch1_dipylon_gate.tscn ✔, ch1_pavilion.tscn ✔,
+                           ch1_pigment_alley.tscn ✔
   minigames/               Mini-game scenes: VaseReconstructionMiniGame.tscn ✔
 data/
   ui/                      Game-wide interface text: cursor.json ✔ (added in Stage 1, owner-approved),
@@ -174,8 +174,8 @@ data/
   ch1/ … ch5/              items.json, combinations.json, clues.json, suspects.json, myths.json,
                            hints.json, inspections.json, rooms.json, dialogue/*.json, and since Stage 5
                            flashbacks.json, minigames.json, chapter.json (§20)
-                           ch1: every file ✔ (the Stage 5 vertical slice), dialogue/ch1_meidias.json ✔,
-                           dialogue/ch1_vase_mended.json ✔
+                           ch1: every file ✔ (the full chapter, Stage 7), and nine conversations in
+                           dialogue/ ✔ (§22 lists them)
 art/
   backgrounds/ characters/ portraits/ items/ ui/
 audio/
@@ -220,6 +220,11 @@ Empty folders hold a `README.md` describing what goes there, because Git does no
 | Voice lines | `<line_id>.ogg` | `audio/voice/ch1/ch1_agora_0001.ogg` |
 | Input actions, JSON keys, IDs | snake_case | `toggle_satchel`, `"line_id"` |
 | GDScript | `snake_case` functions and variables, `_private` with a leading underscore, `CONSTANT_CASE`, `PascalCase` for `class_name`, signals in past tense (`item_added`) | |
+
+**Chapter 1's IDs (Stage 7).** The owner's Chapter 1 pack names items `item_<name>` (`item_kiln_stamp`), clues
+`clue_<name>`, myths `myth_<name>`, the close-up `inspect_forged_shard` and its details `hs_<name>`. They are used as
+given (§13 Q37). Item icons keep short file names through each item's `icon` (`art/items/kiln_stamp.png`). The pack's
+story flags got the `ch1_` prefix (`has_real_impression` is `ch1_has_real_impression`).
 
 ---
 
@@ -539,6 +544,24 @@ entry, and that entry (or key) is skipped.
 "hidden"?, "steam_api_name"?, "epic_id"?}]}`. §21 describes the triggers. Same rules: one red error per mistake, and
 `tools/validate_data.py` checks it.
 
+**Stage 7 additions.** Same rules, and `tools/validate_data.py` checks all of them. §22 shows them in use.
+
+- `rooms.json` hotspot `lines` gain the situation `sensed`. It plays once, the first time Melo's Driada Sense reaches the
+  hotspot. A plain hotspot needs a `sensed_flag` on its node (§17). On a `has_mythic_magic` hotspot it replaces the
+  chapter's "real magic" bark the first time.
+- Every line (in `rooms.json`, conversations, flashbacks, inspections, mini-games, hints and combinations) may carry two
+  notes that the game never shows:
+  - `pronunciation_notes`: `{"Meidias": "MEE-thee-ahs"}`, for voice actors;
+  - `direction`: a stage direction, for example `"laughing"`, or the flashback panel a caption belongs to.
+- Conversations (§18) may add:
+  - `item_starts`: `{"<item_id>": "<node_id>"}`. Using that satchel item on the speaker's `TALK` (or `EXAMINE`) hotspot
+    opens the conversation at that node, for example a trade.
+  - A `present_clue_targets` value may be a list instead of one node: `[{"required_flag"?, "node"}]`. The first entry
+    whose conditions all hold is the target. When none holds, the clue gets a wrong-clue reaction.
+- `chapter.json` may add `pronunciation_guide`: `{"<word>": "<how to say it>"}`, for voice actors.
+- The Vase Reconstruction's `settings` may add `motif`: `"apple"` (the default) or `"chicken"`, the painting on its
+  built-in stand-in amphora.
+
 ---
 
 ## 11. GDScript Standards
@@ -574,17 +597,22 @@ entry, and that entry (or key) is skipped.
   - [ ] DebugConsole and Diagnostics are unreachable in the release build.
   - [ ] No red errors in a full playthrough log.
   - [x] `run/main_scene` points to TitleScreen, not the Stage 1 sandbox (Stage 6).
-  - [ ] The Stage 1–2 sample content (the workshop and courtyard hotspots, the clay, sponge and soft-clay items, the amphora gag and their lines) is replaced by real Chapter 1 content.
+  - [x] The Stage 1–2 sample content (the workshop and courtyard hotspots, the clay, sponge and soft-clay items, the amphora gag and their lines) was replaced by real Chapter 1 content (Stage 7).
   - [x] The Stage 3 test conversation (`ch1_meidias_test`) was replaced in Stage 5 by the vertical slice's `ch1_meidias`.
-  - [ ] The placeholder Master Meidias (blockout NPC, no art) is replaced by real Chapter 1 content.
-  - [ ] The Stage 4 samples are replaced by real Chapter 1 content: the broken amphora close-up (`ch1_broken_amphora`,
-        its prop blockout and its `PixelBlockout` stand-in in `PottersEyeOverlay.tscn`), the clues `clue_purple_thread`,
-        `clue_fresh_break` and `clue_golden_apple`, the suspects Meidias and Eris, the two new myth entries,
-        `data/ch1/hints.json`, and the courtyard giant amphora's `has_mythic_magic`.
+  - [x] The placeholder Master Meidias was replaced by the script's Meidias (Stage 7). He is still a blockout NPC
+        until his art exists (see the art item below).
+  - [x] The Stage 4 samples (the broken amphora close-up, the purple thread, fresh break and golden apple clues, the
+        Eris suspect, their stories, the Stage 4 hints and the giant amphora's magic) were replaced in Stage 7 (§22).
   - [ ] Every inspection has its close-up art, so no `PixelBlockout` stand-in is ever shown.
-  - [ ] The Stage 5 vertical slice (§20: the Chapter 1 story, its flashback, the Vase Reconstruction, both conversations,
-        the hints and the extra hotspots) is checked against the final Chapter 1 script, and the stamped shard's
-        `PixelBlockout` is replaced by art.
+  - [x] The Stage 5 vertical slice was replaced in Stage 7 by the owner's final Chapter 1 script (§22).
+  - [ ] The owner approves the 67 connecting lines that Stage 7 wrote where the script has none (§22, §13 Q38), or
+        replaces them.
+  - [ ] Chapter 1's art is drawn: the seven backgrounds (`bg_ch1_<room>.png`), the close-up
+        `insp_inspect_forged_shard.png`, the flashback panels `fb_ch1_origin_memory_1.png` … `_3.png`, the puzzle picture
+        `mg_ch1_vase_reconstruction.png` (the chicken decoy), the seven item icons and five clue pictures
+        (`art/items/README.md`), and idle sprites and portraits for `mother`, `meidias`, `hector`, `exekias` and
+        `sarpedon`.
+  - [ ] Chapter 1's sounds exist: `sfx_amphora_burp`, `sfx_amphora_tones`, `sfx_incense_puff` and `sfx_goat_bleat`.
   - [ ] Every flashback panel (`fb_*.png`) and mini-game picture (`mg_*.png`) has its art.
   - [ ] Export with a **release** template, then check that F9 and `` ` `` do nothing (the DebugConsole removes itself when `OS.is_debug_build()` is false).
   - [ ] The title background (`art/backgrounds/bg_title.png`), the Settings gear (`ui_hud_settings.png`) and every
@@ -610,7 +638,8 @@ entry, and that entry (or key) is skipped.
    need no SDK: Steam Auto-Cloud and Epic's cloud saves only sync the `saves/` folder (`EXPORT_GUIDE.md`). Still to decide.
 2. **Room-specific and mini-game scripts.** *Partly answered in Stage 5:* mini-game scripts live in `src/minigames/`,
    because the Stage 5 request named `src/minigames/VaseReconstructionMiniGame.gd` (§4 updated). Room-specific scripts
-   are still open. Proposal: `src/rooms/chN/`, mirroring `scenes/`. (The Stage 5 slice did not need any.)
+   are still open. Proposal: `src/rooms/chN/`, mirroring `scenes/`. (Neither the Stage 5 slice nor the full Chapter 1
+   of Stage 7 needed any.)
 3. **Localization.** Which languages at launch? Keeping all text in `data/` keeps this possible.
 4. **Large binaries.** Use Git LFS for `art/` and `audio/`?
 5. **First-launch display.** Fullscreen or windowed? *Partly answered in Stage 6:* Settings has Windowed / Borderless
@@ -677,6 +706,32 @@ entry, and that entry (or key) is skipped.
     when going back to the title and when the window closes. A save never happens in the middle of a conversation,
     flashback or mini-game, so quitting mid-conversation goes back to the last settled moment. Is that the right promise
     for players, or should there also be a "Saved" icon when it happens?
+37. **Chapter 1's IDs.** The pack's IDs (`item_*`, `inspect_forged_shard`, `hs_*`) do not follow §5: items had no
+    prefix, inspections are `<chapter>_<thing>`, and IDs must stay unique across all five chapters, which is easier with
+    a chapter prefix. Stage 7 keeps them as given. Keep them, or rename them to `ch1_…` before Chapter 2 starts? (The
+    pack's flags already got the `ch1_` prefix.)
+38. **Lines not in the script.** The game needs short lines the script does not have: locked doors and hotspots, the
+    "that doesn't work" fallbacks, wrong-clue reactions, mini-game remarks, Mother on later visits, and 12 of the 18
+    hint objectives (the pack has hints for 6 steps). Stage 7 wrote 67 such lines in the script's voice. §22 lists them
+    all. Please approve or rewrite them.
+39. **Cutscenes.** Mother's breakfast talk (House), the arrest (Workshop) and the Pavilion arrival start by themselves
+    the first time the room fades in (`arrival_conversation_id`). Hector's shout is heard when the partners visit the
+    Shrine of Athena, and the workshop door stays shut until then. Is that how the owner pictured these scenes?
+40. **The satchel.** The script has Itaios find his satchel under the stool. The satchel is the inventory itself, so
+    picking it up gives no item: it unlocks the apron, and with it the front door. The Item Satchel bar is visible from
+    the start, and the honey figs go into it before the satchel is found. Should the bar stay hidden until then?
+41. **Exekias's confession.** Presenting the Backwards Kiln-Stamp to Exekias only works once Sarpedon has told the
+    partners about the midnight sack. Before that, it gets a wrong-clue reaction ("Hmph! That proves nothing…"), so the
+    confession follows the story, and Melo's hints point to Sarpedon first. Keep that, or let the stamp work at any time?
+42. **How the rooms join.** The pack names seven rooms but not how they connect. Stage 7 joins them like this: House –
+    Olive Lane – Workshop – Courtyard, and from the Courtyard to Pigment Alley and to the Dipylon Gate, which leads to
+    the Pavilion. The City Map pins follow that layout (§22). Is that right?
+43. **Conversation music.** No Chapter 1 conversation names a `music` track yet, so the room's music carries on (none
+    is composed yet). Which conversations should get their own track?
+44. **Meidias after the case.** After the arrest, Hector and Meidias leave the workshop and wait at the Dipylon Gate,
+    and they stay there after the case is closed. Should Meidias go home to his workshop after the finale?
+45. **Pronunciation for players.** `pronunciation_notes` and the chapter's `pronunciation_guide` are for voice actors
+    and are never shown. Should players also be able to read them, for example in the Myth & History tab?
 
 ---
 
@@ -696,6 +751,13 @@ At the end of **every** stage:
 > click **New Adventure**, pick an empty slot if asked, type any name and click **Start!**: the workshop opens and the
 > steps work as written. Where they say "every F5 is a new game", the game now remembers your progress: use a new slot,
 > or the console's `reset`, for a fresh start. The Settings menu now uses Esc in a room (Stage 6 step 6).
+>
+> **Since Stage 7, the sample content is gone.** Chapter 1 starts in Itaios's House, and its rooms, items, clues and
+> conversations come from the owner's script (§22). The Stage 1–5 manual tests below describe the old sample rooms
+> (`ch1_pottery_workshop` and `ch1_kerameikos_courtyard`) and stay as a record of what was tested then. Every feature
+> they test is still in the game, and the Stage 7 steps test them again with the new chapter. Stage 6's title screen,
+> Settings and profile steps still work as written. Where they mention Meidias in the workshop, the Broken Amphora or
+> the Painted Shards, follow the Stage 7 steps instead.
 
 - [x] **Stage 0: Foundation** (project setup only, no gameplay)
   - **Delivered:**
@@ -1538,28 +1600,235 @@ At the end of **every** stage:
       Readable font on and off, and the game uses it.
   25. **Exporting:** follow `EXPORT_GUIDE.md` §2 or §3 and run the checks in its §8.
 
+- [x] **Stage 7: Full Chapter 1, "The Case of the Backwards Stamp"** (the owner's QA'd script and JSON pack)
+  - Built on Stage 6.
+  - **Owner decisions in the request:**
+    - Seven Chapter 1 rooms in `scenes/rooms/ch1/`, each inheriting `BaseRoom.tscn`.
+    - The eight `data/ch1/` files filled in, and the whole script in `data/ch1/dialogue/`, keeping every Greek word, its
+      translation in brackets, and the `pronunciation_notes`.
+    - The Vase Reconstruction opens when the Bag of Shattered Shards is used on the workshop workbench, and gives
+      `clue_decoy_vase`. Presenting that clue to Guard Hector plays the finale and the Chapter Complete banner.
+    - Do not break the Stage 1–6 engine scripts.
+  - **Delivered:**
+    - **Seven rooms**, drawn as blockouts in the Stage 1 style (§22 has the map and the hotspots):
+      - Itaios's House (the tutorial)
+      - Sunlit Olive Lane
+      - Meidias's Workshop (640 wide, scrolls)
+      - the Kerameikos Courtyard
+      - the Dipylon Gate
+      - the Festival Display Pavilion
+      - Pigment & Clay Alley
+    - **Data:** the eight files in the request plus `flashbacks.json`, `minigames.json` and `chapter.json`, rewritten for
+      the new chapter:
+      - 7 items, 1 combination, 5 clues, 4 suspects and 5 Myth & History entries;
+      - the close-up `inspect_forged_shard`, the flashback "How We Met", and the puzzle "Mend the Shattered Amphora";
+      - 18 hint objectives;
+      - 37 hotspots with their lines.
+    - **Nine conversations** (117 lines) from the script, listed in §22. New speakers in `data/ui/speakers.json`:
+      Mother, Guard Hector, Exekias and Sarpedon. Meidias's name plate now says "Meidias".
+    - **Engine additions** (small, and every Stage 1–6 feature works as before):
+      - `BaseRoom`: arrival cutscenes (`arrival_conversation_id`, `arrival_condition`, §16).
+      - `Hotspot`: `gives_myth_id`, `sensed_flag` and `sensed_clue_id`, and an `EXAMINE` with a `conversation_id`.
+        Using an item can start a conversation (`item_starts`), and a `MELO_REACH` gives its item only once (§17).
+      - `DriadaSense`: a `hotspot_revealed` signal, for the new `sensed` lines (§10).
+      - `DialogueManager`: `item_starts`, conditional `present_clue_targets`, and the voice-actor notes
+        `pronunciation_notes` and `direction` (§18).
+      - `Npc`: `hide_when_flag`, so Hector and Meidias leave the workshop after the arrest.
+      - `Subtitles`: removes BBCode and `[greek]` tags from subtitle text, because room lines now use them.
+      - The Vase Reconstruction: the `motif` setting paints a lopsided chicken on the built-in decoy.
+      - `tools/validate_data.py` checks all of the above.
+    - **Removed:** the Stage 1–5 sample rooms `ch1_pottery_workshop` and `ch1_kerameikos_courtyard`, the conversations
+      `ch1_meidias` and `ch1_vase_mended`, and their items, clues, stories, close-up and hints. The achievement `ch1_clear`
+      now follows `ch1_complete`.
+  - **Choices made in this stage** (please confirm or change; see §13 Q37–Q45):
+    - IDs are used as the pack gives them. Flags got the `ch1_` prefix.
+    - 67 connecting lines were written where the script has none (§22 lists them).
+    - Three cutscenes start when their room fades in. Hector's shout is heard at the Shrine of Athena.
+    - Exekias confesses only once Sarpedon has told the partners about the midnight sack.
+    - How the rooms join, and where their City Map pins are.
+    - The way forward stays shut until the story allows it, and each locked thing says why:
+      - the front door until the apron is found;
+      - the lane's workshop door until Hector's shout;
+      - the Pavilion until Hector gives permission.
+    - **Never stuck:**
+      - Until the real stamp impression is made, the Pavilion shard says exactly what is missing.
+      - Melo's hints cover every step.
+      - Neither the kiln-stamp nor the impression is ever used up.
+      - Every choice menu shows at most 4 choices.
+  - **How it was verified (honest note):** **this stage has not been run in Godot.** Running Godot was not possible in
+    this session, so the owner's F5 below is its first live run.
+    - `python3 tools/validate_data.py`: **32 files, 0 errors, 0 warnings**. That covers every ID, flag, item, clue,
+      node and line ID, and each room scene's hotspots.
+    - Every changed `.gd` file parses with a GDScript parser (gdtoolkit).
+    - A script drew each room from its `.tscn` file, and every picture was checked by eye:
+      - the blockout covers the whole screen;
+      - each hotspot sits on its prop;
+      - the walk markers and entry markers stand on the floor.
+    - Each dialogue line was measured against the DialogueBox (4 lines) using a font of similar width. Long script
+      speeches were split at sentence ends into two lines by the same speaker, word for word. Godot's own font may differ
+      slightly. If a red "too long" error appears, the line still plays.
+    - The whole chain in §22 was checked by reading the data: every step can be reached, and every locked thing says why.
+    - **Not yet tried:** everything in a real window, listening by ear, Windows, macOS, gamepads and an exported build.
+
+  **Manual test: about 30 minutes. Open the project in Godot 4.3+ and press F5.**
+
+  > To start fresh, click **New Adventure** and pick an empty slot (or delete the `saves` folder first: **Project → Open
+  > User Data Folder**). Press **H** at any time: Melo's hint always names the next step. Every room is a blockout with
+  > checkerboard figures; that is expected until the art exists.
+
+  *Itaios's House (the tutorial)*
+
+  1. Click **New Adventure**, type a name and click **Start!**. The house fades in, and **Mother starts talking by
+     herself** (on the left).
+     - *Kalimera* is in blue italics, followed by *(good morning)*.
+     - The **Honey-Fig Snack** goes into the satchel with a blip.
+     - Melo swoops in, and the partners talk about the satchel and the apron.
+  2. **Locked things say why.**
+     - Click the front door (right): Itaios says he needs his satchel and apron.
+     - Click under the wooden stool (middle, on the floor): Melo says something is hiding there, and to press **Tab**.
+  3. **Driada Sense.** Press **Tab**: the ring of golden leaves, and outlines on everything. When it reaches the stool,
+     Melo says *"Opa! See that shimmer?…"*.
+  4. Click the **Satchel** under the stool: *"Aha—right under the wooden stool!…"*, and it disappears.
+  5. **Send Melo.** Hover the apron high on the rafter: **Send Melo to Apron on the Rafter**. Click it. Melo flies up in
+     sparkles, the **Clay-Smudged Apron** goes into the satchel, and she says *"Too easy!…"*.
+  6. Optional: click the **Cracked Bowl** and **Mother** again. Then click the **front door**: Sunlit Olive Lane.
+
+  *Sunlit Olive Lane*
+
+  7. Click the **Shrine of Athena** (middle): Melo wants to visit her tree first. Click the **workshop door** (right):
+     Melo wants to look around first.
+  8. **The flashback.** Click **Melo's Olive Tree**. Itaios mentions the clay smudge, then the storybook opens:
+     **"A memory: How We Met"**, three panels.
+     - Click to go on. At the end a note says **"New story in the Scroll: Driades & Sacred Olive Trees"**.
+  9. Click the **Shrine of Athena** again. Itaios tells how Athena won Athens with the first olive tree (a "new story"
+     note), and then **Guard Hector shouts** from the workshop. Melo says *"Pame"*. Click the **workshop door**.
+
+  *Meidias's Workshop*
+
+  10. **The arrest plays by itself.** Hector and Meidias stand in the workshop, and Hector arrests Meidias over the
+      "Owl Curse".
+      - Meidias mentions the **Panathenaea** (a "new story" note).
+      - When Hector leads him away, **both figures disappear**.
+      - Itaios and Melo then plan: Meidias's real stamp, and soft clay from the wheel.
+  11. **Five things to click** (the room scrolls; Itaios came in on the right):
+      - **Fresh Clay on the Potter's Wheel:** the **Soft Red Attic Clay** goes into the satchel.
+      - **Wobbly Kiln Amphora:** it hops and wobbles with a placeholder sound, and Melo says it burped at her.
+      - **Shelf of Pigment Jars:** a "new story" note, **Black-Figure vs. Red-Figure Pottery**.
+      - **Half-Finished Owl Sketch** and **Arched Window** (far left).
+      - **Meidias's Workbench** (right) only says it has good light, for now.
+  12. Press **J**: the **Suspects** tab has Citizen Meidias and Guard Hector. Then go through the door on the far left:
+      the **Kerameikos Courtyard**.
+
+  *Kerameikos Courtyard and the Dipylon Gate*
+
+  13. Talk to **Exekias** (right). He boasts, and offers **Black-figure amphorae**, **Kiln-stamp** and **We'll be back
+      soon!**. Try them, then leave. The **Clay Settling Pit** and the **Drying Amphorae** (a gag) are optional.
+  14. Walk out on the right (**Go to Dipylon Gate**).
+      - Click the **Pavilion** entrance (right): Itaios says they should ask Guard Hector first.
+  15. **Guard Hector (5 topics).** Talk to Hector (middle):
+      - **"What are the Guard's orders?"** He lets the partners into the Pavilion.
+      - **"Why do you think it's an Owl Curse?"**
+      - **"Tell us more about Athens..."** opens three more topics:
+        - the Dipylon Gate;
+        - **How does the Kerameikos Guard work?** (a story note, **Athenian Watch & Asebeia**);
+        - why a broken jar is such a big deal.
+  16. **Meidias (4 topics).** Talk to Meidias on the bench (right):
+      - **"About last night..."** opens *where he was* and *anyone suspicious* (a tall cloaked stranger).
+      - **"Your kiln-stamp was on the ostraka (clay shards)."** He gives **Meidias's Real Kiln-Stamp**, and that choice
+        disappears.
+      - **"Tell us about your rivalry with Exekias."**
+  17. **Make the impression.** Press **I**, click the **Kiln-Stamp**, then the **Soft Red Attic Clay**. Itaios and Melo
+      comment, and you get the **Real Clay Stamp Impression**. The stamp stays in the satchel.
+
+  *The Festival Display Pavilion*
+
+  18. Go through the Pavilion entrance. **The partners talk by themselves** about the empty marble pedestal.
+  19. **Potter's Eye.** Click the **Broken Clay Shard** on the floor.
+      - The close-up opens, with your round red impression at the bottom left.
+      - Click the **stamp mark in the middle of the shard**: clue **Backwards Kiln-Stamp**.
+      - Click the **broken edge** at the lower right too. Then close the close-up.
+      - (Had you come without the impression, Itaios would have said what is missing, and no close-up would open.)
+  20. **Real magic.**
+      - Click the **Shadowy Rafters** (top): Melo flies up, gets goosebumps, says to use Driada Sense first, and comes
+        back.
+      - Press **Tab**: the rafters glow **purple and gold** with a shimmering chime. Melo's wings tingle (the "giggly,
+        chaotic" magic), and you get the clue **Melo's Magic Tingle**.
+      - Click the rafters again: Melo finds the **Torn Scroll Scrap**, with the clue **Blue-Green Chalk & Star Scrap**.
+      - Click them once more: *"…a very surprised spider."*.
+      - The **Panathenaic Banner** and the **Bronze Incense Burner** (a gag) are optional.
+
+  *Pigment & Clay Alley, then back to Exekias*
+
+  21. Leave the Pavilion, go back to the Courtyard, and take the opening in the middle: **Pigment & Clay Alley**.
+  22. **The trade.** Talk to **Sarpedon**: he is too hungry to remember anything, and Melo hints about the snack.
+      - Pick **"Offer him the Honey-Fig Snack."**. Another way: say goodbye, then use the figs from the satchel on him.
+      - The figs leave the satchel, and he thanks you.
+  23. **Sarpedon (4 topics):**
+      - **Pale clay & blue-green chalk:** clue **Tall Cloaked Buyer**.
+      - **Exekias** (appears after the first topic): a sack carried into the courtyard at midnight.
+      - **Pigments & Athens rumors...** opens **Pigments** and **Athens rumors**.
+      - The **Blue Pigment Bowl** and the **Sleepy Alley Goat** (a gag) are optional.
+  24. **The contradiction.** Back in the Courtyard, talk to **Exekias**. The new topic **Midnight sack** is there.
+      - Click **Clue** and present **Tall Cloaked Buyer**: "Hmm…" and *"Hmph! That proves nothing…"*.
+      - Present the **Backwards Kiln-Stamp**: **"Aha!"**, Exekias confesses, and gives the **Bag of Shattered Shards**.
+
+  *The ending*
+
+  25. **The Vase Reconstruction.** Go to the Workshop. Click the **Bag of Shattered Shards** in the satchel, then
+      **Meidias's Workbench**.
+      - **"Mend the Shattered Amphora"** opens. The pot has a lopsided **painted chicken** on it.
+      - Mend it as in Stage 5. Ask Melo for Help works too.
+      - Click **Continue**. The partners realise it is a **fake decoy amphora**, and you get the clue **Reconstructed
+        Decoy Amphora**.
+      - In the workshop, the **Chicken Decoy Amphora** now stands on the workbench.
+  26. **Scene 7.** Go to the Dipylon Gate and talk to **Hector**: *"Back again, apprentice?…"*.
+      - **"Melo, what should we show him?"** says which clue to show.
+      - Present a wrong clue: a gentle "Hmm…" and a joke.
+      - Present the **Reconstructed Decoy Amphora**: **"Aha!"** and the finale. Itaios and Melo lay out the case, and
+        Melo ends with *"Next stop: The Agora!"*.
+  27. **Chapter Complete.**
+      - A fanfare plays, and the banner says **"Chapter 1 Complete!"** and **"The Case of the Backwards Stamp"**.
+      - It shows **"Clues found: 5 of 5"** and **"Stories found: 5 of 5"**. Stories reach 5 only if you clicked the
+        pigment shelf and asked Hector how the Guard works.
+      - The **"The Decoy Uncovered"** achievement card slides down.
+      - Click **Keep exploring**. Talk to Hector and Meidias: each has a short after-the-case line. Press **H**: Melo says
+        *"Next stop: The Agora!"*.
+  28. **Output panel:** only yellow `AssetLoader: missing …` lines, and **no red**.
+
+  *Optional checks*
+
+  29. **Data check:** in a terminal, run `python3 tools/validate_data.py`. It ends with `0 error(s), 0 warning(s)`.
+  30. **Each room on its own:** open any room in `scenes/rooms/ch1/` and press **F6**. It opens with no red errors.
+      The House, Workshop and Pavilion start their cutscene.
+  31. **Console:** press **F9**, then try `room ch1_pavilion`, `item item_shard_bag`, `minigame ch1_vase_reconstruction`
+      and `chapter`.
+
 ### Next stage (proposed, waiting for the owner's go-ahead)
-- **Stage 7, Chapter 2 and the Pause menu:**
-  - The owner's answers to §13 Q1 (store SDKs), Q28 / Q34 (after the banner) and Q32 (Readable font).
+- **Stage 8, Chapter 2 and the Pause menu:**
+  - The owner's answers to §13 Q1 (store SDKs), Q28 / Q34 (after the banner), Q32 (Readable font) and Q37–Q45
+    (Chapter 1).
   - A Pause menu (Resume, Settings, Detective Scroll, Title screen) on layer 40, if wanted instead of Esc opening Settings.
   - The first Chapter 2 rooms, so "Keep exploring" can lead on.
   - AudioManager: ducking music under voice, ready for voice acting.
 
 ---
 
-## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–6)
+## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–7)
 
 **Making a room.** Scene → *New Inherited Scene* from `scenes/core/BaseRoom.tscn`, save it as `scenes/rooms/chN/<room_id>.tscn`, then set:
 - `room_id`. The background loads from `art/backgrounds/bg_<room_id>.png`, or from `background_path` if set. The room also needs an entry in `data/chN/rooms.json` (§10) before doors and the City Map can reach it.
 - `room_size`. This is only used while the background art is missing; real art sets the size itself. Wider than 480 = a scrolling room.
 - `scale_at_top` and `scale_at_bottom` (defaults 0.78 and 1.05).
+- `arrival_conversation_id` and `arrival_condition` (Stage 7): a conversation that starts by itself once the room has
+  faded in, while the flag condition holds, for example `ch1_arrest` with `!ch1_saw_arrest`. Let the conversation set
+  that flag, so it plays once. A room run on its own with F6 starts it too.
 
 | Node | What to do with it |
 |---|---|
 | `Background` | Nothing; BaseRoom loads it. Placeholder geometry goes in a child node in the **`blockout` group**. It shows only while the background art is missing, and hides the checkerboard. |
 | `WalkableArea` | Draw the floor **outline** in its NavigationPolygon. Add a `NavigationObstacle2D` child (with *Affect Navigation Mesh* on) over each piece of furniture on the floor. BaseRoom re-bakes the floor on load, so it never goes stale. |
 | `DepthBounds/TopY`, `BottomY` | Put TopY where the floor meets the back wall and BottomY at the front edge of the floor. Only their y matters. |
-| `YSortEntities` | Itaios, Melo, NPCs, and props people can walk behind. Each prop's origin goes at its base on the floor. An NPC is a `Node2D` with `src/core/Npc.gd` and its `npc_id` set, with its origin at the feet (art: `art/characters/<npc_id>/<npc_id>_idle.png`). |
+| `YSortEntities` | Itaios, Melo, NPCs, and props people can walk behind. Each prop's origin goes at its base on the floor. An NPC is a `Node2D` with `src/core/Npc.gd` and its `npc_id` set, with its origin at the feet (art: `art/characters/<npc_id>/<npc_id>_idle.png`). Since Stage 7 its `hide_when_flag` hides it while a flag condition holds, for someone who leaves after a cutscene; hide its hotspot with the same flag. |
 | `ForegroundProps` | Things always in front of the characters. |
 | `Hotspots` | `Area2D` nodes with `src/core/Hotspot.gd` and a collision shape. Set `hotspot_id` (it must exist in `rooms.json`), `interaction_type` and `walk_marker_offset` (where Itaios stands, or where Melo flies for `MELO_REACH`; the editor draws it as a dashed line and a dot). The other properties are in §17. A `TALK` hotspot with a `conversation_id` starts that conversation (§18). |
 | `EntryMarkers` | One `EntryMarker` per way in. `Default` is used for the City Map, the console and fresh starts; add one named after each neighbouring room ID for its door. Tick `facing_left` to have the partners look left on arrival. |
@@ -1640,22 +1909,28 @@ It reports duplicate IDs and unknown items as red errors.
 
 | `interaction_type` | Cursor | What happens after Itaios (or Melo) arrives |
 |---|---|---|
-| `EXAMINE` | Look | Plays its lines |
+| `EXAMINE` | Look | Plays its lines. Since Stage 7, with a `conversation_id` it starts that conversation instead, like `TALK` |
 | `PICKUP` | Pick up | Adds `gives_item_id` to the satchel, then plays its lines |
 | `USE_TARGET` | Use | Empty-handed: its lines. With `required_item_id`: `success` lines, uses the item up (`consumes_required_item`) and sets `sets_flag`. With another item: `wrong_item` lines |
 | `TALK` | Talk | With a `conversation_id`: starts that conversation (§18). Without one: plays its lines |
 | `GAG_CLICKPOINT` | Use | Its `linked_visuals` hop and wobble in whole pixels, its `sfx` plays, then a funny line |
-| `MELO_REACH` | Send Melo | **Melo** flies to the walk marker, flutters in a burst of sparkles, gives `gives_item_id` and `gives_clue_id` if set, plays her lines and flies back. With a `conversation_id` she flies back and the conversation starts instead (Stage 4) |
+| `MELO_REACH` | Send Melo | **Melo** flies to the walk marker, flutters in a burst of sparkles, gives `gives_item_id` and `gives_clue_id` if set, plays her lines and flies back. With a `conversation_id` she flies back and the conversation starts instead (Stage 4). Since Stage 7, once its `sets_flag` is set she gives nothing again |
 | `INSPECT_ZOOM` | Inspect | Opens Potter's Eye on `inspection_id` (§19). Without one, the same as `EXAMINE` |
 | `DOOR` | Go to | Sets `sets_flag`, then `SceneRouter.go_to_room(target_room_id, target_entry_id)` |
 
 - Other properties:
   - `display_name`: empty means the name in `rooms.json`, or the target room's name for a door.
   - `required_flag`: until it is met, the `locked` lines play instead.
-  - `hide_when_flag`: when it is met, the hotspot and its `linked_visuals` disappear. For example, a picked-up clay lump hides on `ch1_took_clay_lump`.
+  - `hide_when_flag`: when it is met, the hotspot and its `linked_visuals` disappear. For example, the workshop's fresh clay hides on `ch1_took_soft_clay` once it is picked up.
   - `sets_flag`: set when the action completes.
   - `linked_visuals`: blockout or prop nodes that belong to it.
   - `hover_priority`: wins when hotspots overlap.
+  - `gives_myth_id` (Stage 7): a Myth & History entry unlocked, with a "new story" note, the first time the action
+    succeeds. Any type except `DOOR`.
+  - `sensed_flag` and `sensed_clue_id` (Stage 7): set and recorded the first time Melo's Driada Sense reaches the
+    hotspot, magic or not. Its `sensed` lines (§10) play then, once.
+  - Using a satchel item on a `TALK` or `EXAMINE` hotspot whose conversation has an `item_starts` entry for that item
+    starts the conversation at that node (Stage 7, §10). Sarpedon's honey-fig trade works this way.
   - `has_mythic_magic`: real mythic magic (Eris's meddling, not a mortal's trick). Melo's Driada Sense shows it in
     purple and gold (§19).
   - `magic_sensed_flag` (Stage 4): set the first time Driada Sense finds that magic.
@@ -1740,18 +2015,20 @@ are all reported as red errors that name the file and line. Broken lines are ski
 | `nodes` | yes | `{ "<node_id>": [ line, line, ... ] }`. A node may have no lines (a pure choice menu). |
 | `choices` | no | `{ "<node_id>": [ choice, ... ] }`: shown after that node's lines. The box fits **4** at once. |
 | `next_nodes` | no | `{ "<node_id>": "<node_id>" }`: where to go after a node's lines when it has no choices. |
-| `present_clue_targets` | no | `{ "<clue_id>": "<node_id>" }`. If present, the **Clue** button shows at every choice menu (a suspect conversation). |
+| `present_clue_targets` | no | `{ "<clue_id>": "<node_id>" }`. If present, the **Clue** button shows at every choice menu (a suspect conversation). Since Stage 7 a value may also be a list `[{ "required_flag"?, "node" }]`: the first entry whose conditions all hold is the target; if none holds, the clue counts as wrong. |
 | `wrong_clue_nodes` | with targets | Node IDs played in turn when the presented clue is not a target. |
+| `item_starts` | no | `{ "<item_id>": "<node_id>" }` (Stage 7). Using that item on the speaker's hotspot opens the conversation at that node. |
 
 | Line key | Required | Meaning |
 |---|---|---|
-| `line_id` | yes | Unique ID, for example `ch1_meidias_test_0001`. The future voice file is `audio/voice/chN/<line_id>.ogg`. |
+| `line_id` | yes | Unique ID, for example `ch1_hector_0001`. The future voice file is `audio/voice/chN/<line_id>.ogg`. |
 | `speaker` | yes | A speaker ID from `data/ui/speakers.json`. |
 | `text` | yes | BBCode plus the `[greek]` tag (§10). It must fit 4 lines; a longer line logs a red error. |
 | `side` | no | `"left"` or `"right"`. If it is left out, the speaker's current frame is used. Otherwise NPCs go right, the partners go opposite an NPC, and Itaios goes left / Melo right when only the partners talk. |
 | `expression` | no | `neutral` (default), `happy`, `surprised`, `thinking`, `worried` or `suspicious`. |
 | `set_flag`, `add_clue`, `add_myth_entry` | no | One ID or a list of IDs. These happen when the line appears. A new clue or myth shows a note and plays a sparkle. |
 | `add_item`, `remove_item` | no | One item ID or a list (Stage 5). Applied when the line appears; a new item plays the item blip. |
+| `pronunciation_notes`, `direction` | no | Notes for voice actors and artists (Stage 7): `{ "word": "how to say it" }` and a stage direction. Never shown. |
 
 | Choice key | Required | Meaning |
 |---|---|---|
@@ -1881,14 +2158,9 @@ says her lines and flies back, or flies back and starts `conversation_id`.
   A room without magic shows only gold.
 - `BaseRoom.driada_sense_started(found_magic)` is emitted when it starts.
 
-**Sample wiring (Chapter 1).**
-
-| Room | Hotspot | Feature |
-|---|---|---|
-| Workshop | `ch1_workshop_broken_amphora` (`INSPECT_ZOOM`, `inspection_id = ch1_broken_amphora`) | Potter's Eye with two details: `fresh_break` gives `clue_fresh_break` and `hist_kerameikos_potters`; `golden_apple` gives `clue_golden_apple` and `myth_apple_of_discord`. Finishing it sets `ch1_inspected_broken_amphora`. |
-| Workshop | `ch1_workshop_amphora_shelf` (`MELO_REACH`, `gives_clue_id = clue_purple_thread`, `sets_flag = ch1_found_purple_thread`) | Send Melo: sparkles and a clue |
-| Workshop | `ch1_workshop_meidias` (`TALK`, `conversation_id = ch1_meidias`; since Stage 5 his first line sets `ch1_met_meidias`) | Finishes the first hint objective, and adds Meidias to the Suspects tab |
-| Courtyard | `ch1_courtyard_giant_amphora` (`has_mythic_magic`, `magic_sensed_flag = ch1_sensed_mythic_magic`) | Driada Sense finds real magic, and Eris gets a new note |
+**Sample wiring (Chapter 1).** The Stage 4 samples this table listed were replaced in Stage 7. Chapter 1 now uses these
+features in the Pavilion: the shard's close-up (`inspect_forged_shard`), the rafters' real magic, which Driada Sense
+finds, and Send Melo to the rafters for the scroll scrap (§22).
 
 ---
 
@@ -1947,7 +2219,8 @@ says her lines and flies back, or flies back and starts `conversation_id`.
   left and the loose shards on the right; the remark strip at the bottom left; and the buttons **Ask Melo for Help**,
   **Turn pieces** and **Leave** (then **Continue**) at the bottom right.
 - The picture is `art/backgrounds/mg_<id>.png` (up to 280×176, transparent around the pot), through AssetLoader. While it
-  is missing, a built-in pale-clay amphora (100×150, drawn in code) stands in.
+  is missing, a built-in pale-clay amphora (100×150, drawn in code) stands in. Its `motif` setting (Stage 7) paints
+  Eris's golden apple on it (the default) or Chapter 1's lopsided chicken.
 - The picture is cut along jagged lines into four bands across the pot. `row_splits` says how many shards each band
   breaks into (default `[1, 2, 2, 2]`, 7 shards). Every pixel belongs to exactly one shard, so the pieces always fit.
 - Dragging (left mouse) lifts a shard with `sfx_piece_lift`. Within `magnet_radius` (30 px) of its spot it is pulled
@@ -1970,29 +2243,7 @@ says her lines and flies back, or flies back and starts `conversation_id`.
 - Since Stage 6, completing the chapter also counts as a solved puzzle (an auto-save), and **Play again** keeps the
   same profile slot, so the fresh game replaces the finished one at the next auto-save (§13 Q34). Achievements are kept.
 
-**The Chapter 1 vertical slice.** Two threads, the kiln-stamp (steps 2–6) and the magic (steps 7–8), can be followed in
-either order. Melo's hints follow `data/ch1/hints.json` in file order.
-
-| # | Where | How | What it gives | Flag set |
-|---|---|---|---|---|
-| 1 | Workshop | Talk to Meidias (`ch1_meidias`, `start`) | Myth `myth_panathenaea`. "Where did the amphora stand?" gives `clue_dust_ring` | `ch1_met_meidias` |
-| 2 | Workshop | Choice "May we borrow your kiln-stamp?" | Item `kiln_stamp` | `ch1_got_kiln_stamp` |
-| – | Workshop | Optional Stage 4 clues: the shelf (`MELO_REACH`) and the broken amphora's close-up | `clue_purple_thread`, `clue_fresh_break`, `clue_golden_apple`, two stories | `ch1_found_purple_thread`, `ch1_inspected_broken_amphora` |
-| 3 | Courtyard | Olive tree (`EXAMINE`, `flashback_id = ch1_origin_memory`) | Myth `myth_dryads` | `ch1_saw_origin_flashback` |
-| 4 | Courtyard | Clay tub (`PICKUP`, `required_flag = ch1_saw_origin_flashback`) | Item `red_clay` | `ch1_took_red_clay` |
-| 5 | Satchel | Combine `kiln_stamp` + `red_clay` (the stamp is kept) | Item `test_print` | `ch1_made_test_print` |
-| 6 | Workshop | Stamped shard (`INSPECT_ZOOM`, `required_flag = ch1_made_test_print`, close-up `ch1_forged_shard`) | `clue_backwards_stamp`, `clue_pale_clay` | `ch1_saw_backwards_stamp`, `ch1_saw_pale_clay`, `ch1_inspected_forged_shard` |
-| 7 | Courtyard | Driada Sense on the giant amphora (`has_mythic_magic`) | Reveals the amphora's top | `ch1_sensed_mythic_magic` |
-| 8 | Courtyard | Top of the giant amphora (`MELO_REACH`, `hide_when_flag = !ch1_sensed_mythic_magic`) | Item `painted_shards` | `ch1_found_painted_shards` |
-| 9 | Workshop | Use `painted_shards` on the broken amphora (`minigame_id = ch1_vase_reconstruction`) | Uses up the shards. The broken amphora hides and the mended decoy (`EXAMINE`) appears | `ch1_vase_rebuilt` |
-| 10 | Workshop | Follow-up conversation `ch1_vase_mended` | `clue_golden_apple`, `clue_whole_decoy`, `myth_apple_of_discord`, `hist_mending_pots` | `ch1_found_golden_apple` |
-| 11 | Workshop | Meidias (`evidence_start`): present `clue_whole_decoy`, then `clue_backwards_stamp` | Two "Aha!" moments | `ch1_proved_decoy`, `ch1_proved_forged_stamp` |
-| 12 | Workshop | Choice "We know what really happened!" (`finale`) | The prize amphora is found; `kiln_stamp` goes back | `ch1_found_prize_amphora`, `ch1_case_solved` |
-| 13 | – | `chapter.json`'s `complete_flag` is `ch1_case_solved` | The Chapter Complete banner | |
-
-- Meidias opens on `after_case`, `evidence_start` or `again_start` (`conditional_starts`), or `start` the first time.
-- His evidence menu offers "Melo, what should we show him?" (three versions, by what is still missing) and the stamp
-  again if it was never borrowed, so the ending can always be reached.
+**The Chapter 1 vertical slice** that Stage 5 built was replaced in Stage 7 by the full chapter. §22 has its walkthrough.
 
 **`tools/validate_data.py`** (Python 3 standard library only, in `tools/`, which Godot ignores).
 - Run `python3 tools/validate_data.py` from the project folder after every data change. It prints one line per problem
@@ -2140,3 +2391,161 @@ Statistics (`AchievementManager.record(stat, key)`; with a key, each key counts 
 - **Input:** Esc closes the open dialog or panel. Keyboard and gamepad move between buttons (`ui_*` actions).
 - It borrows the persistent SmartCursor as a plain arrow (`GameUI.set_menu_cursor(true)`), so the cursor looks the same
   everywhere.
+
+---
+
+## 22. Chapter 1: The Case of the Backwards Stamp (built in Stage 7)
+
+Chapter 1 is the owner's QA'd script and JSON pack, in seven rooms. Its data is in `data/ch1/` (`data/ch1/README.md`
+lists the files) and its rooms are in `scenes/rooms/ch1/`. The script's words are used exactly. Long speeches are split at
+sentence ends into two lines by the same speaker, so every line fits the DialogueBox. The pack's stage directions and
+pronunciation notes are kept on each line (`direction`, `pronunciation_notes`, §10) but never shown.
+
+**The rooms.** Each room joins the City Map the first time the partners walk in. Only the House is on the map at the
+start (§13 Q42).
+
+| Room (`room_id`) | Map pin | Ways out | Hotspots (type) | Notes |
+|---|---|---|---|---|
+| Itaios's House (`ch1_house`) | 70, 100 | Front door → Olive Lane (needs `ch1_got_apron`) | Mother (TALK), Cracked Bowl, Satchel (PICKUP, needs Driada Sense), Apron on the Rafter (MELO_REACH) | The tutorial. Arrival cutscene `ch1_mother` |
+| Sunlit Olive Lane (`ch1_olive_lane`) | 58, 165 | House (left); Workshop (right, needs `ch1_heard_hector_shout`) | Melo's Olive Tree (flashback), Shrine of Athena (conversation) | |
+| Meidias's Workshop (`ch1_workshop`) | 150, 158 | Olive Lane (right); Courtyard (left) | Fresh Clay (PICKUP), Shelf of Pigment Jars (a story), Wobbly Kiln Amphora (GAG), Half-Finished Owl Sketch, Arched Window, Meidias's Workbench (the mini-game), Chicken Decoy Amphora (after the mini-game) | 640 wide. Arrival cutscene `ch1_arrest`; NPCs Hector and Meidias leave after it |
+| Kerameikos Courtyard (`ch1_courtyard`) | 150, 108 | Workshop (left); Pigment Alley (middle); Dipylon Gate (right) | Exekias (TALK), Clay Settling Pit, Drying Amphorae (GAG) | |
+| Dipylon Gate (`ch1_dipylon_gate`) | 112, 84 | Courtyard (left); Pavilion (right, needs `ch1_hector_allowed_pavilion`) | Guard Hector (TALK), Meidias (TALK) | |
+| Festival Display Pavilion (`ch1_pavilion`) | 210, 128 | Dipylon Gate (left) | Broken Clay Shard (INSPECT_ZOOM), Shadowy Rafters (MELO_REACH, real magic), Panathenaic Banner, Bronze Incense Burner (GAG) | Arrival cutscene `ch1_pavilion_arrival` |
+| Pigment & Clay Alley (`ch1_pigment_alley`) | 96, 136 | Courtyard (left) | Sarpedon (TALK, the fig trade), Blue Pigment Bowl, Sleepy Alley Goat (GAG) | |
+
+**Walkthrough.** Melo's hints (`data/ch1/hints.json`, 18 objectives) follow this order, but the player need not:
+steps 8–11 go in any order, Sarpedon (16–18) can come at any time after the arrest, and steps 13–15 in any order once
+the Pavilion is open. Exekias (19) needs steps 13 and 18.
+
+| # | Where | How | What it gives | Flag set |
+|---|---|---|---|---|
+| 1 | House | Arriving: `ch1_mother` starts by itself | Item `item_honey_figs` | `ch1_house_intro_done` |
+| 2 | House | Driada Sense reaches the satchel (`sensed_flag`) | Melo's `sensed` line | `ch1_sensed_house` |
+| 3 | House | Satchel (`PICKUP`, `required_flag = ch1_sensed_house`); it gives no item (§13 Q40) | | `ch1_found_satchel` |
+| 4 | House | Apron (`MELO_REACH`, `required_flag = ch1_found_satchel`) | Item `item_apron` | `ch1_got_apron` |
+| 5 | Olive Lane | Melo's olive tree (`EXAMINE`, `flashback_id = ch1_origin_memory`) | The flashback; myth `myth_driades` | `ch1_saw_origin_flashback` |
+| 6 | Olive Lane | Shrine of Athena (`EXAMINE`, `required_flag = ch1_saw_origin_flashback`, conversation `ch1_lane_shrine`) | Myth `myth_athena_olive`; Hector's shout | `ch1_heard_hector_shout` |
+| 7 | Workshop | Arriving: `ch1_arrest` starts by itself | Myth `myth_panathenaea`; Hector and Meidias leave; both join Suspects | `ch1_meidias_led_away`, `ch1_saw_arrest` |
+| 8 | Workshop | Fresh clay on the wheel (`PICKUP`) | Item `item_soft_clay` | `ch1_took_soft_clay` |
+| 9 | Dipylon Gate | Hector (`ch1_hector`): "What are the Guard's orders?" | The Pavilion opens | `ch1_hector_allowed_pavilion` |
+| 10 | Dipylon Gate | Meidias (`ch1_meidias_gate`): "Your kiln-stamp was on the ostraka (clay shards)." | Item `item_kiln_stamp` | `ch1_has_real_stamp` |
+| 11 | Satchel | Combine `item_kiln_stamp` + `item_soft_clay` (the stamp is kept) | Item `item_real_impression` | `ch1_has_real_impression` |
+| 12 | Pavilion | Arriving: `ch1_pavilion_arrival` starts by itself | | `ch1_pavilion_arrived` |
+| 13 | Pavilion | Shard (`INSPECT_ZOOM`, `required_flag = ch1_has_real_impression`, close-up `inspect_forged_shard`): details `hs_backwards_stamp` and `hs_pale_clay` | Clue `clue_backwards_stamp` | `ch1_found_backwards_stamp`, `ch1_found_pale_clay`, `ch1_inspected_forged_shard` |
+| 14 | Pavilion | Driada Sense reaches the rafters (`has_mythic_magic`, `sensed_clue_id`) | Clue `clue_eris_tingle`; the rafters' own `sensed` lines | `ch1_sensed_eris_magic` |
+| 15 | Pavilion | Rafters (`MELO_REACH`, `required_flag = ch1_sensed_eris_magic`) | Item `item_scroll_scrap`, clue `clue_chalk_scroll` | `ch1_found_scroll_scrap` |
+| 16 | Pigment Alley | Sarpedon (`ch1_sarpedon`): "Offer him the Honey-Fig Snack.", or use `item_honey_figs` on him (`item_starts`) | The figs are eaten | `ch1_met_sarpedon`, `ch1_fed_sarpedon` |
+| 17 | Pigment Alley | Sarpedon: "Pale clay & blue-green chalk" | Clue `clue_cloaked_buyer` | `ch1_asked_sarpedon_buyer` |
+| 18 | Pigment Alley | Sarpedon: "Exekias" | The midnight sack | `ch1_heard_midnight_sack`, `ch1_sarpedon_talked` |
+| 19 | Courtyard | Exekias (`ch1_exekias`): present `clue_backwards_stamp`. The target needs `ch1_heard_midnight_sack` and `!ch1_exekias_confessed` (§13 Q41) | "Aha!", the confession, item `item_shard_bag` | `ch1_exekias_confessed` |
+| 20 | Workshop | Use `item_shard_bag` on the workbench (`USE_TARGET`, `minigame_id = ch1_vase_reconstruction`) | Uses up the bag; the chicken decoy appears on the workbench | `ch1_vase_rebuilt` |
+| 21 | Workshop | The follow-up conversation `ch1_decoy_revealed` | Clue `clue_decoy_vase` | `ch1_decoy_revealed` |
+| 22 | Dipylon Gate | Hector (opens on `evidence_start`): present `clue_decoy_vase`. Scene 7 (`finale`) | "Aha!" and the finale | `ch1_complete` |
+| 23 | – | `chapter.json`'s `complete_flag` is `ch1_complete` | The Chapter Complete banner; achievement `ch1_clear` | |
+
+- Clues: all 5 are needed to finish. Stories: 3 come on the way (steps 5–7). The other 2 are optional: the pigment
+  shelf (`myth_kerameikos`) and Hector's "How does the Kerameikos Guard work?" (`myth_asebeia`).
+- **Never stuck.** Every locked door or hotspot says what is missing. Without the impression, the shard explains how
+  to make one. The kiln-stamp and the impression are never used up. Melo's tier-3 hint always names the exact next
+  click. Hector's evidence menu has "Melo, what should we show him?".
+
+**The conversations** (`data/ch1/dialogue/`):
+
+| Conversation | Where and when | Notes |
+|---|---|---|
+| `ch1_mother` | House: arriving, then Mother on later visits (`again`) | Gives the figs |
+| `ch1_lane_shrine` | Olive Lane: the Shrine of Athena (an `EXAMINE` hotspot) | Ends with Hector's shout |
+| `ch1_arrest` | Workshop: arriving the first time | Hector's and Meidias's figures leave at "Pame, Citizen Meidias!" |
+| `ch1_hector` | Dipylon Gate | 5 topics (two menus); `evidence_start` and the finale once the decoy is found; `after_case` |
+| `ch1_meidias_gate` | Dipylon Gate | 4 topics (two menus), the kiln-stamp; `after_case` |
+| `ch1_pavilion_arrival` | Pavilion: arriving the first time | |
+| `ch1_sarpedon` | Pigment Alley | Starts hungry; the trade (`item_starts`); then 4 topics (two menus) |
+| `ch1_exekias` | Courtyard | 3 topics (Midnight sack after Sarpedon), the conditional Present Clue target |
+| `ch1_decoy_revealed` | After the Vase Reconstruction (`follow_up_conversation`) | Itaios and Melo, in identical frames |
+
+**Engine additions** (all optional, so earlier content works unchanged):
+
+| Where | What | See |
+|---|---|---|
+| `BaseRoom` | `arrival_conversation_id`, `arrival_condition` | §16 |
+| `Hotspot` | `gives_myth_id`, `sensed_flag`, `sensed_clue_id`; `EXAMINE` + `conversation_id`; item trades; `MELO_REACH` gives once | §17 |
+| `DriadaSense` | `hotspot_revealed(hotspot)` signal; `sensed` lines | §10, §19 |
+| `DialogueManager` | `item_starts`, `has_item_start()`, `start_with_item()`; conditional `present_clue_targets`; `pronunciation_notes`, `direction` | §10, §18 |
+| `Npc` | `hide_when_flag` | §16 |
+| `Subtitles` | Strips BBCode and `[greek]` tags (`TextFormat.to_plain`) | §17 |
+| `VaseReconstructionMiniGame` | `settings.motif` (`"apple"` or `"chicken"`) | §20 |
+| `tools/validate_data.py` | Checks all of the above, plus `chapter.json`'s `pronunciation_guide` | §20 |
+
+**Lines not in the script** (§13 Q38). The game needs these 67 lines, and the script does not have them. Everything else
+is the script, word for word. Their `line_id`s are in `data/ch1/` like every other line. Please approve or rewrite them.
+
+| # | Where | Line |
+|---|---|---|
+| 1 | Mother, later visits | **Mother:** Ela (come on), Itaios—Meidias is waiting! And don't forget your apron. |
+| 2 | Hector, evidence menu hint | **Melo:** Open the Clue button and show Hector our rebuilt chicken amphora! |
+| 3 | Hector, wrong clue 1 | **Hector:** Hmm. Interesting, apprentice—but that won't convince the Archons! |
+| 4 | Hector, wrong clue 2 | **Hector:** Rules are rules—evidence is evidence! And that isn't undeniable evidence. |
+| 5 | Exekias, wrong clue 1 | **Exekias:** Hmph! That proves nothing, apprentice. A potter's stamp never lies! |
+| 6 | Exekias, wrong clue 2 | **Exekias:** Is that supposed to impress me? My glaze is more interesting than that! |
+| 7 | House, cracked bowl | **Itaios:** Black on one side, red-orange on the other. Real Attic red-figure firing! |
+| 8 | House, cracked bowl | **Melo:** Fascinating. Truly. Now can we please go? |
+| 9 | House, satchel before Driada Sense | **Melo:** Something's hiding under that stool... Let me show you my Driada Sense—press Tab! |
+| 10 | House, apron before the satchel | **Melo:** First things first, sleepyhead: where's your satchel? |
+| 11 | House, door before the apron | **Itaios:** I can't go to the workshop without my satchel and my apron! |
+| 12 | Olive Lane, shrine before the flashback | **Melo:** Athena's shrine can wait a moment. Come say good morning to my tree first! |
+| 13 | Olive Lane, workshop door before Hector's shout | **Melo:** What's the rush? Olive Lane is the prettiest street in Athens. Let's look around first! |
+| 14 | Workshop, workbench (from the pack's hint text) | **Itaios:** Meidias's workbench has plenty of light for reassembling pottery. |
+| 15 | Dipylon Gate, Pavilion before Hector's permission | **Itaios:** We'd better ask Guard Hector before we go anywhere near the crime scene. |
+| 16 | Pavilion, rafters after the scrap | **Melo:** Nothing else up here but dust and a very surprised spider. |
+| 17 | Pavilion, rafters before Driada Sense | **Melo:** That beam is giving me goosebumps... Let me use my Driada Sense first! |
+| 18 | Fallback, item with item | **Itaios:** Those two don't go together—even Meidias wouldn't try that! |
+| 19 | Fallback, item with item | **Melo:** Mixing those? That's a recipe for a very confused satchel. |
+| 20 | Fallback, item on hotspot | **Melo:** Nope. Not even a Driada (tree nymph) could make that work. |
+| 21 | Fallback, item on hotspot | **Itaios:** Hmm, that doesn't belong here. |
+| 22 | Potter's Eye intro | **Itaios:** Our real stamp impression on the left, the crime-scene shard in the middle. Let's compare them! |
+| 23 | Mini-game, resume | **Melo:** Welcome back! The pieces waited for us. |
+| 24 | Mini-game, snap | **Itaios:** Click! A perfect fit. |
+| 25 | Mini-game, snap | **Melo:** Ooh, that one was tricky! |
+| 26 | Mini-game, snap | **Itaios:** Look, the painted belly is coming together. |
+| 27 | Mini-game, snap | **Melo:** We're getting good at this! |
+| 28 | Mini-game, help | **Melo:** Here, let me help! Whoosh... right where it belongs. |
+| 29 | Mini-game, help | **Melo:** A little Dryad breeze, and... there! |
+| 30 | Mini-game, help | **Melo:** Teamwork! This one goes just here. |
+| 31 | Hint: sense 1 | **Melo:** Lost something again, sleepyhead? Good thing you know a real Driada (tree nymph)! |
+| 32 | Hint: sense 2 | **Itaios:** Dryads can feel everything around them, like roots feeling the soil. Melo's Driada Sense works the same way! |
+| 33 | Hint: sense 3 | **Melo:** Press Tab, or right-click my button at the top, to use my Driada Sense! |
+| 34 | Hint: satchel 1 | **Melo:** Did you see where my Driada Sense shimmered? |
+| 35 | Hint: satchel 2 | **Itaios:** Last night I sat on my stool to sketch... and then? |
+| 36 | Hint: satchel 3 | **Melo:** Click your satchel, tucked under the wooden stool. |
+| 37 | Hint: apron 1 | **Itaios:** A potter's apprentice can't work without an apron. |
+| 38 | Hint: apron 2 | **Melo:** Some things are too high for apprentices... but not for wings! |
+| 39 | Hint: apron 3 | **Melo:** Click the apron up on the rafter, and I'll fly up and fetch it. |
+| 40 | Hint: tree 1 | **Melo:** Pame (let's go) down Olive Lane! My tree is right on the way. |
+| 41 | Hint: tree 2 | **Itaios:** Every Driada (tree nymph) is bound to her tree. Melo's still has the clay smudge from the day we met! |
+| 42 | Hint: tree 3 | **Melo:** Go out the door to Olive Lane and click my olive tree. |
+| 43 | Hint: shrine 1 | **Itaios:** We always stop at the little shrine on Olive Lane for luck. |
+| 44 | Hint: shrine 2 | **Melo:** Athena gave Athens its very first olive tree. Say thank you! |
+| 45 | Hint: shrine 3 | **Melo:** Click the Shrine of Athena on Olive Lane. |
+| 46 | Hint: workshop 1 | **Melo:** Did you hear Hector yelling? Something's wrong at the workshop! |
+| 47 | Hint: workshop 2 | **Itaios:** Meidias's workshop is at the far end of Olive Lane. |
+| 48 | Hint: workshop 3 | **Melo:** Walk through the workshop door at the end of Olive Lane. |
+| 49 | Hint: clay 1 | **Itaios:** We'll need something soft to press a real stamp into. |
+| 50 | Hint: clay 2 | **Melo:** Attic clay is full of iron, and Meidias always has some on the wheel. |
+| 51 | Hint: clay 3 | **Melo:** Pick up the fresh clay on Meidias's potter's wheel. |
+| 52 | Hint: stamp 1 | **Melo:** Meidias asked us to visit him at the Dipylon Gate. |
+| 53 | Hint: stamp 2 | **Itaios:** Dipylon means 'Two Gates.' It's just past the Kerameikos Courtyard. |
+| 54 | Hint: stamp 3 | **Melo:** Go to the Dipylon Gate, talk to Meidias and ask about his kiln-stamp. |
+| 55 | Hint: permission 1 | **Itaios:** The Pavilion is a crime scene. We should ask before we go in. |
+| 56 | Hint: permission 2 | **Melo:** Hector loves rules. Maybe he'll tell us what his orders are? |
+| 57 | Hint: permission 3 | **Melo:** Talk to Guard Hector and ask: "What are the Guard's orders?" |
+| 58 | Hint: magic 1 | **Melo:** Hector heard cackling up in the Pavilion rafters. Owls don't cackle! |
+| 59 | Hint: magic 2 | **Itaios:** If it really was magic, a Driada (tree nymph) would feel it. |
+| 60 | Hint: magic 3 | **Melo:** In the Pavilion, press Tab to use my Driada Sense on the rafters. |
+| 61 | Hint: scrap 1 | **Melo:** Something tickly is still up on that beam... |
+| 62 | Hint: scrap 2 | **Itaios:** High places are Melo's department. |
+| 63 | Hint: scrap 3 | **Melo:** Click the shadowy rafters in the Pavilion to send me up there! |
+| 64 | Hint: ask 1 | **Melo:** Sarpedon's memory is back. Time for questions! |
+| 65 | Hint: ask 2 | **Itaios:** Who bought pale clay and blue-green chalk? And what about Exekias? |
+| 66 | Hint: ask 3 | **Melo:** Talk to Sarpedon: ask about the pale clay & chalk, then about Exekias. |
+| 67 | Driada Sense, later magic | **Melo:** My wings are still tingling! Giggly, chaotic magic was up there... |

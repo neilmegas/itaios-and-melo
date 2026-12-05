@@ -1,0 +1,68 @@
+{
+  "conversation_id": "ch1_exekias",
+  "conditional_starts": [
+    {"required_flag": "ch1_met_exekias", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "exekias"
+  },
+  "present_clue_targets": {
+    "clue_backwards_stamp": [
+      {"required_flag": ["ch1_heard_midnight_sack", "!ch1_exekias_confessed"], "node": "confession"}
+    ]
+  },
+  "wrong_clue_nodes": ["wrong_clue_1", "wrong_clue_2"],
+  "nodes": {
+    "start": [
+      {"line_id": "ch1_exekias_0001", "speaker": "exekias", "expression": "happy", "text": "Ah, step aside, apprentice! You're casting a shadow over greatness! Look at this glaze—pure black-figure perfection. Unlike poor scatterbrained Meidias, [i]my[/i] amphorae don't mysteriously explode before the festival.", "set_flag": "ch1_met_exekias", "pronunciation_notes": {"Exekias": "ek-seh-KEE-ahs"}},
+      {"line_id": "ch1_exekias_0002", "speaker": "melo", "expression": "suspicious", "text": "Funny how cheerful you are about Meidias getting hauled off to the Dipylon Gate, Exekias."},
+      {"line_id": "ch1_exekias_0003", "speaker": "exekias", "expression": "happy", "text": "Cheerful? [greek=no]Ochi[/greek]—simply unsurprised! Genius requires discipline!"}
+    ],
+    "menu": [],
+    "black_figure": [
+      {"line_id": "ch1_exekias_0004", "speaker": "itaios", "expression": "happy", "text": "I have to admit, Exekias, your line work is incredible. Look how sharp those warrior shields are, Melo—in black-figure pottery, the artist paints solid black silhouettes on red clay, then carves tiny details right through the slip with a bronze needle!"},
+      {"line_id": "ch1_exekias_0005", "speaker": "exekias", "expression": "happy", "text": "Finally, someone in this neighborhood has eyes! Yes—every eyelash, every spear, carved by hand before firing! Red-figure is just a passing fad, mark my words!"}
+    ],
+    "sack": [
+      {"line_id": "ch1_exekias_0006", "speaker": "itaios", "expression": "suspicious", "text": "Sarpedon saw you tiptoeing into this courtyard around midnight carrying a heavy, clinking burlap sack. Where were you, Exekias?"},
+      {"line_id": "ch1_exekias_0007", "speaker": "exekias", "expression": "worried", "text": "Ridiculous alleyway gossip! I was... uh... collecting rare moonlight pebbles for my glaze! I never set a single sandal near that cursed Festival Pavilion!"}
+    ],
+    "stamp": [
+      {"line_id": "ch1_exekias_0008", "speaker": "exekias", "expression": "suspicious", "text": "Wait—why ask me? The [greek]Kerameikos[/greek] Guard found Meidias's own kiln-stamp pressed right into the broken [greek=clay shards]ostraka[/greek]! A potter's stamp never lies, boy. Case closed!"},
+      {"line_id": "ch1_exekias_0009", "speaker": "melo", "expression": "happy", "text": "Ooh, he just walked straight into our trap! Open the [b]Clue[/b] button and show him what we found!"}
+    ],
+    "confession": [
+      {"line_id": "ch1_exekias_0010", "speaker": "itaios", "expression": "suspicious", "text": "Actually, Exekias, a stamp [i]does[/i] lie when someone forges it! Look closely—the owl on the Pavilion shard is [b]backwards[/b] and pressed into cheap pale clay. Meidias never lost his wooden stamp!"},
+      {"line_id": "ch1_exekias_0011", "speaker": "exekias", "expression": "surprised", "text": "B-backwards?! Pale clay?! Wait... so it wasn't Meidias's amphora at all?!"},
+      {"line_id": "ch1_exekias_0012", "speaker": "melo", "expression": "suspicious", "text": "[greek=come on]Ela[/greek], Exekias! Spill it! What's inside that heavy, clinking sack you hid last night?"},
+      {"line_id": "ch1_exekias_0013", "speaker": "exekias", "expression": "worried", "text": "Alright, alright! Just don't tell the whole [greek]Kerameikos[/greek]—my reputation would never recover! Yes, I snuck into the Pavilion at midnight! Not to steal anything—I just wanted one tiny peek at how Meidias painted his owl's feathers before the [greek]Panathenaea[/greek]!"},
+      {"line_id": "ch1_exekias_0014", "speaker": "itaios", "expression": "thinking", "text": "And what did you see?"},
+      {"line_id": "ch1_exekias_0015", "speaker": "exekias", "expression": "worried", "text": "I walked straight into a [b]tall figure in a dark cloak[/b] lifting the [i]real[/i] Panathenaic Amphora off the pedestal! When they heard my footsteps, they bolted toward the [b][greek=marketplace]Agora[/greek][/b]—and dropped this heavy sack of smashed clay pieces right at my feet!"},
+      {"line_id": "ch1_exekias_0016", "speaker": "exekias", "expression": "worried", "text": "I panicked—I thought Hector would blame [i]me[/i] if he caught me standing over broken pottery! Here, take the sack, Itaios."},
+      {"line_id": "ch1_exekias_0017", "speaker": "exekias", "expression": "worried", "text": "Piece them together at Meidias's workbench—and please, clear that old scatterbrain's name. Athens isn't the same without someone to argue with.", "set_flag": "ch1_exekias_confessed", "add_item": "item_shard_bag"},
+      {"line_id": "ch1_exekias_0018", "speaker": "melo", "expression": "happy", "text": "[greek]Bravo[/greek], Exekias! Look at that—even rivals stick together. [greek=let's go]Pame[/greek] back to the workshop workbench, Itaios!"}
+    ],
+    "wrong_clue_1": [
+      {"line_id": "ch1_exekias_0019", "speaker": "exekias", "expression": "suspicious", "text": "Hmph! That proves nothing, apprentice. A potter's stamp never lies!"}
+    ],
+    "wrong_clue_2": [
+      {"line_id": "ch1_exekias_0020", "speaker": "exekias", "expression": "happy", "text": "Is that supposed to impress me? My glaze is more interesting than that!"}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "Black-figure amphorae", "next_node": "black_figure"},
+      {"label": "Midnight sack", "next_node": "sack", "required_flag": "ch1_heard_midnight_sack"},
+      {"label": "Kiln-stamp", "next_node": "stamp"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "black_figure": "menu",
+    "sack": "menu",
+    "stamp": "menu",
+    "confession": "end"
+  }
+}
