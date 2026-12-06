@@ -7,5 +7,7 @@ One script per mini-game scene in `scenes/minigames/`, with the same name. Each 
 - `AgoraPipeMiniGame.gd`: Chapter 2's Agora Pipe puzzle (turn the pipe tiles; drawn entirely in code, Stage 8).
 - `ConstellationDomeMiniGame.gd`: Chapter 3's Sky Dome (turn three bronze star-rings until the constellations match
   Kleobulina's Golden Scroll; drawn entirely in code, Stage 9).
+- `OlympianSymbolsMiniGame.gd`: Chapter 4's Olympian Crest Lock (give eight Olympians their symbols on Athena's golden
+  crest; drawn entirely in code, Stage 10).
 
 See `CLAUDE.md` at the project root for the full contract.

@@ -1,0 +1,56 @@
+{
+  "suspects": [
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "role": "Messenger of the Gods",
+      "alibi": "Zooming between Olympus, Athens and the Underworld with messages all morning.",
+      "appears_when": "ch4_met_hermes",
+      "notes": [
+        {"id": "base", "text": "Fast-talking god of travelers and merchants. Offended anyone blamed clumsy Herma riddles on him."}
+      ]
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo",
+      "role": "God of Light, Music & Prophecy",
+      "alibi": "Rehearsing with his Muse choir on his terrace for tomorrow's Panathenaea.",
+      "appears_when": "ch4_met_apollo",
+      "notes": [
+        {"id": "base", "text": "Confirmed he didn't touch the Philosophers' Grove; smelled Eris's bitter golden apples in the chaos sparks."}
+      ]
+    },
+    {
+      "id": "hephaestus_aphrodite",
+      "name": "Hephaestus & Aphrodite",
+      "role": "God of the Forge & Goddess of Beauty",
+      "alibi": "Hammering bronze (and arguing about the ash) at the Sky-Forge all afternoon.",
+      "appears_when": "ch4_met_hephaestus",
+      "portrait": "hephaestus",
+      "notes": [
+        {"id": "base", "text": "Opposite halves of an arranged Olympian marriage—manual craft vs. pure beauty. Confirmed Eris's Golden Apple crest."}
+      ]
+    },
+    {
+      "id": "athena",
+      "name": "Athena",
+      "role": "Goddess of Wisdom & Crafts",
+      "alibi": "Watching over Athens from her Sanctuary of Wisdom.",
+      "appears_when": "ch4_met_athena",
+      "notes": [
+        {"id": "base", "text": "Patron goddess of Athens. Revealed the Vault of Wisdom and granted her Olive-Leaf Seal."}
+      ]
+    },
+    {
+      "id": "eris",
+      "name": "Eris",
+      "role": "Goddess of Strife & Discord",
+      "alibi": "Claims she was enjoying a peaceful Olympian evening on the Banquet Balcony.",
+      "appears_when": "ch4_met_eris",
+      "notes": [
+        {"id": "base", "text": "Furious she wasn't invited to the Panathenaea; tossed chaos magic into Zenon's heist to make Athens panic."},
+        {"id": "eris_exposed", "text": "Grounded by Zeus and Hera; accidentally revealed Zenon is at the Acropolis!", "required_flag": "ch4_eris_exposed"}
+      ]
+    }
+  ]
+}

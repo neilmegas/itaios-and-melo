@@ -93,5 +93,45 @@
     "name": "Pegasus",
     "blip": "npc",
     "blip_pitch": 1.5
+  },
+  "hermes": {
+    "name": "Hermes",
+    "blip": "npc",
+    "blip_pitch": 1.3
+  },
+  "apollo": {
+    "name": "Apollo",
+    "blip": "npc",
+    "blip_pitch": 1.05
+  },
+  "hephaestus": {
+    "name": "Hephaestus",
+    "blip": "npc",
+    "blip_pitch": 0.75
+  },
+  "aphrodite": {
+    "name": "Aphrodite",
+    "blip": "npc",
+    "blip_pitch": 1.35
+  },
+  "athena": {
+    "name": "Athena",
+    "blip": "npc",
+    "blip_pitch": 1.1
+  },
+  "zeus": {
+    "name": "Zeus",
+    "blip": "npc",
+    "blip_pitch": 0.7
+  },
+  "hera": {
+    "name": "Hera",
+    "blip": "npc",
+    "blip_pitch": 1.0
+  },
+  "eris": {
+    "name": "Eris",
+    "blip": "npc",
+    "blip_pitch": 1.45
   }
 }

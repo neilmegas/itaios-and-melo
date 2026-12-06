@@ -11,9 +11,9 @@ stop and ask.
 
 | | |
 |---|---|
-| Current stage | **Stage 9, Full Chapter 3: complete** (see §15 and §24): "The Backwards Sundial & The Sky Dome" in six rooms around the Philosophers' Grove, built from the owner's QA'd script and JSON pack, with the three-ring Constellation Dome mini-game. Chapter 2's banner now leads into it, and Chapter 3's banner names Chapter 4, Mount Olympus. Chapters 1 and 2 (§22, §23) are unchanged. |
-| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. (Its two-room Chapter 1 slice was replaced in Stage 7.) Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. Stage 7 (§22): **Chapter 1, "The Case of the Backwards Stamp", plays from start to finish** in seven blockout rooms, from Itaios's House to the Dipylon Gate, with the owner's script and placeholder art. The engine gained arrival cutscenes, item trades, Driada Sense discoveries, conditional Present Clue targets and NPCs who leave a room. Stage 8 (§23): **Chapter 2, "The Voice of the Herma", plays from start to finish** in five blockout rooms around the Agora, with the Agora Pipe mini-game (`AgoraPipeMiniGame`). The Chapter Complete banner gained **On to Chapter N!**, the City Map shows only the current chapter's rooms, and an item used on a mini-game hotspot can say its lines first. Stage 9 (§24): **Chapter 3, "The Backwards Sundial & The Sky Dome", plays from start to finish** in six blockout rooms, with the Constellation Dome mini-game (`ConstellationDomeMiniGame`). Hotspots gained `show_when_flag`, and the banner can name the next chapter before it is built (`next_title`). |
-| Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot (in Itaios's House since Stage 7), **Continue** picks up the last game. Chapter 2 starts from Chapter 1's banner (**On to Chapter 2!**, Stage 8), and Chapter 3 from Chapter 2's (**On to Chapter 3!**, Stage 9). A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
+| Current stage | **Stage 10, Full Chapter 4: complete, not yet run in Godot** (see §15 and §25): "The Court of Mount Olympus" in five rooms on Mount Olympus, built from the owner's QA'd script and JSON pack, with the eight-god Olympian Crest Lock mini-game. Chapter 3's banner now leads into it, and Chapter 4's banner names Chapter 5, The Acropolis. Chapters 1–3 (§22–§24) are unchanged. Godot could not be run in this stage's session, so the owner's F5 is its first live run (§15). |
+| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. (Its two-room Chapter 1 slice was replaced in Stage 7.) Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. Stage 7 (§22): **Chapter 1, "The Case of the Backwards Stamp", plays from start to finish** in seven blockout rooms, from Itaios's House to the Dipylon Gate, with the owner's script and placeholder art. The engine gained arrival cutscenes, item trades, Driada Sense discoveries, conditional Present Clue targets and NPCs who leave a room. Stage 8 (§23): **Chapter 2, "The Voice of the Herma", plays from start to finish** in five blockout rooms around the Agora, with the Agora Pipe mini-game (`AgoraPipeMiniGame`). The Chapter Complete banner gained **On to Chapter N!**, the City Map shows only the current chapter's rooms, and an item used on a mini-game hotspot can say its lines first. Stage 9 (§24): **Chapter 3, "The Backwards Sundial & The Sky Dome", plays from start to finish** in six blockout rooms, with the Constellation Dome mini-game (`ConstellationDomeMiniGame`). Hotspots gained `show_when_flag`, and the banner can name the next chapter before it is built (`next_title`). Stage 10 (§25): **Chapter 4, "The Court of Mount Olympus", is built from start to finish** in five blockout rooms, with the Olympian Crest Lock mini-game (`OlympianSymbolsMiniGame`). A conversation line can open a Potter's Eye close-up or a mini-game once the conversation ends (`open_inspection`, `open_minigame`). |
+| Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot (in Itaios's House since Stage 7), **Continue** picks up the last game. Chapter 2 starts from Chapter 1's banner (**On to Chapter 2!**, Stage 8), Chapter 3 from Chapter 2's (**On to Chapter 3!**, Stage 9), and Chapter 4 from Chapter 3's (**On to Chapter 4!**, Stage 10). A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
 | Engine target | Godot **4.3** stable (minimum), GL Compatibility renderer |
 
 ---
@@ -153,7 +153,8 @@ src/
                            planned: a Pause menu
   minigames/               One script per mini-game scene, same name (owner-approved in Stage 5, §13 Q2):
                            VaseReconstructionMiniGame.gd ✔, AgoraPipeMiniGame.gd ✔ (Stage 8, §23),
-                           ConstellationDomeMiniGame.gd ✔ (Stage 9, §24)
+                           ConstellationDomeMiniGame.gd ✔ (Stage 9, §24),
+                           OlympianSymbolsMiniGame.gd ✔ (Stage 10, §25)
 scenes/
   core/                    Diagnostics.tscn ✔, BaseRoom.tscn ✔, Itaios.tscn ✔, Melo.tscn ✔
   ui/                      One scene per src/ui script: GameUI ✔, SmartCursor ✔, HUD ✔,
@@ -170,8 +171,10 @@ scenes/
                            ch3 (Stage 9, §24): ch3_sundial_courtyard.tscn ✔, ch3_scroll_library.tscn ✔,
                            ch3_muses_garden.tscn ✔, ch3_astronomer_study.tscn ✔, ch3_observatory_dome.tscn ✔,
                            ch3_starlight_overlook.tscn ✔
+                           ch4 (Stage 10, §25): ch4_cloud_gates.tscn ✔, ch4_apollo_terrace.tscn ✔, ch4_sky_forge.tscn ✔,
+                           ch4_athena_sanctuary.tscn ✔, ch4_banquet_balcony.tscn ✔
   minigames/               Mini-game scenes: VaseReconstructionMiniGame.tscn ✔, AgoraPipeMiniGame.tscn ✔ (Stage 8),
-                           ConstellationDomeMiniGame.tscn ✔ (Stage 9)
+                           ConstellationDomeMiniGame.tscn ✔ (Stage 9), OlympianSymbolsMiniGame.tscn ✔ (Stage 10)
 data/
   ui/                      Game-wide interface text: cursor.json ✔ (added in Stage 1, owner-approved),
                            hud.json ✔ (Stage 2), dialogue.json ✔, detective_scroll.json ✔, speakers.json ✔ (Stage 3),
@@ -187,6 +190,8 @@ data/
                            none) ✔ (Stage 8), and seven conversations in dialogue/ ✔ (§23 lists them)
                            ch3: every file except combinations.json and flashbacks.json ✔ (Stage 9), and nine
                            conversations in dialogue/ ✔ (§24 lists them)
+                           ch4: every file except combinations.json and flashbacks.json ✔ (Stage 10), and five
+                           conversations in dialogue/ ✔ (§25 lists them)
 art/
   backgrounds/ characters/ portraits/ items/ ui/
 audio/
@@ -245,6 +250,12 @@ chapters). Its two unprefixed flags got the `ch2_` prefix (`inspected_herma_base
 close-up `inspect_sundial_base` and its detail `hs_reflected_beam`, as the pack gives them (§13 Q37). Its four unprefixed
 flags got the `ch3_` prefix (`inspected_sundial`, `found_mirror_prism`, `eudoxus_cleared` and `saw_three_owls_sketch`
 became `ch3_inspected_sundial` and so on).
+
+**Chapter 4's IDs (Stage 10)** follow the same pattern: `item_winged_pass`, `clue_eris_apple_crest`, `myth_hermes`, the
+close-up `inspect_chaos_trinkets` and its detail `hs_golden_apple`, as the pack gives them (§13 Q37). Its five unprefixed
+flags got the `ch4_` prefix (`has_winged_pass`, `has_laurel_seal`, `found_eris_crest`, `has_athena_seal` and
+`eris_exposed` became `ch4_has_winged_pass` and so on). The pack's joint suspect `hephaestus_aphrodite` uses
+Hephaestus's portrait (`"portrait": "hephaestus"`, §13 Q75).
 
 ---
 
@@ -346,6 +357,9 @@ AssetLoader.load_font(path) -> Font                         # Stage 6: null if a
   `AudioManager.play_ui()` on SFX, with built-in chimes while missing. The title screen plays `audio/music/mus_title.ogg`.
 - Stage 9's ring chords (`sfx_star_chord_1` … `_3` in `audio/sfx/`, `AudioManager.SOUND_STAR_CHORDS`) play through
   `AudioManager.play_ui()` on SFX when a Sky Dome ring locks, with built-in lyre-like chords (C, F and G major) while missing.
+- Stage 10's crest chimes (`sfx_crest_chime_1` … `_8` in `audio/sfx/`, `AudioManager.SOUND_CREST_CHIMES`) play through
+  `AudioManager.play_ui()` on SFX when a symbol is matched on the Olympian Crest Lock, one bell per match, rising up a
+  C-major scale, with built-in bells while missing. A wrong match plays the gentle `ui_wrong_clue` chime.
 - The Settings volume sliders (Master, Music, Sound effects) call `AudioManager.set_bus_volume(bus, 0.0–1.0)` through
   `SaveManager`, which stores them in `settings.cfg` and applies them at start-up (§21). There is no Voice slider yet; the
   Voice bus follows Master. Ducking music under voice is AudioManager's job (planned, with voice acting). No bus effects yet.
@@ -615,6 +629,22 @@ entry, and that entry (or key) is skipped.
 - A room scene's Hotspot may set `show_when_flag` (§17): hidden until that condition holds. The validator checks its
   flags like `hide_when_flag`'s.
 
+**Stage 10 additions.** Same rules, and `tools/validate_data.py` checks all of them. §25 shows them in use.
+
+- Conversation lines (§18) may add `open_inspection` (an inspection ID) or `open_minigame` (a mini-game ID). When the
+  conversation reaches its end, that Potter's Eye close-up or mini-game opens. A conversation closed from outside (going
+  back to the title) opens nothing. Hephaestus's forge-lens topic and Athena's Crest Gate topic work this way.
+- `data/ui/minigames.json` gains `crest_progress` (`{placed}`, `{total}`), `crest_done`, `crest_pick` (`{name}`),
+  `crest_place` (`{item}`, `{name}`) and `crest_info`, for the Olympian Crest Lock.
+- The Olympian Crest Lock mini-game's `settings` (§20): `olympians` (up to 8, clockwise from the top), each
+  `{"id", "name", "domain", "symbol", "symbol_name"}`. `symbol` picks the picture drawn in code (`thunderbolt`,
+  `peacock_feather`, `owl`, `winged_sandal`, `lyre`, `hammer`, `dove`, `trident`), `domain` is shown when the player
+  points at the god, and `symbol_name` when they point at the symbol. `tray_order` is the order the symbols lie on the
+  tray and `help_order` the Olympians Melo helps first (both lists of Olympian IDs). Its line situations are `intro`,
+  `resume`, `snap`, `wrong`, `help` and `complete`.
+- Chapter 4's rooms are the first in the `olympus` region; their `map_position`s are inside the City Map's Mount
+  Olympus inset.
+
 ---
 
 ## 11. GDScript Standards
@@ -680,6 +710,15 @@ entry, and that entry (or key) is skipped.
         sprites for `thales`, `kleobulina`, `zenon` and `eudoxus` (48×64) and `pegasus` (96×72, §13 Q60), and
         portraits for all five. The Constellation Dome is drawn in code and needs no art.
   - [ ] Chapter 3's sounds exist: `sfx_scroll_rustle`, `sfx_sphere_whirr`, `sfx_tube_squeak` and `sfx_star_chord_1` … `_3`.
+  - [ ] Stage 10 is run in Godot for the first time and its F5 steps (§15) pass with no red errors.
+  - [ ] The owner approves the 18 connecting lines (and a few labels) that Stage 10 wrote where the Chapter 4 script
+        has none (§25, §13 Q38), or replaces them.
+  - [ ] Chapter 4's art is drawn: the five backgrounds (`bg_ch4_<room>.png`), the close-up
+        `insp_inspect_chaos_trinkets.png`, the four item icons and three clue pictures (`art/items/README.md`), and idle
+        sprites and portraits for `hermes`, `apollo`, `hephaestus`, `aphrodite`, `athena`, `zeus`, `hera` and `eris`
+        (Pegasus's art is Chapter 3's). The Olympian Crest Lock is drawn in code and needs no art.
+  - [ ] Chapter 4's sounds exist: `sfx_golden_notes`, `sfx_mirror_chime`, `sfx_clockwork_whirr`, `sfx_owl_hoot` and
+        `sfx_crest_chime_1` … `_8`.
   - [ ] The 25 Chapter 1 conversation lines that are too long for the DialogueBox in Godot's own font are split
         (§13 Q55), so a full playthrough logs no red "too long" errors.
   - [ ] Every flashback panel (`fb_*.png`) and mini-game picture (`mg_*.png`) has its art.
@@ -805,7 +844,9 @@ entry, and that entry (or key) is skipped.
     the §5 rule instead, `art/backgrounds/insp_inspect_herma_base.png` (256×192), like Chapter 1's close-up, so one
     rule covers every close-up. Until it is drawn, a pixel stand-in (a marble base with a fresh clay seam) shows. Keep
     the §5 name? *Stage 9* does the same for Chapter 3's sundial: the pack's `res://art/ui/inspect_sundial_base.png`
-    is `art/backgrounds/insp_inspect_sundial_base.png`, with its own pixel stand-in until it is drawn.
+    is `art/backgrounds/insp_inspect_sundial_base.png`, with its own pixel stand-in until it is drawn. *Stage 10* does
+    the same for Chapter 4's forge-lens: `res://art/ui/inspect_chaos_trinkets.png` is
+    `art/backgrounds/insp_inspect_chaos_trinkets.png`, with a pixel stand-in (a lens over the Echo-Pebble and the Prism).
 47. **The pipe grid's shape.** The request says "30 tiles, 5x6 grid". Stage 8 built **6 columns × 5 rows**, because a
     wide board fits the 16:9 screen and leaves room for the Bouleuterion on the left and the Herma on the right. The
     tiles are 32×32 pixels. `columns` and `rows` in `data/ch2/minigames.json` can make it 5 wide and 6 tall instead
@@ -813,13 +854,14 @@ entry, and that entry (or key) is skipped.
 48. **What carries over into Chapter 2.** **On to Chapter 2!** takes the partners to the Agora with the clues, stories,
     flags, achievements and play time of Chapter 1. The Chapter 1 satchel items are left behind (none is used again),
     so the satchel starts empty. The Detective Scroll keeps Chapter 1's clues and suspects too. Keep that, or should the
-    Scroll show only the current chapter? (**On to Chapter 3!** works the same way since Stage 9.)
+    Scroll show only the current chapter? (**On to Chapter 3!** and **On to Chapter 4!** work the same way since
+    Stages 9 and 10.)
 49. **The City Map per chapter.** Since Stage 8 the map shows only the current chapter's rooms, so in Chapter 2 the
     partners cannot travel back to Chapter 1's rooms. Should a finished chapter's rooms stay reachable (for example on a
     second map page)?
 50. **Chapter 2 achievement.** The pack has none, so Stage 8 adds none. Should there be a `ch2_clear` ("The Voice
     Silenced"?) like `ch1_clear`? (It needs a Steam and Epic entry too, §12.) The Chapter 3 pack has none either, so
-    Stage 9 adds no `ch3_clear`.
+    Stage 9 adds no `ch3_clear`, and nor has the Chapter 4 pack, so Stage 10 adds no `ch4_clear`.
 51. **The olive oil stays.** The pack does not say, so the Olive Oil Flask stays in the satchel after it oils the grate.
     Should it be used up?
 52. **How Chapter 2's rooms join.** The Agora is the hub, with a door to each of the other four rooms. Each door opens
@@ -830,7 +872,8 @@ entry, and that entry (or key) is skipped.
     Fountain House arrival and Kleon in the Bouleuterion all start by themselves the first time the room fades in.
     Is that how the owner pictured them?
 54. **"Play again" after Chapter 2.** It starts the whole game again in Itaios's House (Chapter 1), like Chapter 1's
-    banner. Should it restart Chapter 2 instead? (See Q28 and Q34.) Chapter 3's **Play again** does the same.
+    banner. Should it restart Chapter 2 instead? (See Q28 and Q34.) Chapter 3's and Chapter 4's **Play again** do the
+    same.
 55. **Chapter 1 lines too long for the box.** Stage 9 measured every conversation line of Chapters 1–3 in the real
     DialogueBox, in Godot's own font at the default 3× window. Every Chapter 2 and 3 line fits. **25 Chapter 1 lines**
     need 56 pixels in a 51-pixel box (one row too many), not only the two of Mother's that Stage 8 saw (it played only
@@ -866,6 +909,9 @@ entry, and that entry (or key) is skipped.
 63. **The name on Chapter 3's banner.** Chapter 4 is not built, so the banner says "Their next adventure: Chapter 4,
     Mount Olympus!" (`next_title` in `data/ch3/chapter.json`) with two buttons. Once Chapter 4's `chapter.json` names a
     `first_room`, **On to Chapter 4!** appears by itself with Chapter 4's real title. Is "Mount Olympus" the right name?
+    *Answered in Stage 10:* Chapter 4 exists now, so Chapter 3's banner says "Their next case: Chapter 4, The Court of
+    Mount Olympus!" with **On to Chapter 4!**. The `next_title` in `data/ch3/chapter.json` is no longer shown.
+    Chapter 4's own banner names Chapter 5 the same way: "Their next adventure: Chapter 5, The Acropolis!".
 64. **The sky puzzle's layout.** The Great Bear is on the inner ring, Lyra and Pegasus face each other on the middle
     ring, and Orion is on the outer ring; a ring stops at 12 places, and they start 5, 8 and 3 places from home. **Ask
     Melo for Help** locks one ring per press, the outer ring first. A left click turns a ring clockwise, a right click
@@ -876,6 +922,44 @@ entry, and that entry (or key) is skipped.
     ternary with two types, a local named `name`, a parameter named `text`, and a static function called through the
     autoload). They do nothing
     in play and are not red errors. May a later stage tidy them?
+66. **Chapter 4's hint wording.** The pack's tier-3 hints say "select Topic 4" (Hermes's pass) and "talk to
+    Hephaestus (Topic 1)". They are kept word for word, but the menus show no numbers, and Hermes's pass is the third
+    choice of his first menu, because his five topics share two menus (Q67). Should those two hints name the choice
+    instead (for example "ask 'May we have a Visitor's Pass?'")?
+67. **Hermes's and Apollo's topics.** Hermes's five topics plus the goodbye would make six choices, so his three
+    topics about himself (the winged sandals, the lyre, why the Olympians seem so human) share a submenu, "About Hermes
+    & the Olympians...", with "Back to the case.", as in Chapters 2 and 3 (Q56). Apollo's Topic 3 (the chaos magic and
+    Eris) is not a menu choice: it begins with Melo's "Catch, Lord Apollo!", so it plays by itself when Melo brings the
+    Golden Tuning Key back, and it gives the Laurel Harmony Seal. His Topic 4 (the Trojan War) appears after that, and
+    his Topic 2 (the lyre) goes once the key is back. Is that how the owner pictured it?
+68. **A topic that opens a close-up or a puzzle.** Hephaestus's forge-lens topic opens Potter's Eye, and Athena's
+    Crest Gate topic opens the Crest Lock, as soon as the conversation closes (`open_inspection`, `open_minigame`). The
+    rest of the forge scene (Itaios spotting the apple, Aphrodite, Hephaestus's "There's your hard proof") is the
+    close-up's own lines, and Athena's seal comes in a short follow-up once the lock is solved. A player who leaves
+    either one can reopen it from the forge-lens or the Crest Lock in the room. Is that right?
+69. **The Crest Lock's rules.** The request names eight Olympians (with Poseidon; the Twelve include Demeter, Ares,
+    Artemis and Dionysus too). Pointing at a god shows what they look after, which is the clue for their symbol. A wrong
+    match is gentle: the socket shakes, Melo or Itaios says "not quite", and the symbol goes back to the tray, with no
+    penalty. Symbols can be dragged, or clicked and then placed. **Ask Melo for Help** places one symbol per press.
+    Keep it that way? (`data/ch4/minigames.json` can change the gods, their order and Melo's order.)
+70. **The Echo-Pebble and the Prism.** They were clues in Chapters 2 and 3, not satchel items, and every earlier
+    chapter's satchel items stay behind (Q48). So Hephaestus looks at them without any item being used, and the
+    close-up shows both under his lens. Should they become satchel items that travel with the partners?
+71. **The Forge Proof-Plate and the keepsakes.** Hephaestus says "Take this etched Forge Proof-Plate", but the pack's
+    items have none, so no item is given: the clue Eris's Golden Apple Crest is the proof. The Golden Tuning Key goes back
+    to Apollo; the Winged Pass, the Laurel Harmony Seal and Athena's Olive-Leaf Seal stay in the satchel as keepsakes,
+    and the doors check flags, not items. Should there be a Proof-Plate item, and should any of them be used up?
+72. **How Chapter 4's rooms join.** A straight path up the mountain: the Cloud Gates → Apollo's Terrace (with the
+    Winged Pass) → the Sky-Forge (with the Laurel Seal) → Athena's Sanctuary (once the Golden Apple Crest is found) → the
+    Banquet Balcony (through the Crest Gate, once the lock is solved). Each door says why until then, and every room
+    leads back the way it came. The Cloud Gates have no way back to Athens. The City Map pins are in the Mount Olympus
+    inset (§25). Is that the intended order?
+73. **Eris after the case.** When Zeus and Hera ground her (`ch4_eris_banished`), Eris's figure leaves the balcony and
+    is not seen again in Chapter 4. Zeus and Hera stay, with an after-the-case line. Should she appear in Chapter 5?
+74. **Apollo's cloud-pillar.** The tuning key glints on the pillar from the start, but Send Melo works only once Apollo
+    has told the partners about his lyre; until then Melo says to ask him first. Keep that order?
+75. **One suspect for two gods.** The pack has one Suspects entry for Hephaestus & Aphrodite, so the Scroll shows
+    Hephaestus's portrait for both. Should Aphrodite get her own entry (and portrait in the Scroll)?
 
 ---
 
@@ -909,6 +993,9 @@ At the end of **every** stage:
 >
 > **Since Stage 9,** Chapter 2's banner (Stage 8, step 25) says "Their next case: Chapter 3, The Backwards Sundial &
 > The Sky Dome!" and has a third button, **On to Chapter 3!**.
+>
+> **Since Stage 10,** Chapter 3's banner (Stage 9, step 25) says "Their next case: Chapter 4, The Court of Mount
+> Olympus!" and has a third button, **On to Chapter 4!**.
 
 - [x] **Stage 0: Foundation** (project setup only, no gameplay)
   - **Delivered:**
@@ -2358,18 +2445,201 @@ At the end of **every** stage:
   32. **Console:** press **F9**, then try `room ch3_observatory_dome`, `item item_gear_key`,
       `minigame ch3_constellation_dome`, `minigame solve` and `chapter`.
 
+- [x] **Stage 10: Full Chapter 4, "The Court of Mount Olympus"** (the owner's QA'd script and JSON pack)
+  - Built on Stage 9 (still waiting in its own pull request; this branch includes it). Chapters 1–3 play as before;
+    their data and scenes are unchanged.
+  - **Owner decisions in the request:**
+    - Five Chapter 4 rooms in `scenes/rooms/ch4/`, each inheriting `BaseRoom.tscn`, on Mount Olympus.
+    - The Olympian Crest Lock mini-game (`scenes/minigames/OlympianSymbolsMiniGame.tscn` +
+      `src/minigames/OlympianSymbolsMiniGame.gd`): a round golden crest matching eight Olympians (Zeus, Hera, Athena,
+      Hermes, Apollo, Hephaestus, Aphrodite and Poseidon) to their symbols, with chimes and **Ask Melo for Help**, which
+      locks one pair into place.
+    - The `data/ch4/` files filled in from the pack, and the whole script in `data/ch4/dialogue/`, word for word.
+    - Chapter 3's Chapter Complete banner leads into `ch4_cloud_gates`.
+  - **Delivered:**
+    - **Five rooms**, drawn as blockouts in the Stage 1 style, among the clouds (§25 has the map and the hotspots):
+      - the Cloud Gates (640 wide, scrolls), with Pegasus in his cloud stable, Hermes at his pass desk, the balcony
+        overlook and the golden gates
+      - Apollo's Terrace of Light & Music, with the high cloud-pillar (the tuning key glints on top), the floating music
+        stand and the floating golden notes
+      - Hephaestus's Sky-Forge, with a flickering furnace, the anvil, the Celestial Forge-Lens, Aphrodite's rose-petal
+        mirror and the clockwork owl
+      - Athena's Sanctuary of Wisdom, with the Olympian Crest Lock on the golden Crest Gate, the sacred owl on its column
+        and the cloud-rim overlook of the Acropolis
+      - the Grand Banquet Balcony, with Zeus and Hera at the banquet table and Eris in her purple glow
+    - **The Olympian Crest Lock:**
+      - a round golden crest on the left with eight sockets, each god's name on a plaque around it, and an olive wreath
+        in the middle; the eight symbols wait on a parchment tray on the right;
+      - pointing at a god shows what they look after ("The sea, earthquakes and horses"), pointing at a symbol names it;
+      - drag a symbol onto a socket, or click it and then click a socket; a right click puts it back;
+      - a right match locks with a golden bell, each match a note higher (`AudioManager.SOUND_CREST_CHIMES`), and
+        sparkles; a wrong one shakes the socket, says "not quite", and the symbol goes back to the tray (no penalty);
+      - **Ask Melo for Help** flies one symbol to its god and locks it, so eight presses always finish it;
+      - Leave keeps the matched symbols (also in the save); everything is drawn in code, so it needs no art.
+    - **Data:** `data/ch4/` `chapter.json`, `items.json`, `clues.json`, `suspects.json`, `myths.json`,
+      `inspections.json`, `minigames.json`, `hints.json` and `rooms.json`:
+      - 4 items, 3 clues, 5 suspects and 6 Myth & History entries;
+      - the close-up `inspect_chaos_trinkets`, with a pixel stand-in picture in `PottersEyeOverlay.tscn`;
+      - 5 hint objectives, the pack's own text;
+      - 27 hotspots with their lines.
+    - **Five conversations** (115 lines) from the script, listed in §25. New speakers in `data/ui/speakers.json`:
+      Hermes, Apollo, Hephaestus, Aphrodite, Athena, Zeus, Hera and Eris.
+    - **Chapter 3 → Chapter 4:** Chapter 3's banner now says "Their next case: Chapter 4, The Court of Mount Olympus!"
+      and has **On to Chapter 4!**. It takes the partners to the Cloud Gates, leaving Chapter 3's satchel items behind.
+      Chapter 4's own banner says "Their next adventure: Chapter 5, The Acropolis!" (`next_title`).
+    - **Engine additions** (small, and every Stage 1–9 feature works as before):
+      - `DialogueManager`: the line keys `open_inspection` and `open_minigame`, and the `overlay_requested` signal;
+        `GameUI` opens the close-up or mini-game once the conversation has closed (§18).
+      - `AudioManager.SOUND_CREST_CHIMES`: eight built-in bells while `sfx_crest_chime_1` … `_8` are missing (§8).
+      - `MiniGame` and `tools/validate_data.py`: the new UI text keys and line keys.
+  - **Choices made in this stage** (please confirm or change; see §13 Q66–Q75):
+    - IDs are used as the pack gives them. Its five unprefixed flags got the `ch4_` prefix.
+    - 18 connecting lines and a few labels were written where the script has none (§25 lists them).
+    - Hermes's three topics about himself share a submenu. Apollo's Topic 3 plays when Melo brings back his key.
+    - Hephaestus's forge-lens topic and Athena's Crest Gate topic open their overlay when the conversation closes.
+    - The rooms are a straight path up the mountain, and each door opens at a story step and says why until then.
+    - Five arrival cutscenes start when their room fades in (Hermes, Apollo, the forge, Athena and the banquet).
+    - The Golden Tuning Key goes back to Apollo; the pass and the two seals stay as keepsakes. Eris leaves the balcony
+      after the case.
+    - **Never stuck:**
+      - Every locked door or hotspot says what is missing.
+      - Melo's hints cover every step.
+      - The forge-lens and the Crest Lock in the room reopen the close-up and the puzzle.
+      - Ask Melo for Help can finish the Crest Lock.
+      - The Clue button is there from the banquet's first menu, and a wrong clue costs nothing.
+  - **How it was verified (honest note):** **this stage has not been run in Godot.** Running Godot was not possible in
+    this session, so the owner's F5 below is its first live run.
+    - `python3 tools/validate_data.py`: **80 files, 0 errors, 0 warnings**. That covers every ID, flag, item, clue, node
+      and line ID, the new `open_inspection` / `open_minigame` keys, and each room scene's hotspots.
+    - Every new and changed `.gd` file parses with a GDScript parser (gdtoolkit), and the Godot 4.3 APIs they use were
+      checked by reading.
+    - A script drew each room from its `.tscn` file with its hotspots, walk markers, entry markers, floor outline and
+      obstacles over it, and every picture was checked by eye. The crest and the forge-lens stand-in were drawn and
+      checked the same way.
+    - Every Chapter 4 conversation line was measured against the DialogueBox with the font metrics Stage 9 measured in
+      Godot. Long script speeches were split at sentence ends into two lines by the same speaker, word for word. No line
+      should be too long; if a red "too long" error appears, the line still plays.
+    - The whole chain in §25 was checked by reading the data: every step can be reached, and every locked thing says why.
+    - Chapters 1–3: their data, scenes and the engine paths they use are unchanged (`git diff` on Stage 9's files).
+    - **Not yet tried:** everything in a real window, listening by ear, Windows, macOS, gamepads and an exported build.
+
+  **Manual test: about 30 minutes. Open the project in Godot 4.3+ and press F5.**
+
+  > The quickest way in is the console: start a **New Adventure**, press **F9** and type `room ch3_starlight_overlook`.
+  > Click through the Overlook's opening scene, press **F9** again and type `chapter`: Chapter 3's banner opens. (Or
+  > finish Chapter 3 as in Stage 9.) Press **H** at any time: Melo's hint names the next step. Every room is a blockout
+  > with checkerboard figures; that is expected until the art exists.
+
+  *Chapter 3 leads on*
+
+  1. **The banner.** Chapter 3's banner says **"Their next case: Chapter 4, The Court of Mount Olympus!"**, with three
+     buttons: **Keep exploring**, **On to Chapter 4!** in the middle, and **Play again**.
+  2. Click **On to Chapter 4!**. The screen fades into the **Cloud Gates**, and the satchel is empty.
+
+  *The Cloud Gates*
+
+  3. **Hermes starts by himself.** Itaios marvels at Mount Olympus, and Hermes zips in. Then his menu: **The cursed Herma
+     in the Agora**, **About Hermes & the Olympians...**, **May we have a Visitor's Pass?** and **We'll be back soon!**.
+     - **About Hermes & the Olympians...** opens *Are those really your famous winged sandals?* (a story note, **Hermes
+       & His Winged Sandals**), *Did you really invent the lyre as a baby?*, *Why do the Olympians seem so... human?*
+       (a story note, **How Ancient Greeks Viewed the Olympians**) and *Back to the case.*
+  4. Click the **golden gates** (far right, the room scrolls): Itaios says they need Hermes's permission.
+  5. Talk to Hermes and pick **May we have a Visitor's Pass?**: **Hermes's Winged Visitor Pass** goes into the satchel.
+  6. Optional: **Pegasus** in his stable (far left; a wide checkerboard figure) and the **Cloud Balcony Overlook**.
+
+  *Apollo's Terrace*
+
+  7. Go through the golden gates. **Apollo starts by himself**, complaining about his flat lyre. His menu: **Did you
+     curse the sundial and the scrolls?**, **Why is your lyre out of tune?** and **We'll be back soon!**.
+  8. Click the **High Cloud-Pillar** (top left): Melo wants to ask Apollo about his lyre first. Click the **door to the
+     forge** (right): Melo says to help Apollo first.
+  9. Ask Apollo **Why is your lyre out of tune?**. He tells of the purple-gold sparks, and the conversation closes.
+  10. **Send Melo.** Hover the pillar: **Send Melo to High Cloud-Pillar**. Melo flies up in sparkles, takes the **Golden
+      Tuning Key**, flies back, and the conversation opens by itself: *"Catch, Lord Apollo!"*. Apollo names **Eris**, the
+      key leaves the satchel, and **Apollo's Laurel Harmony Seal** goes in.
+  11. Back at his menu, the lyre topic is gone and **Tell us the full story of Eris and the Trojan War!** is there (a
+      story note, **Eris's Golden Apple & The Trojan Horse**).
+  12. Optional: the **Floating Music Stand** and the **Floating Golden Notes** (a gag with a sound).
+
+  *Hephaestus's Sky-Forge*
+
+  13. Take the right-hand door. The furnace **flickers**. **Hephaestus and Aphrodite start by themselves**, arguing.
+      Their menu: **Will you look through your forge-lens with us?**, **How did you two end up married?** (a story note,
+      **Hephaestus & Aphrodite**), **Did you build self-moving bronze statues?** and **We'll be back soon!**.
+  14. Click the **door to the sanctuary** (right): Itaios wants to find the hidden maker's mark first.
+  15. **Potter's Eye.** Pick **Will you look through your forge-lens with us?**. When the conversation closes, the
+      close-up opens by itself: the Echo-Pebble and the Sun-Spark Prism under the lens. Click the **tiny golden apple**:
+      clue **Eris's Golden Apple Crest**, and Aphrodite and Hephaestus react. Close the close-up.
+      - (Esc before finding it? Click the **Celestial Forge-Lens** in the room: the close-up opens again.)
+  16. Optional: **Aphrodite's Floating Rose-Petal Mirror** and the **Clockwork Bronze Owl** (gags with sounds).
+
+  *Athena's Sanctuary*
+
+  17. Take the right-hand door. **Athena starts by herself.** Her menu: **What is the thief trying to unlock?** (clue
+      **Athena's Vault of Wisdom**), **Are you the mastermind behind the Trojan Horse?** (a story note, **Athena: Wisdom,
+      Strategy & Craft**), **How do we get past that golden gate?** and **We'll be back soon!**.
+  18. Click the **Crest Lock** on the gate (right): Melo wants to ask Athena first. The gate itself: it won't budge.
+  19. **The Crest Lock.** Ask **How do we get past that golden gate?**. When the conversation closes,
+      **"The Olympian Crest Lock"** opens:
+      - the golden crest on the left with eight empty sockets and the gods' names; eight symbols on the tray on the
+        right; "Symbols matched: 0 of 8" at the top;
+      - point at **Poseidon**: "The sea, earthquakes and horses." shows in the box. Point at the trident: its name;
+      - drag the **Trident** onto Poseidon: a bell, sparkles, and it locks. Click the **Owl**, then click **Zeus**: the
+        socket shakes, a gentle remark, and the owl goes back to the tray;
+      - click **Ask Melo for Help**: a symbol flies to its god and locks;
+      - press **Esc** (Leave), then click the **Crest Lock** in the room: Melo says *"Welcome back!"* and the matched
+        symbols are still there;
+      - match all eight (each bell a note higher): **"The Crest Gate is open!"**. Click **Continue**.
+  20. Athena gives **Athena's Olive-Leaf Seal**. In the room, the lock is gone from the gate.
+  21. Optional: **Athena's Sacred Owl** (a gag with a hoot) and the **Cloud-Rim Overlook**.
+
+  *The Grand Banquet Balcony*
+
+  22. Go through the **Crest Gate**. **Zeus, Hera and Eris start by themselves**: Eris says the partners have no proof.
+      The menu: **Lord Zeus, what do you rule over?** (a story note, **Zeus, Hera & Xenia (Hospitality)**), **Lady Hera,
+      what is your royal emblem?** and **We'll be back soon!**. A gold **Clue** button is above the box.
+  23. **The contradiction.**
+      - Click **Clue** and present **Athena's Vault of Wisdom**: "Hmm…" and *"Ha! Is that your proof?…"*. Present
+        another wrong clue: a different reaction.
+      - Present **Eris's Golden Apple Crest**: **"Aha!"**. Eris confesses and lets slip that the cloaked thief is the
+        Head Astronomer, **Zenon** (clue **Zenon Is the Cloaked Thief**), and Hera sets her to scrubbing Olympus's pillars.
+        **Her figure leaves the balcony.** Melo ends with *"Next stop:
+        The Acropolis!"*.
+  24. **Chapter Complete.** A fanfare, and the banner: **"Chapter 4 Complete!"**, **"The Court of Mount Olympus"**,
+      **"Clues found: 3 of 3"** (if you asked Athena about the vault), **"Stories found: 6 of 6"** (if you found every
+      story note above), and **"Their next adventure: Chapter 5, The Acropolis!"**, with two buttons.
+      - Click **Keep exploring**. Talk to Zeus or Hera: Zeus sends the partners back to
+        Athens again. Press **H**: Melo is ready for the
+        Acropolis.
+  25. **City Map:** press **M**. Only Chapter 4's five rooms have pins, in the Mount Olympus corner of the map.
+  26. **Output panel:** only yellow `AssetLoader: missing …` lines, and **no red** (except the Chapter 1 lines of §13
+      Q55, if you played Chapter 1).
+
+  *Optional checks*
+
+  27. **Chapters 1–3 still work:** play Stage 7's, 8's and 9's steps. Chapter 3's banner now has the third button
+      (step 1 above).
+  28. **Saving:** in the middle of Chapter 4, go back to the title (Esc, **Title screen**) and click **Continue**: you
+      are back in the same Chapter 4 room, with the same satchel and clues. A half-done Crest Lock keeps its symbols.
+  29. **Data check:** in a terminal, run `python3 tools/validate_data.py`. It ends with `0 error(s), 0 warning(s)`.
+  30. **Each room on its own:** open any room in `scenes/rooms/ch4/` and press **F6**. It opens with no red errors and
+      starts its arrival scene. `scenes/minigames/OlympianSymbolsMiniGame.tscn` with **F6** starts the puzzle by itself.
+  31. **Console:** press **F9**, then try `room ch4_athena_sanctuary`, `item item_winged_pass`,
+      `inspect inspect_chaos_trinkets`, `minigame ch4_olympian_symbols`, `minigame solve` and `chapter`.
+
 ### Next stage (proposed, waiting for the owner's go-ahead)
-- **Stage 10, Chapter 4 (Mount Olympus) and the Pause menu:**
+- **Stage 11, Chapter 5 (The Acropolis) and the Pause menu:**
   - The owner's answers to §13 Q1 (store SDKs), Q28 / Q34 (after the banner), Q32 (Readable font), Q37–Q45
-    (Chapter 1), Q46–Q55 (Chapter 2, and the 25 long Chapter 1 lines) and Q56–Q65 (Chapter 3).
-  - Chapter 4 on Mount Olympus, from the owner's script. Its `chapter.json` naming a `first_room` makes Chapter 3's
-    banner offer **On to Chapter 4!** by itself.
+    (Chapter 1), Q46–Q55 (Chapter 2, and the 25 long Chapter 1 lines), Q56–Q65 (Chapter 3) and Q66–Q75 (Chapter 4).
+  - Stage 10's first live run in Godot, and fixes for anything it finds.
+  - Chapter 5 at the Acropolis, from the owner's script. Its `chapter.json` naming a `first_room` makes Chapter 4's
+    banner offer **On to Chapter 5!** by itself.
   - A Pause menu (Resume, Settings, Detective Scroll, Title screen) on layer 40, if wanted instead of Esc opening Settings.
   - AudioManager: ducking music under voice, ready for voice acting.
 
 ---
 
-## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–9)
+## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–10)
 
 **Making a room.** Scene → *New Inherited Scene* from `scenes/core/BaseRoom.tscn`, save it as `scenes/rooms/chN/<room_id>.tscn`, then set:
 - `room_id`. The background loads from `art/backgrounds/bg_<room_id>.png`, or from `background_path` if set. The room also needs an entry in `data/chN/rooms.json` (§10) before doors and the City Map can reach it.
@@ -2381,7 +2651,7 @@ At the end of **every** stage:
 
 | Node | What to do with it |
 |---|---|
-| `Background` | Nothing; BaseRoom loads it. Placeholder geometry goes in a child node in the **`blockout` group**. It shows only while the background art is missing, and hides the checkerboard. Since Stage 8, a blockout prop listed in a hotspot's `linked_visuals` stays hidden while the hotspot's `hide_when_flag` holds, also when the room reloads (`BaseRoom.is_blockout_shown()`). Since Stage 9 it also stays hidden until the hotspot's `show_when_flag` holds. A blockout may animate itself with an `AnimationPlayer` (Chapter 3's study lamps flicker), because it holds no art. |
+| `Background` | Nothing; BaseRoom loads it. Placeholder geometry goes in a child node in the **`blockout` group**. It shows only while the background art is missing, and hides the checkerboard. Since Stage 8, a blockout prop listed in a hotspot's `linked_visuals` stays hidden while the hotspot's `hide_when_flag` holds, also when the room reloads (`BaseRoom.is_blockout_shown()`). Since Stage 9 it also stays hidden until the hotspot's `show_when_flag` holds. A blockout may animate itself with an `AnimationPlayer` (Chapter 3's study lamps and Chapter 4's forge fire flicker), because it holds no art. |
 | `WalkableArea` | Draw the floor **outline** in its NavigationPolygon. Add a `NavigationObstacle2D` child (with *Affect Navigation Mesh* on) over each piece of furniture on the floor. BaseRoom re-bakes the floor on load, so it never goes stale. |
 | `DepthBounds/TopY`, `BottomY` | Put TopY where the floor meets the back wall and BottomY at the front edge of the floor. Only their y matters. |
 | `YSortEntities` | Itaios, Melo, NPCs, and props people can walk behind. Each prop's origin goes at its base on the floor. An NPC is a `Node2D` with `src/core/Npc.gd` and its `npc_id` set, with its origin at the feet (art: `art/characters/<npc_id>/<npc_id>_idle.png`). Since Stage 7 its `hide_when_flag` hides it while a flag condition holds, for someone who leaves after a cutscene; hide its hotspot with the same flag. Start the condition with `!` for someone who arrives later (Chapter 3's Pegasus: `!ch3_pegasus_summoned`). Its `frame_size` (default 48×64) is the art's frame size; Pegasus is 96×72 (§13 Q60). |
@@ -2594,6 +2864,7 @@ are all reported as red errors that name the file and line. Broken lines are ski
 | `set_flag`, `add_clue`, `add_myth_entry` | no | One ID or a list of IDs. These happen when the line appears. A new clue or myth shows a note and plays a sparkle. |
 | `add_item`, `remove_item` | no | One item ID or a list (Stage 5). Applied when the line appears; a new item plays the item blip. |
 | `pronunciation_notes`, `direction` | no | Notes for voice actors and artists (Stage 7): `{ "word": "how to say it" }` and a stage direction. Never shown. |
+| `open_inspection`, `open_minigame` | no | An inspection ID or a mini-game ID (Stage 10). When the conversation reaches its end, `DialogueManager` emits `overlay_requested(kind, id)` and `GameUI` opens that close-up or mini-game on the next frame. A conversation closed from outside opens nothing. |
 
 | Choice key | Required | Meaning |
 |---|---|---|
@@ -2838,6 +3109,28 @@ finds, and Send Melo to the rafters for the scroll scrap (§22).
 - Leaving keeps each ring's turn and lock (`get_progress()`), in the save too. Line situations: `intro`, `resume`,
   `snap`, `help` and `complete`.
 
+**The Olympian Crest Lock** (`ch4_olympian_symbols`, Stage 10, `OlympianSymbolsMiniGame`).
+- Layout: the title, "Symbols matched: N of M" and the instructions along the top; Athena's round golden crest on the
+  left (a rim, an olive wreath in the middle, one socket per Olympian on a ring, and each god's name on a plaque outside
+  it, clockwise from the top); a parchment tray on the right with the symbols and a box that explains what is pointed
+  at; the remark strip at the bottom left; and **Ask Melo for Help** and **Leave** (then **Continue**) at the bottom
+  right.
+- Everything is drawn in code: the crest, and each symbol as a 16×16 pixel picture shown at 1× or 2×, never at an
+  in-between size (§3). It needs no picture.
+- `olympians` lists up to 8 gods (Chapter 4: Zeus, Hera, Athena, Hermes, Apollo, Hephaestus, Aphrodite and Poseidon).
+  Pointing at a god shows their `domain` (the clue to their symbol); pointing at a symbol shows its `symbol_name`.
+- Drag a symbol onto a socket, or click it to pick it up and click a socket. A right click, or a click anywhere else,
+  puts it back. Picking one up plays `sfx_piece_lift`.
+- A right match locks: its own bell (`AudioManager.SOUND_CREST_CHIMES`, a note higher each time), sparkles, the
+  plaque turns gold, and a `snap` remark. A wrong match is gentle: the socket shakes, `ui_wrong_clue` plays, a `wrong`
+  remark, and the symbol goes back to the tray, with no penalty.
+- **Ask Melo for Help** flies the next unmatched symbol in `help_order` to its god (0.55 s) and locks it, with a `help`
+  remark.
+- When all are matched: the "Aha!" chime, the crest shines, "The Crest Gate is open!", the `complete` lines, and
+  Leave becomes Continue.
+- Leaving keeps the matched symbols (`get_progress()`: `{"placed": [olympian IDs]}`), in the save too. Line
+  situations: `intro`, `resume`, `snap`, `wrong`, `help` and `complete`.
+
 **Chapter Complete.**
 - `data/chN/chapter.json` names the chapter's `complete_flag`. When that flag becomes set, `GameUI` waits until no
   conversation, overlay, City Map or room fade is in the way, then shows the banner with `ui_chapter_complete`. It shows once per game.
@@ -2853,12 +3146,13 @@ finds, and Send Melo to the rafters for the scroll scrap (§22).
   Chapter N!" with the two buttons.
 - Since Stage 9, a chapter's `chapter.json` may name the next chapter before it is built (`next_title`). While the next
   chapter has no `first_room`, the banner then says "Their next adventure: Chapter N, <next_title>!" (`next_teaser`)
-  with the two buttons. Chapter 3 names "Mount Olympus".
+  with the two buttons. Chapter 3 named "Mount Olympus" until Stage 10 built Chapter 4; Chapter 4 names "The
+  Acropolis".
 - Since Stage 6, completing the chapter also counts as a solved puzzle (an auto-save), and **Play again** keeps the
   same profile slot, so the fresh game replaces the finished one at the next auto-save (§13 Q34). Achievements are kept.
 
 **The Chapter 1 vertical slice** that Stage 5 built was replaced in Stage 7 by the full chapter. §22 has its walkthrough,
-§23 has Chapter 2's and §24 Chapter 3's.
+§23 has Chapter 2's, §24 Chapter 3's and §25 Chapter 4's.
 
 **`tools/validate_data.py`** (Python 3 standard library only, in `tools/`, which Godot ignores).
 - Run `python3 tools/validate_data.py` from the project folder after every data change. It prints one line per problem
@@ -3424,3 +3718,121 @@ Other text written for Stage 9: the submenu labels ("About philosophers...", "Ab
 scroll!", the hotspot names "Bronze Mirror on the Arch", "Bronze Reflecting Pool" and "Brass Star-Ring Table", the four
 suspects' alibis, and the UI texts "Rings aligned: {placed} of {total}", "The sky is aligned!", "Turn the {name} ring"
 and "Their next adventure: Chapter {next}, {title}!".
+
+---
+
+## 25. Chapter 4: The Court of Mount Olympus (built in Stage 10)
+
+Chapter 4 is the owner's QA'd script and JSON pack, in five rooms on Mount Olympus. Its data is in `data/ch4/`
+(`data/ch4/README.md` lists the files) and its rooms are in `scenes/rooms/ch4/`. As in Chapters 1–3, the script's words
+are used exactly: long speeches are split at sentence ends into two lines by the same speaker. A line that says a word
+from the chapter's `pronunciation_guide` carries it in its `pronunciation_notes`, and the pack's stage directions are kept
+as `direction` (§10). The pack's hints had no speaker, so each tier was given to Itaios or Melo.
+
+The chapter starts from Chapter 3's banner (**On to Chapter 4!**, §20): `chapter.json`'s `first_room` is
+`ch4_cloud_gates`. Chapter 3's satchel items stay behind; clues, stories, flags and achievements carry over
+(§13 Q48). Its own `next_title` is "The Acropolis", so its banner names Chapter 5 before Chapter 5 exists.
+
+**The rooms.** A straight path up the mountain (§13 Q72). Each room joins the City Map the first time the partners walk
+in; the Cloud Gates are on it from the start. The map shows only Chapter 4's rooms (§13 Q49), in its Mount Olympus inset.
+
+| Room (`room_id`) | Map pin | Ways out | Hotspots (type) | Notes |
+|---|---|---|---|---|
+| The Cloud Gates (`ch4_cloud_gates`) | 404, 92 | Apollo's Terrace (the golden gates, far right, needs `ch4_has_winged_pass`) | Hermes (TALK), Pegasus in the Cloud Stable, Cloud Balcony Overlook | 640 wide. Arrival cutscene `ch4_hermes`. NPCs Pegasus (96×72 frames, Chapter 3's art, §13 Q60) and Hermes |
+| Apollo's Terrace of Light & Music (`ch4_apollo_terrace`) | 386, 80 | Cloud Gates (left); Sky-Forge (right, needs `ch4_has_laurel_seal`) | Apollo (TALK), High Cloud-Pillar (MELO_REACH), Floating Music Stand, Floating Golden Notes (GAG) | Arrival cutscene `ch4_apollo` |
+| Hephaestus's Sky-Forge (`ch4_sky_forge`) | 432, 86 | Terrace (left); Sanctuary (right, needs `ch4_found_eris_crest`) | Hephaestus (TALK), Aphrodite (TALK), Celestial Forge-Lens (INSPECT_ZOOM), Aphrodite's Floating Rose-Petal Mirror (GAG), Clockwork Bronze Owl (GAG) | Arrival cutscene `ch4_sky_forge`. The furnace flickers (an `AnimationPlayer` in the blockout) |
+| Athena's Sanctuary of Wisdom (`ch4_athena_sanctuary`) | 420, 70 | Forge (left); Banquet Balcony (the Crest Gate, right, needs `ch4_crest_unlocked`) | Athena (TALK), Olympian Crest Lock (EXAMINE, the mini-game), Athena's Sacred Owl (GAG), Cloud-Rim Overlook | Arrival cutscene `ch4_athena`. The Crest Lock and the gate's bars hide once it is solved |
+| Grand Banquet Balcony (`ch4_banquet_balcony`) | 408, 58 | Sanctuary (left) | Zeus, Hera and Eris (TALK, one conversation) | Arrival cutscene `ch4_banquet`. Eris leaves after the case (§13 Q73) |
+
+**Walkthrough.** Melo's hints (`data/ch4/hints.json`, 5 objectives, the pack's own text, §13 Q66) follow this order.
+The optional story topics, Athena's vault and the gags can come at any time.
+
+| # | Where | How | What it gives | Flag set |
+|---|---|---|---|---|
+| 1 | Cloud Gates | Arriving: `ch4_hermes` starts by itself | | `ch4_met_hermes` |
+| 2 | Cloud Gates | Hermes: "May we have a Visitor's Pass?" | Item `item_winged_pass`; the golden gates open | `ch4_has_winged_pass` |
+| 3 | Terrace | Arriving: `ch4_apollo` starts by itself | | `ch4_met_apollo` |
+| 4 | Terrace | Apollo: "Why is your lyre out of tune?" (the conversation closes after it) | The pillar can be reached | `ch4_asked_apollo_lyre` |
+| 5 | Terrace | Pillar (`MELO_REACH`, `required_flag = ch4_asked_apollo_lyre`, `conversation_id = ch4_apollo`): Melo fetches the key, then the conversation opens at `key_returned` (Topic 3, §13 Q67) | Item `item_tuning_key`, given back at once for `item_laurel_seal`; the forge door opens | `ch4_got_tuning_key`, `ch4_has_laurel_seal` |
+| 6 | Forge | Arriving: `ch4_sky_forge` starts by itself | | `ch4_met_hephaestus` |
+| 7 | Forge | Hephaestus or Aphrodite: "Will you look through your forge-lens with us?" (`open_inspection`) | Potter's Eye opens on `inspect_chaos_trinkets` when the conversation closes; the Celestial Forge-Lens reopens it | `ch4_asked_forge_lens` |
+| 8 | Forge | Close-up detail `hs_golden_apple` | Clue `clue_eris_apple_crest`; the sanctuary door opens | `ch4_found_eris_crest` |
+| 9 | Sanctuary | Arriving: `ch4_athena` starts by itself | | `ch4_met_athena` |
+| 10 | Sanctuary | Athena: "How do we get past that golden gate?" (`open_minigame`) | The Crest Lock opens when the conversation closes; the Olympian Crest Lock hotspot reopens it | `ch4_asked_athena_gate` |
+| 11 | Sanctuary | Solve the Crest Lock; its follow-up `ch4_athena` opens at `seal` | Item `item_athena_seal`; the lock hides and the Crest Gate opens | `ch4_crest_unlocked`, `ch4_has_athena_seal` |
+| 12 | Banquet | Arriving: `ch4_banquet` starts by itself | | `ch4_met_eris` |
+| 13 | Banquet | Present `clue_eris_apple_crest` (target while `!ch4_complete`) | "Aha!", Eris's confession, clue `clue_zenon_culprit`; Eris leaves | `ch4_eris_exposed`, `ch4_eris_banished`, `ch4_complete` |
+| 14 | – | `chapter.json`'s `complete_flag` is `ch4_complete` | The Chapter Complete banner ("Their next adventure: Chapter 5, The Acropolis!") | |
+
+- Clues: 1 is needed to finish (the Golden Apple Crest) and 1 comes with the finale (Zenon); Athena's "What is the thief
+  trying to unlock?" (`clue_vault_of_wisdom`, flag `ch4_asked_athena_vault`) is the third. Stories: all 6 are optional
+  topics: Hermes's winged sandals (`myth_hermes`) and "Why do the Olympians seem so... human?"
+  (`myth_olympians_nature`), Apollo's Trojan War (`myth_trojan_war`, once the Laurel Seal is given), the forge's "How did
+  you two end up married?" (`myth_hephaestus_aphrodite`), Athena's "Are you the mastermind behind the Trojan Horse?"
+  (`myth_athena_wisdom`) and Zeus's "Lord Zeus, what do you rule over?" (`myth_zeus_hera`).
+- Suspects: each god joins the Suspects tab when met (`appears_when`); Eris gets a note once she is exposed.
+- Chapter 4 has no `combinations.json` (Chapter 1's fallback lines play, §10) and no Driada Sense step: the pack names
+  none, so no hotspot has `has_mythic_magic`. Tab still outlines every hotspot.
+- **Never stuck.** Every locked door or hotspot says what is missing. Melo's tier-3 hint always names the next step.
+  The forge-lens and the Crest Lock in the room reopen the close-up and the puzzle, and Ask Melo for Help can finish the
+  puzzle. The banquet's Clue button is there from its first menu, and a wrong clue costs nothing.
+
+**The conversations** (`data/ch4/dialogue/`):
+
+| Conversation | Where and when | Notes |
+|---|---|---|
+| `ch4_hermes` | Cloud Gates: arriving, then Hermes | Scene 1: 5 topics (two menus, "About Hermes & the Olympians...", §13 Q67); the Visitor's Pass |
+| `ch4_apollo` | Terrace: arriving, Apollo, and after Melo fetches the key | Scene 2: Topics 1, 2 and 4 in the menu (4 once the Laurel Seal is given, 2 until then); Topic 3 (`key_returned`) plays when the key comes back |
+| `ch4_sky_forge` | Forge: arriving, then Hephaestus or Aphrodite | Scene 3: 3 topics; the forge-lens topic opens Potter's Eye (`open_inspection`) |
+| `ch4_athena` | Sanctuary: arriving, Athena, and after the Crest Lock (`follow_up_conversation`) | Scene 4: 3 topics; the gate topic opens the Crest Lock (`open_minigame`); `seal` gives the Olive-Leaf Seal |
+| `ch4_banquet` | Banquet Balcony: arriving, then Zeus, Hera or Eris | Scene 5: 2 topics, Present Clue with two wrong-clue reactions, Eris exposed and Zenon named, then `after_case` |
+
+The rest of the forge scene (Itaios spotting the apple, Aphrodite's outburst and Hephaestus's "There's your hard proof")
+is the close-up's own lines in `inspections.json` (§13 Q68). The mini-game's lines are in `minigames.json`, and the
+optional hotspots' lines in `rooms.json`.
+
+**Engine additions** (all optional, so earlier content works unchanged):
+
+| Where | What | See |
+|---|---|---|
+| `DialogueManager`, `GameUI` | The line keys `open_inspection` and `open_minigame`; the `overlay_requested` signal | §10, §18 |
+| `AudioManager` | `SOUND_CREST_CHIMES` and eight built-in bells | §8 |
+| `OlympianSymbolsMiniGame` | The Olympian Crest Lock and its `settings` | §10, §20 |
+| `PottersEyeOverlay.tscn` | The `inspect_chaos_trinkets` pixel stand-in | §19 |
+| `MiniGame`, `tools/validate_data.py` | The new UI text keys and line keys | §20 |
+
+**Lines not in the script** (§13 Q38). The game needs these 18 lines, and the script does not have them. Their
+`line_id`s are in `data/ch4/` like every other line. Please approve or rewrite them.
+
+| # | Where | Line |
+|---|---|---|
+| 1 | Cloud Gates, golden gates before the pass | **Itaios:** Those golden gates are sealed tight. We'll need Lord Hermes's permission to go any further! |
+| 2 | Terrace, cloud-pillar before the lyre topic | **Melo:** Something is glinting way up on that cloud-pillar... Let's ask Lord Apollo why his lyre sounds so sad first! |
+| 3 | Terrace, forge door before the Laurel Seal | **Melo:** Apollo's lyre still sounds like a frog in a bucket. Let's help him first—he might know who's behind those sparks! |
+| 4 | Forge, forge-lens before the lens topic | **Itaios:** That's Lord Hephaestus's forge-lens. Let's ask him before we touch it! |
+| 5 | Forge, sanctuary door before the Golden Apple Crest | **Itaios:** Let's find that hidden maker's mark first. Then we'll have real proof for Lady Athena! |
+| 6 | Sanctuary, Crest Lock before the gate topic | **Melo:** Ooh, a golden lock covered in Olympian symbols! Let's ask Lady Athena about it first. |
+| 7 | Sanctuary, Crest Gate before the lock is solved | **Itaios:** The Crest Gate won't budge until every Olympian symbol is in its place. |
+| 8 | Eris, wrong clue 1 | **Eris:** Ha! Is *that* your proof? Even a sleepy satyr could do better! |
+| 9 | Eris, wrong clue 2 | **Eris:** Boring! Lord Zeus, these little mortals are wasting your whole evening! |
+| 10 | Mini-game, intro | **Itaios:** Eight Olympians around the crest, and eight symbols. Let's give every god the symbol that belongs to them! |
+| 11 | Mini-game, resume | **Melo:** Welcome back! The Olympians waited for us. |
+| 12 | Mini-game, snap | **Melo:** Perfect match! Listen to it chime! |
+| 13 | Mini-game, snap | **Itaios:** Click! That one belongs right there. |
+| 14 | Mini-game, wrong | **Melo:** Hmm, not quite! Think about what that god looks after. |
+| 15 | Mini-game, wrong | **Itaios:** That symbol belongs to somebody else. Let's try another god! |
+| 16 | Mini-game, help | **Melo:** Psst—this one's easy for a Dryad! There! |
+| 17 | Mini-game, help | **Melo:** Here, I'll fly this one over for you! |
+| 18 | Mini-game, complete | **Melo:** All eight Olympians, all eight symbols! The Crest Gate is opening! |
+
+Script lines used twice: Zeus's farewell (*"Well done, brave potter's apprentice…"* and *"Hold high Athena's
+Olive-Leaf Seal…"*: the finale and `after_case`), and Melo's last line of the chapter (*"Next stop: The Acropolis!
+Pame!"*: the finale and the hints' `all_done`).
+
+Other text written for Stage 10: most choice labels (the script names topics, not questions, for example "The cursed
+Herma in the Agora" and "Did you curse the sundial and the scrolls?"), the submenu labels ("About Hermes & the
+Olympians...", "Back to the case.", "We'll be back soon!"), the hotspot names "Pegasus in the Cloud Stable" and "High
+Cloud-Pillar", the mini-game's title "The Olympian Crest Lock", its instructions "Give each Olympian their symbol!", the
+eight gods' domains and symbol names, the five suspects' alibis, and the UI texts "Symbols matched: {placed} of
+{total}", "The Crest Gate is open!", "Pick up the {name}", "Give the {item} to {name}" and "Point at a god or a symbol
+to learn more!".

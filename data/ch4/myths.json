@@ -1,0 +1,40 @@
+{
+  "myths": [
+    {
+      "id": "myth_hermes",
+      "title": "Hermes & His Winged Sandals",
+      "kind": "myth",
+      "text": "Messenger of the Olympians and protector of travelers, merchants, and clever bargains, Hermes invented the first lyre from a tortoise shell as a baby and carries the twin-snaked kerykeion (herald's staff)."
+    },
+    {
+      "id": "myth_olympians_nature",
+      "title": "How Ancient Greeks Viewed the Olympians",
+      "kind": "myth",
+      "text": "Unlike distant rule-making deities, the Greek Olympians were seen as an immensely powerful, deeply human family running parts of nature and life. Mortals honored specific gods for favors—and the gods themselves felt jealousy, pride, joy, and grudges."
+    },
+    {
+      "id": "myth_trojan_war",
+      "title": "Eris's Golden Apple & The Trojan Horse",
+      "kind": "myth",
+      "text": "Furious at not being invited to a wedding, Eris tossed a Golden Apple marked 'To the Fairest' among Hera, Athena, and Aphrodite—sparking the ten-year Trojan War. It ended with the hollow Wooden Horse, credited to Odysseus but inspired by Athena's wisdom."
+    },
+    {
+      "id": "myth_hephaestus_aphrodite",
+      "title": "Hephaestus & Aphrodite",
+      "kind": "myth",
+      "text": "In Greek myth, Zeus wed radiant Aphrodite (pure beauty and grace) to soot-streaked Hephaestus (fire, forge, and hard manual labor)—highlighting the timeless contrast between effortless beauty and the sweat that builds the world."
+    },
+    {
+      "id": "myth_athena_wisdom",
+      "title": "Athena: Wisdom, Strategy & Craft",
+      "kind": "myth",
+      "text": "Patron goddess of Athens, Athena championed clever strategy, weaving, architecture, and pottery—always valuing a sharp mind over reckless brute force."
+    },
+    {
+      "id": "myth_zeus_hera",
+      "title": "Zeus, Hera & Xenia (Hospitality)",
+      "kind": "myth",
+      "text": "King Zeus ruled the sky and enforced Xenia—the sacred Greek law of treating guests and travelers with kindness—beside Queen Hera, goddess of marriage and family, symbolized by the sharp-eyed peacock."
+    }
+  ]
+}

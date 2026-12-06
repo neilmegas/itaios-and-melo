@@ -1,0 +1,49 @@
+{
+  "conversation_id": "ch4_sky_forge",
+  "conditional_starts": [
+    {"required_flag": "ch4_met_hephaestus", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "aphrodite"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch4_sky_forge_0001", "speaker": "aphrodite", "expression": "worried", "text": "Honestly, Hephaestus—must you pound that dreadful bronze [i]every[/i] single afternoon?! A speck of ash nearly landed on my golden sandal! I am the goddess of [b]beauty and grace[/b], not a chimney sweep!", "set_flag": "ch4_met_hephaestus", "pronunciation_notes": {"Hephaestus": "ee-FEH-stohs"}},
+      {"line_id": "ch4_sky_forge_0002", "speaker": "hephaestus", "expression": "suspicious", "text": "And I am the god of the [b]forge[/b], Aphrodite. Nothing worth keeping—not your golden mirror, not Zeus's thunderbolts, not Hermes's winged sandals—gets made without heat, sweat, and calloused hands.", "pronunciation_notes": {"Hermes": "ER-mees", "Aphrodite": "ah-froh-THEE-tee", "Zeus": "ZEFS"}},
+      {"line_id": "ch4_sky_forge_0003", "speaker": "aphrodite", "expression": "suspicious", "text": "Ugh! Remind me again why Zeus thought marrying pure radiance to brute manual labor was a clever idea...", "pronunciation_notes": {"Zeus": "ZEFS"}},
+      {"line_id": "ch4_sky_forge_0004", "speaker": "itaios", "expression": "happy", "text": "[greek=good morning]Kalimera[/greek], Lord Hephaestus... Lady Aphrodite!", "pronunciation_notes": {"Hephaestus": "ee-FEH-stohs", "Aphrodite": "ah-froh-THEE-tee"}},
+      {"line_id": "ch4_sky_forge_0005", "speaker": "itaios", "expression": "happy", "text": "Actually, Lord Hephaestus—as a potter's apprentice from the [greek]Kerameikos[/greek], I know a tiny bit about hot kilns and dirty hands. Your bronze work is [i]incredible[/i]!", "pronunciation_notes": {"Hephaestus": "ee-FEH-stohs"}},
+      {"line_id": "ch4_sky_forge_0006", "speaker": "hephaestus", "expression": "happy", "text": "Ha! Listen to this boy, Aphrodite! Clay under his fingernails and soot on his tunic—[i]finally[/i], a visitor on Olympus who understands honest craft! Welcome to my Sky-Forge, kid!", "pronunciation_notes": {"Olympus": "oh-LEEM-pohs", "Aphrodite": "ah-froh-THEE-tee"}},
+      {"line_id": "ch4_sky_forge_0007", "speaker": "melo", "expression": "happy", "text": "Don't worry, Lady Aphrodite—your sandals still look spotless to me. And we actually brought something [i]both[/i] of you are going to want to see!", "pronunciation_notes": {"Aphrodite": "ah-froh-THEE-tee"}}
+    ],
+    "menu": [],
+    "lens": [
+      {"line_id": "ch4_sky_forge_0008", "speaker": "itaios", "expression": "thinking", "text": "We found these two enchanted objects hidden inside mortal tricks down in Athens. Apollo said you're the only god who can spot a hidden divine maker's mark.", "set_flag": "ch4_asked_forge_lens", "open_inspection": "inspect_chaos_trinkets", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}}
+    ],
+    "marriage": [
+      {"line_id": "ch4_sky_forge_0009", "speaker": "melo", "expression": "suspicious", "text": "No offense, you two—how on earth did the goddess of pure beauty end up married to the god of fire and heavy hammering?"},
+      {"line_id": "ch4_sky_forge_0010", "speaker": "aphrodite", "expression": "happy", "text": "Olympian politics, little [greek=tree nymph]Driada[/greek]!", "add_myth_entry": "myth_hephaestus_aphrodite"},
+      {"line_id": "ch4_sky_forge_0011", "speaker": "aphrodite", "expression": "happy", "text": "Zeus arranged the match to keep the other gods from fighting over me—never mind that I adore rose gardens, perfume, and perfection, while my husband would rather hug a glowing furnace!", "pronunciation_notes": {"Zeus": "ZEFS"}},
+      {"line_id": "ch4_sky_forge_0012", "speaker": "hephaestus", "expression": "thinking", "text": "Beauty catches the eye, Aphrodite—hard labor builds the world that holds it up. We don't have to agree to know both matter.", "pronunciation_notes": {"Aphrodite": "ah-froh-THEE-tee"}}
+    ],
+    "automatons": [
+      {"line_id": "ch4_sky_forge_0013", "speaker": "itaios", "expression": "surprised", "text": "Whoa—Lord Hephaestus, did you build self-moving bronze statues?!", "pronunciation_notes": {"Hephaestus": "ee-FEH-stohs"}},
+      {"line_id": "ch4_sky_forge_0014", "speaker": "hephaestus", "expression": "happy", "text": "Aye! Golden servants, bronze tripods on wheels, even Talos the bronze giant of Crete! Give me fire, gears, and patience, and metal comes alive."}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "Will you look through your forge-lens with us?", "next_node": "lens", "hide_if_flag": "ch4_found_eris_crest"},
+      {"label": "How did you two end up married?", "next_node": "marriage"},
+      {"label": "Did you build self-moving bronze statues?", "next_node": "automatons"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "lens": "end",
+    "marriage": "menu",
+    "automatons": "menu"
+  }
+}

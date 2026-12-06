@@ -29,6 +29,14 @@
   CLAUDE.md §13 Q46). The mirror and its beam on the garden arch, the glowing pool, the starlight beam, Pegasus's
   Cloud-Bridge, the star table's rings and the lamps are separate nodes, so they will need their own sprites (§13 Q8).
   The Constellation Dome mini-game is drawn in code and needs no picture.
+- Chapter 4 rooms (Stage 10): `bg_ch4_cloud_gates.png` (640x270, it scrolls; Pegasus's cloud stable, the overlook and
+  the golden gates), `bg_ch4_apollo_terrace.png`, `bg_ch4_sky_forge.png` (its furnace fire flickers as separate nodes),
+  `bg_ch4_athena_sanctuary.png` (twilight), `bg_ch4_banquet_balcony.png` (night), and the close-up
+  `insp_inspect_chaos_trinkets.png` (256x192: the view through Hephaestus's crystal forge-lens, with the Echo-Pebble on
+  the left, the Sun-Spark Prism on the right and a tiny golden apple crest just above the middle, where the hidden spot
+  is; CLAUDE.md §13 Q46). The tuning key on the pillar, the floating golden notes, the rose-petal mirror, the
+  clockwork owl, the sacred owl, the Crest Gate's crest and bars, and Eris's purple glow are separate nodes, so they
+  will need their own sprites (§13 Q8). The Olympian Crest Lock mini-game is drawn in code and needs no picture.
 - A missing file shows up in game as a labeled checkerboard placeholder. The game never crashes.
 
 See `CLAUDE.md` at the project root for the full contract.

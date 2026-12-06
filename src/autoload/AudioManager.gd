@@ -51,6 +51,18 @@ const SOUND_STAR_CHORDS: Array[String] = [
 	"res://audio/sfx/sfx_star_chord_2.ogg",
 	"res://audio/sfx/sfx_star_chord_3.ogg",
 ]
+## Stage 10: the Olympian Crest Lock chimes one bell per matched symbol, rising
+## up a C-major scale (the first match plays the first, and so on).
+const SOUND_CREST_CHIMES: Array[String] = [
+	"res://audio/sfx/sfx_crest_chime_1.ogg",
+	"res://audio/sfx/sfx_crest_chime_2.ogg",
+	"res://audio/sfx/sfx_crest_chime_3.ogg",
+	"res://audio/sfx/sfx_crest_chime_4.ogg",
+	"res://audio/sfx/sfx_crest_chime_5.ogg",
+	"res://audio/sfx/sfx_crest_chime_6.ogg",
+	"res://audio/sfx/sfx_crest_chime_7.ogg",
+	"res://audio/sfx/sfx_crest_chime_8.ogg",
+]
 ## Stage 6: an achievement unlocked, and menu buttons (title screen, Settings).
 const SOUND_ACHIEVEMENT := "res://audio/sfx/ui_achievement.ogg"
 const SOUND_MENU_SELECT := "res://audio/sfx/ui_menu_select.ogg"
@@ -181,6 +193,46 @@ const _BUILTIN_CHIMES := {
 		[0.04, 987.77, 987.77, 0.90, 0.20],
 		[0.08, 1174.66, 1174.66, 0.86, 0.18],
 		[0.12, 1567.98, 1567.98, 0.80, 0.08],
+	],
+	"res://audio/sfx/sfx_crest_chime_1.ogg": [  # a golden bell, C5, with a soft octave and fifth above it (the scale rises with each match)
+		[0.00, 523.25, 523.25, 0.80, 0.12],
+		[0.00, 1046.5, 1046.5, 0.40, 0.06],
+		[0.05, 784.88, 784.88, 0.30, 0.04],
+	],
+	"res://audio/sfx/sfx_crest_chime_2.ogg": [  # a golden bell, D5, with a soft octave and fifth above it
+		[0.00, 587.33, 587.33, 0.80, 0.12],
+		[0.00, 1174.66, 1174.66, 0.40, 0.06],
+		[0.05, 881.0, 881.0, 0.30, 0.04],
+	],
+	"res://audio/sfx/sfx_crest_chime_3.ogg": [  # a golden bell, E5, with a soft octave and fifth above it
+		[0.00, 659.25, 659.25, 0.80, 0.12],
+		[0.00, 1318.5, 1318.5, 0.40, 0.06],
+		[0.05, 988.88, 988.88, 0.30, 0.04],
+	],
+	"res://audio/sfx/sfx_crest_chime_4.ogg": [  # a golden bell, F5, with a soft octave and fifth above it
+		[0.00, 698.46, 698.46, 0.80, 0.12],
+		[0.00, 1396.92, 1396.92, 0.40, 0.06],
+		[0.05, 1047.69, 1047.69, 0.30, 0.04],
+	],
+	"res://audio/sfx/sfx_crest_chime_5.ogg": [  # a golden bell, G5, with a soft octave and fifth above it
+		[0.00, 783.99, 783.99, 0.80, 0.12],
+		[0.00, 1567.98, 1567.98, 0.40, 0.06],
+		[0.05, 1175.99, 1175.99, 0.30, 0.04],
+	],
+	"res://audio/sfx/sfx_crest_chime_6.ogg": [  # a golden bell, A5, with a soft octave and fifth above it
+		[0.00, 880.0, 880.0, 0.80, 0.12],
+		[0.00, 1760.0, 1760.0, 0.40, 0.06],
+		[0.05, 1320.0, 1320.0, 0.30, 0.04],
+	],
+	"res://audio/sfx/sfx_crest_chime_7.ogg": [  # a golden bell, B5, with a soft octave and fifth above it
+		[0.00, 987.77, 987.77, 0.80, 0.12],
+		[0.00, 1975.54, 1975.54, 0.40, 0.06],
+		[0.05, 1481.65, 1481.65, 0.30, 0.04],
+	],
+	"res://audio/sfx/sfx_crest_chime_8.ogg": [  # a golden bell, C6, with a soft octave and fifth above it
+		[0.00, 1046.5, 1046.5, 0.80, 0.12],
+		[0.00, 2093.0, 2093.0, 0.40, 0.06],
+		[0.05, 1569.75, 1569.75, 0.30, 0.04],
 	],
 	"res://audio/sfx/ui_menu_back.ogg": [  # the same, falling
 		[0.00, 659.25, 587.33, 0.08, 0.35],

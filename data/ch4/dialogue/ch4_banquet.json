@@ -1,0 +1,78 @@
+{
+  "conversation_id": "ch4_banquet",
+  "conditional_starts": [
+    {"required_flag": "ch4_complete", "node": "after_case"},
+    {"required_flag": "ch4_met_eris", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "zeus"
+  },
+  "present_clue_targets": {
+    "clue_eris_apple_crest": [
+      {"required_flag": "!ch4_complete", "node": "exposed"}
+    ]
+  },
+  "wrong_clue_nodes": ["wrong_clue_1", "wrong_clue_2"],
+  "nodes": {
+    "start": [
+      {"line_id": "ch4_banquet_0001", "speaker": "zeus", "expression": "surprised", "text": "By my own thunderbolts! A mortal boy and a [greek=tree nymph]Driada[/greek] on my Banquet Balcony—carrying Hermes's pass [i]and[/i] Athena's Olive-Leaf Seal!", "set_flag": "ch4_met_eris", "pronunciation_notes": {"Hermes": "ER-mees", "Athena": "ah-thee-NAH"}},
+      {"line_id": "ch4_banquet_0002", "speaker": "zeus", "expression": "surprised", "text": "Speak boldly, young ones—what brings you before the King and Queen of Olympus?", "pronunciation_notes": {"Olympus": "oh-LEEM-pohs"}},
+      {"line_id": "ch4_banquet_0003", "speaker": "hera", "expression": "suspicious", "text": "And make it quick—we are preparing to watch Athens' great [greek]Panathenaea[/greek] procession at dawn."},
+      {"line_id": "ch4_banquet_0004", "speaker": "eris", "expression": "happy", "text": "Oh, [greek=good morning]kalimera[/greek], little mortals! Don't tell me you flew all the way up here just to interrupt a peaceful Olympian evening?"},
+      {"line_id": "ch4_banquet_0005", "speaker": "melo", "expression": "suspicious", "text": "Peaceful?! My wings are practically buzzing off my back—[i]you're[/i] the chaos magic we've been chasing all across Athens!"},
+      {"line_id": "ch4_banquet_0006", "speaker": "eris", "expression": "surprised", "text": "Me?! Lord Zeus, Lady Hera—did you hear that outrageous accusation?! Without a shred of proof, too!", "pronunciation_notes": {"Zeus": "ZEFS", "Hera": "EE-rah"}},
+      {"line_id": "ch4_banquet_0007", "speaker": "itaios", "expression": "thinking", "text": "Actually, Goddess Eris... we [i]do[/i] have proof!", "pronunciation_notes": {"Eris": "EH-rees"}}
+    ],
+    "menu": [],
+    "zeus": [
+      {"line_id": "ch4_banquet_0008", "speaker": "zeus", "expression": "happy", "text": "I rule the sky, the thunder, and—just as importantly—[b]Xenia[/b], the sacred Greek law of [b]hospitality[/b]!", "add_myth_entry": "myth_zeus_hera", "pronunciation_notes": {"Xenia": "kseh-NEE-ah"}},
+      {"line_id": "ch4_banquet_0009", "speaker": "zeus", "expression": "happy", "text": "Guests and travelers must always be treated with kindness and fairness—which is why you two are safe beneath my roof."}
+    ],
+    "hera": [
+      {"line_id": "ch4_banquet_0010", "speaker": "hera", "expression": "suspicious", "text": "Indeed! As Queen of Olympus and goddess of marriage and family, the peacock is my royal emblem—its hundred shimmering 'eyes' miss [i]nothing[/i] that happens on this mountain!", "pronunciation_notes": {"Olympus": "oh-LEEM-pohs"}}
+    ],
+    "exposed": [
+      {"line_id": "ch4_banquet_0011", "speaker": "itaios", "expression": "suspicious", "text": "Lord Hephaestus examined the Echo-Pebble from the Agora and the Sun-Spark Prism from the Muses' Garden under his forge-lens—", "pronunciation_notes": {"Hephaestus": "ee-FEH-stohs"}},
+      {"line_id": "ch4_banquet_0012", "speaker": "itaios", "expression": "suspicious", "text": "and found your microscopic [b]Golden Apple Crest[/b] stamped right inside the magic! Even Lady Aphrodite recognized it immediately!", "pronunciation_notes": {"Aphrodite": "ah-froh-THEE-tee"}},
+      {"line_id": "ch4_banquet_0013", "speaker": "hera", "expression": "surprised", "text": "A [b]Golden Apple[/b]?! [i]AGAIN[/i], Eris?! Did we not agree after Troy—NO MORE GOLDEN APPLES?!", "pronunciation_notes": {"Eris": "EH-rees"}},
+      {"line_id": "ch4_banquet_0014", "speaker": "eris", "expression": "worried", "text": "Oh, [i]fine[/i]! Yes, it was me! Every single festival, every single banquet—[i]nobody[/i] ever invites the Goddess of Strife and Discord! Not even to the [greek]Panathenaea[/greek]!", "set_flag": "ch4_eris_exposed"},
+      {"line_id": "ch4_banquet_0015", "speaker": "eris", "expression": "worried", "text": "So when I spotted a sneaky mortal [b]Head Astronomer[/b] sneaking around Athens in a dark cloak stealing Athena's three owl relics, I thought:", "pronunciation_notes": {"Athena": "ah-thee-NAH"}},
+      {"line_id": "ch4_banquet_0016", "speaker": "eris", "expression": "worried", "text": "[i]why not toss in a few chaos sparks, an Echo-Pebble, and a Sun-Spark Prism and watch the whole city lose its mind?![/i]"},
+      {"line_id": "ch4_banquet_0017", "speaker": "itaios", "expression": "surprised", "text": "Wait a second... did you just say [b]Head Astronomer[/b]?! [b]ZENON[/b]?!", "pronunciation_notes": {"Zenon": "ZEH-nohn"}},
+      {"line_id": "ch4_banquet_0018", "speaker": "melo", "expression": "surprised", "text": "The tall dark cloak! The Three Owls sketch on his desk! The blue-green chalk dust he blamed on Eudoxus! [b]Zenon[/b] was the mortal thief the whole time!", "pronunciation_notes": {"Zenon": "ZEH-nohn"}},
+      {"line_id": "ch4_banquet_0019", "speaker": "eris", "expression": "happy", "text": "Oops—did I spoil your little detective story? Doesn't matter! Your precious [b]Zenon[/b] is already sneaking onto the [b]Acropolis[/b] tonight with all three owl relics to crack open Athena's vault before dawn!", "add_clue": "clue_zenon_culprit", "pronunciation_notes": {"Athena": "ah-thee-NAH", "Zenon": "ZEH-nohn"}},
+      {"line_id": "ch4_banquet_0020", "speaker": "zeus", "expression": "suspicious", "text": "Enough, Eris! Your chaos ends tonight!", "pronunciation_notes": {"Eris": "EH-rees"}},
+      {"line_id": "ch4_banquet_0021", "speaker": "hera", "expression": "suspicious", "text": "You will spend the entire [greek]Panathenaea[/greek] Festival scrubbing every single marble pillar on Olympus—by hand! [greek=let's go]Pame[/greek], move!", "pronunciation_notes": {"Olympus": "oh-LEEM-pohs"}},
+      {"line_id": "ch4_banquet_0022", "speaker": "eris", "expression": "worried", "text": "Ugh! Nobody on this mountain knows how to have fun!", "set_flag": "ch4_eris_banished"},
+      {"line_id": "ch4_banquet_0023", "speaker": "zeus", "expression": "happy", "text": "Well done, brave potter's apprentice—and fearless [greek=tree nymph]Driada[/greek]!"},
+      {"line_id": "ch4_banquet_0024", "speaker": "zeus", "expression": "happy", "text": "Hold high Athena's [b]Olive-Leaf Seal[/b], mount [b]Pegasus[/b] at the Cloud Gates, and race back to Athens! Stop Zenon before the dawn procession begins!", "pronunciation_notes": {"Athena": "ah-thee-NAH", "Zenon": "ZEH-nohn"}},
+      {"line_id": "ch4_banquet_0025", "speaker": "itaios", "expression": "happy", "text": "Thank you, Lord Zeus! Thank you, Lady Hera! Come on, Melo—we have a festival to save!", "pronunciation_notes": {"Zeus": "ZEFS", "Hera": "EE-rah"}},
+      {"line_id": "ch4_banquet_0026", "speaker": "melo", "expression": "happy", "text": "Next stop: [b]The Acropolis[/b]! [greek=let's go]Pame[/greek]!", "set_flag": "ch4_complete"}
+    ],
+    "wrong_clue_1": [
+      {"line_id": "ch4_banquet_0027", "speaker": "eris", "expression": "happy", "text": "Ha! Is [i]that[/i] your proof? Even a sleepy satyr could do better!"}
+    ],
+    "wrong_clue_2": [
+      {"line_id": "ch4_banquet_0028", "speaker": "eris", "expression": "suspicious", "text": "Boring! Lord Zeus, these little mortals are wasting your whole evening!", "pronunciation_notes": {"Zeus": "ZEFS"}}
+    ],
+    "after_case": [
+      {"line_id": "ch4_banquet_0029", "speaker": "zeus", "expression": "happy", "text": "Well done, brave potter's apprentice—and fearless [greek=tree nymph]Driada[/greek]!"},
+      {"line_id": "ch4_banquet_0030", "speaker": "zeus", "expression": "happy", "text": "Hold high Athena's [b]Olive-Leaf Seal[/b], mount [b]Pegasus[/b] at the Cloud Gates, and race back to Athens! Stop Zenon before the dawn procession begins!", "pronunciation_notes": {"Athena": "ah-thee-NAH", "Zenon": "ZEH-nohn"}}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "Lord Zeus, what do you rule over?", "next_node": "zeus"},
+      {"label": "Lady Hera, what is your royal emblem?", "next_node": "hera"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "zeus": "menu",
+    "hera": "menu",
+    "exposed": "end",
+    "after_case": "end"
+  }
+}

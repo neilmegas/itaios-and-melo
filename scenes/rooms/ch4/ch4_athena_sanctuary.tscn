@@ -1,0 +1,340 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/core/BaseRoom.tscn" id="1_base"]
+[ext_resource type="Script" path="res://src/core/Hotspot.gd" id="2_hotspot"]
+[ext_resource type="Script" path="res://src/core/EntryMarker.gd" id="3_entry"]
+[ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
+outlines = Array[PackedVector2Array]([PackedVector2Array(6, 172, 474, 172, 476, 266, 4, 266)])
+agent_radius = 4.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_athena"]
+size = Vector2(24, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crestlock"]
+size = Vector2(38, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crestgate"]
+size = Vector2(64, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sacredowl"]
+size = Vector2(24, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cloudrim"]
+size = Vector2(144, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_doorforge"]
+size = Vector2(36, 76)
+
+[node name="ch4_athena_sanctuary" instance=ExtResource("1_base")]
+room_id = "ch4_athena_sanctuary"
+arrival_conversation_id = "ch4_athena"
+arrival_condition = "!ch4_met_athena"
+
+[node name="Blockout" type="Node2D" parent="Background" groups=["blockout"]]
+
+[node name="Sky" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.352941, 0.435294, 0.690196, 1)
+polygon = PackedVector2Array(0, 0, 480, 0, 480, 172, 0, 172)
+
+[node name="SkyLow" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.788235, 0.560784, 0.690196, 1)
+polygon = PackedVector2Array(0, 92, 480, 92, 480, 172, 0, 172)
+
+[node name="SkyGlow" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.964706, 0.768627, 0.560784, 1)
+polygon = PackedVector2Array(0, 136, 480, 136, 480, 172, 0, 172)
+
+[node name="Stars" type="Polygon2D" parent="Background/Blockout"]
+color = Color(1, 0.972549, 0.894118, 1)
+polygon = PackedVector2Array(40, 14, 41, 14, 41, 15, 40, 15, 96, 30, 97, 30, 97, 31, 96, 31, 150, 10, 151, 10, 151, 11, 150, 11, 212, 24, 213, 24, 213, 25, 212, 25, 276, 12, 277, 12, 277, 13, 276, 13, 330, 34, 331, 34, 331, 35, 330, 35, 388, 16, 389, 16, 389, 17, 388, 17, 452, 28, 453, 28, 453, 29, 452, 29, 60, 50, 61, 50, 61, 51, 60, 51, 300, 56, 301, 56, 301, 57, 300, 57)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39)]
+
+[node name="Moon" type="Polygon2D" parent="Background/Blockout"]
+color = Color(1, 0.972549, 0.894118, 1)
+polygon = PackedVector2Array(357, 31, 363, 31, 363, 32, 357, 32, 355, 32, 365, 32, 365, 33, 355, 33, 354, 33, 366, 33, 366, 34, 354, 34, 353, 34, 367, 34, 367, 35, 353, 35, 352, 35, 368, 35, 368, 37, 352, 37, 351, 37, 369, 37, 369, 43, 351, 43, 352, 43, 368, 43, 368, 45, 352, 45, 353, 45, 367, 45, 367, 46, 353, 46, 354, 46, 366, 46, 366, 47, 354, 47, 355, 47, 365, 47, 365, 48, 355, 48, 357, 48, 363, 48, 363, 49, 357, 49)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43)]
+
+[node name="MoonShade" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.352941, 0.435294, 0.690196, 1)
+polygon = PackedVector2Array(361, 29, 367, 29, 367, 30, 361, 30, 359, 30, 369, 30, 369, 31, 359, 31, 358, 31, 370, 31, 370, 32, 358, 32, 357, 32, 371, 32, 371, 34, 357, 34, 356, 34, 372, 34, 372, 40, 356, 40, 357, 40, 371, 40, 371, 42, 357, 42, 358, 42, 370, 42, 370, 43, 358, 43, 359, 43, 369, 43, 369, 44, 359, 44, 361, 44, 367, 44, 367, 45, 361, 45)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35)]
+
+[node name="Pediment" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.956863, 0.917647, 0.847059, 1)
+polygon = PackedVector2Array(196, 50, 288, 26, 380, 50, 196, 50, 380, 50, 380, 56, 196, 56)
+polygons = [PackedInt32Array(0, 1, 2), PackedInt32Array(3, 4, 5, 6)]
+
+[node name="PedimentShade" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.847059, 0.796078, 0.690196, 1)
+polygon = PackedVector2Array(196, 56, 380, 56, 380, 59, 196, 59)
+
+[node name="TempleColumns" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.956863, 0.917647, 0.847059, 1)
+polygon = PackedVector2Array(220, 59, 234, 59, 234, 168, 220, 168, 217, 55, 237, 55, 237, 59, 217, 59, 217, 168, 237, 168, 237, 172, 217, 172, 280, 59, 294, 59, 294, 168, 280, 168, 277, 55, 297, 55, 297, 59, 277, 59, 277, 168, 297, 168, 297, 172, 277, 172, 340, 59, 354, 59, 354, 168, 340, 168, 337, 55, 357, 55, 357, 59, 337, 59, 337, 168, 357, 168, 357, 172, 337, 172)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35)]
+
+[node name="RimView" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.482353, 0.435294, 0.658824, 1)
+polygon = PackedVector2Array(56, 98, 196, 98, 196, 162, 56, 162)
+
+[node name="RimLand" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.415686, 0.415686, 0.556863, 1)
+polygon = PackedVector2Array(56, 146, 100, 138, 140, 142, 196, 134, 196, 162, 56, 162)
+
+[node name="RimHill" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.541176, 0.486275, 0.556863, 1)
+polygon = PackedVector2Array(104, 140, 118, 128, 150, 128, 164, 140)
+
+[node name="RimParthenon" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.945098, 0.886275, 0.721569, 1)
+polygon = PackedVector2Array(118, 124, 150, 124, 150, 128, 118, 128, 120, 120, 148, 120, 148, 124, 120, 124, 124, 116, 144, 116, 144, 120, 124, 120)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
+
+[node name="RimLamp" type="Polygon2D" parent="Background/Blockout"]
+color = Color(1, 0.831373, 0.368627, 1)
+polygon = PackedVector2Array(132, 128, 134, 128, 134, 130, 132, 130)
+
+[node name="RimClouds" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.956863, 0.847059, 0.878431, 1)
+polygon = PackedVector2Array(69, 152, 91, 152, 91, 153, 69, 153, 62, 153, 98, 153, 98, 154, 62, 154, 57, 154, 103, 154, 103, 155, 57, 155, 53, 155, 107, 155, 107, 156, 53, 156, 51, 156, 109, 156, 109, 157, 51, 157, 49, 157, 111, 157, 111, 158, 49, 158, 47, 158, 113, 158, 113, 159, 47, 159, 46, 159, 114, 159, 114, 160, 46, 160, 45, 160, 115, 160, 115, 164, 45, 164, 46, 164, 114, 164, 114, 165, 46, 165, 47, 165, 113, 165, 113, 166, 47, 166, 49, 166, 111, 166, 111, 167, 49, 167, 51, 167, 109, 167, 109, 168, 51, 168, 53, 168, 107, 168, 107, 169, 53, 169, 57, 169, 103, 169, 103, 170, 57, 170, 62, 170, 98, 170, 98, 171, 62, 171, 69, 171, 91, 171, 91, 172, 69, 172, 58, 147, 68, 147, 68, 148, 58, 148, 54, 148, 72, 148, 72, 149, 54, 149, 52, 149, 74, 149, 74, 150, 52, 150, 50, 150, 76, 150, 76, 151, 50, 151, 49, 151, 77, 151, 77, 152, 49, 152, 48, 152, 78, 152, 78, 153, 48, 153, 47, 153, 79, 153, 79, 155, 47, 155, 46, 155, 80, 155, 80, 159, 46, 159, 47, 159, 79, 159, 79, 161, 47, 161, 48, 161, 78, 161, 78, 162, 48, 162, 49, 162, 77, 162, 77, 163, 49, 163, 50, 163, 76, 163, 76, 164, 50, 164, 52, 164, 74, 164, 74, 165, 52, 165, 54, 165, 72, 165, 72, 166, 54, 166, 58, 166, 68, 166, 68, 167, 58, 167, 86, 146, 96, 146, 96, 147, 86, 147, 82, 147, 100, 147, 100, 148, 82, 148, 80, 148, 102, 148, 102, 149, 80, 149, 78, 149, 104, 149, 104, 150, 78, 150, 77, 150, 105, 150, 105, 151, 77, 151, 76, 151, 106, 151, 106, 152, 76, 152, 75, 152, 107, 152, 107, 154, 75, 154, 74, 154, 108, 154, 108, 158, 74, 158, 75, 158, 107, 158, 107, 160, 75, 160, 76, 160, 106, 160, 106, 161, 76, 161, 77, 161, 105, 161, 105, 162, 77, 162, 78, 162, 104, 162, 104, 163, 78, 163, 80, 163, 102, 163, 102, 164, 80, 164, 82, 164, 100, 164, 100, 165, 82, 165, 86, 165, 96, 165, 96, 166, 86, 166, 166, 156, 186, 156, 186, 157, 166, 157, 159, 157, 193, 157, 193, 158, 159, 158, 154, 158, 198, 158, 198, 159, 154, 159, 151, 159, 201, 159, 201, 160, 151, 160, 149, 160, 203, 160, 203, 161, 149, 161, 148, 161, 204, 161, 204, 162, 148, 162, 147, 162, 205, 162, 205, 163, 147, 163, 146, 163, 206, 163, 206, 165, 146, 165, 147, 165, 205, 165, 205, 166, 147, 166, 148, 166, 204, 166, 204, 167, 148, 167, 149, 167, 203, 167, 203, 168, 149, 168, 151, 168, 201, 168, 201, 169, 151, 169, 154, 169, 198, 169, 198, 170, 154, 170, 159, 170, 193, 170, 193, 171, 159, 171, 166, 171, 186, 171, 186, 172, 166, 172, 156, 152, 166, 152, 166, 153, 156, 153, 152, 153, 170, 153, 170, 154, 152, 154, 150, 154, 172, 154, 172, 155, 150, 155, 149, 155, 173, 155, 173, 156, 149, 156, 148, 156, 174, 156, 174, 157, 148, 157, 147, 157, 175, 157, 175, 158, 147, 158, 146, 158, 176, 158, 176, 162, 146, 162, 147, 162, 175, 162, 175, 163, 147, 163, 148, 163, 174, 163, 174, 164, 148, 164, 149, 164, 173, 164, 173, 165, 149, 165, 150, 165, 172, 165, 172, 166, 150, 166, 152, 166, 170, 166, 170, 167, 152, 167, 156, 167, 166, 167, 166, 168, 156, 168, 181, 151, 191, 151, 191, 152, 181, 152, 177, 152, 195, 152, 195, 153, 177, 153, 175, 153, 197, 153, 197, 154, 175, 154, 174, 154, 198, 154, 198, 155, 174, 155, 173, 155, 199, 155, 199, 156, 173, 156, 172, 156, 200, 156, 200, 157, 172, 157, 171, 157, 201, 157, 201, 161, 171, 161, 172, 161, 200, 161, 200, 162, 172, 162, 173, 162, 199, 162, 199, 163, 173, 163, 174, 163, 198, 163, 198, 164, 174, 164, 175, 164, 197, 164, 197, 165, 175, 165, 177, 165, 195, 165, 195, 166, 177, 166, 181, 166, 191, 166, 191, 167, 181, 167)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(64, 65, 66, 67), PackedInt32Array(68, 69, 70, 71), PackedInt32Array(72, 73, 74, 75), PackedInt32Array(76, 77, 78, 79), PackedInt32Array(80, 81, 82, 83), PackedInt32Array(84, 85, 86, 87), PackedInt32Array(88, 89, 90, 91), PackedInt32Array(92, 93, 94, 95), PackedInt32Array(96, 97, 98, 99), PackedInt32Array(100, 101, 102, 103), PackedInt32Array(104, 105, 106, 107), PackedInt32Array(108, 109, 110, 111), PackedInt32Array(112, 113, 114, 115), PackedInt32Array(116, 117, 118, 119), PackedInt32Array(120, 121, 122, 123), PackedInt32Array(124, 125, 126, 127), PackedInt32Array(128, 129, 130, 131), PackedInt32Array(132, 133, 134, 135), PackedInt32Array(136, 137, 138, 139), PackedInt32Array(140, 141, 142, 143), PackedInt32Array(144, 145, 146, 147), PackedInt32Array(148, 149, 150, 151), PackedInt32Array(152, 153, 154, 155), PackedInt32Array(156, 157, 158, 159), PackedInt32Array(160, 161, 162, 163), PackedInt32Array(164, 165, 166, 167), PackedInt32Array(168, 169, 170, 171), PackedInt32Array(172, 173, 174, 175), PackedInt32Array(176, 177, 178, 179), PackedInt32Array(180, 181, 182, 183), PackedInt32Array(184, 185, 186, 187), PackedInt32Array(188, 189, 190, 191), PackedInt32Array(192, 193, 194, 195), PackedInt32Array(196, 197, 198, 199), PackedInt32Array(200, 201, 202, 203), PackedInt32Array(204, 205, 206, 207), PackedInt32Array(208, 209, 210, 211), PackedInt32Array(212, 213, 214, 215), PackedInt32Array(216, 217, 218, 219), PackedInt32Array(220, 221, 222, 223), PackedInt32Array(224, 225, 226, 227), PackedInt32Array(228, 229, 230, 231), PackedInt32Array(232, 233, 234, 235), PackedInt32Array(236, 237, 238, 239), PackedInt32Array(240, 241, 242, 243), PackedInt32Array(244, 245, 246, 247), PackedInt32Array(248, 249, 250, 251), PackedInt32Array(252, 253, 254, 255), PackedInt32Array(256, 257, 258, 259), PackedInt32Array(260, 261, 262, 263), PackedInt32Array(264, 265, 266, 267), PackedInt32Array(268, 269, 270, 271), PackedInt32Array(272, 273, 274, 275), PackedInt32Array(276, 277, 278, 279), PackedInt32Array(280, 281, 282, 283), PackedInt32Array(284, 285, 286, 287), PackedInt32Array(288, 289, 290, 291), PackedInt32Array(292, 293, 294, 295), PackedInt32Array(296, 297, 298, 299), PackedInt32Array(300, 301, 302, 303), PackedInt32Array(304, 305, 306, 307), PackedInt32Array(308, 309, 310, 311), PackedInt32Array(312, 313, 314, 315), PackedInt32Array(316, 317, 318, 319), PackedInt32Array(320, 321, 322, 323), PackedInt32Array(324, 325, 326, 327), PackedInt32Array(328, 329, 330, 331), PackedInt32Array(332, 333, 334, 335), PackedInt32Array(336, 337, 338, 339), PackedInt32Array(340, 341, 342, 343), PackedInt32Array(344, 345, 346, 347), PackedInt32Array(348, 349, 350, 351)]
+
+[node name="RimRail" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.956863, 0.917647, 0.847059, 1)
+polygon = PackedVector2Array(52, 160, 200, 160, 200, 164, 52, 164, 52, 142, 200, 142, 200, 145, 52, 145, 54, 145, 57, 145, 57, 160, 54, 160, 63, 145, 66, 145, 66, 160, 63, 160, 72, 145, 75, 145, 75, 160, 72, 160, 81, 145, 84, 145, 84, 160, 81, 160, 90, 145, 93, 145, 93, 160, 90, 160, 99, 145, 102, 145, 102, 160, 99, 160, 108, 145, 111, 145, 111, 160, 108, 160, 117, 145, 120, 145, 120, 160, 117, 160, 126, 145, 129, 145, 129, 160, 126, 160, 135, 145, 138, 145, 138, 160, 135, 160, 144, 145, 147, 145, 147, 160, 144, 160, 153, 145, 156, 145, 156, 160, 153, 160, 162, 145, 165, 145, 165, 160, 162, 160, 171, 145, 174, 145, 174, 160, 171, 160, 180, 145, 183, 145, 183, 160, 180, 160, 189, 145, 192, 145, 192, 160, 189, 160, 198, 145, 201, 145, 201, 160, 198, 160)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(64, 65, 66, 67), PackedInt32Array(68, 69, 70, 71), PackedInt32Array(72, 73, 74, 75)]
+
+[node name="Floor" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.956863, 0.917647, 0.847059, 1)
+polygon = PackedVector2Array(0, 168, 480, 168, 480, 270, 0, 270)
+
+[node name="FloorTiles" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.878431, 0.823529, 0.698039, 1)
+polygon = PackedVector2Array(0, 186, 480, 186, 480, 187, 0, 187, 0, 207, 480, 207, 480, 208, 0, 208, 0, 228, 480, 228, 480, 229, 0, 229, 0, 249, 480, 249, 480, 250, 0, 250, 16, 168, 17, 168, 17, 189, 16, 189, 64, 168, 65, 168, 65, 189, 64, 189, 112, 168, 113, 168, 113, 189, 112, 189, 160, 168, 161, 168, 161, 189, 160, 189, 208, 168, 209, 168, 209, 189, 208, 189, 256, 168, 257, 168, 257, 189, 256, 189, 304, 168, 305, 168, 305, 189, 304, 189, 352, 168, 353, 168, 353, 189, 352, 189, 400, 168, 401, 168, 401, 189, 400, 189, 448, 168, 449, 168, 449, 189, 448, 189, 40, 189, 41, 189, 41, 210, 40, 210, 88, 189, 89, 189, 89, 210, 88, 210, 136, 189, 137, 189, 137, 210, 136, 210, 184, 189, 185, 189, 185, 210, 184, 210, 232, 189, 233, 189, 233, 210, 232, 210, 280, 189, 281, 189, 281, 210, 280, 210, 328, 189, 329, 189, 329, 210, 328, 210, 376, 189, 377, 189, 377, 210, 376, 210, 424, 189, 425, 189, 425, 210, 424, 210, 472, 189, 473, 189, 473, 210, 472, 210, 16, 210, 17, 210, 17, 231, 16, 231, 64, 210, 65, 210, 65, 231, 64, 231, 112, 210, 113, 210, 113, 231, 112, 231, 160, 210, 161, 210, 161, 231, 160, 231, 208, 210, 209, 210, 209, 231, 208, 231, 256, 210, 257, 210, 257, 231, 256, 231, 304, 210, 305, 210, 305, 231, 304, 231, 352, 210, 353, 210, 353, 231, 352, 231, 400, 210, 401, 210, 401, 231, 400, 231, 448, 210, 449, 210, 449, 231, 448, 231, 40, 231, 41, 231, 41, 252, 40, 252, 88, 231, 89, 231, 89, 252, 88, 252, 136, 231, 137, 231, 137, 252, 136, 252, 184, 231, 185, 231, 185, 252, 184, 252, 232, 231, 233, 231, 233, 252, 232, 252, 280, 231, 281, 231, 281, 252, 280, 252, 328, 231, 329, 231, 329, 252, 328, 252, 376, 231, 377, 231, 377, 252, 376, 252, 424, 231, 425, 231, 425, 252, 424, 252, 472, 231, 473, 231, 473, 252, 472, 252, 16, 252, 17, 252, 17, 273, 16, 273, 64, 252, 65, 252, 65, 273, 64, 273, 112, 252, 113, 252, 113, 273, 112, 273, 160, 252, 161, 252, 161, 273, 160, 273, 208, 252, 209, 252, 209, 273, 208, 273, 256, 252, 257, 252, 257, 273, 256, 273, 304, 252, 305, 252, 305, 273, 304, 273, 352, 252, 353, 252, 353, 273, 352, 273, 400, 252, 401, 252, 401, 273, 400, 273, 448, 252, 449, 252, 449, 273, 448, 273)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(64, 65, 66, 67), PackedInt32Array(68, 69, 70, 71), PackedInt32Array(72, 73, 74, 75), PackedInt32Array(76, 77, 78, 79), PackedInt32Array(80, 81, 82, 83), PackedInt32Array(84, 85, 86, 87), PackedInt32Array(88, 89, 90, 91), PackedInt32Array(92, 93, 94, 95), PackedInt32Array(96, 97, 98, 99), PackedInt32Array(100, 101, 102, 103), PackedInt32Array(104, 105, 106, 107), PackedInt32Array(108, 109, 110, 111), PackedInt32Array(112, 113, 114, 115), PackedInt32Array(116, 117, 118, 119), PackedInt32Array(120, 121, 122, 123), PackedInt32Array(124, 125, 126, 127), PackedInt32Array(128, 129, 130, 131), PackedInt32Array(132, 133, 134, 135), PackedInt32Array(136, 137, 138, 139), PackedInt32Array(140, 141, 142, 143), PackedInt32Array(144, 145, 146, 147), PackedInt32Array(148, 149, 150, 151), PackedInt32Array(152, 153, 154, 155), PackedInt32Array(156, 157, 158, 159), PackedInt32Array(160, 161, 162, 163), PackedInt32Array(164, 165, 166, 167), PackedInt32Array(168, 169, 170, 171), PackedInt32Array(172, 173, 174, 175), PackedInt32Array(176, 177, 178, 179), PackedInt32Array(180, 181, 182, 183), PackedInt32Array(184, 185, 186, 187), PackedInt32Array(188, 189, 190, 191), PackedInt32Array(192, 193, 194, 195), PackedInt32Array(196, 197, 198, 199), PackedInt32Array(200, 201, 202, 203), PackedInt32Array(204, 205, 206, 207), PackedInt32Array(208, 209, 210, 211), PackedInt32Array(212, 213, 214, 215)]
+
+[node name="OliveTreeTrunk" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.541176, 0.352941, 0.168627, 1)
+polygon = PackedVector2Array(204, 110, 210, 110, 210, 172, 204, 172, 200, 172, 214, 172, 210, 160, 204, 160)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
+
+[node name="OliveTreeLeaves" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.435294, 0.603922, 0.290196, 1)
+polygon = PackedVector2Array(202, 88, 212, 88, 212, 89, 202, 89, 199, 89, 215, 89, 215, 90, 199, 90, 197, 90, 217, 90, 217, 91, 197, 91, 195, 91, 219, 91, 219, 92, 195, 92, 194, 92, 220, 92, 220, 93, 194, 93, 193, 93, 221, 93, 221, 94, 193, 94, 192, 94, 222, 94, 222, 95, 192, 95, 191, 95, 223, 95, 223, 96, 191, 96, 190, 96, 224, 96, 224, 99, 190, 99, 189, 99, 225, 99, 225, 105, 189, 105, 190, 105, 224, 105, 224, 108, 190, 108, 191, 108, 223, 108, 223, 109, 191, 109, 192, 109, 222, 109, 222, 110, 192, 110, 193, 110, 221, 110, 221, 111, 193, 111, 194, 111, 220, 111, 220, 112, 194, 112, 195, 112, 219, 112, 219, 113, 195, 113, 197, 113, 217, 113, 217, 114, 197, 114, 199, 114, 215, 114, 215, 115, 199, 115, 202, 115, 212, 115, 212, 116, 202, 116, 192, 105, 200, 105, 200, 106, 192, 106, 190, 106, 202, 106, 202, 107, 190, 107, 188, 107, 204, 107, 204, 108, 188, 108, 187, 108, 205, 108, 205, 110, 187, 110, 186, 110, 206, 110, 206, 114, 186, 114, 187, 114, 205, 114, 205, 116, 187, 116, 188, 116, 204, 116, 204, 117, 188, 117, 190, 117, 202, 117, 202, 118, 190, 118, 192, 118, 200, 118, 200, 119, 192, 119, 216, 103, 224, 103, 224, 104, 216, 104, 214, 104, 226, 104, 226, 105, 214, 105, 212, 105, 228, 105, 228, 106, 212, 106, 211, 106, 229, 106, 229, 108, 211, 108, 210, 108, 230, 108, 230, 112, 210, 112, 211, 112, 229, 112, 229, 114, 211, 114, 212, 114, 228, 114, 228, 115, 212, 115, 214, 115, 226, 115, 226, 116, 214, 116, 216, 116, 224, 116, 224, 117, 216, 117)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(64, 65, 66, 67), PackedInt32Array(68, 69, 70, 71), PackedInt32Array(72, 73, 74, 75), PackedInt32Array(76, 77, 78, 79), PackedInt32Array(80, 81, 82, 83), PackedInt32Array(84, 85, 86, 87), PackedInt32Array(88, 89, 90, 91), PackedInt32Array(92, 93, 94, 95), PackedInt32Array(96, 97, 98, 99), PackedInt32Array(100, 101, 102, 103), PackedInt32Array(104, 105, 106, 107), PackedInt32Array(108, 109, 110, 111), PackedInt32Array(112, 113, 114, 115), PackedInt32Array(116, 117, 118, 119), PackedInt32Array(120, 121, 122, 123), PackedInt32Array(124, 125, 126, 127), PackedInt32Array(128, 129, 130, 131), PackedInt32Array(132, 133, 134, 135), PackedInt32Array(136, 137, 138, 139), PackedInt32Array(140, 141, 142, 143), PackedInt32Array(144, 145, 146, 147)]
+
+[node name="DoorForgeFrame" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.956863, 0.917647, 0.847059, 1)
+polygon = PackedVector2Array(2, 98, 42, 98, 42, 174, 2, 174, 15, 94, 29, 94, 29, 95, 15, 95, 10, 95, 34, 95, 34, 96, 10, 96, 7, 96, 37, 96, 37, 97, 7, 97, 5, 97, 39, 97, 39, 98, 5, 98, 4, 98, 40, 98, 40, 99, 4, 99, 3, 99, 41, 99, 41, 100, 3, 100, 2, 100, 42, 100, 42, 104, 2, 104, 3, 104, 41, 104, 41, 105, 3, 105, 4, 105, 40, 105, 40, 106, 4, 106, 5, 106, 39, 106, 39, 107, 5, 107, 7, 107, 37, 107, 37, 108, 7, 108, 10, 108, 34, 108, 34, 109, 10, 109, 15, 109, 29, 109, 29, 110, 15, 110)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55)]
+
+[node name="DoorForgeInside" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.941176, 0.541176, 0.141176, 1)
+polygon = PackedVector2Array(6, 104, 38, 104, 38, 174, 6, 174, 16, 98, 28, 98, 28, 99, 16, 99, 11, 99, 33, 99, 33, 100, 11, 100, 9, 100, 35, 100, 35, 101, 9, 101, 7, 101, 37, 101, 37, 103, 7, 103, 6, 103, 38, 103, 38, 105, 6, 105, 7, 105, 37, 105, 37, 107, 7, 107, 9, 107, 35, 107, 35, 108, 9, 108, 11, 108, 33, 108, 33, 109, 11, 109, 16, 109, 28, 109, 28, 110, 16, 110)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39)]
+
+[node name="DoorForgeTrim" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.85098, 0.643137, 0.254902, 1)
+polygon = PackedVector2Array(2, 96, 42, 96, 42, 98, 2, 98, 2, 172, 5, 172, 5, 174, 2, 174, 39, 172, 42, 172, 42, 174, 39, 174)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
+
+[node name="CrestGatePillars" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.956863, 0.917647, 0.847059, 1)
+polygon = PackedVector2Array(396, 60, 408, 60, 408, 168, 396, 168, 393, 56, 411, 56, 411, 60, 393, 60, 393, 168, 411, 168, 411, 172, 393, 172, 462, 60, 474, 60, 474, 168, 462, 168, 459, 56, 477, 56, 477, 60, 459, 60, 459, 168, 477, 168, 477, 172, 459, 172)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23)]
+
+[node name="CrestGateArch" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.85098, 0.643137, 0.254902, 1)
+polygon = PackedVector2Array(424, 48, 448, 48, 448, 49, 424, 49, 416, 49, 456, 49, 456, 50, 416, 50, 411, 50, 461, 50, 461, 51, 411, 51, 407, 51, 465, 51, 465, 52, 407, 52, 404, 52, 468, 52, 468, 53, 404, 53, 402, 53, 470, 53, 470, 54, 402, 54, 400, 54, 472, 54, 472, 55, 400, 55, 399, 55, 473, 55, 473, 56, 399, 56, 398, 56, 474, 56, 474, 60, 398, 60, 399, 60, 473, 60, 473, 61, 399, 61, 400, 61, 472, 61, 472, 62, 400, 62, 402, 62, 470, 62, 470, 63, 402, 63, 404, 63, 468, 63, 468, 64, 404, 64, 407, 64, 465, 64, 465, 65, 407, 65, 411, 65, 461, 65, 461, 66, 411, 66, 416, 66, 456, 66, 456, 67, 416, 67, 424, 67, 448, 67, 448, 68, 424, 68, 393, 56, 477, 56, 477, 60, 393, 60)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(64, 65, 66, 67), PackedInt32Array(68, 69, 70, 71)]
+
+[node name="CrestGateLight" type="Polygon2D" parent="Background/Blockout"]
+color = Color(1, 0.952941, 0.819608, 1)
+polygon = PackedVector2Array(410, 62, 460, 62, 460, 172, 410, 172)
+
+[node name="CrestGateBars" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.913725, 0.721569, 0.290196, 1)
+polygon = PackedVector2Array(410, 62, 413, 62, 413, 172, 410, 172, 417, 62, 420, 62, 420, 172, 417, 172, 424, 62, 427, 62, 427, 172, 424, 172, 431, 62, 434, 62, 434, 172, 431, 172, 438, 62, 441, 62, 441, 172, 438, 172, 445, 62, 448, 62, 448, 172, 445, 172, 452, 62, 455, 62, 455, 172, 452, 172, 459, 62, 462, 62, 462, 172, 459, 172, 410, 84, 460, 84, 460, 87, 410, 87, 410, 150, 460, 150, 460, 153, 410, 153)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39)]
+
+[node name="CrestLock" type="Polygon2D" parent="Background/Blockout"]
+color = Color(1, 0.831373, 0.368627, 1)
+polygon = PackedVector2Array(431, 95, 439, 95, 439, 96, 431, 96, 428, 96, 442, 96, 442, 97, 428, 97, 426, 97, 444, 97, 444, 98, 426, 98, 425, 98, 445, 98, 445, 99, 425, 99, 423, 99, 447, 99, 447, 100, 423, 100, 422, 100, 448, 100, 448, 102, 422, 102, 421, 102, 449, 102, 449, 103, 421, 103, 420, 103, 450, 103, 450, 105, 420, 105, 419, 105, 451, 105, 451, 108, 419, 108, 418, 108, 452, 108, 452, 116, 418, 116, 419, 116, 451, 116, 451, 119, 419, 119, 420, 119, 450, 119, 450, 121, 420, 121, 421, 121, 449, 121, 449, 122, 421, 122, 422, 122, 448, 122, 448, 124, 422, 124, 423, 124, 447, 124, 447, 125, 423, 125, 425, 125, 445, 125, 445, 126, 425, 126, 426, 126, 444, 126, 444, 127, 426, 127, 428, 127, 442, 127, 442, 128, 428, 128, 431, 128, 439, 128, 439, 129, 431, 129)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(64, 65, 66, 67), PackedInt32Array(68, 69, 70, 71), PackedInt32Array(72, 73, 74, 75)]
+
+[node name="CrestLockRim" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.72549, 0.513725, 0.164706, 1)
+polygon = PackedVector2Array(431, 95, 439, 95, 439, 96, 431, 96, 428, 96, 442, 96, 442, 97, 428, 97, 426, 97, 444, 97, 444, 98, 426, 98, 425, 98, 431, 98, 431, 99, 425, 99, 439, 98, 445, 98, 445, 99, 439, 99, 423, 99, 429, 99, 429, 100, 423, 100, 441, 99, 447, 99, 447, 100, 441, 100, 422, 100, 427, 100, 427, 101, 422, 101, 443, 100, 448, 100, 448, 101, 443, 101, 422, 101, 426, 101, 426, 102, 422, 102, 444, 101, 448, 101, 448, 102, 444, 102, 421, 102, 425, 102, 425, 103, 421, 103, 445, 102, 449, 102, 449, 103, 445, 103, 420, 103, 424, 103, 424, 104, 420, 104, 446, 103, 450, 103, 450, 104, 446, 104, 420, 104, 423, 104, 423, 105, 420, 105, 447, 104, 450, 104, 450, 105, 447, 105, 419, 105, 423, 105, 423, 106, 419, 106, 447, 105, 451, 105, 451, 106, 447, 106, 419, 106, 422, 106, 422, 107, 419, 107, 448, 106, 451, 106, 451, 107, 448, 107, 419, 107, 422, 107, 422, 108, 419, 108, 448, 107, 451, 107, 451, 108, 448, 108, 418, 108, 421, 108, 421, 109, 418, 109, 449, 108, 452, 108, 452, 109, 449, 109, 418, 109, 421, 109, 421, 110, 418, 110, 449, 109, 452, 109, 452, 110, 449, 110, 418, 110, 421, 110, 421, 111, 418, 111, 449, 110, 452, 110, 452, 111, 449, 111, 418, 111, 421, 111, 421, 112, 418, 112, 449, 111, 452, 111, 452, 112, 449, 112, 418, 112, 421, 112, 421, 113, 418, 113, 449, 112, 452, 112, 452, 113, 449, 113, 418, 113, 421, 113, 421, 114, 418, 114, 449, 113, 452, 113, 452, 114, 449, 114, 418, 114, 421, 114, 421, 115, 418, 115, 449, 114, 452, 114, 452, 115, 449, 115, 418, 115, 421, 115, 421, 116, 418, 116, 449, 115, 452, 115, 452, 116, 449, 116, 419, 116, 422, 116, 422, 117, 419, 117, 448, 116, 451, 116, 451, 117, 448, 117, 419, 117, 422, 117, 422, 118, 419, 118, 448, 117, 451, 117, 451, 118, 448, 118, 419, 118, 423, 118, 423, 119, 419, 119, 447, 118, 451, 118, 451, 119, 447, 119, 420, 119, 423, 119, 423, 120, 420, 120, 447, 119, 450, 119, 450, 120, 447, 120, 420, 120, 424, 120, 424, 121, 420, 121, 446, 120, 450, 120, 450, 121, 446, 121, 421, 121, 425, 121, 425, 122, 421, 122, 445, 121, 449, 121, 449, 122, 445, 122, 422, 122, 426, 122, 426, 123, 422, 123, 444, 122, 448, 122, 448, 123, 444, 123, 422, 123, 427, 123, 427, 124, 422, 124, 443, 123, 448, 123, 448, 124, 443, 124, 423, 124, 429, 124, 429, 125, 423, 125, 441, 124, 447, 124, 447, 125, 441, 125, 425, 125, 431, 125, 431, 126, 425, 126, 439, 125, 445, 125, 445, 126, 439, 126, 426, 126, 444, 126, 444, 127, 426, 127, 428, 127, 442, 127, 442, 128, 428, 128, 431, 128, 439, 128, 439, 129, 431, 129)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(64, 65, 66, 67), PackedInt32Array(68, 69, 70, 71), PackedInt32Array(72, 73, 74, 75), PackedInt32Array(76, 77, 78, 79), PackedInt32Array(80, 81, 82, 83), PackedInt32Array(84, 85, 86, 87), PackedInt32Array(88, 89, 90, 91), PackedInt32Array(92, 93, 94, 95), PackedInt32Array(96, 97, 98, 99), PackedInt32Array(100, 101, 102, 103), PackedInt32Array(104, 105, 106, 107), PackedInt32Array(108, 109, 110, 111), PackedInt32Array(112, 113, 114, 115), PackedInt32Array(116, 117, 118, 119), PackedInt32Array(120, 121, 122, 123), PackedInt32Array(124, 125, 126, 127), PackedInt32Array(128, 129, 130, 131), PackedInt32Array(132, 133, 134, 135), PackedInt32Array(136, 137, 138, 139), PackedInt32Array(140, 141, 142, 143), PackedInt32Array(144, 145, 146, 147), PackedInt32Array(148, 149, 150, 151), PackedInt32Array(152, 153, 154, 155), PackedInt32Array(156, 157, 158, 159), PackedInt32Array(160, 161, 162, 163), PackedInt32Array(164, 165, 166, 167), PackedInt32Array(168, 169, 170, 171), PackedInt32Array(172, 173, 174, 175), PackedInt32Array(176, 177, 178, 179), PackedInt32Array(180, 181, 182, 183), PackedInt32Array(184, 185, 186, 187), PackedInt32Array(188, 189, 190, 191), PackedInt32Array(192, 193, 194, 195), PackedInt32Array(196, 197, 198, 199), PackedInt32Array(200, 201, 202, 203), PackedInt32Array(204, 205, 206, 207), PackedInt32Array(208, 209, 210, 211), PackedInt32Array(212, 213, 214, 215), PackedInt32Array(216, 217, 218, 219), PackedInt32Array(220, 221, 222, 223), PackedInt32Array(224, 225, 226, 227), PackedInt32Array(228, 229, 230, 231), PackedInt32Array(232, 233, 234, 235), PackedInt32Array(236, 237, 238, 239), PackedInt32Array(240, 241, 242, 243), PackedInt32Array(244, 245, 246, 247)]
+
+[node name="CrestLockSockets" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.290196, 0.196078, 0.078431, 1)
+polygon = PackedVector2Array(434, 101, 436, 101, 436, 102, 434, 102, 433, 102, 437, 102, 437, 104, 433, 104, 434, 104, 436, 104, 436, 105, 434, 105, 440, 104, 442, 104, 442, 105, 440, 105, 439, 105, 443, 105, 443, 107, 439, 107, 440, 107, 442, 107, 442, 108, 440, 108, 443, 110, 445, 110, 445, 111, 443, 111, 442, 111, 446, 111, 446, 113, 442, 113, 443, 113, 445, 113, 445, 114, 443, 114, 440, 116, 442, 116, 442, 117, 440, 117, 439, 117, 443, 117, 443, 119, 439, 119, 440, 119, 442, 119, 442, 120, 440, 120, 434, 119, 436, 119, 436, 120, 434, 120, 433, 120, 437, 120, 437, 122, 433, 122, 434, 122, 436, 122, 436, 123, 434, 123, 428, 116, 430, 116, 430, 117, 428, 117, 427, 117, 431, 117, 431, 119, 427, 119, 428, 119, 430, 119, 430, 120, 428, 120, 425, 110, 427, 110, 427, 111, 425, 111, 424, 111, 428, 111, 428, 113, 424, 113, 425, 113, 427, 113, 427, 114, 425, 114, 428, 104, 430, 104, 430, 105, 428, 105, 427, 105, 431, 105, 431, 107, 427, 107, 428, 107, 430, 107, 430, 108, 428, 108)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(64, 65, 66, 67), PackedInt32Array(68, 69, 70, 71), PackedInt32Array(72, 73, 74, 75), PackedInt32Array(76, 77, 78, 79), PackedInt32Array(80, 81, 82, 83), PackedInt32Array(84, 85, 86, 87), PackedInt32Array(88, 89, 90, 91), PackedInt32Array(92, 93, 94, 95)]
+
+[node name="SacredOwl" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.541176, 0.352941, 0.168627, 1)
+polygon = PackedVector2Array(365, 144, 379, 144, 379, 160, 365, 160, 369, 137, 375, 137, 375, 138, 369, 138, 368, 138, 376, 138, 376, 139, 368, 139, 367, 139, 377, 139, 377, 140, 367, 140, 366, 140, 378, 140, 378, 141, 366, 141, 365, 141, 379, 141, 379, 147, 365, 147, 366, 147, 378, 147, 378, 148, 366, 148, 367, 148, 377, 148, 377, 149, 367, 149, 368, 149, 376, 149, 376, 150, 368, 150, 369, 150, 375, 150, 375, 151, 369, 151)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39)]
+
+[node name="SacredOwlFace" type="Polygon2D" parent="Background/Blockout"]
+color = Color(1, 0.878431, 0.4, 1)
+polygon = PackedVector2Array(368, 141, 370, 141, 370, 142, 368, 142, 367, 142, 371, 142, 371, 144, 367, 144, 368, 144, 370, 144, 370, 145, 368, 145, 374, 141, 376, 141, 376, 142, 374, 142, 373, 142, 377, 142, 377, 144, 373, 144, 374, 144, 376, 144, 376, 145, 374, 145)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23)]
+
+[node name="SacredOwlEyes" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.164706, 0.101961, 0.070588, 1)
+polygon = PackedVector2Array(369, 143, 370, 143, 370, 144, 369, 144, 375, 143, 376, 143, 376, 144, 375, 144)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
+
+[node name="SacredOwlBeak" type="Polygon2D" parent="Background/Blockout"]
+color = Color(0.941176, 0.541176, 0.141176, 1)
+polygon = PackedVector2Array(371, 146, 373, 146, 373, 148, 371, 148)
+
+[node name="WalkableArea" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_floor")
+
+[node name="OwlColumnFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(362, 194, 382, 194, 382, 204, 362, 204)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="TopY" parent="DepthBounds"]
+position = Vector2(240, 172)
+
+[node name="BottomY" parent="DepthBounds"]
+position = Vector2(240, 266)
+
+[node name="Itaios" parent="YSortEntities"]
+position = Vector2(110, 226)
+
+[node name="Melo" parent="YSortEntities"]
+position = Vector2(82, 223)
+
+[node name="Athena" type="Node2D" parent="YSortEntities"]
+position = Vector2(262, 206)
+script = ExtResource("4_npc")
+npc_id = "athena"
+facing_left = true
+
+[node name="OwlColumn" type="Node2D" parent="YSortEntities" groups=["blockout"]]
+position = Vector2(372, 200)
+
+[node name="Shadow" type="Polygon2D" parent="YSortEntities/OwlColumn"]
+color = Color(0.164706, 0.101961, 0.070588, 0.15)
+polygon = PackedVector2Array(-7, -1, 7, -1, 7, 0, -7, 0, -10, 0, 10, 0, 10, 2, -10, 2, -7, 2, 7, 2, 7, 3, -7, 3)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
+
+[node name="Column" type="Polygon2D" parent="YSortEntities/OwlColumn"]
+color = Color(0.847059, 0.796078, 0.690196, 1)
+polygon = PackedVector2Array(-6, -36, 6, -36, 6, -4, -6, -4, -9, -40, 9, -40, 9, -36, -9, -36, -9, -4, 9, -4, 9, 0, -9, 0)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
+
+[node name="ColumnLight" type="Polygon2D" parent="YSortEntities/OwlColumn"]
+color = Color(1, 0.972549, 0.92549, 1)
+polygon = PackedVector2Array(-4, -36, -1, -36, -1, -4, -4, -4)
+
+[node name="Athena" type="Area2D" parent="Hotspots"]
+position = Vector2(262, 180)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hotspot")
+hotspot_id = "ch4_sanctuary_athena"
+interaction_type = 3
+walk_marker_offset = Vector2(-38, 32)
+conversation_id = "ch4_athena"
+hover_priority = 2
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/Athena"]
+shape = SubResource("RectangleShape2D_athena")
+
+[node name="CrestLock" type="Area2D" parent="Hotspots"]
+position = Vector2(435, 112)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hotspot")
+hotspot_id = "ch4_sanctuary_crest_lock"
+interaction_type = 0
+walk_marker_offset = Vector2(-3, 90)
+required_flag = "ch4_asked_athena_gate"
+hide_when_flag = "ch4_crest_unlocked"
+minigame_id = "ch4_olympian_symbols"
+linked_visuals = Array[NodePath]([NodePath("../../Background/Blockout/CrestLock"), NodePath("../../Background/Blockout/CrestLockRim"), NodePath("../../Background/Blockout/CrestLockSockets"), NodePath("../../Background/Blockout/CrestGateBars")])
+hover_priority = 3
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/CrestLock"]
+shape = SubResource("RectangleShape2D_crestlock")
+
+[node name="CrestGate" type="Area2D" parent="Hotspots"]
+position = Vector2(435, 118)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hotspot")
+hotspot_id = "ch4_sanctuary_crest_gate"
+interaction_type = 7
+walk_marker_offset = Vector2(-3, 84)
+target_room_id = "ch4_banquet_balcony"
+required_flag = "ch4_crest_unlocked"
+hover_priority = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/CrestGate"]
+shape = SubResource("RectangleShape2D_crestgate")
+
+[node name="SacredOwl" type="Area2D" parent="Hotspots"]
+position = Vector2(372, 150)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hotspot")
+hotspot_id = "ch4_sanctuary_owl"
+interaction_type = 4
+walk_marker_offset = Vector2(-26, 62)
+linked_visuals = Array[NodePath]([NodePath("../../Background/Blockout/SacredOwl"), NodePath("../../Background/Blockout/SacredOwlFace"), NodePath("../../Background/Blockout/SacredOwlEyes"), NodePath("../../Background/Blockout/SacredOwlBeak")])
+hover_priority = 2
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/SacredOwl"]
+shape = SubResource("RectangleShape2D_sacredowl")
+
+[node name="CloudRim" type="Area2D" parent="Hotspots"]
+position = Vector2(126, 132)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hotspot")
+hotspot_id = "ch4_sanctuary_cloud_rim"
+interaction_type = 0
+walk_marker_offset = Vector2(0, 64)
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/CloudRim"]
+shape = SubResource("RectangleShape2D_cloudrim")
+
+[node name="DoorForge" type="Area2D" parent="Hotspots"]
+position = Vector2(22, 138)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hotspot")
+hotspot_id = "ch4_sanctuary_door_forge"
+interaction_type = 7
+walk_marker_offset = Vector2(18, 68)
+target_room_id = "ch4_sky_forge"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/DoorForge"]
+shape = SubResource("RectangleShape2D_doorforge")
+
+[node name="Default" parent="EntryMarkers"]
+position = Vector2(110, 226)
+
+[node name="ch4_sky_forge" type="Marker2D" parent="EntryMarkers"]
+position = Vector2(50, 210)
+script = ExtResource("3_entry")
+
+[node name="ch4_banquet_balcony" type="Marker2D" parent="EntryMarkers"]
+position = Vector2(420, 210)
+script = ExtResource("3_entry")
+facing_left = true

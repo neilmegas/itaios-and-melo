@@ -28,6 +28,11 @@ signal line_shown(line_id: String, speaker_id: String)
 ## Emitted when the player presents a clue. [param correct] is true if it
 ## matched one of the conversation's present_clue_targets.
 signal clue_presented(clue_id: String, correct: bool)
+## Emitted right after [signal conversation_ended] when a line of the finished
+## conversation asked for a Potter's Eye close-up ([param kind] "inspection") or a
+## mini-game ([param kind] "minigame") to open once it closes (Stage 10). GameUI
+## opens it. A conversation cut short (back to the title) asks for nothing.
+signal overlay_requested(kind: String, overlay_id: String)
 
 const BOX_SCENE := preload("res://scenes/ui/DialogueBox.tscn")
 ## Nodes in this group (the Item Satchel, the HUD) are hidden while a
@@ -46,11 +51,14 @@ const _TOP_KEYS: PackedStringArray = [
 	"present_clue_targets", "wrong_clue_nodes", "nodes", "choices", "next_nodes", "item_starts",
 ]
 ## pronunciation_notes and direction (Stage 7) are notes for voice actors; the
-## game never shows them.
+## game never shows them. open_inspection and open_minigame (Stage 10) open a
+## close-up or a mini-game once the conversation closes.
 const _LINE_KEYS: PackedStringArray = [
 	"line_id", "speaker", "side", "expression", "text", "set_flag", "add_clue", "add_myth_entry",
-	"add_item", "remove_item", "pronunciation_notes", "direction",
+	"add_item", "remove_item", "pronunciation_notes", "direction", "open_inspection", "open_minigame",
 ]
+const OVERLAY_INSPECTION := "inspection"
+const OVERLAY_MINIGAME := "minigame"
 const _CHOICE_KEYS: PackedStringArray = ["label", "next_node", "required_flag", "hide_if_flag"]
 const _START_KEYS: PackedStringArray = ["required_flag", "node"]
 
@@ -68,6 +76,7 @@ var _wrong_clue_count: int = 0
 var _visited: Dictionary = {}  # "conversation/node/next_node" -> true
 var _hidden: Array[WeakRef] = []
 var _music_before: String = ""
+var _pending_overlay: Dictionary = {}  # {"kind", "id"}: opens when the conversation finishes
 
 
 func _ready() -> void:
@@ -157,7 +166,17 @@ func end() -> void:
 	_lines = []
 	_visible_choices.clear()
 	_return_node = ""
+	_pending_overlay = {}  # a conversation closed from outside opens nothing
 	conversation_ended.emit(finished_id)
+
+
+## Closes a conversation that reached its end, then asks for the close-up or
+## mini-game one of its lines named (Stage 10).
+func _end_finished() -> void:
+	var overlay := _pending_overlay
+	end()
+	if not overlay.is_empty():
+		overlay_requested.emit(overlay["kind"], overlay["id"])
 
 
 ## The DialogueBox this manager drives (for tests and tools).
@@ -191,6 +210,7 @@ func _begin(conversation: Dictionary, start_node: String = "") -> void:
 	_conversation_id = conversation["id"]
 	_wrong_clue_count = 0
 	_return_node = ""
+	_pending_overlay = {}
 	_hide_during_dialogue()
 	_box.open()
 	var participants: Dictionary = conversation["participants"]
@@ -217,7 +237,7 @@ func _pick_start(conversation: Dictionary) -> String:
 
 func _enter_node(node_id: String) -> void:
 	if node_id == END_NODE or node_id.is_empty():
-		end()
+		_end_finished()
 		return
 	_node_id = node_id
 	var nodes: Dictionary = _conversation["nodes"]
@@ -271,7 +291,7 @@ func _finish_node() -> void:
 		_return_node = ""
 		if _offer_choices(back):
 			return
-	end()
+	_end_finished()
 
 
 ## Shows the choices of [param node_id] that the flags allow. False if none.
@@ -380,6 +400,10 @@ func _apply_effects(line: Dictionary) -> void:
 			AudioManager.play_sfx(AudioManager.SOUND_ITEM_GET)
 	for item_id: String in line["remove_item"]:
 		GameState.remove_item(item_id)
+	if not String(line["open_inspection"]).is_empty():
+		_pending_overlay = {"kind": OVERLAY_INSPECTION, "id": line["open_inspection"]}
+	if not String(line["open_minigame"]).is_empty():
+		_pending_overlay = {"kind": OVERLAY_MINIGAME, "id": line["open_minigame"]}
 
 
 ## Where a line goes when it gives no "side": the side the speaker is already on;
@@ -683,6 +707,14 @@ func _parse_line(raw: Variant, where: String, errors: PackedStringArray) -> Dict
 				if typeof(notes[word]) != TYPE_STRING:
 					errors.append("%s: pronunciation_notes '%s' must be text" % [where, word])
 	_get_string(data, "direction", where, errors, false)
+	var open_inspection := _get_string(data, "open_inspection", where, errors, false)
+	if not open_inspection.is_empty() and GameData.get_inspection(open_inspection).is_empty():
+		errors.append("%s: unknown inspection '%s' (add it to data/chN/inspections.json)" % [where, open_inspection])
+		open_inspection = ""
+	var open_minigame := _get_string(data, "open_minigame", where, errors, false)
+	if not open_minigame.is_empty() and GameData.get_minigame(open_minigame).is_empty():
+		errors.append("%s: unknown mini-game '%s' (add it to data/chN/minigames.json)" % [where, open_minigame])
+		open_minigame = ""
 	return {
 		"line_id": line_id,
 		"speaker": speaker,
@@ -694,6 +726,8 @@ func _parse_line(raw: Variant, where: String, errors: PackedStringArray) -> Dict
 		"add_myth_entry": myths,
 		"add_item": items_added,
 		"remove_item": items_removed,
+		"open_inspection": open_inspection,
+		"open_minigame": open_minigame,
 	}
 
 

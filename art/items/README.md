@@ -11,5 +11,7 @@
   `clue_kleon_ostrakon.png`.
 - Requested by Chapter 3 (Stage 9): `bronze_mirror.png`, `gear_key.png`, `muses_scroll.png`, and the clue pictures
   `clue_reflected_sunbeam.png`, `clue_mirror_prism.png`, `clue_three_owls_sketch.png`.
+- Requested by Chapter 4 (Stage 10): `winged_pass.png`, `tuning_key.png`, `laurel_seal.png`, `athena_seal.png`, and the
+  clue pictures `clue_eris_apple_crest.png`, `clue_vault_of_wisdom.png`, `clue_zenon_culprit.png`.
 
 See `CLAUDE.md` at the project root for the full contract.

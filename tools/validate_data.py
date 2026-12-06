@@ -51,8 +51,10 @@ DIALOGUE_TOP_KEYS = {"conversation_id", "start_node", "conditional_starts", "par
                      "item_starts"}
 # Notes for voice actors (Stage 7). Every kind of line may carry them; the game never shows them.
 VOICE_NOTE_KEYS = {"pronunciation_notes", "direction"}
+# open_inspection and open_minigame (Stage 10) open a close-up or a mini-game once the conversation closes.
 DIALOGUE_LINE_KEYS = {"line_id", "speaker", "side", "expression", "text", "set_flag", "add_clue",
-                      "add_myth_entry", "add_item", "remove_item"} | VOICE_NOTE_KEYS
+                      "add_myth_entry", "add_item", "remove_item", "open_inspection",
+                      "open_minigame"} | VOICE_NOTE_KEYS
 CHOICE_KEYS = {"label", "next_node", "required_flag", "hide_if_flag"}
 START_KEYS = {"required_flag", "node"}
 SIMPLE_LINE_KEYS = {"line_id", "speaker", "text"} | VOICE_NOTE_KEYS
@@ -62,7 +64,7 @@ UI_TEXT_KEYS = {
     "flashback.json": ["title", "help", "skip_button"],
     "minigames.json": ["help_button", "rotate_on", "rotate_off", "leave_button", "continue_button",
                        "progress", "all_done", "pipes_progress", "pipes_done", "rings_progress", "rings_done",
-                       "ring_hover"],
+                       "ring_hover", "crest_progress", "crest_done", "crest_pick", "crest_place", "crest_info"],
     "chapter_complete.json": ["heading", "clues", "myths", "time", "next", "next_ready", "next_chapter",
                               "next_teaser", "keep_exploring", "play_again"],
     "settings.json": ["title", "sound_heading", "master_volume", "music_volume", "sfx_volume", "volume_value",
@@ -776,6 +778,12 @@ def load_dialogue(path: Path, data: object, chapter: str) -> None:
                 I.ref("myth", myth, line_here)
             for item in as_list(line.get("add_item")) + as_list(line.get("remove_item")):
                 I.ref("item", item, line_here)
+            for key, kind in (("open_inspection", "inspection"), ("open_minigame", "minigame")):
+                if key in line:
+                    if not is_text(line[key]):
+                        R.error(line_here, "\"%s\" must be a %s ID (text)" % (key, kind))
+                    else:
+                        I.ref(kind, line[key], line_here)
 
     choices = data.get("choices", {})
     if not isinstance(choices, dict):

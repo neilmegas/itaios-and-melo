@@ -10,5 +10,10 @@
   "pipes_done": "The echo is through!",
   "rings_progress": "Rings aligned: {placed} of {total}",
   "rings_done": "The sky is aligned!",
-  "ring_hover": "Turn the {name} ring"
+  "ring_hover": "Turn the {name} ring",
+  "crest_progress": "Symbols matched: {placed} of {total}",
+  "crest_done": "The Crest Gate is open!",
+  "crest_pick": "Pick up the {name}",
+  "crest_place": "Give the {item} to {name}",
+  "crest_info": "Point at a god or a symbol to learn more!"
 }

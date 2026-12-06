@@ -1,0 +1,23 @@
+{
+  "inspections": [
+    {
+      "id": "inspect_chaos_trinkets",
+      "title": "Hephaestus's Celestial Forge-Lens",
+      "intro_lines": [
+        [
+          {"line_id": "ch4_insp_trinkets_0001", "speaker": "hephaestus", "text": "Let's take a look together, young craftsman—two pairs of maker's eyes are better than one!"}
+        ]
+      ],
+      "details": [
+        {"id": "hs_golden_apple", "label": "Microscopic Golden Apple Crest", "x": 0.52, "y": 0.48, "radius": 0.12, "clue": "clue_eris_apple_crest", "sets_flag": "ch4_found_eris_crest", "lines": [[{"line_id": "ch4_insp_trinkets_0002", "speaker": "itaios", "text": "Look right inside the crystal—a tiny [b]Golden Apple[/b]!"}]]}
+      ],
+      "complete_lines": [
+        [
+          {"line_id": "ch4_insp_trinkets_0003", "speaker": "aphrodite", "text": "Oh, [greek=no]ochi[/greek]! NOT [b]Eris[/b] and her wretched Golden Apples again! I would recognize that spiteful little crest anywhere!", "pronunciation_notes": {"Eris": "EH-rees"}},
+          {"line_id": "ch4_insp_trinkets_0004", "speaker": "aphrodite", "text": "Last time she wasn't invited to a party, she ruined my whole decade!"},
+          {"line_id": "ch4_insp_trinkets_0005", "speaker": "hephaestus", "text": "There's your hard proof, Itaios. [b]Eris[/b] forged those chaos trinkets. Take this etched [b]Forge Proof-Plate[/b] straight to [b]Athena[/b] and then up to [b]Zeus and Hera[/b]!", "pronunciation_notes": {"Athena": "ah-thee-NAH", "Zeus": "ZEFS", "Hera": "EE-rah", "Eris": "EH-rees"}}
+        ]
+      ]
+    }
+  ]
+}
