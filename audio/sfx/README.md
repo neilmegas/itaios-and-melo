@@ -32,6 +32,7 @@ Requested so far (all missing for now):
 | `sfx_star_chord_1.ogg`, `sfx_star_chord_2.ogg`, `sfx_star_chord_3.ogg` | A Sky Dome ring locks into place: the inner, middle and outer ring each sing their own chord (Stage 9) | Built-in lyre-like chords (C, F and G major) |
 | `sfx_golden_notes.ogg`, `sfx_mirror_chime.ogg`, `sfx_clockwork_whirr.ogg`, `sfx_owl_hoot.ogg` | Chapter 4's gags: the floating golden notes, Aphrodite's mirror, the clockwork owl, Athena's sacred owl (Stage 10, `data/ch4/rooms.json`) | Fallback plip |
 | `sfx_crest_chime_1.ogg` … `sfx_crest_chime_8.ogg` | An Olympian gets their symbol on the Crest Lock: each match rings one step higher up the scale (Stage 10) | Built-in bells (C major, C5 up to C6) |
+| `sfx_torch_whoosh.ogg` | Chapter 5's gag: the flickering bronze torch at the Propylaea (Stage 11, `data/ch5/rooms.json`). The Three Owls Harmony Lock reuses the crest bells, the first star chord and the UI chimes | Fallback plip |
 
 Dialogue text blips are generated in code and need no files.
 

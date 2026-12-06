@@ -1025,7 +1025,36 @@ static func _load_chapter_info(chapter: String) -> void:
 		"complete_flag": complete_flag,
 		"first_room": _text(data, "first_room", "", path),  # Stage 8: where the chapter starts ("" if not set)
 		"next_title": _text(data, "next_title", "", path),  # Stage 9: the next chapter's name before it is built
+		"finale": _finale(data, path),  # Stage 11: the last chapter shows THE END instead of the banner
+		"start_items": _start_items(data, path),  # Stage 11: satchel items the chapter starts with
 	}
+
+
+## chapter.json's "finale" (Stage 11): true for the game's last chapter, whose
+## complete_flag opens nothing by itself (its last conversation opens THE END).
+static func _finale(data: Dictionary, path: String) -> bool:
+	var value: Variant = data.get("finale", false)
+	if typeof(value) != TYPE_BOOL:
+		_error("%s: \"finale\" must be true or false." % path)
+		return false
+	return value
+
+
+## chapter.json's "start_items" (Stage 11): item IDs the partners keep, or are
+## given, when the previous chapter's banner starts this chapter. Unknown items
+## are reported when the chapter starts (GameState.add_item).
+static func _start_items(data: Dictionary, path: String) -> Array[String]:
+	var result: Array[String] = []
+	var value: Variant = data.get("start_items", [])
+	if typeof(value) != TYPE_ARRAY:
+		_error("%s: \"start_items\" must be a list of item IDs." % path)
+		return result
+	for each: Variant in value:
+		if typeof(each) == TYPE_STRING and not String(each).is_empty():
+			result.append(String(each))
+		else:
+			_error("%s: every entry of \"start_items\" must be an item ID." % path)
+	return result
 
 
 ## A condition value from hints.json: one flag condition, or a list of them that

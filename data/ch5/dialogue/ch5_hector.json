@@ -1,0 +1,199 @@
+{
+  "conversation_id": "ch5_hector",
+  "conditional_starts": [
+    {
+      "required_flag": "ch5_propylaea_open",
+      "node": "after"
+    },
+    {
+      "required_flag": "ch5_met_hector",
+      "node": "again"
+    }
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "hector"
+  },
+  "item_starts": {
+    "item_athena_seal": "seal"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_hector_0001",
+        "speaker": "itaios",
+        "expression": "happy",
+        "text": "[greek=thank you]Efcharisto[/greek], Pegasus! Come on, Melo—the sky is already turning pink in the east! Zenon must be right up past the [b]Propylaea[/b]!",
+        "set_flag": "ch5_met_hector",
+        "pronunciation_notes": {
+          "Propylaea": "proh-pee-LEH-ah",
+          "Zenon": "ZEH-nohn"
+        }
+      },
+      {
+        "line_id": "ch5_hector_0002",
+        "speaker": "melo",
+        "expression": "surprised",
+        "text": "Look—Guard Hector and a whole squad of Guards are blocking the stairs! Let's talk fast!",
+        "set_flag": "ch5_pegasus_departed",
+        "pronunciation_notes": {
+          "Hector": "EK-tohr"
+        }
+      },
+      {
+        "line_id": "ch5_hector_0003",
+        "speaker": "hector",
+        "expression": "surprised",
+        "text": "Halt! Nobody passes the [greek]Propylaea[/greek] before sunrise! Wait—Itaios?! And the cheeky [greek=tree nymph]Driada[/greek]?! What on earth are you doing on the [b]Acropolis[/b] at this hour?!",
+        "pronunciation_notes": {
+          "Propylaea": "proh-pee-LEH-ah",
+          "Acropolis": "ah-KROH-poh-lees"
+        }
+      },
+      {
+        "line_id": "ch5_hector_0004",
+        "speaker": "itaios",
+        "expression": "worried",
+        "text": "Guard Hector, please—Head Astronomer [b]Zenon[/b] from the Philosophers' Grove is the cloaked thief who stole Meidias's amphora, Kallias's coin stamp, [i]and[/i] the Observatory's astrolabe!",
+        "pronunciation_notes": {
+          "Hector": "EK-tohr",
+          "Zenon": "ZEH-nohn"
+        }
+      },
+      {
+        "line_id": "ch5_hector_0005",
+        "speaker": "itaios",
+        "expression": "worried",
+        "text": "He's up there right now trying to force open a hidden vault beneath the [greek]Parthenon[/greek]!",
+        "pronunciation_notes": {
+          "Parthenon": "par-theh-NOHN"
+        }
+      },
+      {
+        "line_id": "ch5_hector_0006",
+        "speaker": "hector",
+        "expression": "suspicious",
+        "text": "Easy, boy—you expect me and my guards to march onto the sacred [greek]Acropolis[/greek] and arrest the Head Astronomer on a hunch?",
+        "pronunciation_notes": {
+          "Acropolis": "ah-KROH-poh-lees"
+        }
+      },
+      {
+        "line_id": "ch5_hector_0007",
+        "speaker": "hector",
+        "expression": "worried",
+        "text": "Half the city is already terrified the Olympians are cursing the [greek]Panathenaea[/greek]!",
+        "pronunciation_notes": {
+          "Panathenaea": "pah-nah-thee-NEH-ah"
+        }
+      },
+      {
+        "line_id": "ch5_hector_0008",
+        "speaker": "melo",
+        "expression": "happy",
+        "text": "Good thing we didn't come empty-handed! Show Hector and his squad what Lady Athena gave us!",
+        "add_item": "item_athena_seal",
+        "pronunciation_notes": {
+          "Hector": "EK-tohr"
+        }
+      }
+    ],
+    "again": [
+      {
+        "line_id": "ch5_hector_0009",
+        "speaker": "hector",
+        "expression": "suspicious",
+        "text": "Easy, boy—you expect me and my guards to march onto the sacred [greek]Acropolis[/greek] and arrest the Head Astronomer on a hunch?",
+        "pronunciation_notes": {
+          "Acropolis": "ah-KROH-poh-lees"
+        }
+      },
+      {
+        "line_id": "ch5_hector_0010",
+        "speaker": "melo",
+        "expression": "happy",
+        "text": "Good thing we didn't come empty-handed! Show Hector and his squad what Lady Athena gave us!",
+        "add_item": "item_athena_seal",
+        "pronunciation_notes": {
+          "Hector": "EK-tohr"
+        }
+      }
+    ],
+    "menu": [],
+    "seal": [
+      {
+        "line_id": "ch5_hector_0011",
+        "speaker": "itaios",
+        "expression": "happy",
+        "text": "The Olympians aren't angry, Hector! We just flew back from [b]Mount Olympus[/b]—it was [b]Eris[/b], Goddess of Chaos, stirring up panic behind Zenon's thefts, and Zeus and Hera already stopped her!",
+        "pronunciation_notes": {
+          "Hector": "EK-tohr",
+          "Zenon": "ZEH-nohn"
+        },
+        "direction": "Itaios uses item_athena_seal on Hector"
+      },
+      {
+        "line_id": "ch5_hector_0012",
+        "speaker": "itaios",
+        "expression": "happy",
+        "text": "Athena herself gave us this [b]Olive-Leaf Seal[/b] so Athens knows the festival is safe!"
+      },
+      {
+        "line_id": "ch5_hector_0013",
+        "speaker": "guards",
+        "expression": "surprised",
+        "text": "A true seal of Athena! It's glowing!"
+      },
+      {
+        "line_id": "ch5_hector_0014",
+        "speaker": "hector",
+        "expression": "surprised",
+        "text": "By Zeus's thunderbolts... you really [i]did[/i] fly to Olympus! Guards—lower spears!"
+      },
+      {
+        "line_id": "ch5_hector_0015",
+        "speaker": "hector",
+        "expression": "happy",
+        "text": "You two—escort Itaios and Melodeia up past the Erechtheion and keep them safe! The rest of you, lock down the Propylaea stairs so Zenon can't slip past us!",
+        "set_flag": "ch5_propylaea_open",
+        "pronunciation_notes": {
+          "Propylaea": "proh-pee-LEH-ah",
+          "Erechtheion": "eh-rekh-THEE-ohn",
+          "Zenon": "ZEH-nohn"
+        }
+      },
+      {
+        "line_id": "ch5_hector_0016",
+        "speaker": "melo",
+        "expression": "happy",
+        "text": "[greek]Bravo[/greek], bronze-boots! [greek=let's go]Pame[/greek], Itaios!"
+      }
+    ],
+    "after": [
+      {
+        "line_id": "ch5_hector_0017",
+        "speaker": "hector",
+        "expression": "happy",
+        "text": "What are you waiting for? Up the stairs—and stay close to my guards!"
+      }
+    ]
+  },
+  "choices": {
+    "menu": [
+      {
+        "label": "Show him Athena's Olive-Leaf Seal.",
+        "next_node": "seal"
+      },
+      {
+        "label": "We'll be back soon!",
+        "next_node": "end"
+      }
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "again": "menu",
+    "seal": "end",
+    "after": "end"
+  }
+}

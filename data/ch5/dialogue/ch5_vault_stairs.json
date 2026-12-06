@@ -1,0 +1,24 @@
+{
+  "conversation_id": "ch5_vault_stairs",
+  "participants": {
+    "left": "melo",
+    "right": "escort_guard"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_vault_stairs_0001",
+        "speaker": "melo",
+        "expression": "happy",
+        "text": "[greek]Opa![/greek] Secret passage, unlocked!",
+        "direction": "Send Melo flips the bronze owl-latch; the hidden stairs slide open"
+      },
+      {
+        "line_id": "ch5_vault_stairs_0002",
+        "speaker": "escort_guard",
+        "expression": "suspicious",
+        "text": "Stay right behind us until we see him, kids! [greek=let's go]Pame[/greek]!"
+      }
+    ]
+  }
+}

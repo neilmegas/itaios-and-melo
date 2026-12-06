@@ -1,0 +1,17 @@
+{
+  "conversation_id": "ch5_reunion_exekias",
+  "participants": {
+    "left": "itaios",
+    "right": "exekias"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_reunion_exekias_0001",
+        "speaker": "exekias",
+        "expression": "suspicious",
+        "text": "Hmph. I must admit, apprentice... Meidias's owl looks [i]almost[/i] as sharp as my black-figure warriors. Don't let it go to his head."
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "conversation_id": "ch5_reunion_kallias",
+  "participants": {
+    "left": "itaios",
+    "right": "kallias"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_reunion_kallias_0001",
+        "speaker": "kallias",
+        "expression": "happy",
+        "text": "Safe and sound! Wait until the [greek]Archons[/greek] hear we caught the thief without missing a single [greek]drachma[/greek]!"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "conversation_id": "ch5_reunion_meidias",
+  "participants": {
+    "left": "itaios",
+    "right": "meidias"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_reunion_meidias_0001",
+        "speaker": "meidias",
+        "expression": "happy",
+        "text": "Oh, [greek]bravo[/greek], Itaios! [greek]Bravo[/greek], Melodeia! My amphora is safe, the olive oil is poured, and the whole city is cheering!"
+      },
+      {
+        "line_id": "ch5_reunion_meidias_0002",
+        "speaker": "meidias",
+        "expression": "surprised",
+        "text": "Wait—did I remember to put on matching sandals today? Ah, close enough!"
+      }
+    ]
+  }
+}

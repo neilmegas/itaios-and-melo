@@ -1,0 +1,369 @@
+{
+  "rooms": [
+    {
+      "id": "ch5_propylaea",
+      "name": "The Propylaea (Acropolis Gate)",
+      "region": "athens",
+      "map_position": [
+        262,
+        214
+      ],
+      "unlocked_at_start": true,
+      "hotspots": [
+        {
+          "id": "ch5_propylaea_hector",
+          "name": "Guard Hector",
+          "lines": {}
+        },
+        {
+          "id": "ch5_propylaea_gateway",
+          "name": "Towering Marble Gateway",
+          "lines": {
+            "default": [
+              [
+                {
+                  "line_id": "ch5_propylaea_gateway_0001",
+                  "speaker": "itaios",
+                  "text": "Did you know [greek]Acropolis[/greek] literally means 'High City'—[greek=highest]akros[/greek] plus [greek=city]polis[/greek]? And [greek]Propylaea[/greek] means 'Before the Gates'—the grand marble entrance every [greek]Panathenaea[/greek] parade marches through!",
+                  "pronunciation_notes": {
+                    "Propylaea": "proh-pee-LEH-ah",
+                    "Acropolis": "ah-KROH-poh-lees",
+                    "Panathenaea": "pah-nah-thee-NEH-ah"
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch5_propylaea_torch",
+          "name": "Flickering Bronze Torch",
+          "sfx": "sfx_torch_whoosh",
+          "lines": {
+            "default": [
+              [
+                {
+                  "line_id": "ch5_propylaea_torch_0001",
+                  "speaker": "melo",
+                  "text": "Ooh, chilly up on this rock before dawn! Almost makes me miss Hephaestus's forge... almost."
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch5_propylaea_stairs",
+          "lines": {
+            "locked": [
+              [
+                {
+                  "line_id": "ch5_propylaea_stairs_0001",
+                  "speaker": "itaios",
+                  "text": "Hector's guards won't let anyone up those stairs—not without proof that Olympus isn't cursing Athens!",
+                  "pronunciation_notes": {
+                    "Hector": "EK-tohr"
+                  }
+                }
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch5_erechtheion",
+      "name": "Erechtheion & Sacred Olive Tree",
+      "region": "athens",
+      "map_position": [
+        286,
+        196
+      ],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch5_erechtheion_olive_tree",
+          "name": "Athena's Sacred Olive Tree",
+          "lines": {
+            "sensed": [
+              [
+                {
+                  "line_id": "ch5_erechtheion_olive_tree_0001",
+                  "speaker": "melo",
+                  "text": "Aha! Look where the roots point—that marble paving slab is hollow underneath! And there's a dropped [b]slate note[/b] right beside it!",
+                  "direction": "Driada Sense highlights olive roots leading to marble slab"
+                }
+              ]
+            ],
+            "locked": [
+              [
+                {
+                  "line_id": "ch5_erechtheion_olive_tree_0002",
+                  "speaker": "melo",
+                  "text": "This old tree remembers every footstep... Let me use my Driada Sense on her roots—press Tab!"
+                }
+              ]
+            ],
+            "default": [
+              [
+                {
+                  "line_id": "ch5_erechtheion_olive_tree_0003",
+                  "speaker": "melo",
+                  "text": "Every olive tree in the city—even my home tree—comes from her roots!"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch5_erechtheion_slate_note",
+          "name": "Zenon's Dropped Slate Note",
+          "lines": {}
+        },
+        {
+          "id": "ch5_erechtheion_chalk_note",
+          "name": "Zenon's Chalk Note",
+          "lines": {
+            "default": [
+              [
+                {
+                  "line_id": "ch5_erechtheion_chalk_note_0001",
+                  "speaker": "itaios",
+                  "text": "We'd better keep Zenon's note. The [greek]Archons[/greek] will want to see this!",
+                  "pronunciation_notes": {
+                    "Zenon": "ZEH-nohn"
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch5_erechtheion_slab",
+          "name": "Hollow Marble Slab",
+          "lines": {
+            "default": [
+              [
+                {
+                  "line_id": "ch5_erechtheion_slab_0001",
+                  "speaker": "itaios",
+                  "text": "It's hollow underneath, all right—but it won't budge an inch. There must be a latch somewhere!"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch5_erechtheion_cornice",
+          "name": "High Marble Cornice",
+          "lines": {
+            "locked": [
+              [
+                {
+                  "line_id": "ch5_erechtheion_cornice_0001",
+                  "speaker": "melo",
+                  "text": "That cornice is way up high... but what would I even look for up there? Let's find out where Zenon went first!",
+                  "pronunciation_notes": {
+                    "Zenon": "ZEH-nohn"
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch5_erechtheion_caryatids",
+          "name": "Porch of the Caryatids",
+          "lines": {
+            "default": [
+              [
+                {
+                  "line_id": "ch5_erechtheion_caryatids_0001",
+                  "speaker": "itaios",
+                  "text": "Look at those six carved marble maidens holding up the temple roof instead of regular columns! They're called [greek]Karyatides[/greek]—some of the finest stone carving in all of Greece!",
+                  "pronunciation_notes": {
+                    "Karyatides": "kah-ree-AH-tee-thes"
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch5_erechtheion_trident_mark",
+          "name": "Three Rock Hollows",
+          "lines": {
+            "default": [
+              [
+                {
+                  "line_id": "ch5_erechtheion_trident_mark_0001",
+                  "speaker": "itaios",
+                  "text": "Legend says those three dents in the Acropolis rock are the exact spot where [b]Poseidon[/b] struck his trident to make the saltwater spring during his contest with Athena!",
+                  "pronunciation_notes": {
+                    "Acropolis": "ah-KROH-poh-lees"
+                  }
+                },
+                {
+                  "line_id": "ch5_erechtheion_trident_mark_0002",
+                  "speaker": "melo",
+                  "text": "Sorry, Poseidon—team olive tree wins every time."
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch5_erechtheion_vault_stairs",
+          "lines": {}
+        },
+        {
+          "id": "ch5_erechtheion_door_propylaea",
+          "lines": {}
+        }
+      ]
+    },
+    {
+      "id": "ch5_parthenon_vault",
+      "name": "Parthenon Vault of Wisdom",
+      "region": "athens",
+      "map_position": [
+        306,
+        204
+      ],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch5_vault_zenon",
+          "name": "Zenon",
+          "lines": {}
+        },
+        {
+          "id": "ch5_vault_lock",
+          "name": "Three Owls Harmony Lock",
+          "lines": {
+            "locked": [
+              [
+                {
+                  "line_id": "ch5_vault_lock_0001",
+                  "speaker": "melo",
+                  "text": "That's the lock Zenon was trying to force open! Let's get the truth out of him first.",
+                  "pronunciation_notes": {
+                    "Zenon": "ZEH-nohn"
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch5_vault_gift",
+          "name": "Scrolls & Eternal Olive Seeds",
+          "lines": {
+            "default": [
+              [
+                {
+                  "line_id": "ch5_vault_gift_0001",
+                  "speaker": "melo",
+                  "text": "Scrolls of craft, medicine and astronomy... and seeds for a thousand new olive trees. Best treasure ever!"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch5_vault_stairs_back",
+          "lines": {}
+        },
+        {
+          "id": "ch5_vault_stairs_up",
+          "lines": {}
+        }
+      ]
+    },
+    {
+      "id": "ch5_panathenaea_sunrise",
+      "name": "Parthenon Sunrise — Panathenaea",
+      "region": "athens",
+      "map_position": [
+        326,
+        192
+      ],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch5_sunrise_mother",
+          "name": "Mother",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_meidias",
+          "name": "Meidias",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_exekias",
+          "name": "Exekias",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_hector",
+          "name": "Guard Hector",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_eleni",
+          "name": "Eleni",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_sarpedon",
+          "name": "Sarpedon",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_kallias",
+          "name": "Kallias",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_philon",
+          "name": "Philon",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_argos",
+          "name": "Argos",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_kleon",
+          "name": "Kleon",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_thales",
+          "name": "Thales",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_kleobulina",
+          "name": "Kleobulina",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_eudoxus",
+          "name": "Eudoxus",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_overlook",
+          "name": "Sunlit Acropolis Overlook",
+          "lines": {}
+        },
+        {
+          "id": "ch5_sunrise_stairs_down",
+          "lines": {}
+        }
+      ]
+    }
+  ]
+}

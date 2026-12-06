@@ -13,5 +13,8 @@
   `clue_reflected_sunbeam.png`, `clue_mirror_prism.png`, `clue_three_owls_sketch.png`.
 - Requested by Chapter 4 (Stage 10): `winged_pass.png`, `tuning_key.png`, `laurel_seal.png`, `athena_seal.png`, and the
   clue pictures `clue_eris_apple_crest.png`, `clue_vault_of_wisdom.png`, `clue_zenon_culprit.png`.
+- Requested by Chapter 5 (Stage 11): `zenon_slate_note.png` and the clue picture `clue_vault_latch.png`. Athena's
+  Olive-Leaf Seal comes along from Chapter 4 (`athena_seal.png`). The Three Owls Harmony Lock draws its relics and
+  the seal in code.
 
 See `CLAUDE.md` at the project root for the full contract.

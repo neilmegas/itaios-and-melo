@@ -17,6 +17,7 @@ It checks:
 - the room scenes (scenes/rooms/chN/*.tscn): each Hotspot's IDs, items, clues, inspections,
   conversations, flashbacks, mini-games and door targets;
 - flags that are checked somewhere but never set by anything (a warning: a dead end);
+- chapter.json's finale and start_items, and the open_ending line key (Stage 11);
 - data/achievements.json (Stage 6): unique IDs, text, store API names and each trigger (its flags,
   stat names and chapters), and the required text of data/ui/settings.json and title_screen.json.
 
@@ -51,10 +52,11 @@ DIALOGUE_TOP_KEYS = {"conversation_id", "start_node", "conditional_starts", "par
                      "item_starts"}
 # Notes for voice actors (Stage 7). Every kind of line may carry them; the game never shows them.
 VOICE_NOTE_KEYS = {"pronunciation_notes", "direction"}
-# open_inspection and open_minigame (Stage 10) open a close-up or a mini-game once the conversation closes.
+# open_inspection and open_minigame (Stage 10) open a close-up or a mini-game once the conversation closes;
+# open_ending (Stage 11) opens THE END the same way.
 DIALOGUE_LINE_KEYS = {"line_id", "speaker", "side", "expression", "text", "set_flag", "add_clue",
                       "add_myth_entry", "add_item", "remove_item", "open_inspection",
-                      "open_minigame"} | VOICE_NOTE_KEYS
+                      "open_minigame", "open_ending"} | VOICE_NOTE_KEYS
 CHOICE_KEYS = {"label", "next_node", "required_flag", "hide_if_flag"}
 START_KEYS = {"required_flag", "node"}
 SIMPLE_LINE_KEYS = {"line_id", "speaker", "text"} | VOICE_NOTE_KEYS
@@ -64,7 +66,10 @@ UI_TEXT_KEYS = {
     "flashback.json": ["title", "help", "skip_button"],
     "minigames.json": ["help_button", "rotate_on", "rotate_off", "leave_button", "continue_button",
                        "progress", "all_done", "pipes_progress", "pipes_done", "rings_progress", "rings_done",
-                       "ring_hover", "crest_progress", "crest_done", "crest_pick", "crest_place", "crest_info"],
+                       "ring_hover", "crest_progress", "crest_done", "crest_pick", "crest_place", "crest_info",
+                       "vault_progress", "vault_done", "vault_pick", "vault_place", "vault_niche", "vault_ring",
+                       "vault_center", "vault_info"],
+    "the_end.json": ["heading", "return_button"],
     "chapter_complete.json": ["heading", "clues", "myths", "time", "next", "next_ready", "next_chapter",
                               "next_teaser", "keep_exploring", "play_again"],
     "settings.json": ["title", "sound_heading", "master_volume", "music_volume", "sfx_volume", "volume_value",
@@ -669,8 +674,8 @@ def load_chapter(path: Path, data: object, chapter: str) -> None:
     if not isinstance(data, dict):
         R.error(where, "must be an object")
         return
-    check_keys(data, {"id", "number", "title", "complete_flag", "first_room", "next_title", "pronunciation_guide"},
-               where, error=True)
+    check_keys(data, {"id", "number", "title", "complete_flag", "first_room", "next_title", "pronunciation_guide",
+                      "finale", "start_items"}, where, error=True)
     check_pronunciation(data.get("pronunciation_guide"), where, "pronunciation_guide")
     # Stage 8: the room the chapter starts in (the previous chapter's banner leads there).
     first_room = data.get("first_room")
@@ -684,6 +689,18 @@ def load_chapter(path: Path, data: object, chapter: str) -> None:
     # Stage 9: the next chapter's name, shown on the banner until that chapter is built.
     if "next_title" in data and not is_text(data.get("next_title")):
         R.error(where, "\"next_title\" must be text")
+    # Stage 11: the last chapter shows THE END instead of the banner, and items that come along.
+    if "finale" in data:
+        if not isinstance(data["finale"], bool):
+            R.error(where, "\"finale\" must be true or false")
+        elif data["finale"] and chapter != CHAPTERS[-1]:
+            R.warn(where, "\"finale\": true in %s, but %s is the last chapter" % (chapter, CHAPTERS[-1]))
+    start_items = data.get("start_items", [])
+    if not isinstance(start_items, list):
+        R.error(where, "\"start_items\" must be a list of item IDs")
+    else:
+        for item in start_items:
+            I.ref("item", item, where + " start_items")
     if data.get("id") != chapter:
         R.error(where, "\"id\" must be '%s'" % chapter)
     if data.get("number") != int(chapter[2:]):
@@ -784,6 +801,8 @@ def load_dialogue(path: Path, data: object, chapter: str) -> None:
                         R.error(line_here, "\"%s\" must be a %s ID (text)" % (key, kind))
                     else:
                         I.ref(kind, line[key], line_here)
+            if "open_ending" in line and not isinstance(line["open_ending"], bool):
+                R.error(line_here, "\"open_ending\" must be true or false")
 
     choices = data.get("choices", {})
     if not isinstance(choices, dict):

@@ -1,0 +1,26 @@
+{
+  "conversation_id": "ch5_reunion_philosophers",
+  "participants": {
+    "left": "itaios",
+    "right": "kleobulina"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_reunion_philosophers_0001",
+        "speaker": "kleobulina",
+        "expression": "happy",
+        "text": "With Zenon busy scrubbing marble steps for the [greek]Archons[/greek], we've named [b]Eudoxus[/b] our new Observatory keeper!",
+        "pronunciation_notes": {
+          "Zenon": "ZEH-nohn"
+        }
+      },
+      {
+        "line_id": "ch5_reunion_philosophers_0002",
+        "speaker": "thales",
+        "expression": "happy",
+        "text": "And my sundial finally moves forward again—splendid!"
+      }
+    ]
+  }
+}

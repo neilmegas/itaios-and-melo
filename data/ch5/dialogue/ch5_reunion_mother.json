@@ -1,0 +1,17 @@
+{
+  "conversation_id": "ch5_reunion_mother",
+  "participants": {
+    "left": "itaios",
+    "right": "mother"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_reunion_mother_0001",
+        "speaker": "mother",
+        "expression": "happy",
+        "text": "I told you to grab your satchel and go polish an amphora—and you ended up flying to [b]Mount Olympus[/b]?! I am [i]so[/i] proud of you, Itaios. Both of you!"
+      }
+    ]
+  }
+}

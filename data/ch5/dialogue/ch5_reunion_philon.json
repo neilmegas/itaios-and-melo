@@ -1,0 +1,17 @@
+{
+  "conversation_id": "ch5_reunion_philon",
+  "participants": {
+    "left": "itaios",
+    "right": "philon"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_reunion_philon_0001",
+        "speaker": "philon",
+        "expression": "happy",
+        "text": "My pipe blueprint returned without a single tear—and Argos clearly thinks you two are heroes!"
+      }
+    ]
+  }
+}

@@ -31,6 +31,8 @@ const UI_TEXT_KEYS: PackedStringArray = [
 	"help_button", "rotate_on", "rotate_off", "leave_button", "continue_button",
 	"progress", "all_done", "pipes_progress", "pipes_done", "rings_progress", "rings_done", "ring_hover",
 	"crest_progress", "crest_done", "crest_pick", "crest_place", "crest_info",
+	"vault_progress", "vault_done", "vault_pick", "vault_place", "vault_niche", "vault_ring", "vault_center",
+	"vault_info",
 ]
 
 static var _ui_text: Dictionary = {}

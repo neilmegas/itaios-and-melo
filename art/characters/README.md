@@ -22,10 +22,11 @@ Animations used now:
 NPCs who stand in rooms so far: Chapter 1 `mother`, `meidias`, `hector`, `exekias`, `sarpedon`; Chapter 2 (Stage 8)
 `eleni`, `kallias`, `philon`, `kleon`; Chapter 3 (Stage 9) `thales`, `kleobulina`, `zenon`, `eudoxus`, and `pegasus`;
 Chapter 4 (Stage 10) `hermes`, `apollo`, `hephaestus`, `aphrodite`, `athena`, `zeus`, `hera`, `eris`, and `pegasus`
-again (in the Cloud Gates' stable).
+again (in the Cloud Gates' stable); Chapter 5 (Stage 11) `escort_guard` (one Acropolis Guard, used for every guard
+in the chapter), and `pegasus`, `hector`, `zenon` and every returning friend again.
 
 **Pegasus is bigger:** his frames are **96x72 px** (the `frame_size` on his nodes in `ch3_starlight_overlook.tscn` and
-`ch4_cloud_gates.tscn`), so a
+`ch4_cloud_gates.tscn` and `ch5_propylaea.tscn`), so a
 winged horse fits; the frame count is the strip width divided by 96. Everyone else keeps 48x64.
 
 See `CLAUDE.md` at the project root for the full contract.

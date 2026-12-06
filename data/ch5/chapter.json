@@ -1,0 +1,21 @@
+{
+  "id": "ch5",
+  "number": 5,
+  "title": "The Acropolis & The Great Panathenaea",
+  "complete_flag": "ch5_complete",
+  "first_room": "ch5_propylaea",
+  "finale": true,
+  "start_items": [
+    "item_athena_seal"
+  ],
+  "pronunciation_guide": {
+    "Propylaea": "proh-pee-LEH-ah",
+    "Acropolis": "ah-KROH-poh-lees",
+    "Erechtheion": "eh-rekh-THEE-ohn",
+    "Karyatides": "kah-ree-AH-tee-thes",
+    "Parthenon": "par-theh-NOHN",
+    "Panathenaea": "pah-nah-thee-NEH-ah",
+    "Hector": "EK-tohr",
+    "Zenon": "ZEH-nohn"
+  }
+}

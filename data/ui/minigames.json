@@ -15,5 +15,13 @@
   "crest_done": "The Crest Gate is open!",
   "crest_pick": "Pick up the {name}",
   "crest_place": "Give the {item} to {name}",
-  "crest_info": "Point at a god or a symbol to learn more!"
+  "crest_info": "Point at a god or a symbol to learn more!",
+  "vault_progress": "Lock pieces: {placed} of {total}",
+  "vault_done": "The vault is in harmony!",
+  "vault_pick": "Pick up {name}",
+  "vault_place": "Put {item} in the {name} niche",
+  "vault_niche": "The {name} niche",
+  "vault_ring": "Turn the olive-leaf ring",
+  "vault_center": "Place {item} in the center",
+  "vault_info": "Point at a niche or a relic to learn more!"
 }
