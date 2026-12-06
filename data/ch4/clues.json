@@ -1,0 +1,19 @@
+{
+  "clues": [
+    {
+      "id": "clue_eris_apple_crest",
+      "name": "Eris's Golden Apple Crest",
+      "description": "Hephaestus's forge-lens revealed a microscopic Golden Apple stamped inside the Echo-Pebble and Sun-Spark Prism—proving Eris is behind the chaos magic."
+    },
+    {
+      "id": "clue_vault_of_wisdom",
+      "name": "Athena's Vault of Wisdom",
+      "description": "Beneath the Acropolis lies a sacred vault of craft scrolls and eternal olive seeds unlocked by uniting three owl relics: Amphora, Coin Stamp, and Astrolabe."
+    },
+    {
+      "id": "clue_zenon_culprit",
+      "name": "Zenon Is the Cloaked Thief",
+      "description": "Eris let slip that Head Astronomer Zenon is the mortal thief—and is already heading to the Acropolis tonight with all three owl relics."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "minigames": [
+    {
+      "id": "ch3_constellation_dome",
+      "scene": "ConstellationDomeMiniGame",
+      "title": "Align the Sky Dome",
+      "instructions": "Turn the rings to match the scroll!",
+      "sets_flag": "ch3_dome_aligned",
+      "consumes_item": "item_muses_scroll",
+      "follow_up_conversation": "ch3_dome_starlight",
+      "settings": {
+        "steps": 12,
+        "help_order": [2, 1, 0],
+        "rings": [
+          {
+            "start": 5,
+            "constellations": [
+              {"id": "ursa_major", "name": "Great Bear", "angle": 0}
+            ]
+          },
+          {
+            "start": 8,
+            "constellations": [
+              {"id": "lyra", "name": "Lyra", "angle": 90},
+              {"id": "pegasus", "name": "Pegasus", "angle": 270}
+            ]
+          },
+          {
+            "start": 3,
+            "constellations": [
+              {"id": "orion", "name": "Orion", "angle": 180}
+            ]
+          }
+        ]
+      },
+      "lines": {
+        "intro": [
+          [
+            {"line_id": "ch3_mg_dome_0001", "speaker": "itaios", "text": "The Golden Scroll shows where every constellation belongs around the North Star. Let's turn the three bronze rings until the dome matches it!"}
+          ]
+        ],
+        "resume": [
+          [
+            {"line_id": "ch3_mg_dome_0002", "speaker": "melo", "text": "Welcome back! The stars waited for us."}
+          ]
+        ],
+        "snap": [
+          [
+            {"line_id": "ch3_mg_dome_0003", "speaker": "melo", "text": "Listen! That ring is singing!"}
+          ],
+          [
+            {"line_id": "ch3_mg_dome_0004", "speaker": "itaios", "text": "Locked in—just like on the scroll!"}
+          ]
+        ],
+        "help": [
+          [
+            {"line_id": "ch3_mg_dome_0005", "speaker": "melo", "text": "Let me give this ring a little Dryad push... there!"}
+          ],
+          [
+            {"line_id": "ch3_mg_dome_0006", "speaker": "melo", "text": "Whoosh! One more ring right where the scroll says."}
+          ]
+        ],
+        "complete": [
+          [
+            {"line_id": "ch3_mg_dome_0007", "speaker": "melo", "text": "All three rings are singing together! The sky is back in place!"}
+          ]
+        ]
+      }
+    }
+  ]
+}

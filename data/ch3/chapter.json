@@ -1,0 +1,21 @@
+{
+  "id": "ch3",
+  "number": 3,
+  "title": "The Backwards Sundial & The Sky Dome",
+  "complete_flag": "ch3_complete",
+  "first_room": "ch3_sundial_courtyard",
+  "next_title": "Mount Olympus",
+  "pronunciation_guide": {
+    "Thales": "THAH-lees",
+    "Kleobulina": "kleh-oh-voo-LEE-nah",
+    "Zenon": "ZEH-nohn",
+    "Eudoxus": "ef-THOHK-sohs",
+    "Helios": "EE-lee-ohs",
+    "Apollo": "ah-POH-lohn",
+    "Mnemosyne": "mnee-moh-SEE-nee",
+    "Urania": "oo-rah-NEE-ah",
+    "Mouseion": "moo-SAY-ohn",
+    "Pegasus": "PEH-gah-sohs",
+    "Gnomon": "NOH-mohn"
+  }
+}

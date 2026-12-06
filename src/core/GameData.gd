@@ -1024,6 +1024,7 @@ static func _load_chapter_info(chapter: String) -> void:
 		"title": _text(data, "title", chapter, path),
 		"complete_flag": complete_flag,
 		"first_room": _text(data, "first_room", "", path),  # Stage 8: where the chapter starts ("" if not set)
+		"next_title": _text(data, "next_title", "", path),  # Stage 9: the next chapter's name before it is built
 	}
 
 

@@ -1,0 +1,22 @@
+{
+  "id": "ch4",
+  "number": 4,
+  "title": "The Court of Mount Olympus",
+  "complete_flag": "ch4_complete",
+  "first_room": "ch4_cloud_gates",
+  "next_title": "The Acropolis",
+  "pronunciation_guide": {
+    "Olympus": "oh-LEEM-pohs",
+    "Hermes": "ER-mees",
+    "Apollo": "ah-POH-lohn",
+    "Hephaestus": "ee-FEH-stohs",
+    "Aphrodite": "ah-froh-THEE-tee",
+    "Athena": "ah-thee-NAH",
+    "Zeus": "ZEFS",
+    "Hera": "EE-rah",
+    "Eris": "EH-rees",
+    "Odysseus": "oh-thee-SEFS",
+    "Xenia": "kseh-NEE-ah",
+    "Zenon": "ZEH-nohn"
+  }
+}

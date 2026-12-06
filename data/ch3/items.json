@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "item_bronze_mirror",
+      "name": "Polished Bronze Mirror",
+      "description": "A gleaming bronze mirror tied with linen twine, used to reflect a backwards shadow onto Thales's sundial.",
+      "icon": "bronze_mirror"
+    },
+    {
+      "id": "item_gear_key",
+      "name": "Bronze Observatory Gear Key",
+      "description": "An ornate toothed bronze key discovered beneath the Sun-Spark Prism in the Muses' Garden.",
+      "icon": "gear_key"
+    },
+    {
+      "id": "item_muses_scroll",
+      "name": "Golden Scroll of the Muses",
+      "description": "Kleobulina's sacred star-chart scroll showing the true alignment of Orion, Pegasus, Lyra, and the Great Bear.",
+      "icon": "muses_scroll"
+    }
+  ]
+}

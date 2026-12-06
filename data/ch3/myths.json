@@ -1,0 +1,28 @@
+{
+  "myths": [
+    {
+      "id": "myth_philosophia",
+      "title": "Philosophia & Thales of Miletus",
+      "kind": "history",
+      "text": "Philosophia means 'love of wisdom' (philo + sophia). Early Greek thinkers like Thales used shadows and geometry to measure the Great Pyramid of Egypt and gathered in shady olive groves to ask 'why?' about the universe."
+    },
+    {
+      "id": "myth_muses",
+      "title": "Apollo, Helios & The Nine Muses",
+      "kind": "myth",
+      "text": "In Classical Greece, Titan Helios drove the fiery sun chariot, while Olympian Apollo led the Nine Muses—daughters of Zeus and Memory who inspired art, music, and astronomy. Their shrines, called Mouseia, gave us the word 'museum.'"
+    },
+    {
+      "id": "myth_constellations",
+      "title": "Greek Constellations & Star-Charts",
+      "kind": "history",
+      "text": "Ancient Greek astronomers mapped the night sky into mythic constellations—including Orion the Hunter, Lyra, Ursa Major, and Pegasus—to track seasons, navigate the Mediterranean, and time festivals."
+    },
+    {
+      "id": "myth_pegasus",
+      "title": "Pegasus, The Winged Steed",
+      "kind": "myth",
+      "text": "Pegasus is the immortal snow-white winged stallion beloved by Apollo and the Nine Muses. A strike of his hoof created the Muses' sacred spring on Mount Helicon, and he carried Zeus's thunderbolts up to Mount Olympus."
+    }
+  ]
+}

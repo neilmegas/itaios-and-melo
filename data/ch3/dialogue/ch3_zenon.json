@@ -1,0 +1,47 @@
+{
+  "conversation_id": "ch3_zenon",
+  "conditional_starts": [
+    {"required_flag": "ch3_met_zenon", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "zenon"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch3_zenon_0001", "speaker": "zenon", "expression": "happy", "text": "Ah—welcome! You must be the two clever visitors Thales told me about. [greek=welcome]Kalos orisate[/greek] to my study. I am [b]Zenon[/b], Head Astronomer of the Grove.", "set_flag": "ch3_met_zenon", "pronunciation_notes": {"Thales": "THAH-lees", "Zenon": "ZEH-nohn"}},
+      {"line_id": "ch3_zenon_0002", "speaker": "itaios", "expression": "happy", "text": "[greek=good morning]Kalimera[/greek], Citizen Zenon! I'm Itaios, and this is Melodeia—Melo for short. We just solved the sundial mystery in the Muses' Garden!", "pronunciation_notes": {"Zenon": "ZEH-nohn"}},
+      {"line_id": "ch3_zenon_0003", "speaker": "melo", "expression": "suspicious", "text": "Yep! Turns out it was a hidden bronze mirror—plus a nasty spark of real chaos magic. Funny... nice dark cloak you've got there, Zenon.", "pronunciation_notes": {"Zenon": "ZEH-nohn"}},
+      {"line_id": "ch3_zenon_0004", "speaker": "zenon", "expression": "happy", "text": "Ha! Every astronomer wears a heavy dark [greek=cloak]himation[/greek] up on this windy hilltop at night, little [greek=tree nymph]Driada[/greek]. Though I confess, I wish a mirror were our only problem today..."}
+    ],
+    "menu": [],
+    "stolen": [
+      {"line_id": "ch3_zenon_0005", "speaker": "zenon", "expression": "worried", "text": "Our greatest treasure—the [b]Bronze Owl-and-Stars Astrolabe[/b]! An ancient sky-measuring instrument engraved with Athena's owl, used to track the stars above Athens."},
+      {"line_id": "ch3_zenon_0006", "speaker": "zenon", "expression": "worried", "text": "It vanished right out of the [b]Hilltop Observatory Dome[/b] while the painted constellations somehow shifted out of place!"},
+      {"line_id": "ch3_zenon_0007", "speaker": "itaios", "expression": "surprised", "text": "Athena's owl [i]again[/i]! First Meidias's amphora, then Kallias's coin stamp, now an owl astrolabe... three owl relics in a row!", "pronunciation_notes": {"Kallias": "KAH-lee-ahs", "Meidias": "MEE-thee-ahs"}}
+    ],
+    "suspect": [
+      {"line_id": "ch3_zenon_0008", "speaker": "zenon", "expression": "thinking", "text": "I truly hate accusing one of my own students, Itaios... but young [b]Eudoxus[/b] was on night watch inside the Observatory Dome.", "set_flag": "ch3_asked_zenon_suspect", "pronunciation_notes": {"Eudoxus": "ef-THOHK-sohs"}},
+      {"line_id": "ch3_zenon_0009", "speaker": "zenon", "expression": "thinking", "text": "He's brilliant, yet terribly impulsive—and he's always leaving bright blue-green chalk dust everywhere he goes. Go talk to him gently, will you?"}
+    ],
+    "owls": [
+      {"line_id": "ch3_zenon_0010", "speaker": "itaios", "expression": "suspicious", "text": "Hey, Zenon—we noticed a rolled parchment on your desk mentioning 'Three Owls' and an old legend beneath the Acropolis...", "pronunciation_notes": {"Zenon": "ZEH-nohn"}},
+      {"line_id": "ch3_zenon_0011", "speaker": "zenon", "expression": "happy", "text": "Oh, that old bedtime fable about a hidden 'Gift of the Gods' under the Parthenon? Pure folklore, Itaios!", "pronunciation_notes": {"Parthenon": "par-theh-NOHN"}},
+      {"line_id": "ch3_zenon_0012", "speaker": "zenon", "expression": "happy", "text": "And that blue-green chalk dust on my corner? Poor Eudoxus borrowed my desk yesterday to copy star tables. Don't waste your sharp eyes on fairy tales—head up to the [b]Hilltop Observatory Dome[/b]!", "pronunciation_notes": {"Eudoxus": "ef-THOHK-sohs"}}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "What was stolen from the Observatory?", "next_node": "stolen"},
+      {"label": "Who do you think took it?", "next_node": "suspect"},
+      {"label": "What is that sketch of three owls on your desk?", "next_node": "owls", "required_flag": "ch3_saw_three_owls_sketch"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "stolen": "menu",
+    "suspect": "menu",
+    "owls": "menu"
+  }
+}

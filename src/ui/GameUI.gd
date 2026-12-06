@@ -105,6 +105,7 @@ func _ready() -> void:
 	SceneRouter.room_change_finished.connect(_on_room_change_finished)
 	DialogueManager.conversation_started.connect(_on_conversation_started)
 	DialogueManager.conversation_ended.connect(_on_conversation_ended)
+	DialogueManager.overlay_requested.connect(_on_overlay_requested)
 	GameState.flags_changed.connect(_on_flags_changed)
 	GameState.state_reset.connect(_on_state_reset)
 	set_room_active(false)
@@ -496,6 +497,22 @@ func _on_conversation_started(_conversation_id: String) -> void:
 
 func _on_conversation_ended(_conversation_id: String) -> void:
 	_try_show_chapter_complete.call_deferred()
+
+
+## A finished conversation asked for a close-up or a mini-game (Stage 10, a
+## line's open_inspection or open_minigame). It opens on the next frame, once
+## the conversation has fully closed.
+func _on_overlay_requested(kind: String, overlay_id: String) -> void:
+	_open_requested_overlay.call_deferred(kind, overlay_id)
+
+
+func _open_requested_overlay(kind: String, overlay_id: String) -> void:
+	if DialogueManager.is_active() or is_modal_open():
+		return
+	if kind == DialogueManager.OVERLAY_INSPECTION:
+		open_potters_eye(overlay_id)
+	elif kind == DialogueManager.OVERLAY_MINIGAME:
+		open_minigame(overlay_id)
 
 
 ## Remembers that a chapter was just completed (its complete_flag became set).

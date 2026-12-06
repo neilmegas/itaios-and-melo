@@ -51,8 +51,10 @@ DIALOGUE_TOP_KEYS = {"conversation_id", "start_node", "conditional_starts", "par
                      "item_starts"}
 # Notes for voice actors (Stage 7). Every kind of line may carry them; the game never shows them.
 VOICE_NOTE_KEYS = {"pronunciation_notes", "direction"}
+# open_inspection and open_minigame (Stage 10) open a close-up or a mini-game once the conversation closes.
 DIALOGUE_LINE_KEYS = {"line_id", "speaker", "side", "expression", "text", "set_flag", "add_clue",
-                      "add_myth_entry", "add_item", "remove_item"} | VOICE_NOTE_KEYS
+                      "add_myth_entry", "add_item", "remove_item", "open_inspection",
+                      "open_minigame"} | VOICE_NOTE_KEYS
 CHOICE_KEYS = {"label", "next_node", "required_flag", "hide_if_flag"}
 START_KEYS = {"required_flag", "node"}
 SIMPLE_LINE_KEYS = {"line_id", "speaker", "text"} | VOICE_NOTE_KEYS
@@ -61,9 +63,10 @@ SIMPLE_LINE_KEYS = {"line_id", "speaker", "text"} | VOICE_NOTE_KEYS
 UI_TEXT_KEYS = {
     "flashback.json": ["title", "help", "skip_button"],
     "minigames.json": ["help_button", "rotate_on", "rotate_off", "leave_button", "continue_button",
-                       "progress", "all_done", "pipes_progress", "pipes_done"],
+                       "progress", "all_done", "pipes_progress", "pipes_done", "rings_progress", "rings_done",
+                       "ring_hover", "crest_progress", "crest_done", "crest_pick", "crest_place", "crest_info"],
     "chapter_complete.json": ["heading", "clues", "myths", "time", "next", "next_ready", "next_chapter",
-                              "keep_exploring", "play_again"],
+                              "next_teaser", "keep_exploring", "play_again"],
     "settings.json": ["title", "sound_heading", "master_volume", "music_volume", "sfx_volume", "volume_value",
                       "reading_heading", "text_speed", "text_speed_slow", "text_speed_normal", "text_speed_instant",
                       "readable_font", "readable_off", "readable_on", "preview", "display_heading", "window_mode",
@@ -666,7 +669,8 @@ def load_chapter(path: Path, data: object, chapter: str) -> None:
     if not isinstance(data, dict):
         R.error(where, "must be an object")
         return
-    check_keys(data, {"id", "number", "title", "complete_flag", "first_room", "pronunciation_guide"}, where, error=True)
+    check_keys(data, {"id", "number", "title", "complete_flag", "first_room", "next_title", "pronunciation_guide"},
+               where, error=True)
     check_pronunciation(data.get("pronunciation_guide"), where, "pronunciation_guide")
     # Stage 8: the room the chapter starts in (the previous chapter's banner leads there).
     first_room = data.get("first_room")
@@ -677,6 +681,9 @@ def load_chapter(path: Path, data: object, chapter: str) -> None:
             I.ref("room", first_room, where + " first_room")
             if first_room in I.room_chapters and I.room_chapters[first_room] != chapter:
                 R.error(where, "\"first_room\" '%s' belongs to %s, not %s" % (first_room, I.room_chapters[first_room], chapter))
+    # Stage 9: the next chapter's name, shown on the banner until that chapter is built.
+    if "next_title" in data and not is_text(data.get("next_title")):
+        R.error(where, "\"next_title\" must be text")
     if data.get("id") != chapter:
         R.error(where, "\"id\" must be '%s'" % chapter)
     if data.get("number") != int(chapter[2:]):
@@ -771,6 +778,12 @@ def load_dialogue(path: Path, data: object, chapter: str) -> None:
                 I.ref("myth", myth, line_here)
             for item in as_list(line.get("add_item")) + as_list(line.get("remove_item")):
                 I.ref("item", item, line_here)
+            for key, kind in (("open_inspection", "inspection"), ("open_minigame", "minigame")):
+                if key in line:
+                    if not is_text(line[key]):
+                        R.error(line_here, "\"%s\" must be a %s ID (text)" % (key, kind))
+                    else:
+                        I.ref(kind, line[key], line_here)
 
     choices = data.get("choices", {})
     if not isinstance(choices, dict):
@@ -1091,7 +1104,7 @@ def check_room_scenes() -> None:
                 I.ref("minigame", tscn_string(props, "minigame_id"), here)
                 I.set_flag(tscn_string(props, "sets_flag"), here)
                 I.set_flag(tscn_string(props, "magic_sensed_flag"), here)
-                for key in ("required_flag", "hide_when_flag"):
+                for key in ("required_flag", "hide_when_flag", "show_when_flag"):
                     I.use_flags(conditions(tscn_string(props, key), here, key), here)
                 if kind == "DOOR":
                     target = tscn_string(props, "target_room_id")

@@ -1,0 +1,67 @@
+{
+  "minigames": [
+    {
+      "id": "ch4_olympian_symbols",
+      "scene": "OlympianSymbolsMiniGame",
+      "title": "The Olympian Crest Lock",
+      "instructions": "Give each Olympian their symbol!",
+      "sets_flag": "ch4_crest_unlocked",
+      "follow_up_conversation": "ch4_athena",
+      "settings": {
+        "olympians": [
+          {"id": "zeus", "name": "Zeus", "domain": "King of the gods. The sky and thunder.", "symbol": "thunderbolt", "symbol_name": "Thunderbolt"},
+          {"id": "hera", "name": "Hera", "domain": "Queen of the gods. Marriage and family.", "symbol": "peacock_feather", "symbol_name": "Peacock Feather"},
+          {"id": "athena", "name": "Athena", "domain": "Wisdom, clever plans and crafts.", "symbol": "owl", "symbol_name": "Owl"},
+          {"id": "hermes", "name": "Hermes", "domain": "Messenger of the gods. Travelers and merchants.", "symbol": "winged_sandal", "symbol_name": "Winged Sandal"},
+          {"id": "apollo", "name": "Apollo", "domain": "Light, music and prophecy.", "symbol": "lyre", "symbol_name": "Golden Lyre"},
+          {"id": "hephaestus", "name": "Hephaestus", "domain": "Fire, the forge and metalwork.", "symbol": "hammer", "symbol_name": "Smith's Hammer"},
+          {"id": "aphrodite", "name": "Aphrodite", "domain": "Love and beauty.", "symbol": "dove", "symbol_name": "Dove"},
+          {"id": "poseidon", "name": "Poseidon", "domain": "The sea, earthquakes and horses.", "symbol": "trident", "symbol_name": "Trident"}
+        ],
+        "tray_order": ["poseidon", "athena", "apollo", "zeus", "hephaestus", "hera", "aphrodite", "hermes"],
+        "help_order": ["hermes", "aphrodite", "hera", "hephaestus", "apollo", "athena", "poseidon", "zeus"]
+      },
+      "lines": {
+        "intro": [
+          [
+            {"line_id": "ch4_mg_crest_0001", "speaker": "itaios", "text": "Eight Olympians around the crest, and eight symbols. Let's give every god the symbol that belongs to them!"}
+          ]
+        ],
+        "resume": [
+          [
+            {"line_id": "ch4_mg_crest_0002", "speaker": "melo", "text": "Welcome back! The Olympians waited for us."}
+          ]
+        ],
+        "snap": [
+          [
+            {"line_id": "ch4_mg_crest_0003", "speaker": "melo", "text": "Perfect match! Listen to it chime!"}
+          ],
+          [
+            {"line_id": "ch4_mg_crest_0004", "speaker": "itaios", "text": "Click! That one belongs right there."}
+          ]
+        ],
+        "wrong": [
+          [
+            {"line_id": "ch4_mg_crest_0005", "speaker": "melo", "text": "Hmm, not quite! Think about what that god looks after."}
+          ],
+          [
+            {"line_id": "ch4_mg_crest_0006", "speaker": "itaios", "text": "That symbol belongs to somebody else. Let's try another god!"}
+          ]
+        ],
+        "help": [
+          [
+            {"line_id": "ch4_mg_crest_0007", "speaker": "melo", "text": "Psst—this one's easy for a Dryad! There!"}
+          ],
+          [
+            {"line_id": "ch4_mg_crest_0008", "speaker": "melo", "text": "Here, I'll fly this one over for you!"}
+          ]
+        ],
+        "complete": [
+          [
+            {"line_id": "ch4_mg_crest_0009", "speaker": "melo", "text": "All eight Olympians, all eight symbols! The Crest Gate is opening!"}
+          ]
+        ]
+      }
+    }
+  ]
+}

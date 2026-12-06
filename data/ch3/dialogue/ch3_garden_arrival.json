@@ -1,0 +1,13 @@
+{
+  "conversation_id": "ch3_garden_arrival",
+  "participants": {
+    "left": "itaios",
+    "right": "melo"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch3_garden_0001", "speaker": "itaios", "expression": "surprised", "text": "Whoa—shield your eyes, Melo! Look right up on that marble arch—there's a [b]polished bronze mirror[/b] tied up there with linen twine, angled straight toward Thales's sundial!", "set_flag": "ch3_garden_arrived", "pronunciation_notes": {"Thales": "THAH-lees"}},
+      {"line_id": "ch3_garden_0002", "speaker": "melo", "expression": "happy", "text": "Aha! Mortal trickery spotted! Stand back—time for your favorite flying [greek=tree nymph]Driada[/greek] to dismantle a 'curse.'"}
+    ]
+  }
+}

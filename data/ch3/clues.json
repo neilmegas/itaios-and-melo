@@ -1,0 +1,19 @@
+{
+  "clues": [
+    {
+      "id": "clue_reflected_sunbeam",
+      "name": "Reflected Sunbeam",
+      "description": "A mirror reverses the sun's angle, casting a second shadow backwards onto Thales's sundial from the Muses' Garden."
+    },
+    {
+      "id": "clue_mirror_prism",
+      "name": "Bronze Mirror & Sun-Spark Prism",
+      "description": "A mortal thief hid a bronze mirror on the arch while an immortal chaos deity dropped an enchanted Sun-Spark Prism into the reflecting pool."
+    },
+    {
+      "id": "clue_three_owls_sketch",
+      "name": "Three Owls Margin Sketch",
+      "description": "A half-rolled parchment on Zenon's desk sketching an amphora, coin, and astrolabe beside 'Gift Beneath the Acropolis.'"
+    }
+  ]
+}

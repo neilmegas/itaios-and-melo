@@ -1,0 +1,29 @@
+{
+  "conversation_id": "ch3_pegasus",
+  "conditional_starts": [
+    {"required_flag": "ch3_complete", "node": "after_case"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "melo"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch3_pegasus_0001", "speaker": "itaios", "expression": "surprised", "text": "Wait a second—there's an old inscription carved right beneath this statue!", "direction": "inspecting the Shrine of Pegasus inscription"},
+      {"line_id": "ch3_pegasus_0002", "speaker": "itaios", "expression": "surprised", "text": "Look: [i]'When the Sky Dome aligns and a living branch of Athena's olive meets the Muses' starlight, the Winged Steed answers the call of honest seekers.'[/i]"},
+      {"line_id": "ch3_pegasus_0003", "speaker": "melo", "expression": "surprised", "text": "'The Winged Steed'? You mean [b]Pegasus[/b]—the actual flying horse from the myths? I thought he only lived in poets' stories!", "pronunciation_notes": {"Pegasus": "PEH-gah-sohs"}},
+      {"line_id": "ch3_pegasus_0004", "speaker": "itaios", "expression": "happy", "text": "Meidias painted him on a krater once!", "pronunciation_notes": {"Meidias": "MEE-thee-ahs"}},
+      {"line_id": "ch3_pegasus_0005", "speaker": "itaios", "expression": "happy", "text": "The stories say [b]Pegasus[/b] is an immortal snow-white stallion with huge feathered wings—beloved by Apollo and the Nine Muses, whose hoof struck Mount Helicon to create their sacred spring of inspiration!", "pronunciation_notes": {"Apollo": "ah-POH-lohn", "Pegasus": "PEH-gah-sohs"}},
+      {"line_id": "ch3_pegasus_0006", "speaker": "itaios", "expression": "happy", "text": "He carries Zeus's own thunderbolts across the sky and stables right up in the clouds of [b]Mount Olympus[/b]—though he only lets truly honest, brave-hearted riders near him, never greedy kings or boastful heroes."},
+      {"line_id": "ch3_pegasus_0007", "speaker": "melo", "expression": "surprised", "text": "Hold everything! Read that inscription again! A [b]living branch of Athena's olive[/b]... meeting the [b]Muses' starlight[/b]?!"},
+      {"line_id": "ch3_pegasus_0008", "speaker": "itaios", "expression": "surprised", "text": "The Observatory Dome is already beaming the Muses' starlight right onto this shrine—and [i]your[/i] charm is literally a living sprout from Athens' sacred olive trees!"},
+      {"line_id": "ch3_pegasus_0009", "speaker": "melo", "expression": "happy", "text": "Guess your pottery skills really [i]did[/i] beat Daedalus! Stand back, Itaios—let's see if [b]Pegasus[/b] thinks we're honest enough for a lift!", "pronunciation_notes": {"Pegasus": "PEH-gah-sohs"}},
+      {"line_id": "ch3_pegasus_0010", "speaker": "itaios", "expression": "surprised", "text": "By Zeus... he's real! [greek=welcome]Kalos orises[/greek], Pegasus!", "set_flag": "ch3_pegasus_summoned", "add_myth_entry": "myth_pegasus", "direction": "Melo holds her glowing olive-sprout charm into the golden star-beam on the Shrine of Pegasus. A shimmering Cloud-Bridge unfurls and winged Pegasus descends!", "pronunciation_notes": {"Pegasus": "PEH-gah-sohs"}},
+      {"line_id": "ch3_pegasus_0011", "speaker": "pegasus", "expression": "happy", "text": "[i](gives a gentle, proud whinny and kneels gracefully so Itaios can climb aboard)[/i]", "direction": "a gentle, proud whinny"},
+      {"line_id": "ch3_pegasus_0012", "speaker": "melo", "expression": "happy", "text": "Hold on tight, partner! Next stop: [b]Mount Olympus[/b]! [greek=let's go]Pame[/greek]!", "set_flag": "ch3_complete"}
+    ],
+    "after_case": [
+      {"line_id": "ch3_pegasus_0013", "speaker": "melo", "expression": "happy", "text": "Hold on tight, partner! Next stop: [b]Mount Olympus[/b]! [greek=let's go]Pame[/greek]!"}
+    ]
+  }
+}

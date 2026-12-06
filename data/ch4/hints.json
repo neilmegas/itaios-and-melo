@@ -1,0 +1,84 @@
+{
+  "objectives": [
+    {
+      "id": "ch4_obj_winged_pass",
+      "done_when": "ch4_has_winged_pass",
+      "tiers": [
+        [
+          {"line_id": "ch4_hint_0001", "speaker": "melo", "text": "We need Hermes's permission to pass through the Cloud Gates!", "pronunciation_notes": {"Hermes": "ER-mees"}}
+        ],
+        [
+          {"line_id": "ch4_hint_0002", "speaker": "itaios", "text": "Tell Hermes about the talking Herma in the Agora and ask for a Visitor's Pass.", "pronunciation_notes": {"Hermes": "ER-mees"}}
+        ],
+        [
+          {"line_id": "ch4_hint_0003", "speaker": "melo", "text": "Talk to Hermes at the Cloud Gates and select Topic 4 to receive his Winged Visitor Pass.", "pronunciation_notes": {"Hermes": "ER-mees"}}
+        ]
+      ]
+    },
+    {
+      "id": "ch4_obj_laurel_seal",
+      "done_when": "ch4_has_laurel_seal",
+      "tiers": [
+        [
+          {"line_id": "ch4_hint_0004", "speaker": "itaios", "text": "Apollo's golden lyre is out of tune because his tuning key got knocked high up!", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}}
+        ],
+        [
+          {"line_id": "ch4_hint_0005", "speaker": "melo", "text": "Look up at the tall cloud-pillar on Apollo's Terrace—a job for Send Melo.", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}}
+        ],
+        [
+          {"line_id": "ch4_hint_0006", "speaker": "melo", "text": "Use Send Melo on the high cloud-pillar on Apollo's Terrace to return Apollo's Golden Tuning Key.", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}}
+        ]
+      ]
+    },
+    {
+      "id": "ch4_obj_eris_crest",
+      "done_when": "ch4_found_eris_crest",
+      "tiers": [
+        [
+          {"line_id": "ch4_hint_0007", "speaker": "melo", "text": "Apollo said Hephaestus at the Sky-Forge can spot the hidden maker's mark on our chaos trinkets!", "pronunciation_notes": {"Apollo": "ah-POH-lohn", "Hephaestus": "ee-FEH-stohs"}}
+        ],
+        [
+          {"line_id": "ch4_hint_0008", "speaker": "itaios", "text": "Ask Hephaestus to inspect the Echo-Pebble and Sun-Spark Prism under his Celestial Forge-Lens.", "pronunciation_notes": {"Hephaestus": "ee-FEH-stohs"}}
+        ],
+        [
+          {"line_id": "ch4_hint_0009", "speaker": "itaios", "text": "In Hephaestus's Sky-Forge, talk to Hephaestus (Topic 1) and click the microscopic Golden Apple Crest in Potter's Eye.", "pronunciation_notes": {"Hephaestus": "ee-FEH-stohs"}}
+        ]
+      ]
+    },
+    {
+      "id": "ch4_obj_athena_seal",
+      "done_when": "ch4_has_athena_seal",
+      "tiers": [
+        [
+          {"line_id": "ch4_hint_0010", "speaker": "melo", "text": "Athena's golden Crest Gate leads straight to Zeus, Hera, and Eris!", "pronunciation_notes": {"Athena": "ah-thee-NAH", "Zeus": "ZEFS", "Hera": "EE-rah", "Eris": "EH-rees"}}
+        ],
+        [
+          {"line_id": "ch4_hint_0011", "speaker": "itaios", "text": "Talk to Athena in the Sanctuary of Wisdom and unlock the Olympian Crest Gate.", "pronunciation_notes": {"Athena": "ah-thee-NAH"}}
+        ],
+        [
+          {"line_id": "ch4_hint_0012", "speaker": "melo", "text": "Complete the 8-Olympian Symbols Mini-Game at Athena's Crest Gate to earn Athena's Olive-Leaf Seal.", "pronunciation_notes": {"Athena": "ah-thee-NAH"}}
+        ]
+      ]
+    },
+    {
+      "id": "ch4_obj_expose_eris",
+      "done_when": "ch4_complete",
+      "tiers": [
+        [
+          {"line_id": "ch4_hint_0013", "speaker": "itaios", "text": "Eris insists we have zero proof she caused chaos in Athens—let's prove her wrong before Zeus and Hera!", "pronunciation_notes": {"Zeus": "ZEFS", "Hera": "EE-rah", "Eris": "EH-rees"}}
+        ],
+        [
+          {"line_id": "ch4_hint_0014", "speaker": "melo", "text": "Click the Clue button while talking to Eris on the Grand Banquet Balcony.", "pronunciation_notes": {"Eris": "EH-rees"}}
+        ],
+        [
+          {"line_id": "ch4_hint_0015", "speaker": "melo", "text": "Talk to Eris on the Grand Banquet Balcony, click 'Present Clue', and show her Eris's Golden Apple Crest.", "pronunciation_notes": {"Eris": "EH-rees"}}
+        ]
+      ]
+    }
+  ],
+  "all_done": [
+    [
+      {"line_id": "ch4_hint_0016", "speaker": "melo", "text": "Next stop: [b]The Acropolis[/b]! [greek=let's go]Pame[/greek]!"}
+    ]
+  ]
+}

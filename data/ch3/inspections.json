@@ -1,0 +1,21 @@
+{
+  "inspections": [
+    {
+      "id": "inspect_sundial_base",
+      "title": "Sundial of Apollo",
+      "intro_lines": [
+        [
+          {"line_id": "ch3_insp_sundial_0001", "speaker": "itaios", "text": "Potter's Eye time! One sun, but two shadows on the Sundial of Apollo... let's find where the second one comes from."}
+        ]
+      ],
+      "details": [
+        {"id": "hs_reflected_beam", "label": "Low Reflected Sunbeam", "x": 0.62, "y": 0.45, "radius": 0.13, "clue": "clue_reflected_sunbeam", "sets_flag": "ch3_inspected_sundial", "lines": [[{"line_id": "ch3_insp_sundial_0002", "speaker": "itaios", "text": "Aha! Look at the angle of that second shadow, Melo—there's a bright beam of [b]reflected sunlight[/b] shining straight over here from the archway of the [b]Muses' Garden[/b]!"}, {"line_id": "ch3_insp_sundial_0003", "speaker": "itaios", "text": "A mirror flips the sun's horizontal angle, which makes the reflected shadow literally creep [i]backwards[/i] across the dial!"}]]}
+      ],
+      "complete_lines": [
+        [
+          {"line_id": "ch3_insp_sundial_0004", "speaker": "melo", "text": "Reflected sunlight? Somebody is playing tricks with a mirror! Let's check the [b]Scroll Library[/b] and the [b]Muses' Garden[/b]! [greek=let's go]Pame[/greek]!"}
+        ]
+      ]
+    }
+  ]
+}

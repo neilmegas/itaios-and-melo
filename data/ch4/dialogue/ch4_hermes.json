@@ -1,0 +1,73 @@
+{
+  "conversation_id": "ch4_hermes",
+  "conditional_starts": [
+    {"required_flag": "ch4_met_hermes", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "hermes"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch4_hermes_0001", "speaker": "itaios", "expression": "surprised", "text": "Whoa... Melo, we're actually standing atop [b]Mount Olympus[/b]—the tallest, cloud-crowned mountain in all of Greece, home of the Twelve Olympians!", "set_flag": "ch4_met_hermes", "pronunciation_notes": {"Olympus": "oh-LEEM-pohs"}},
+      {"line_id": "ch4_hermes_0002", "speaker": "itaios", "expression": "surprised", "text": "Look—you can see the whole Aegean Sea shining like a blue mosaic miles below!"},
+      {"line_id": "ch4_hermes_0003", "speaker": "melo", "expression": "surprised", "text": "[greek]Opa![/greek] Best flight ever! Wait—who's that zooming straight at us?!"},
+      {"line_id": "ch4_hermes_0004", "speaker": "hermes", "expression": "surprised", "text": "Hold it, hold it, hold it! Unauthorized mortal on Pegasus?! Check the ledger—did Zeus schedule a pottery delivery? No!", "pronunciation_notes": {"Zeus": "ZEFS"}},
+      {"line_id": "ch4_hermes_0005", "speaker": "hermes", "expression": "surprised", "text": "Wait... a mortal boy and a [greek=tree nymph]Driada[/greek] wearing an Athenian olive sprout! Whoa—how did you two even get past the Cloud-Bridge?"},
+      {"line_id": "ch4_hermes_0006", "speaker": "itaios", "expression": "happy", "text": "[greek=good morning]Kalimera[/greek], Lord Hermes! I'm Itaios, and this is Melodeia.", "pronunciation_notes": {"Hermes": "ER-mees"}},
+      {"line_id": "ch4_hermes_0007", "speaker": "itaios", "expression": "happy", "text": "Pegasus brought us up from the Philosophers' Grove because all of Athens thinks you, Athena, and Apollo are cursing the city!", "pronunciation_notes": {"Apollo": "ah-POH-lohn", "Athena": "ah-thee-NAH"}},
+      {"line_id": "ch4_hermes_0008", "speaker": "hermes", "expression": "surprised", "text": "Wait—[i]what[/i]? Cursing Athens? Me?!"}
+    ],
+    "menu": [],
+    "about": [],
+    "herma": [
+      {"line_id": "ch4_hermes_0009", "speaker": "itaios", "expression": "worried", "text": "This morning a marble [greek]Herma[/greek] in the Agora started booming cheesy riddles about 'collecting festival tolls,' right while the Silver Owl Coin Stamp vanished from the Mint!", "set_flag": "ch4_told_hermes_herma"},
+      {"line_id": "ch4_hermes_0010", "speaker": "hermes", "expression": "suspicious", "text": "Cheesy riddles?! Repeating the [i]same[/i] joke over and over?! [greek=no]Ochi[/greek] way! If [i]I[/i] pull a trick, it's clever, stylish, and original! Somebody down there is ruining my reputation!"},
+      {"line_id": "ch4_hermes_0011", "speaker": "melo", "expression": "happy", "text": "Relax, speedy—we already pulled a magical Echo-Pebble out of the pipe and shut the statue up."}
+    ],
+    "sandals": [
+      {"line_id": "ch4_hermes_0012", "speaker": "itaios", "expression": "surprised", "text": "Are those really your famous winged sandals?"},
+      {"line_id": "ch4_hermes_0013", "speaker": "hermes", "expression": "happy", "text": "Hand-forged by Hephaestus himself! As messenger of the Olympians, I fly faster than a thought between Mount Olympus, the mortal world, and even the Underworld!", "add_myth_entry": "myth_hermes", "pronunciation_notes": {"Olympus": "oh-LEEM-pohs", "Hephaestus": "ee-FEH-stohs"}},
+      {"line_id": "ch4_hermes_0014", "speaker": "hermes", "expression": "happy", "text": "And this twin-snaked staff—my [greek=herald's staff]kerykeion[/greek]—marks me as protector of travelers, merchants, and fair bargains."}
+    ],
+    "lyre": [
+      {"line_id": "ch4_hermes_0015", "speaker": "itaios", "expression": "happy", "text": "Meidias once painted a funny vase showing you as a tiny baby sneaking out of your cradle to invent the first lyre out of a tortoise shell!"},
+      {"line_id": "ch4_hermes_0016", "speaker": "hermes", "expression": "happy", "text": "Guilty! I stretched seven strings across a hollow tortoise shell before I could even walk—and then traded it to my brother [b]Apollo[/b] so he'd stop yelling at me for borrowing his sacred cattle! Best trade I ever made.", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}}
+    ],
+    "pass": [
+      {"line_id": "ch4_hermes_0017", "speaker": "hermes", "expression": "thinking", "text": "Hmm... Pegasus [i]never[/i] carries liars up here. And if some immortal troublemaker is forging my tricks down in Athens, I want them caught [i]yesterday[/i]!", "set_flag": "ch4_has_winged_pass", "add_item": "item_winged_pass"},
+      {"line_id": "ch4_hermes_0018", "speaker": "hermes", "expression": "thinking", "text": "Here—take my [b]Winged Visitor Pass[/b]! Start at [b]Apollo's Terrace[/b]—he's been grumbling about out-of-tune magic all morning!", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}},
+      {"line_id": "ch4_hermes_0019", "speaker": "melo", "expression": "happy", "text": "[greek=thank you]Efcharisto[/greek], Lord Hermes! [greek=let's go]Pame[/greek], Itaios!", "pronunciation_notes": {"Hermes": "ER-mees"}}
+    ],
+    "human": [
+      {"line_id": "ch4_hermes_0020", "speaker": "itaios", "expression": "thinking", "text": "Lord Hermes, can I ask something? I always imagined the gods would be distant and super serious—but you're joking around just like folks in the Agora!", "pronunciation_notes": {"Hermes": "ER-mees"}},
+      {"line_id": "ch4_hermes_0021", "speaker": "hermes", "expression": "happy", "text": "Ha! Of course we are, kid! We're not distant rule-makers handing down a giant book of commandments.", "add_myth_entry": "myth_olympians_nature"},
+      {"line_id": "ch4_hermes_0022", "speaker": "hermes", "expression": "happy", "text": "Think of us like a huge, ridiculously powerful family—each of us runs a piece of nature or mortal life: storms, the sea, harvests, music, safe travel."},
+      {"line_id": "ch4_hermes_0023", "speaker": "hermes", "expression": "happy", "text": "When mortals want a good olive harvest or a safe voyage, they honor the right god and ask a favor!"},
+      {"line_id": "ch4_hermes_0024", "speaker": "melo", "expression": "suspicious", "text": "Which also means you all get jealous, brag, argue, and hold grudges just like mortals—only with lightning bolts!"},
+      {"line_id": "ch4_hermes_0025", "speaker": "hermes", "expression": "thinking", "text": "Pretty much! That's actually why you should watch out up here—if one of us gets petty about being left out of a festival, [i]everyone[/i] feels it."}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "The cursed Herma in the Agora", "next_node": "herma"},
+      {"label": "About Hermes & the Olympians...", "next_node": "about"},
+      {"label": "May we have a Visitor's Pass?", "next_node": "pass", "hide_if_flag": "ch4_has_winged_pass"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ],
+    "about": [
+      {"label": "Are those really your famous winged sandals?", "next_node": "sandals"},
+      {"label": "Did you really invent the lyre as a baby?", "next_node": "lyre"},
+      {"label": "Why do the Olympians seem so... human?", "next_node": "human"},
+      {"label": "Back to the case.", "next_node": "menu"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "herma": "menu",
+    "sandals": "about",
+    "lyre": "about",
+    "human": "about",
+    "pass": "end"
+  }
+}

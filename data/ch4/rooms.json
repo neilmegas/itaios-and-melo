@@ -1,0 +1,271 @@
+{
+  "start_room": "ch4_cloud_gates",
+  "rooms": [
+    {
+      "id": "ch4_cloud_gates",
+      "name": "The Cloud Gates",
+      "region": "olympus",
+      "map_position": [404, 92],
+      "unlocked_at_start": true,
+      "hotspots": [
+        {
+          "id": "ch4_gates_hermes",
+          "name": "Hermes",
+          "lines": {}
+        },
+        {
+          "id": "ch4_gates_pegasus",
+          "name": "Pegasus in the Cloud Stable",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch4_gates_pegasus_0001", "speaker": "itaios", "text": "Rest up, Pegasus—we'll need one more fast flight back to Athens soon!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch4_gates_overlook",
+          "name": "Cloud Balcony Overlook",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch4_gates_overlook_0001", "speaker": "melo", "text": "Look, Itaios—from up here the [greek]Parthenon[/greek] looks smaller than one of your kiln-stamps!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch4_gates_door_terrace",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch4_gates_door_terrace_0001", "speaker": "itaios", "text": "Those golden gates are sealed tight. We'll need Lord Hermes's permission to go any further!", "pronunciation_notes": {"Hermes": "ER-mees"}}
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch4_apollo_terrace",
+      "name": "Apollo's Terrace of Light & Music",
+      "region": "olympus",
+      "map_position": [386, 80],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch4_terrace_apollo",
+          "name": "Apollo",
+          "lines": {}
+        },
+        {
+          "id": "ch4_terrace_pillar",
+          "name": "High Cloud-Pillar",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch4_terrace_pillar_0001", "speaker": "melo", "text": "Something is glinting way up on that cloud-pillar... Let's ask Lord Apollo why his lyre sounds so sad first!", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch4_terrace_music_stand",
+          "name": "Floating Music Stand",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch4_terrace_music_stand_0001", "speaker": "itaios", "text": "Look at the carving of the Nine Muses around Apollo's golden lyre—Apollo is also god of prophecy at [b]Delphi[/b], where people travel from all over Greece to ask his Oracle questions!", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch4_terrace_golden_notes",
+          "name": "Floating Golden Notes",
+          "sfx": "sfx_golden_notes",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch4_terrace_golden_notes_0001", "speaker": "melo", "text": "[greek]Opa![/greek] Now [i]that's[/i] my kind of staircase music!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch4_terrace_door_gates",
+          "lines": {}
+        },
+        {
+          "id": "ch4_terrace_door_forge",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch4_terrace_door_forge_0001", "speaker": "melo", "text": "Apollo's lyre still sounds like a frog in a bucket. Let's help him first—he might know who's behind those sparks!", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}}
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch4_sky_forge",
+      "name": "Hephaestus's Sky-Forge",
+      "region": "olympus",
+      "map_position": [432, 86],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch4_forge_hephaestus",
+          "name": "Hephaestus",
+          "lines": {}
+        },
+        {
+          "id": "ch4_forge_aphrodite",
+          "name": "Aphrodite",
+          "lines": {}
+        },
+        {
+          "id": "ch4_forge_lens",
+          "name": "Celestial Forge-Lens",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch4_forge_lens_0001", "speaker": "itaios", "text": "That's Lord Hephaestus's forge-lens. Let's ask him before we touch it!", "pronunciation_notes": {"Hephaestus": "ee-FEH-stohs"}}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch4_forge_rose_mirror",
+          "name": "Aphrodite's Floating Rose-Petal Mirror",
+          "sfx": "sfx_mirror_chime",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch4_forge_rose_mirror_0001", "speaker": "melo", "text": "Ooh, not bad! Wait—why did the mirror just whisper [i]'needs more sparkle'[/i]?!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch4_forge_clockwork_owl",
+          "name": "Clockwork Bronze Owl",
+          "sfx": "sfx_clockwork_whirr",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch4_forge_clockwork_owl_0001", "speaker": "itaios", "text": "Meidias would lose his mind if he saw this!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch4_forge_door_terrace",
+          "lines": {}
+        },
+        {
+          "id": "ch4_forge_door_sanctuary",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch4_forge_door_sanctuary_0001", "speaker": "itaios", "text": "Let's find that hidden maker's mark first. Then we'll have real proof for Lady Athena!", "pronunciation_notes": {"Athena": "ah-thee-NAH"}}
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch4_athena_sanctuary",
+      "name": "Athena's Sanctuary of Wisdom",
+      "region": "olympus",
+      "map_position": [420, 70],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch4_sanctuary_athena",
+          "name": "Athena",
+          "lines": {}
+        },
+        {
+          "id": "ch4_sanctuary_crest_lock",
+          "name": "Olympian Crest Lock",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch4_sanctuary_crest_lock_0001", "speaker": "melo", "text": "Ooh, a golden lock covered in Olympian symbols! Let's ask Lady Athena about it first.", "pronunciation_notes": {"Athena": "ah-thee-NAH"}}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch4_sanctuary_owl",
+          "name": "Athena's Sacred Owl",
+          "sfx": "sfx_owl_hoot",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch4_sanctuary_owl_0001", "speaker": "itaios", "text": "Okay, Meidias [i]definitely[/i] needs to paint an owl doing that."}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch4_sanctuary_cloud_rim",
+          "name": "Cloud-Rim Overlook",
+          "lines": {
+            "default": [
+              [
+                {"line_id": "ch4_sanctuary_cloud_rim_0001", "speaker": "melo", "text": "Wait—Itaios! Look closely at the [greek]Parthenon[/greek] steps... is that a tiny oil-lamp moving in the twilight? Whoever stole the three owls is already heading for the Acropolis!"}
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ch4_sanctuary_door_forge",
+          "lines": {}
+        },
+        {
+          "id": "ch4_sanctuary_crest_gate",
+          "lines": {
+            "locked": [
+              [
+                {"line_id": "ch4_sanctuary_crest_gate_0001", "speaker": "itaios", "text": "The Crest Gate won't budge until every Olympian symbol is in its place."}
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch4_banquet_balcony",
+      "name": "Grand Banquet Balcony",
+      "region": "olympus",
+      "map_position": [408, 58],
+      "unlocked_at_start": false,
+      "hotspots": [
+        {
+          "id": "ch4_banquet_zeus",
+          "name": "Zeus",
+          "lines": {}
+        },
+        {
+          "id": "ch4_banquet_hera",
+          "name": "Hera",
+          "lines": {}
+        },
+        {
+          "id": "ch4_banquet_eris",
+          "name": "Eris",
+          "lines": {}
+        },
+        {
+          "id": "ch4_banquet_door_sanctuary",
+          "lines": {}
+        }
+      ]
+    }
+  ]
+}

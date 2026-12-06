@@ -1,0 +1,58 @@
+{
+  "conversation_id": "ch4_athena",
+  "conditional_starts": [
+    {"required_flag": ["ch4_crest_unlocked", "!ch4_has_athena_seal"], "node": "seal"},
+    {"required_flag": "ch4_met_athena", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "athena"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch4_athena_0001", "speaker": "athena", "expression": "happy", "text": "[greek=welcome]Kalos orisate[/greek], young seekers.", "set_flag": "ch4_met_athena"},
+      {"line_id": "ch4_athena_0002", "speaker": "athena", "expression": "happy", "text": "I felt a familiar spark the moment you crossed the Cloud Gates—that living olive sprout around your neck, little [greek=tree nymph]Driada[/greek], comes straight from my beloved Athens."},
+      {"line_id": "ch4_athena_0003", "speaker": "melo", "expression": "happy", "text": "Lady Athena! It's an honor—and [greek=thank you]efcharisto[/greek] for planting the best trees in Greece!", "pronunciation_notes": {"Athena": "ah-thee-NAH"}},
+      {"line_id": "ch4_athena_0004", "speaker": "itaios", "expression": "worried", "text": "Lady Athena, we came up on Pegasus to clear your name—and Hermes's and Apollo's! A mortal thief in Athens has stolen three owl relics—", "pronunciation_notes": {"Hermes": "ER-mees", "Apollo": "ah-POH-lohn", "Athena": "ah-thee-NAH"}},
+      {"line_id": "ch4_athena_0005", "speaker": "itaios", "expression": "worried", "text": "Meidias's Panathenaic Amphora, Kallias's Silver Owl Coin Stamp, and the Observatory's Bronze Astrolabe—while [b]Eris[/b] has been tossing chaos magic behind them!", "pronunciation_notes": {"Eris": "EH-rees"}},
+      {"line_id": "ch4_athena_0006", "speaker": "athena", "expression": "worried", "text": "[b]Eris[/b]... and [i]all three[/i] Owl Symbols? Then we have no time to lose.", "pronunciation_notes": {"Eris": "EH-rees"}}
+    ],
+    "menu": [],
+    "vault": [
+      {"line_id": "ch4_athena_0007", "speaker": "itaios", "expression": "thinking", "text": "We saw a sketch on an astronomer's desk mentioning 'Three Owls' and a hidden 'Gift Beneath the Acropolis.' What is the thief actually trying to unlock?"},
+      {"line_id": "ch4_athena_0008", "speaker": "athena", "expression": "thinking", "text": "Long ago, I sealed a quiet [b]Vault of Wisdom[/b] deep beneath the Acropolis rock—"},
+      {"line_id": "ch4_athena_0009", "speaker": "athena", "expression": "thinking", "text": "not filled with piles of gold or weapons, as greedy rumors claim, but with [b]ancient scrolls of craft, star-lore, and sacred eternal olive seeds[/b] meant to protect Athens in times of crisis."},
+      {"line_id": "ch4_athena_0010", "speaker": "athena", "expression": "thinking", "text": "It opens only when three mortal tokens of my owl are united: [b]Craft[/b] (the Amphora), [b]Civic Trust[/b] (the Coin Stamp), and [b]Knowledge[/b] (the Astrolabe).", "add_clue": "clue_vault_of_wisdom"},
+      {"line_id": "ch4_athena_0011", "speaker": "melo", "expression": "surprised", "text": "Wait—so whoever stole all three thinks they're about to unlock a pile of divine treasure or power?!"},
+      {"line_id": "ch4_athena_0012", "speaker": "athena", "expression": "worried", "text": "Exactly—and if someone forces that chamber open recklessly right before the [greek]Panathenaea[/greek], they could collapse the temple steps and ruin the whole festival!", "set_flag": "ch4_asked_athena_vault"}
+    ],
+    "wisdom": [
+      {"line_id": "ch4_athena_0013", "speaker": "itaios", "expression": "happy", "text": "Lord Apollo let slip that you're the real mastermind behind the Trojan Horse!", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}},
+      {"line_id": "ch4_athena_0014", "speaker": "athena", "expression": "happy", "text": "My brother always talks too much. Unlike Ares, who loves loud, reckless brawls, I favor [b]wisdom, strategy, and skilled craft[/b]—including weaving, architecture, and [i]pottery[/i], Itaios!", "add_myth_entry": "myth_athena_wisdom"},
+      {"line_id": "ch4_athena_0015", "speaker": "athena", "expression": "happy", "text": "A clever mind solves what brute force never can."}
+    ],
+    "gate": [
+      {"line_id": "ch4_athena_0016", "speaker": "athena", "expression": "thinking", "text": "Eris is lurking right beyond that golden gate on the [b]Grand Banquet Balcony[/b], where [b]Zeus[/b] and [b]Hera[/b] are presiding.", "set_flag": "ch4_asked_athena_gate", "pronunciation_notes": {"Zeus": "ZEFS", "Hera": "EE-rah", "Eris": "EH-rees"}},
+      {"line_id": "ch4_athena_0017", "speaker": "athena", "expression": "thinking", "text": "Show me you truly understand the Twelve Olympians by unlocking the [b]Crest Gate[/b]—and I will grant you my [b]Olive-Leaf Seal of Olympus[/b] as undeniable proof for Athens!", "open_minigame": "ch4_olympian_symbols", "pronunciation_notes": {"Olympus": "oh-LEEM-pohs"}}
+    ],
+    "seal": [
+      {"line_id": "ch4_athena_0018", "speaker": "athena", "expression": "happy", "text": "Well done, both of you! Take my [b]Olive-Leaf Seal[/b]—every citizen in Athens will know at a glance that Olympus stands with them, not against them. Now go confront [b]Eris[/b] before Zeus and Hera!", "set_flag": "ch4_has_athena_seal", "add_item": "item_athena_seal", "pronunciation_notes": {"Olympus": "oh-LEEM-pohs", "Zeus": "ZEFS", "Hera": "EE-rah", "Eris": "EH-rees"}},
+      {"line_id": "ch4_athena_0019", "speaker": "melo", "expression": "happy", "text": "[greek=let's go]Pame[/greek], Itaios! Time to bust the Goddess of Chaos!"}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "What is the thief trying to unlock?", "next_node": "vault"},
+      {"label": "Are you the mastermind behind the Trojan Horse?", "next_node": "wisdom"},
+      {"label": "How do we get past that golden gate?", "next_node": "gate", "hide_if_flag": "ch4_crest_unlocked"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "vault": "menu",
+    "wisdom": "menu",
+    "gate": "end",
+    "seal": "end"
+  }
+}

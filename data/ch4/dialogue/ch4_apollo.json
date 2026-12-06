@@ -1,0 +1,66 @@
+{
+  "conversation_id": "ch4_apollo",
+  "conditional_starts": [
+    {"required_flag": ["ch4_got_tuning_key", "!ch4_has_laurel_seal"], "node": "key_returned"},
+    {"required_flag": "ch4_met_apollo", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "apollo"
+  },
+  "nodes": {
+    "start": [
+      {"line_id": "ch4_apollo_0001", "speaker": "apollo", "expression": "worried", "text": "Agh! Flat! Hideously flat! How can the god of music compose a symphony for tomorrow's [greek]Panathenaea[/greek] when my favorite golden lyre sounds like a frog in a bucket?!", "set_flag": "ch4_met_apollo"},
+      {"line_id": "ch4_apollo_0002", "speaker": "melo", "expression": "happy", "text": "Tough crowd up here, huh? [greek=good morning]Kalimera[/greek], Lord Apollo!", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}},
+      {"line_id": "ch4_apollo_0003", "speaker": "apollo", "expression": "suspicious", "text": "Well, well—a bright-winged [greek=tree nymph]Driada[/greek] and a mortal boy carrying my brother's Visitor Pass!"},
+      {"line_id": "ch4_apollo_0004", "speaker": "apollo", "expression": "suspicious", "text": "Welcome to my terrace. Don't tell me—did Hermes send you to apologize for borrowing my tuning key again?", "pronunciation_notes": {"Hermes": "ER-mees"}},
+      {"line_id": "ch4_apollo_0005", "speaker": "itaios", "expression": "worried", "text": "Actually, Lord Apollo, we came from the Philosophers' Grove in Athens!", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}},
+      {"line_id": "ch4_apollo_0006", "speaker": "itaios", "expression": "worried", "text": "Someone scrambled Kleobulina's Muses' scrolls, stole the Bronze Owl Astrolabe, and made Thales's sundial run backwards—and half the grove thinks you're angry with them!"}
+    ],
+    "menu": [],
+    "sundial": [
+      {"line_id": "ch4_apollo_0007", "speaker": "apollo", "expression": "suspicious", "text": "[greek=no]Ochi[/greek], never! I love truth, harmony, and clear light—not messy backwards shadows!"},
+      {"line_id": "ch4_apollo_0008", "speaker": "apollo", "expression": "suspicious", "text": "Besides, my friend [b]Helios[/b] drives the sun chariot, not me. If someone scrambled the Nine Muses' scrolls, they've got zero artistic taste."}
+    ],
+    "lyre": [
+      {"line_id": "ch4_apollo_0009", "speaker": "apollo", "expression": "worried", "text": "Just an hour ago, a nasty streak of [b]purple-gold chaos sparks[/b] zipped straight across my terrace!", "set_flag": "ch4_asked_apollo_lyre"},
+      {"line_id": "ch4_apollo_0010", "speaker": "apollo", "expression": "worried", "text": "It startled my Muse choir and knocked my [b]Golden Tuning Key[/b] right onto the top of that high cloud-pillar! I'd float up and grab it myself, except I refuse to wrinkle my cloak before rehearsal."},
+      {"line_id": "ch4_apollo_0011", "speaker": "melo", "expression": "happy", "text": "Purple-gold chaos sparks?! Say no more—high ledges are [i]my[/i] specialty!"}
+    ],
+    "key_returned": [
+      {"line_id": "ch4_apollo_0012", "speaker": "melo", "expression": "happy", "text": "Catch, Lord Apollo! One shiny Golden Tuning Key!", "remove_item": "item_tuning_key", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}},
+      {"line_id": "ch4_apollo_0013", "speaker": "apollo", "expression": "thinking", "text": "Magnificent! [greek=thank you]Efcharisto[/greek], little [greek]Driada[/greek]! Now, about those purple-gold sparks... they smelled faintly of [b]bitter golden apples[/b].", "set_flag": "ch4_has_laurel_seal", "add_item": "item_laurel_seal"},
+      {"line_id": "ch4_apollo_0014", "speaker": "apollo", "expression": "thinking", "text": "Only one deity on Olympus loves stirring up strife and panic like that—[b]Eris[/b], Goddess of Discord!", "pronunciation_notes": {"Olympus": "oh-LEEM-pohs", "Eris": "EH-rees"}},
+      {"line_id": "ch4_apollo_0015", "speaker": "itaios", "expression": "surprised", "text": "[b]Eris[/b]! Wait—isn't she the goddess who wasn't invited to a wedding and tossed a Golden Apple that started the whole Trojan War?!", "pronunciation_notes": {"Eris": "EH-rees"}},
+      {"line_id": "ch4_apollo_0016", "speaker": "apollo", "expression": "thinking", "text": "The very same!"},
+      {"line_id": "ch4_apollo_0017", "speaker": "apollo", "expression": "thinking", "text": "If you want hard proof to show [b]Zeus[/b] and [b]Hera[/b], take your enchanted Echo-Pebble and Sun-Spark Prism over to [b]Hephaestus's Sky-Forge[/b]—nobody spots a hidden divine maker's mark like my brother!", "pronunciation_notes": {"Hephaestus": "ee-FEH-stohs", "Zeus": "ZEFS", "Hera": "EE-rah"}}
+    ],
+    "trojan": [
+      {"line_id": "ch4_apollo_0018", "speaker": "itaios", "expression": "thinking", "text": "Lord Apollo, everyone in Athens knows bits of [i]The Iliad[/i]—how did [b]Eris[/b] really start the Trojan War, and how did it end?", "pronunciation_notes": {"Apollo": "ah-POH-lohn", "Eris": "EH-rees"}},
+      {"line_id": "ch4_apollo_0019", "speaker": "apollo", "expression": "happy", "text": "Ah, the greatest cautionary tale on Olympus! Years ago, all the gods were invited to a grand royal wedding—except [b]Eris[/b], because nobody wanted chaos at a party.", "add_myth_entry": "myth_trojan_war", "pronunciation_notes": {"Olympus": "oh-LEEM-pohs", "Eris": "EH-rees"}},
+      {"line_id": "ch4_apollo_0020", "speaker": "apollo", "expression": "happy", "text": "Furious, she slipped in anyway and tossed a [b]Golden Apple[/b] carved with the words [i]'To the Fairest'[/i] right between [b]Hera[/b], [b]Athena[/b], and [b]Aphrodite[/b]!", "pronunciation_notes": {"Aphrodite": "ah-froh-THEE-tee", "Athena": "ah-thee-NAH", "Hera": "EE-rah"}},
+      {"line_id": "ch4_apollo_0021", "speaker": "melo", "expression": "suspicious", "text": "Ooh... classic Eris. Instant argument!", "pronunciation_notes": {"Eris": "EH-rees"}},
+      {"line_id": "ch4_apollo_0022", "speaker": "apollo", "expression": "happy", "text": "Indeed! They asked a mortal prince of Troy named [b]Paris[/b] to judge."},
+      {"line_id": "ch4_apollo_0023", "speaker": "apollo", "expression": "happy", "text": "Aphrodite promised him the most beautiful queen in Greece, [b]Helen[/b]—so Paris sailed off with her, and Greece's kings launched a thousand ships across the sea to bring her back!", "pronunciation_notes": {"Aphrodite": "ah-froh-THEE-tee"}},
+      {"line_id": "ch4_apollo_0024", "speaker": "apollo", "expression": "happy", "text": "The war dragged on for ten exhausting years until the Greeks built a giant hollow [b]Wooden Horse[/b] and hid warriors inside."},
+      {"line_id": "ch4_apollo_0025", "speaker": "apollo", "expression": "happy", "text": "Now, mortals always give clever [b]Odysseus[/b] all the credit for that trick—though between us, it was really my sister [b]Athena's[/b] brilliant idea!", "pronunciation_notes": {"Athena": "ah-thee-NAH", "Odysseus": "oh-thee-SEFS"}},
+      {"line_id": "ch4_apollo_0026", "speaker": "apollo", "expression": "happy", "text": "Thinking it was a peace offering, Troy rolled the horse right through its own gates—and that night, the war finally ended."},
+      {"line_id": "ch4_apollo_0027", "speaker": "itaios", "expression": "thinking", "text": "Ten whole years of war... all because one goddess didn't get an invitation."}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "Did you curse the sundial and the scrolls?", "next_node": "sundial"},
+      {"label": "Why is your lyre out of tune?", "next_node": "lyre", "hide_if_flag": "ch4_has_laurel_seal"},
+      {"label": "Tell us the full story of Eris and the Trojan War!", "next_node": "trojan", "required_flag": "ch4_has_laurel_seal"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "sundial": "menu",
+    "lyre": "end",
+    "key_returned": "menu",
+    "trojan": "menu"
+  }
+}

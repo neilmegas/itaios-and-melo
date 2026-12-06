@@ -1,0 +1,67 @@
+{
+  "conversation_id": "ch3_eudoxus",
+  "conditional_starts": [
+    {"required_flag": "ch3_met_eudoxus", "node": "menu"}
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "eudoxus"
+  },
+  "present_clue_targets": {
+    "clue_mirror_prism": [
+      {"required_flag": "!ch3_eudoxus_cleared", "node": "cleared"}
+    ]
+  },
+  "wrong_clue_nodes": ["wrong_clue_1", "wrong_clue_2"],
+  "nodes": {
+    "start": [
+      {"line_id": "ch3_eudoxus_0001", "speaker": "eudoxus", "expression": "worried", "text": "Eek! Please don't turn me into a constellation! I swear I didn't touch the Astrolabe—I was just sketching [i]Orion[/i]!", "set_flag": "ch3_met_eudoxus"},
+      {"line_id": "ch3_eudoxus_0002", "speaker": "melo", "expression": "happy", "text": "Relax, chalk-fingers—we're not angry Olympians. Though you [i]do[/i] look like you wrestled a blue-green chalkboard."},
+      {"line_id": "ch3_eudoxus_0003", "speaker": "itaios", "expression": "happy", "text": "Hi, Eudoxus! I'm Itaios, and this is Melo. Kleobulina and Zenon told us you were on night watch here when the [b]Bronze Owl-and-Stars Astrolabe[/b] vanished. Take a breath—we just want to hear what you saw.", "pronunciation_notes": {"Kleobulina": "kleh-oh-voo-LEE-nah", "Zenon": "ZEH-nohn", "Eudoxus": "ef-THOHK-sohs"}}
+    ],
+    "menu": [],
+    "dome": [
+      {"line_id": "ch3_eudoxus_0004", "speaker": "eudoxus", "expression": "happy", "text": "Oh, it's amazing! Those three bronze gears turn the painted star-rings overhead so we can map how the constellations wheel around the [b]North Star[/b] across the seasons!"},
+      {"line_id": "ch3_eudoxus_0005", "speaker": "eudoxus", "expression": "happy", "text": "Except last night someone jammed the gears, scrambled the sky, and stole the [b]Owl Astrolabe[/b]!"}
+    ],
+    "chalk": [
+      {"line_id": "ch3_eudoxus_0006", "speaker": "eudoxus", "expression": "surprised", "text": "Because blue-green mineral chalk shows up way brighter than white chalk on dark slate by oil-lamp light!"},
+      {"line_id": "ch3_eudoxus_0007", "speaker": "eudoxus", "expression": "surprised", "text": "Wait—why does everyone keep asking about my chalk? Actually... one of my chalk sticks [i]did[/i] go missing from this table two days ago!"},
+      {"line_id": "ch3_eudoxus_0008", "speaker": "itaios", "expression": "thinking", "text": "Someone borrowed your chalk—or wanted every crime scene in Athens to point straight back to the Observatory!"}
+    ],
+    "jammed": [
+      {"line_id": "ch3_eudoxus_0009", "speaker": "eudoxus", "expression": "worried", "text": "I didn't see any mortal!"},
+      {"line_id": "ch3_eudoxus_0010", "speaker": "eudoxus", "expression": "worried", "text": "Just after midnight, the dome gears shrieked, the stars spun backwards, and I heard a [b]chilling, mocking laugh[/b] echoing right near the ceiling—like an actual goddess mocking the whole grove!"},
+      {"line_id": "ch3_eudoxus_0011", "speaker": "eudoxus", "expression": "worried", "text": "I hid behind the star table until dawn! We're cursed, I tell you!"},
+      {"line_id": "ch3_eudoxus_0012", "speaker": "melo", "expression": "suspicious", "text": "Another mocking laugh from our chaos deity! Open the [b]Clue[/b] button and show him what we found in the Muses' Garden so he knows he's not crazy!"}
+    ],
+    "cleared": [
+      {"line_id": "ch3_eudoxus_0013", "speaker": "itaios", "expression": "happy", "text": "You're not crazy, Eudoxus—and you're not cursed!", "pronunciation_notes": {"Eudoxus": "ef-THOHK-sohs"}},
+      {"line_id": "ch3_eudoxus_0014", "speaker": "itaios", "expression": "happy", "text": "Look: we found a [b]mortal thief's bronze mirror[/b] aimed at Thales's sundial, [i]and[/i] this [b]enchanted Sun-Spark Prism[/b] dropped by an immortal god or goddess of chaos!", "pronunciation_notes": {"Thales": "THAH-lees"}},
+      {"line_id": "ch3_eudoxus_0015", "speaker": "eudoxus", "expression": "surprised", "text": "So... it really [i]was[/i] a mortal thief stealing the Astrolabe—while an immortal spirit of strife stirred up trouble overhead?! Wait—that explains what I saw jammed inside the bronze gear box!"},
+      {"line_id": "ch3_eudoxus_0016", "speaker": "eudoxus", "expression": "happy", "text": "The thief stuffed [b]Kleobulina's Golden Scroll of the Muses[/b] right into the dome gears to lock the stars out of place! Look—the scroll has the exact star alignment for [b]Orion[/b], [b]Pegasus[/b], [b]Lyra[/b], and the [b]Great Bear[/b]!", "add_item": "item_muses_scroll", "set_flag": "ch3_eudoxus_cleared", "pronunciation_notes": {"Kleobulina": "kleh-oh-voo-LEE-nah", "Pegasus": "PEH-gah-sohs"}},
+      {"line_id": "ch3_eudoxus_0017", "speaker": "itaios", "expression": "happy", "text": "And we found the missing [b]Gear Key[/b]! If we unlock the star table and realign the constellations using the Golden Scroll, we can restore the Observatory!"}
+    ],
+    "wrong_clue_1": [
+      {"line_id": "ch3_eudoxus_0018", "speaker": "eudoxus", "expression": "worried", "text": "Um... that's interesting, but it doesn't explain the laugh in the ceiling!"}
+    ],
+    "wrong_clue_2": [
+      {"line_id": "ch3_eudoxus_0019", "speaker": "eudoxus", "expression": "worried", "text": "I don't see how that helps! The stars are still spinning backwards in my head!"}
+    ]
+  },
+  "choices": {
+    "menu": [
+      {"label": "Observatory Dome", "next_node": "dome"},
+      {"label": "Blue-green chalk", "next_node": "chalk"},
+      {"label": "Who jammed the dome", "next_node": "jammed"},
+      {"label": "We'll be back soon!", "next_node": "end"}
+    ]
+  },
+  "next_nodes": {
+    "start": "menu",
+    "dome": "menu",
+    "chalk": "menu",
+    "jammed": "menu",
+    "cleared": "end"
+  }
+}

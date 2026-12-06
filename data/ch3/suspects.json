@@ -1,0 +1,46 @@
+{
+  "suspects": [
+    {
+      "id": "thales",
+      "name": "Thales",
+      "role": "Absent-Minded Philosopher",
+      "alibi": "Pacing around his sundial in the olive grove since sunrise, arguing with its shadows.",
+      "appears_when": "ch3_met_thales",
+      "notes": [
+        {"id": "base", "text": "Famous for measuring Egypt's pyramids by their shadows; baffled by the sundial's two backwards shadows."}
+      ]
+    },
+    {
+      "id": "kleobulina",
+      "name": "Kleobulina",
+      "role": "Librarian & Riddle-Maker",
+      "alibi": "Untangling her scrambled riddle-scrolls in the Open-Air Scroll Library all morning.",
+      "appears_when": "ch3_met_kleobulina",
+      "notes": [
+        {"id": "base", "text": "Keeper of the Open-Air Scroll Library. Her Golden Scroll of the Muses vanished alongside smudges of blue-green chalk."}
+      ]
+    },
+    {
+      "id": "zenon",
+      "name": "Zenon",
+      "role": "Head Astronomer",
+      "alibi": "Says he was working by lamplight in his shuttered study.",
+      "appears_when": "ch3_met_zenon",
+      "notes": [
+        {"id": "base", "text": "Tall, calm astronomer in a dark cloak working in a shuttered oil-lamp study. Points gentle suspicion toward Eudoxus."},
+        {"id": "saw_three_owls_sketch", "text": "Brushed off a desk sketch of Three Owls and the 'Gift Beneath the Acropolis' as folklore.", "required_flag": "ch3_saw_three_owls_sketch"}
+      ]
+    },
+    {
+      "id": "eudoxus",
+      "name": "Eudoxus",
+      "role": "Astronomy Student",
+      "alibi": "On night watch in the Observatory Dome; hid behind the star table until dawn.",
+      "appears_when": "ch3_met_eudoxus",
+      "notes": [
+        {"id": "base", "text": "Chalk-smudged student on night watch in the Observatory Dome. Terrified by a mocking immortal laugh near the ceiling."},
+        {"id": "eudoxus_cleared", "text": "Cleared of theft; found Kleobulina's Golden Scroll jammed inside the Observatory Dome gears.", "required_flag": "ch3_eudoxus_cleared"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "objectives": [
+    {
+      "id": "ch3_obj_thales",
+      "done_when": "ch3_asked_thales_sundial",
+      "tiers": [
+        [
+          {"line_id": "ch3_hint_0001", "speaker": "melo", "text": "That philosopher is arguing with a shadow! Let's find out what's bothering him."}
+        ],
+        [
+          {"line_id": "ch3_hint_0002", "speaker": "itaios", "text": "Thales knows this sundial better than anyone. He can tell us what's wrong with it.", "pronunciation_notes": {"Thales": "THAH-lees"}}
+        ],
+        [
+          {"line_id": "ch3_hint_0003", "speaker": "melo", "text": "Talk to Thales and ask: \"What's actually wrong with the sundial?\"", "pronunciation_notes": {"Thales": "THAH-lees"}}
+        ]
+      ]
+    },
+    {
+      "id": "ch3_obj_sundial",
+      "done_when": "ch3_inspected_sundial",
+      "tiers": [
+        [
+          {"line_id": "ch3_hint_0004", "speaker": "itaios", "text": "Thales's sundial is casting two shadows moving backwards—let's inspect it up close!", "pronunciation_notes": {"Thales": "THAH-lees"}}
+        ],
+        [
+          {"line_id": "ch3_hint_0005", "speaker": "melo", "text": "Use your Potter's Eye on the marble Sundial of Apollo in the Courtyard.", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}}
+        ],
+        [
+          {"line_id": "ch3_hint_0006", "speaker": "itaios", "text": "Click the Sundial of Apollo in the Olive Grove Courtyard to spot the reflected sunbeam coming from the Muses' Garden.", "pronunciation_notes": {"Apollo": "ah-POH-lohn"}}
+        ]
+      ]
+    },
+    {
+      "id": "ch3_obj_kleobulina",
+      "available_when": "!ch3_found_mirror_prism",
+      "done_when": "ch3_asked_kleobulina_chalk",
+      "tiers": [
+        [
+          {"line_id": "ch3_hint_0007", "speaker": "itaios", "text": "Thales said the Golden Scroll of the Muses vanished from the library. Let's ask the librarian about it!", "pronunciation_notes": {"Thales": "THAH-lees"}}
+        ],
+        [
+          {"line_id": "ch3_hint_0008", "speaker": "melo", "text": "Kleobulina loves riddles—but right now she's stuck in a real one. Who leaves blue-green chalk behind?", "pronunciation_notes": {"Kleobulina": "kleh-oh-voo-LEE-nah"}}
+        ],
+        [
+          {"line_id": "ch3_hint_0009", "speaker": "melo", "text": "In the Scroll Library, ask Kleobulina about the theft, then: \"Who around here uses blue-green chalk?\"", "pronunciation_notes": {"Kleobulina": "kleh-oh-voo-LEE-nah"}}
+        ]
+      ]
+    },
+    {
+      "id": "ch3_obj_mirror_prism",
+      "done_when": "ch3_found_mirror_prism",
+      "tiers": [
+        [
+          {"line_id": "ch3_hint_0010", "speaker": "melo", "text": "That extra sunbeam is coming straight from the Muses' Garden—let's check high up and in the water!"}
+        ],
+        [
+          {"line_id": "ch3_hint_0011", "speaker": "itaios", "text": "Use Send Melo on the high marble archway, then trigger Driada Sense (Tab) near the bronze reflecting pool."}
+        ],
+        [
+          {"line_id": "ch3_hint_0012", "speaker": "itaios", "text": "In the Muses' Garden, send Melo up to grab the Bronze Mirror, then inspect the glowing reflecting pool to retrieve the Sun-Spark Prism and Gear Key."}
+        ]
+      ]
+    },
+    {
+      "id": "ch3_obj_zenon",
+      "done_when": "ch3_asked_zenon_suspect",
+      "tiers": [
+        [
+          {"line_id": "ch3_hint_0013", "speaker": "melo", "text": "Mirrors, prisms, a stolen scroll... Somebody up at the Observatory must know something!"}
+        ],
+        [
+          {"line_id": "ch3_hint_0014", "speaker": "itaios", "text": "The astronomers' study is up the hill path from the courtyard. Zenon is the Head Astronomer.", "pronunciation_notes": {"Zenon": "ZEH-nohn"}}
+        ],
+        [
+          {"line_id": "ch3_hint_0015", "speaker": "melo", "text": "Go up the hill path to Zenon's Study, talk to Zenon and ask: \"Who do you think took it?\"", "pronunciation_notes": {"Zenon": "ZEH-nohn"}}
+        ]
+      ]
+    },
+    {
+      "id": "ch3_obj_eudoxus",
+      "done_when": "ch3_eudoxus_cleared",
+      "tiers": [
+        [
+          {"line_id": "ch3_hint_0016", "speaker": "itaios", "text": "Poor Eudoxus in the Observatory Dome thinks he's cursed—do we have proof it's a mortal trick plus real chaos magic?", "pronunciation_notes": {"Eudoxus": "ef-THOHK-sohs"}}
+        ],
+        [
+          {"line_id": "ch3_hint_0017", "speaker": "melo", "text": "Talk to Eudoxus in the Observatory Dome and click the Clue button.", "pronunciation_notes": {"Eudoxus": "ef-THOHK-sohs"}}
+        ],
+        [
+          {"line_id": "ch3_hint_0018", "speaker": "itaios", "text": "Present the Bronze Mirror & Sun-Spark Prism clue to Eudoxus to receive Kleobulina's Golden Scroll.", "pronunciation_notes": {"Kleobulina": "kleh-oh-voo-LEE-nah", "Eudoxus": "ef-THOHK-sohs"}}
+        ]
+      ]
+    },
+    {
+      "id": "ch3_obj_dome",
+      "done_when": "ch3_dome_aligned",
+      "tiers": [
+        [
+          {"line_id": "ch3_hint_0019", "speaker": "itaios", "text": "We have the Bronze Gear Key and Kleobulina's Golden Scroll—let's fix the Observatory Dome!", "pronunciation_notes": {"Kleobulina": "kleh-oh-voo-LEE-nah"}}
+        ],
+        [
+          {"line_id": "ch3_hint_0020", "speaker": "melo", "text": "Use the Gear Key on the brass star-ring table in the Hilltop Observatory Dome."}
+        ],
+        [
+          {"line_id": "ch3_hint_0021", "speaker": "itaios", "text": "Click the brass star-ring control table in the Observatory Dome and align the 3 concentric constellation rings."}
+        ]
+      ]
+    },
+    {
+      "id": "ch3_obj_pegasus",
+      "done_when": "ch3_complete",
+      "tiers": [
+        [
+          {"line_id": "ch3_hint_0022", "speaker": "melo", "text": "The aligned starlight opened the Starlight Overlook! Let's read the inscription on the Shrine of Pegasus.", "pronunciation_notes": {"Pegasus": "PEH-gah-sohs"}}
+        ],
+        [
+          {"line_id": "ch3_hint_0023", "speaker": "itaios", "text": "A living branch of Athena's olive meeting the Muses' starlight—Melo's clay charm!"}
+        ],
+        [
+          {"line_id": "ch3_hint_0024", "speaker": "itaios", "text": "Walk out to the Starlight Overlook and click the starlit Shrine of Pegasus to activate Melo's olive-sprout charm.", "pronunciation_notes": {"Pegasus": "PEH-gah-sohs"}}
+        ]
+      ]
+    }
+  ],
+  "all_done": [
+    [
+      {"line_id": "ch3_hint_0025", "speaker": "melo", "text": "Hold on tight, partner! Next stop: [b]Mount Olympus[/b]! [greek=let's go]Pame[/greek]!"}
+    ]
+  ],
+  "driada_sense": {
+    "magic": [
+      [
+        {"line_id": "ch3_hint_0026", "speaker": "melo", "text": "My wings are still tingling! That giggly, chaotic magic was hiding right in that glowing pool..."}
+      ]
+    ]
+  }
+}

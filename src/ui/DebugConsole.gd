@@ -400,7 +400,8 @@ func _known_flag_names() -> Array[String]:
 			var hotspot := node as Hotspot
 			if hotspot == null:
 				continue
-			for flag_text: String in [hotspot.required_flag, hotspot.hide_when_flag, hotspot.sets_flag, hotspot.magic_sensed_flag]:
+			for flag_text: String in [hotspot.required_flag, hotspot.hide_when_flag, hotspot.show_when_flag, hotspot.sets_flag,
+					hotspot.magic_sensed_flag]:
 				var flag_name := flag_text.strip_edges().trim_prefix("!").strip_edges()
 				if not flag_name.is_empty() and not names.has(flag_name):
 					names.append(flag_name)

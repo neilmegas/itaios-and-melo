@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "item_winged_pass",
+      "name": "Hermes's Winged Visitor Pass",
+      "description": "A shimmering feather-stamped pass letting Itaios and Melo explore Mount Olympus.",
+      "icon": "winged_pass"
+    },
+    {
+      "id": "item_tuning_key",
+      "name": "Apollo's Golden Tuning Key",
+      "description": "Rescued from a high cloud-pillar by Melo to retune Apollo's golden lyre.",
+      "icon": "tuning_key"
+    },
+    {
+      "id": "item_laurel_seal",
+      "name": "Apollo's Laurel Harmony Seal",
+      "description": "A golden laurel token vouching for Itaios and Melo across Olympus.",
+      "icon": "laurel_seal"
+    },
+    {
+      "id": "item_athena_seal",
+      "name": "Athena's Olive-Leaf Seal",
+      "description": "Glowing divine proof that the Olympians stand with Athens—not cursing it.",
+      "icon": "athena_seal"
+    }
+  ]
+}
