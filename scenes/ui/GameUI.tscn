@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://src/ui/GameUI.gd" id="1_gameui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="2_hud"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/ChapterComplete.tscn" id="12_complete"]
 [ext_resource type="PackedScene" path="res://scenes/ui/SettingsMenu.tscn" id="13_settings"]
 [ext_resource type="Script" path="res://src/ui/AchievementToast.gd" id="14_toast"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TheEnd.tscn" id="15_the_end"]
 
 [node name="GameUI" type="Node"]
 script = ExtResource("1_gameui")
@@ -42,6 +43,8 @@ visible = false
 script = ExtResource("11_minigames")
 
 [node name="ChapterComplete" parent="." instance=ExtResource("12_complete")]
+
+[node name="TheEnd" parent="." instance=ExtResource("15_the_end")]
 
 [node name="SettingsMenu" parent="." instance=ExtResource("13_settings")]
 

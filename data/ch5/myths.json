@@ -1,0 +1,16 @@
+{
+  "myths": [
+    {
+      "id": "myth_acropolis",
+      "title": "The Acropolis & The Delian League",
+      "kind": "history",
+      "text": "Acropolis means 'High City.' Towering over Athens, its marble monuments—the Parthenon, Propylaea, and Erechtheion—were funded largely by silver treasury contributions collected from Athens' allies in the Delian League."
+    },
+    {
+      "id": "myth_erechtheion",
+      "title": "The Erechtheion & Porch of the Caryatids",
+      "kind": "history",
+      "text": "Built beside Athena's Sacred Olive Tree and Poseidon's legendary trident-mark, the Erechtheion is famous for its six sculpted marble maidens (Karyatides) supporting the porch roof in place of columns."
+    }
+  ]
+}

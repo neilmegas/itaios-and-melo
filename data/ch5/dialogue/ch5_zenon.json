@@ -1,0 +1,313 @@
+{
+  "conversation_id": "ch5_zenon",
+  "conditional_starts": [
+    {
+      "required_flag": "ch5_zenon_confessed",
+      "node": "confessed"
+    },
+    {
+      "required_flag": "ch5_bluff2_broken",
+      "node": "bluff3"
+    },
+    {
+      "required_flag": "ch5_bluff1_broken",
+      "node": "bluff2"
+    },
+    {
+      "required_flag": "ch5_met_zenon",
+      "node": "bluff1"
+    }
+  ],
+  "participants": {
+    "left": "itaios",
+    "right": "zenon"
+  },
+  "present_clue_targets": {
+    "clue_cloaked_buyer": [
+      {
+        "required_flag": "!ch5_bluff1_broken",
+        "node": "broken1"
+      }
+    ],
+    "clue_mint_chalk": [
+      {
+        "required_flag": "!ch5_bluff1_broken",
+        "node": "broken1"
+      }
+    ],
+    "clue_three_owls_sketch": [
+      {
+        "required_flag": [
+          "ch5_bluff1_broken",
+          "!ch5_bluff2_broken"
+        ],
+        "node": "broken2"
+      }
+    ],
+    "clue_eris_apple_crest": [
+      {
+        "required_flag": [
+          "ch5_bluff2_broken",
+          "!ch5_zenon_confessed"
+        ],
+        "node": "broken3"
+      }
+    ]
+  },
+  "wrong_clue_nodes": [
+    "wrong_clue_1",
+    "wrong_clue_2"
+  ],
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_zenon_0001",
+        "speaker": "escort_guard",
+        "expression": "suspicious",
+        "text": "Halt, Citizen Zenon! Step away from the temple vault!",
+        "side": "right",
+        "set_flag": "ch5_met_zenon",
+        "pronunciation_notes": {
+          "Zenon": "ZEH-nohn"
+        }
+      },
+      {
+        "line_id": "ch5_zenon_0002",
+        "speaker": "zenon",
+        "expression": "surprised",
+        "text": "Ah! Guards—and young Itaios and Melodeia! Thank Athena you arrived!"
+      },
+      {
+        "line_id": "ch5_zenon_0003",
+        "speaker": "zenon",
+        "expression": "worried",
+        "text": "I tracked the real thief down here just moments ago and was trying to rescue these precious relics before they damaged the chamber!"
+      },
+      {
+        "line_id": "ch5_zenon_0004",
+        "speaker": "melo",
+        "expression": "suspicious",
+        "text": "Nice try, dark-cloak. We're way past your bedtime stories!"
+      },
+      {
+        "line_id": "ch5_zenon_0005",
+        "speaker": "itaios",
+        "expression": "suspicious",
+        "text": "You didn't track the thief here, Zenon—[i]you[/i] stole all three owl relics! And we can prove every single step!",
+        "pronunciation_notes": {
+          "Zenon": "ZEH-nohn"
+        }
+      }
+    ],
+    "bluff1": [
+      {
+        "line_id": "ch5_zenon_0006",
+        "speaker": "zenon",
+        "expression": "suspicious",
+        "text": "Absurd! I am the Head Astronomer! I never set foot in the [greek]Kerameikos[/greek] or the Athenian Mint!"
+      }
+    ],
+    "menu1": [],
+    "hint1": [
+      {
+        "line_id": "ch5_zenon_0007",
+        "speaker": "melo",
+        "expression": "thinking",
+        "text": "Who bought pale clay and blue-green chalk in the [greek]Kerameikos[/greek]? Open the Clue button and show him the Tall Cloaked Buyer—or the chalk from the Mint!",
+        "add_clue": [
+          "clue_cloaked_buyer",
+          "clue_mint_chalk"
+        ]
+      }
+    ],
+    "broken1": [
+      {
+        "line_id": "ch5_zenon_0008",
+        "speaker": "itaios",
+        "expression": "suspicious",
+        "text": "Sarpedon sold cheap pale clay and rare blue-green chalk to a tall stranger in a dark cloak—the exact clay used to forge Meidias's backwards kiln-stamp!"
+      },
+      {
+        "line_id": "ch5_zenon_0009",
+        "speaker": "itaios",
+        "expression": "suspicious",
+        "text": "And that same blue-green chalk was smudged right beside Kallias's empty anvil in the Mint!",
+        "set_flag": "ch5_bluff1_broken"
+      }
+    ],
+    "bluff2": [
+      {
+        "line_id": "ch5_zenon_0010",
+        "speaker": "zenon",
+        "expression": "suspicious",
+        "text": "Circumstantial! Everyone knows young Eudoxus uses blue-green chalk—he must have been behind this!"
+      }
+    ],
+    "menu2": [],
+    "hint2": [
+      {
+        "line_id": "ch5_zenon_0011",
+        "speaker": "melo",
+        "expression": "thinking",
+        "text": "Remember the sketch of three owls on Zenon's own desk? Open the Clue button and show him the Three Owls Margin Sketch!",
+        "add_clue": "clue_three_owls_sketch",
+        "pronunciation_notes": {
+          "Zenon": "ZEH-nohn"
+        }
+      }
+    ],
+    "broken2": [
+      {
+        "line_id": "ch5_zenon_0012",
+        "speaker": "itaios",
+        "expression": "suspicious",
+        "text": "Eudoxus didn't know a thing about the 'Gift Beneath the Acropolis'—[i]you[/i] did! We saw your own desk sketch of an amphora, a coin, and an astrolabe all marked with owls!",
+        "pronunciation_notes": {
+          "Acropolis": "ah-KROH-poh-lees"
+        }
+      },
+      {
+        "line_id": "ch5_zenon_0013",
+        "speaker": "itaios",
+        "expression": "suspicious",
+        "text": "You stole Eudoxus's chalk to frame your own student, just like you framed Meidias!",
+        "set_flag": "ch5_bluff2_broken"
+      }
+    ],
+    "bluff3": [
+      {
+        "line_id": "ch5_zenon_0014",
+        "speaker": "zenon",
+        "expression": "suspicious",
+        "text": "Even if I did assemble the three owls, the gods themselves struck Athens with curses! Clearly Olympus wanted the vault opened!"
+      }
+    ],
+    "menu3": [],
+    "hint3": [
+      {
+        "line_id": "ch5_zenon_0015",
+        "speaker": "melo",
+        "expression": "thinking",
+        "text": "Hephaestus found a tiny golden apple on every one of those chaos trinkets! Open the Clue button and show him Eris's Golden Apple Crest!",
+        "add_clue": "clue_eris_apple_crest"
+      }
+    ],
+    "broken3": [
+      {
+        "line_id": "ch5_zenon_0016",
+        "speaker": "melo",
+        "expression": "suspicious",
+        "text": "Wrong again, Zenon! We literally just flew back from [b]Mount Olympus[/b]!",
+        "pronunciation_notes": {
+          "Zenon": "ZEH-nohn"
+        }
+      },
+      {
+        "line_id": "ch5_zenon_0017",
+        "speaker": "melo",
+        "expression": "suspicious",
+        "text": "Athena, Hermes, and Apollo never cursed anyone—it was [b]Eris[/b], Goddess of Chaos, tossing magical sparks behind you just to watch Athens panic! And Zeus and Hera already grounded her!"
+      },
+      {
+        "line_id": "ch5_zenon_0018",
+        "speaker": "zenon",
+        "expression": "surprised",
+        "text": "[b]Mount Olympus[/b]?! Outsmarted by a potter's apprentice and a [greek=tree nymph]Driada[/greek]... Fine! Yes—I spent ten years decoding the legend of Athena's [b]Gift Beneath the Acropolis[/b]!",
+        "set_flag": "ch5_zenon_confessed",
+        "pronunciation_notes": {
+          "Acropolis": "ah-KROH-poh-lees"
+        }
+      },
+      {
+        "line_id": "ch5_zenon_0019",
+        "speaker": "zenon",
+        "expression": "worried",
+        "text": "I was certain it held limitless golden treasure or secret divine power! Instead, when I forced the three relics into the lock, the gears jammed—watch out!"
+      },
+      {
+        "line_id": "ch5_zenon_0020",
+        "speaker": "itaios",
+        "expression": "worried",
+        "text": "Don't panic! Zenon forced the relics into the wrong slots! Look—Athena told us the three symbols stand for [b]Craft[/b], [b]Civic Trust[/b], and [b]Knowledge[/b]—and we have [b]Athena's Olive-Leaf Seal[/b] for the center!",
+        "open_minigame": "ch5_three_owls_lock",
+        "pronunciation_notes": {
+          "Zenon": "ZEH-nohn"
+        },
+        "direction": "Marble floor rumbles as dust rains from the ceiling! Then the Three Owls Harmony Lock opens."
+      }
+    ],
+    "confessed": [
+      {
+        "line_id": "ch5_zenon_0021",
+        "speaker": "itaios",
+        "expression": "worried",
+        "text": "Don't panic! Zenon forced the relics into the wrong slots! Look—Athena told us the three symbols stand for [b]Craft[/b], [b]Civic Trust[/b], and [b]Knowledge[/b]—and we have [b]Athena's Olive-Leaf Seal[/b] for the center!",
+        "open_minigame": "ch5_three_owls_lock",
+        "pronunciation_notes": {
+          "Zenon": "ZEH-nohn"
+        }
+      }
+    ],
+    "wrong_clue_1": [
+      {
+        "line_id": "ch5_zenon_0022",
+        "speaker": "zenon",
+        "expression": "suspicious",
+        "text": "Ha! A pretty little clue, but it proves nothing against the Head Astronomer!"
+      }
+    ],
+    "wrong_clue_2": [
+      {
+        "line_id": "ch5_zenon_0023",
+        "speaker": "zenon",
+        "expression": "suspicious",
+        "text": "Is that the best you can do? I've seen cleverer reasoning from a sleepy owl!"
+      }
+    ]
+  },
+  "choices": {
+    "menu1": [
+      {
+        "label": "Melo, what should we show him?",
+        "next_node": "hint1"
+      },
+      {
+        "label": "We need a moment to think.",
+        "next_node": "end"
+      }
+    ],
+    "menu2": [
+      {
+        "label": "Melo, what should we show him?",
+        "next_node": "hint2"
+      },
+      {
+        "label": "We need a moment to think.",
+        "next_node": "end"
+      }
+    ],
+    "menu3": [
+      {
+        "label": "Melo, what should we show him?",
+        "next_node": "hint3"
+      },
+      {
+        "label": "We need a moment to think.",
+        "next_node": "end"
+      }
+    ]
+  },
+  "next_nodes": {
+    "start": "bluff1",
+    "bluff1": "menu1",
+    "hint1": "menu1",
+    "broken1": "bluff2",
+    "bluff2": "menu2",
+    "hint2": "menu2",
+    "broken2": "bluff3",
+    "bluff3": "menu3",
+    "hint3": "menu3",
+    "broken3": "end",
+    "confessed": "end"
+  }
+}

@@ -52,13 +52,17 @@ const _TOP_KEYS: PackedStringArray = [
 ]
 ## pronunciation_notes and direction (Stage 7) are notes for voice actors; the
 ## game never shows them. open_inspection and open_minigame (Stage 10) open a
-## close-up or a mini-game once the conversation closes.
+## close-up or a mini-game once the conversation closes; open_ending (Stage 11)
+## opens the game's THE END screen the same way.
 const _LINE_KEYS: PackedStringArray = [
 	"line_id", "speaker", "side", "expression", "text", "set_flag", "add_clue", "add_myth_entry",
 	"add_item", "remove_item", "pronunciation_notes", "direction", "open_inspection", "open_minigame",
+	"open_ending",
 ]
 const OVERLAY_INSPECTION := "inspection"
 const OVERLAY_MINIGAME := "minigame"
+## Stage 11: the THE END screen (a line's "open_ending": true). Its overlay ID is "".
+const OVERLAY_ENDING := "ending"
 const _CHOICE_KEYS: PackedStringArray = ["label", "next_node", "required_flag", "hide_if_flag"]
 const _START_KEYS: PackedStringArray = ["required_flag", "node"]
 
@@ -404,6 +408,8 @@ func _apply_effects(line: Dictionary) -> void:
 		_pending_overlay = {"kind": OVERLAY_INSPECTION, "id": line["open_inspection"]}
 	if not String(line["open_minigame"]).is_empty():
 		_pending_overlay = {"kind": OVERLAY_MINIGAME, "id": line["open_minigame"]}
+	if line["open_ending"]:
+		_pending_overlay = {"kind": OVERLAY_ENDING, "id": ""}
 
 
 ## Where a line goes when it gives no "side": the side the speaker is already on;
@@ -715,6 +721,10 @@ func _parse_line(raw: Variant, where: String, errors: PackedStringArray) -> Dict
 	if not open_minigame.is_empty() and GameData.get_minigame(open_minigame).is_empty():
 		errors.append("%s: unknown mini-game '%s' (add it to data/chN/minigames.json)" % [where, open_minigame])
 		open_minigame = ""
+	var open_ending: Variant = data.get("open_ending", false)
+	if typeof(open_ending) != TYPE_BOOL:
+		errors.append("%s: \"open_ending\" must be true or false" % where)
+		open_ending = false
 	return {
 		"line_id": line_id,
 		"speaker": speaker,
@@ -728,6 +738,7 @@ func _parse_line(raw: Variant, where: String, errors: PackedStringArray) -> Dict
 		"remove_item": items_removed,
 		"open_inspection": open_inspection,
 		"open_minigame": open_minigame,
+		"open_ending": open_ending,
 	}
 
 

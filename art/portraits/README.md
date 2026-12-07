@@ -13,6 +13,7 @@ Speakers so far (`data/ui/speakers.json`): `itaios`, `melo`; Chapter 1 `mother`,
 `sarpedon`; Chapter 2 (Stage 8) `eleni`, `kallias`, `philon`, `kleon`, `argos` (the dog), `herma` (the marble statue)
 and `shoppers` (the fleeing crowd); Chapter 3 (Stage 9) `thales`, `kleobulina`, `zenon`, `eudoxus` and `pegasus`
 (the winged horse, who only whinnies); Chapter 4 (Stage 10) `hermes`, `apollo`, `hephaestus`, `aphrodite`, `athena`,
-`zeus`, `hera` and `eris`.
+`zeus`, `hera` and `eris`; Chapter 5 (Stage 11) `escort_guard` (one of the escort guards) and `guards` (Hector's
+whole squad, who speak together once).
 
 See `CLAUDE.md` at the project root for the full contract.

@@ -1,0 +1,49 @@
+{
+  "conversation_id": "ch5_curtain_call",
+  "participants": {
+    "left": "itaios",
+    "right": "melo"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_curtain_call_0001",
+        "speaker": "itaios",
+        "expression": "happy",
+        "text": "Well, Melo... Meidias is free, every relic is back where it belongs, and the [b]Great Panathenaea[/b] is off to the best start in years. Not bad for a potter's apprentice.",
+        "side": "left",
+        "pronunciation_notes": {
+          "Panathenaea": "pah-nah-thee-NEH-ah"
+        }
+      },
+      {
+        "line_id": "ch5_curtain_call_0002",
+        "speaker": "melo",
+        "expression": "happy",
+        "text": "And one seriously awesome [greek=tree nymph]Driada[/greek]! Look up there—see that little owl circling the [greek]Parthenon[/greek]?",
+        "side": "right",
+        "pronunciation_notes": {
+          "Parthenon": "par-theh-NOHN"
+        }
+      },
+      {
+        "line_id": "ch5_curtain_call_0003",
+        "speaker": "itaios",
+        "expression": "thinking",
+        "text": "Guess Olympus approves. Still... after seeing the Kerameikos, the Agora, the Philosophers' Grove, and Mount Olympus—do you think Athens has any more mysteries left for us?",
+        "side": "left",
+        "direction": "Athena's sacred little owl glides past and gives a dignified 'HOOT!' before soaring toward the clouds."
+      },
+      {
+        "line_id": "ch5_curtain_call_0004",
+        "speaker": "melo",
+        "expression": "happy",
+        "text": "In a city full of clever mortals and dramatic Olympian gods? Count on it, partner! [greek=let's go]Pame[/greek]!",
+        "side": "right",
+        "set_flag": "ch5_complete",
+        "open_ending": true,
+        "direction": "Fade to warm sunrise gold, then THE END with a Return to Title button. No credits roll."
+      }
+    ]
+  }
+}

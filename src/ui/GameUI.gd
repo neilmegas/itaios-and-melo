@@ -56,6 +56,7 @@ const ACTION_POTTERS_EYE := &"potters_eye"
 @onready var flashback: FlashbackOverlay = $FlashbackOverlay
 @onready var minigames: MiniGameManager = $MiniGameManager
 @onready var chapter_complete: ChapterComplete = $ChapterComplete
+@onready var the_end: TheEnd = $TheEnd
 @onready var settings: SettingsMenu = $SettingsMenu
 @onready var achievement_toast: AchievementToast = $AchievementToast
 @onready var cursor: SmartCursor = $SmartCursor
@@ -101,6 +102,9 @@ func _ready() -> void:
 	chapter_complete.closed.connect(_restore_satchel)
 	chapter_complete.play_again_requested.connect(_on_play_again_requested)
 	chapter_complete.next_chapter_requested.connect(_on_next_chapter_requested)
+	the_end.opened.connect(_on_overlay_opened)
+	the_end.closed.connect(_restore_satchel)
+	the_end.return_requested.connect(_on_title_requested)
 	SceneRouter.room_change_started.connect(_on_room_change_started)
 	SceneRouter.room_change_finished.connect(_on_room_change_finished)
 	DialogueManager.conversation_started.connect(_on_conversation_started)
@@ -187,6 +191,7 @@ func close_everything() -> void:
 	flashback.close()
 	minigames.close()
 	chapter_complete.close()
+	the_end.close()
 	settings.close()
 	subtitles.stop()
 	satchel.deselect()
@@ -269,7 +274,7 @@ func is_potters_eye_open() -> bool:
 ## Settings menu. The room ignores clicks meanwhile.
 func is_modal_open() -> bool:
 	return scroll.is_open() or potters_eye.is_open() or flashback.is_open() or minigames.is_open() \
-		or chapter_complete.is_open() or settings.is_open()
+		or chapter_complete.is_open() or the_end.is_open() or settings.is_open()
 
 
 ## Opens the storybook flashback [param flashback_id] (data/chN/flashbacks.json),
@@ -292,15 +297,29 @@ func open_minigame(minigame_id: String) -> bool:
 
 
 ## Shows the "Chapter complete!" banner for [param chapter] now (the console's
-## "chapter" command; normally it appears by itself).
+## "chapter" command; normally it appears by itself). In the finale chapter
+## (chapter.json "finale", Stage 11) it shows THE END instead.
 func show_chapter_complete(chapter: String = "") -> bool:
 	if chapter.is_empty():
 		chapter = GameState.current_chapter
 	if GameData.get_chapter_info(chapter).is_empty() or not _room_active:
 		return false
 	_chapter_complete_pending = ""
+	if GameData.get_chapter_info(chapter).get("finale", false):
+		return show_the_end()
 	_close_overlays()
 	chapter_complete.show_chapter(chapter)
+	return true
+
+
+## Fades in the game's THE END screen (Stage 11): a line with "open_ending": true
+## asks for it once its conversation has closed.
+func show_the_end() -> bool:
+	if not _room_active or the_end.is_open():
+		return false
+	_close_overlays()
+	subtitles.stop()
+	the_end.open()
 	return true
 
 
@@ -379,6 +398,10 @@ func _update_cursor() -> void:
 	if flashback.is_open() or chapter_complete.is_open():
 		cursor.show_target(SmartCursor.VERB_DEFAULT, "", SmartCursor.TargetKind.UI)
 		return
+	if the_end.is_open():
+		var end_button := get_viewport().gui_get_hovered_control() as Button
+		cursor.show_target(SmartCursor.VERB_DEFAULT, _ui_label(end_button) if end_button != null else "", SmartCursor.TargetKind.UI)
+		return
 	if potters_eye.is_open():
 		if potters_eye.is_mouse_over_picture():
 			cursor.show_target(SmartCursor.VERB_INSPECT, potters_eye.get_hover_label(), SmartCursor.TargetKind.UI)
@@ -442,6 +465,7 @@ func _on_room_change_started(_room_id: String) -> void:
 	flashback.close()
 	minigames.close()
 	chapter_complete.close()
+	the_end.close()
 
 
 func _on_room_change_finished(_room_id: String) -> void:
@@ -513,6 +537,8 @@ func _open_requested_overlay(kind: String, overlay_id: String) -> void:
 		open_potters_eye(overlay_id)
 	elif kind == DialogueManager.OVERLAY_MINIGAME:
 		open_minigame(overlay_id)
+	elif kind == DialogueManager.OVERLAY_ENDING:
+		show_the_end()
 
 
 ## Remembers that a chapter was just completed (its complete_flag became set).
@@ -523,8 +549,10 @@ func _on_flags_changed(flag_name: String, value: Variant) -> void:
 		return
 	if value == null:
 		return
-	_chapter_complete_pending = chapter
 	SaveManager.notify_puzzle_solved("chapter " + chapter)
+	if info.get("finale", false):
+		return  # Stage 11: the last chapter's own conversation opens THE END
+	_chapter_complete_pending = chapter
 	_try_show_chapter_complete.call_deferred()
 
 
@@ -540,6 +568,7 @@ func _try_show_chapter_complete() -> void:
 func _on_state_reset() -> void:
 	_chapter_complete_pending = ""
 	chapter_complete.close()
+	the_end.close()
 
 
 ## "Play again" on the chapter banner: a fresh game from the first room.
@@ -554,14 +583,20 @@ func _on_play_again_requested() -> void:
 ## finished chapter's satchel items behind (none of them is used again), and the
 ## next chapter starts in its first room. Clues, stories, flags and the profile
 ## are kept; the auto-save after the room change saves the new chapter.
+## Since Stage 11 the next chapter's chapter.json may name "start_items": items
+## from earlier chapters that come along (or are given), such as Chapter 5's
+## Olive-Leaf Seal.
 func _on_next_chapter_requested(chapter: String) -> void:
 	var room_id := String(GameData.get_chapter_info(chapter).get("first_room", ""))
 	if room_id.is_empty() or not GameData.has_room(room_id):
 		push_error("GameUI: chapter '%s' has no first_room to start in." % chapter)
 		return
 	satchel.deselect()
+	var start_items: Array[String] = GameData.get_chapter_info(chapter).get("start_items", [] as Array[String])
 	for item_id: String in GameState.inventory.duplicate():
-		if GameData.get_item_chapter(item_id) != chapter:
+		if GameData.get_item_chapter(item_id) != chapter and not start_items.has(item_id):
 			GameState.remove_item(item_id)
+	for item_id: String in start_items:
+		GameState.add_item(item_id)
 	print("[Chapter] On to '%s' (%s)." % [chapter, room_id])
 	SceneRouter.go_to_room(room_id)

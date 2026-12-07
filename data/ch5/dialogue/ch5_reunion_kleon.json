@@ -1,0 +1,24 @@
+{
+  "conversation_id": "ch5_reunion_kleon",
+  "participants": {
+    "left": "itaios",
+    "right": "kleon"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_reunion_kleon_0001",
+        "speaker": "kleon",
+        "expression": "happy",
+        "text": "CITIZENS OF ATHENS! TODAY WE CELEBRATE JUSTICE, DEMOCRACY, AND—"
+      },
+      {
+        "line_id": "ch5_reunion_kleon_0002",
+        "speaker": "kleon",
+        "expression": "surprised",
+        "text": "—alright, alright, my [greek]klepsydra[/greek] is empty!",
+        "direction": "klepsydra drips dry"
+      }
+    ]
+  }
+}

@@ -37,6 +37,16 @@
   is; CLAUDE.md §13 Q46). The tuning key on the pillar, the floating golden notes, the rose-petal mirror, the
   clockwork owl, the sacred owl, the Crest Gate's crest and bars, and Eris's purple glow are separate nodes, so they
   will need their own sprites (§13 Q8). The Olympian Crest Lock mini-game is drawn in code and needs no picture.
+- Chapter 5 rooms (Stage 11): `bg_ch5_propylaea.png` (640x270, it scrolls; pre-dawn twilight at the marble gateway,
+  with the stairs up and the bronze torch), `bg_ch5_erechtheion.png` (640x270, it scrolls; the Sacred Olive Tree, the
+  hollow paving slab, the Porch of the Caryatids with its high cornice, and Poseidon's three rock hollows),
+  `bg_ch5_parthenon_vault.png` (480x270, underground, lit by torches), `bg_ch5_panathenaea_sunrise.png` (880x270, it
+  scrolls; the festival at sunrise, with the overlook on the far right), the close-up `insp_inspect_zenon_note.png`
+  (256x192: Zenon's chalk slate, with the three owls, the Caryatid porch and the circled owl-latch at about x 0.54,
+  y 0.42, where the hidden spot is; CLAUDE.md §13 Q46), and the last screen `bg_the_end.png` (480x270: a sunrise over
+  the Acropolis; "THE END" and the two portraits are drawn over it). The torch flame, the slate note, the slab, the
+  vault's lock, relics and glowing seeds, the hidden stairs and the festival crowd are separate nodes, so they will
+  need their own sprites (§13 Q8). The Three Owls Harmony Lock is drawn in code and needs no picture.
 - A missing file shows up in game as a labeled checkerboard placeholder. The game never crashes.
 
 See `CLAUDE.md` at the project root for the full contract.

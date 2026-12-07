@@ -11,9 +11,9 @@ stop and ask.
 
 | | |
 |---|---|
-| Current stage | **Stage 10, Full Chapter 4: complete, not yet run in Godot** (see §15 and §25): "The Court of Mount Olympus" in five rooms on Mount Olympus, built from the owner's QA'd script and JSON pack, with the eight-god Olympian Crest Lock mini-game. Chapter 3's banner now leads into it, and Chapter 4's banner names Chapter 5, The Acropolis. Chapters 1–3 (§22–§24) are unchanged. Godot could not be run in this stage's session, so the owner's F5 is its first live run (§15). |
-| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. (Its two-room Chapter 1 slice was replaced in Stage 7.) Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. Stage 7 (§22): **Chapter 1, "The Case of the Backwards Stamp", plays from start to finish** in seven blockout rooms, from Itaios's House to the Dipylon Gate, with the owner's script and placeholder art. The engine gained arrival cutscenes, item trades, Driada Sense discoveries, conditional Present Clue targets and NPCs who leave a room. Stage 8 (§23): **Chapter 2, "The Voice of the Herma", plays from start to finish** in five blockout rooms around the Agora, with the Agora Pipe mini-game (`AgoraPipeMiniGame`). The Chapter Complete banner gained **On to Chapter N!**, the City Map shows only the current chapter's rooms, and an item used on a mini-game hotspot can say its lines first. Stage 9 (§24): **Chapter 3, "The Backwards Sundial & The Sky Dome", plays from start to finish** in six blockout rooms, with the Constellation Dome mini-game (`ConstellationDomeMiniGame`). Hotspots gained `show_when_flag`, and the banner can name the next chapter before it is built (`next_title`). Stage 10 (§25): **Chapter 4, "The Court of Mount Olympus", is built from start to finish** in five blockout rooms, with the Olympian Crest Lock mini-game (`OlympianSymbolsMiniGame`). A conversation line can open a Potter's Eye close-up or a mini-game once the conversation ends (`open_inspection`, `open_minigame`). |
-| Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot (in Itaios's House since Stage 7), **Continue** picks up the last game. Chapter 2 starts from Chapter 1's banner (**On to Chapter 2!**, Stage 8), Chapter 3 from Chapter 2's (**On to Chapter 3!**, Stage 9), and Chapter 4 from Chapter 3's (**On to Chapter 4!**, Stage 10). A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
+| Current stage | **Stage 11, Full Chapter 5 and the game's ending: complete, run in Godot** (see §15 and §26): "The Acropolis & The Great Panathenaea" in four rooms on the Acropolis, built from the owner's QA'd script and JSON pack, with the Three Owls Harmony Lock mini-game, a sunrise festival where every returning friend can be talked to, and the **THE END** screen with **Return to Title** (no credits roll). Chapter 4's banner now leads into it, and Athena's Olive-Leaf Seal comes along. Chapters 1–4 (§22–§25) are unchanged. Stage 11 ran in Godot 4.3: the whole of Chapter 5, from Chapter 4's banner to THE END and back to the title, plays with no red errors. Chapter 4 itself has still not been played through live (§12). |
+| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. (Its two-room Chapter 1 slice was replaced in Stage 7.) Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. Stage 7 (§22): **Chapter 1, "The Case of the Backwards Stamp", plays from start to finish** in seven blockout rooms, from Itaios's House to the Dipylon Gate, with the owner's script and placeholder art. The engine gained arrival cutscenes, item trades, Driada Sense discoveries, conditional Present Clue targets and NPCs who leave a room. Stage 8 (§23): **Chapter 2, "The Voice of the Herma", plays from start to finish** in five blockout rooms around the Agora, with the Agora Pipe mini-game (`AgoraPipeMiniGame`). The Chapter Complete banner gained **On to Chapter N!**, the City Map shows only the current chapter's rooms, and an item used on a mini-game hotspot can say its lines first. Stage 9 (§24): **Chapter 3, "The Backwards Sundial & The Sky Dome", plays from start to finish** in six blockout rooms, with the Constellation Dome mini-game (`ConstellationDomeMiniGame`). Hotspots gained `show_when_flag`, and the banner can name the next chapter before it is built (`next_title`). Stage 10 (§25): **Chapter 4, "The Court of Mount Olympus", is built from start to finish** in five blockout rooms, with the Olympian Crest Lock mini-game (`OlympianSymbolsMiniGame`). A conversation line can open a Potter's Eye close-up or a mini-game once the conversation ends (`open_inspection`, `open_minigame`). Stage 11 (§26): **Chapter 5, "The Acropolis & The Great Panathenaea", plays from start to finish** in four blockout rooms, with the Three Owls Harmony Lock (`AcropolisVaultMiniGame`), and ends the game with the **THE END** screen (`TheEnd`, opened by a line's `open_ending`). A chapter can bring earlier items along (`start_items`) and be the game's last (`finale`). |
+| Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot (in Itaios's House since Stage 7), **Continue** picks up the last game. Chapter 2 starts from Chapter 1's banner (**On to Chapter 2!**, Stage 8), Chapter 3 from Chapter 2's (**On to Chapter 3!**, Stage 9), Chapter 4 from Chapter 3's (**On to Chapter 4!**, Stage 10), and Chapter 5 from Chapter 4's (**On to Chapter 5!**, Stage 11). Chapter 5 ends with THE END, whose **Return to Title** goes back to the title screen. A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
 | Engine target | Godot **4.3** stable (minimum), GL Compatibility renderer |
 
 ---
@@ -98,6 +98,7 @@ In use since Stage 4: `PottersEyeOverlay` (30, in `GameUI`) (§19). Driada Sense
 In use since Stage 5: `FlashbackOverlay` and `MiniGameManager` (30, in `GameUI`) and `ChapterComplete` (40, in `GameUI`) (§20).
 In use since Stage 6: `TitleScreen` (40, the main scene), `SettingsMenu` (40: one in `GameUI`, and one inside
 `TitleScreen`, its last child so it draws over the title) and `AchievementToast` (10, in `GameUI`) (§21).
+In use since Stage 11: `TheEnd` (40, in `GameUI`), the game's last screen (§20, §26).
 
 UI is laid out in 480×270 coordinates. The minimum font size is **8 px at base resolution** (32 px on a 1080p screen).
 Settings (Stage 6) offers a text speed and a Readable font; a text *size* option is not built (§13 Q7).
@@ -145,7 +146,8 @@ src/
                            Subtitles.gd ✔, ItemSatchel.gd ✔, CityMap.gd ✔, DebugConsole.gd ✔,
                            DialogueBox.gd ✔, DetectiveScroll.gd ✔ (three tabs), PottersEyeOverlay.gd ✔,
                            FlashbackOverlay.gd ✔, ChapterComplete.gd ✔ (Stage 5),
-                           TitleScreen.gd ✔, SettingsMenu.gd ✔, AchievementToast.gd ✔ (Stage 6)
+                           TitleScreen.gd ✔, SettingsMenu.gd ✔, AchievementToast.gd ✔ (Stage 6),
+                           TheEnd.gd ✔ (the game's last screen, Stage 11)
                            helpers with no scene: PixelGlyph.gd ✔, PixelUI.gd ✔, PortraitFrame.gd ✔,
                            PixelBlockout.gd ✔ (pixel-grid stand-in pictures, §19),
                            RemarkStrip.gd ✔ (parchment remark strip, §20),
@@ -154,14 +156,15 @@ src/
   minigames/               One script per mini-game scene, same name (owner-approved in Stage 5, §13 Q2):
                            VaseReconstructionMiniGame.gd ✔, AgoraPipeMiniGame.gd ✔ (Stage 8, §23),
                            ConstellationDomeMiniGame.gd ✔ (Stage 9, §24),
-                           OlympianSymbolsMiniGame.gd ✔ (Stage 10, §25)
+                           OlympianSymbolsMiniGame.gd ✔ (Stage 10, §25),
+                           AcropolisVaultMiniGame.gd ✔ (Stage 11, §26)
 scenes/
   core/                    Diagnostics.tscn ✔, BaseRoom.tscn ✔, Itaios.tscn ✔, Melo.tscn ✔
   ui/                      One scene per src/ui script: GameUI ✔, SmartCursor ✔, HUD ✔,
                            Subtitles ✔, ItemSatchel ✔, CityMap ✔, DebugConsole ✔,
                            DialogueBox ✔, DetectiveScroll ✔, PottersEyeOverlay ✔,
                            FlashbackOverlay ✔, ChapterComplete ✔, TitleScreen ✔ (the main scene),
-                           SettingsMenu ✔ (Stage 6)
+                           SettingsMenu ✔ (Stage 6), TheEnd ✔ (Stage 11)
   rooms/ch1/ … ch5/        Room scenes, named by room ID; they inherit BaseRoom.tscn
                            ch1 (Stage 7, §22): ch1_house.tscn ✔, ch1_olive_lane.tscn ✔, ch1_workshop.tscn ✔,
                            ch1_courtyard.tscn ✔, ch1_dipylon_gate.tscn ✔, ch1_pavilion.tscn ✔,
@@ -173,13 +176,17 @@ scenes/
                            ch3_starlight_overlook.tscn ✔
                            ch4 (Stage 10, §25): ch4_cloud_gates.tscn ✔, ch4_apollo_terrace.tscn ✔, ch4_sky_forge.tscn ✔,
                            ch4_athena_sanctuary.tscn ✔, ch4_banquet_balcony.tscn ✔
+                           ch5 (Stage 11, §26): ch5_propylaea.tscn ✔, ch5_erechtheion.tscn ✔,
+                           ch5_parthenon_vault.tscn ✔, ch5_panathenaea_sunrise.tscn ✔
   minigames/               Mini-game scenes: VaseReconstructionMiniGame.tscn ✔, AgoraPipeMiniGame.tscn ✔ (Stage 8),
-                           ConstellationDomeMiniGame.tscn ✔ (Stage 9), OlympianSymbolsMiniGame.tscn ✔ (Stage 10)
+                           ConstellationDomeMiniGame.tscn ✔ (Stage 9), OlympianSymbolsMiniGame.tscn ✔ (Stage 10),
+                           AcropolisVaultMiniGame.tscn ✔ (Stage 11)
 data/
   ui/                      Game-wide interface text: cursor.json ✔ (added in Stage 1, owner-approved),
                            hud.json ✔ (Stage 2), dialogue.json ✔, detective_scroll.json ✔, speakers.json ✔ (Stage 3),
                            potters_eye.json ✔ (Stage 4), flashback.json ✔, minigames.json ✔,
-                           chapter_complete.json ✔ (Stage 5), title_screen.json ✔, settings.json ✔ (Stage 6)
+                           chapter_complete.json ✔ (Stage 5), title_screen.json ✔, settings.json ✔ (Stage 6),
+                           the_end.json ✔ (Stage 11)
   achievements.json        Every achievement and what unlocks it (Stage 6, §21) ✔
   ch1/ … ch5/              items.json, combinations.json, clues.json, suspects.json, myths.json,
                            hints.json, inspections.json, rooms.json, dialogue/*.json, and since Stage 5
@@ -192,6 +199,8 @@ data/
                            conversations in dialogue/ ✔ (§24 lists them)
                            ch4: every file except combinations.json and flashbacks.json ✔ (Stage 10), and five
                            conversations in dialogue/ ✔ (§25 lists them)
+                           ch5: every file except combinations.json and flashbacks.json ✔ (Stage 11), and
+                           fifteen conversations in dialogue/ ✔ (§26 lists them)
 art/
   backgrounds/ characters/ portraits/ items/ ui/
 audio/
@@ -256,6 +265,13 @@ close-up `inspect_chaos_trinkets` and its detail `hs_golden_apple`, as the pack 
 flags got the `ch4_` prefix (`has_winged_pass`, `has_laurel_seal`, `found_eris_crest`, `has_athena_seal` and
 `eris_exposed` became `ch4_has_winged_pass` and so on). The pack's joint suspect `hephaestus_aphrodite` uses
 Hephaestus's portrait (`"portrait": "hephaestus"`, §13 Q75).
+
+**Chapter 5's IDs (Stage 11)** follow the same pattern: `item_zenon_slate_note`, `clue_vault_latch`, `myth_acropolis`,
+the close-up `inspect_zenon_note` and its detail `hs_caryatid_latch`, as the pack gives them (§13 Q37). Its four
+unprefixed flags got the `ch5_` prefix (`found_vault_latch`, `propylaea_open`, `vault_stairs_open` and `zenon_confessed`
+became `ch5_found_vault_latch` and so on). The pack's suspect `zenon` would clash with Chapter 3's suspect of the same
+ID (IDs are unique across chapters), so it is `zenon_mastermind`, with Zenon's portrait (`"portrait": "zenon"`,
+§13 Q78). The mini-game is `ch5_three_owls_lock`, and the escort guards' NPC and speaker ID is `escort_guard`.
 
 ---
 
@@ -360,6 +376,10 @@ AssetLoader.load_font(path) -> Font                         # Stage 6: null if a
 - Stage 10's crest chimes (`sfx_crest_chime_1` … `_8` in `audio/sfx/`, `AudioManager.SOUND_CREST_CHIMES`) play through
   `AudioManager.play_ui()` on SFX when a symbol is matched on the Olympian Crest Lock, one bell per match, rising up a
   C-major scale, with built-in bells while missing. A wrong match plays the gentle `ui_wrong_clue` chime.
+- Stage 11 adds no new sound for its mini-game: the Three Owls Harmony Lock reuses the crest bells (a relic's bell
+  rises C, E, G; the seal plays the high C), the first star chord when the olive-leaf ring locks, and `ui_wrong_clue`,
+  `ui_hint`, `ui_aha` and `sfx_piece_lift`. THE END plays `ui_chapter_complete` once it has faded in. The Propylaea's
+  torch gag uses a new file name, `sfx_torch_whoosh` (a room `sfx`, missing for now, so the built-in plip plays).
 - The Settings volume sliders (Master, Music, Sound effects) call `AudioManager.set_bus_volume(bus, 0.0–1.0)` through
   `SaveManager`, which stores them in `settings.cfg` and applies them at start-up (§21). There is no Voice slider yet; the
   Voice bus follows Master. Ducking music under voice is AudioManager's job (planned, with voice acting). No bus effects yet.
@@ -435,6 +455,14 @@ In use since Stage 6 (§21):
 - On the title screen, `pause_menu` (Esc) closes the open dialog or the Profiles panel. `ui_up` / `ui_down` /
   `ui_accept` move between and press buttons; Enter in the name box starts the adventure.
 
+In use since Stage 11 (§20, §26):
+- **The Three Owls Harmony Lock:** drag a relic or the seal with the left mouse button, or click it and then click a
+  niche or the middle; a right click puts it back. A left click on the olive-leaf ring turns it one step clockwise;
+  a right click on it, or **R** over it, turns it back (R is a fixed key, as in the other mini-games). Esc or Leave
+  goes back to the room, Space or Enter skips a remark, then continues once solved.
+- **THE END:** a left click, Space or Enter during the fade shows the whole screen at once; then only **Return to
+  Title** reacts. Esc does nothing there (the Settings menu does not open over it).
+
 ---
 
 ## 10. Data Conventions
@@ -471,6 +499,7 @@ Game-wide files live in `data/ui/`:
 | `ui/chapter_complete.json` | The Chapter Complete banner: `heading` (`{number}`), `clues` and `myths` (`{found}`, `{total}`), `time` (`{time}`), `next`, `keep_exploring` and `play_again` (Stage 5) |
 | `ui/title_screen.json` | Title screen text: the menu, the Profiles panel (`slot_number`, `chapter_line`, `room_line` and so on), the name and confirm dialogs, `last_adventure` (`{name}`, `{room}`) and `version` (`{version}`) (Stage 6) |
 | `ui/settings.json` | Settings menu text: headings, row labels, choices, `volume_value` (`{percent}`) and the `preview` line (BBCode and `[greek]` allowed) (Stage 6) |
+| `ui/the_end.json` | THE END screen: `heading` ("THE END") and `return_button` ("Return to Title") (Stage 11) |
 
 Since Stage 6, `ui/hud.json`'s `hud` section also has `settings_button` (the gear's hover label) and
 `achievement_heading` ("Achievement unlocked!"). `data/achievements.json` is the one game-wide file outside `ui/` (§21).
@@ -645,6 +674,31 @@ entry, and that entry (or key) is skipped.
 - Chapter 4's rooms are the first in the `olympus` region; their `map_position`s are inside the City Map's Mount
   Olympus inset.
 
+**Stage 11 additions.** Same rules, and `tools/validate_data.py` checks all of them. §26 shows them in use.
+
+- `chapter.json` may add:
+  - `finale`: `true` for the game's last chapter (Chapter 5). When its `complete_flag` is set, no Chapter Complete
+    banner appears: the chapter's last conversation opens THE END itself (`open_ending`, below). The console's
+    `chapter` command shows THE END in that chapter. The validator warns if a chapter after it exists.
+  - `start_items`: a list of item IDs, from any chapter. When the previous chapter's banner starts this chapter
+    (**On to Chapter N!**), these items stay in the satchel, or are given if missing, while every other earlier item is
+    left behind as before (§13 Q48). Chapter 5 brings Athena's Olive-Leaf Seal (`item_athena_seal`) from Chapter 4.
+- Conversation lines (§18) may add `open_ending: true`. When the conversation reaches its end, THE END fades in over
+  the room (§20). Chapter 5's Final Curtain Call works this way.
+- `data/ui/the_end.json` (new): `heading` and `return_button`.
+- `data/ui/minigames.json` gains `vault_progress` (`{placed}`, `{total}`), `vault_done`, `vault_pick` (`{name}`),
+  `vault_place` (`{item}`, `{name}`), `vault_niche` (`{name}`), `vault_ring`, `vault_center` (`{item}`) and
+  `vault_info`, for the Three Owls Harmony Lock.
+- The Three Owls Harmony Lock's `settings` (§20): `relics` (1 to 3, clockwise from the upper left), each
+  `{"id", "name", "domain", "picture"}`. `picture` picks the picture drawn in code (`amphora`, `coin_stamp`,
+  `astrolabe`), `domain` is the niche's gift, shown on its plaque. `tray_order` is the order the relics lie on the tray,
+  `seal_item` the item whose name the seal shows (its picture is drawn in code), `ring_steps` (default 8) and
+  `ring_start` (not 0) the olive-leaf ring's steps and starting step, and `help_order` the pieces Melo places first:
+  relic IDs, `"ring"` and `"seal"`. Its line situations are `intro`, `resume`, `snap`, `wrong`, `ring`,
+  `seal_early`, `help` and `complete`.
+- Chapter 5's rooms are in the `athens` region; their `map_position`s are on the Acropolis, at the bottom of the
+  City Map's Athens.
+
 ---
 
 ## 11. GDScript Standards
@@ -710,7 +764,8 @@ entry, and that entry (or key) is skipped.
         sprites for `thales`, `kleobulina`, `zenon` and `eudoxus` (48×64) and `pegasus` (96×72, §13 Q60), and
         portraits for all five. The Constellation Dome is drawn in code and needs no art.
   - [ ] Chapter 3's sounds exist: `sfx_scroll_rustle`, `sfx_sphere_whirr`, `sfx_tube_squeak` and `sfx_star_chord_1` … `_3`.
-  - [ ] Stage 10 is run in Godot for the first time and its F5 steps (§15) pass with no red errors.
+  - [ ] Chapter 4 is played through in Godot and Stage 10's F5 steps (§15) pass with no red errors. (Stage 11 opened
+        Chapter 4's banner and measured all its conversation lines in Godot, but did not play its rooms.)
   - [ ] The owner approves the 18 connecting lines (and a few labels) that Stage 10 wrote where the Chapter 4 script
         has none (§25, §13 Q38), or replaces them.
   - [ ] Chapter 4's art is drawn: the five backgrounds (`bg_ch4_<room>.png`), the close-up
@@ -719,6 +774,13 @@ entry, and that entry (or key) is skipped.
         (Pegasus's art is Chapter 3's). The Olympian Crest Lock is drawn in code and needs no art.
   - [ ] Chapter 4's sounds exist: `sfx_golden_notes`, `sfx_mirror_chime`, `sfx_clockwork_whirr`, `sfx_owl_hoot` and
         `sfx_crest_chime_1` … `_8`.
+  - [ ] The owner approves the 34 connecting lines (and a few labels) that Stage 11 wrote where the Chapter 5 script
+        has none (§26, §13 Q77), or replaces them.
+  - [ ] Chapter 5's art is drawn: the four backgrounds (`bg_ch5_<room>.png`), the close-up `insp_inspect_zenon_note.png`,
+        the item icon `zenon_slate_note.png` and the clue picture `clue_vault_latch.png` (`art/items/README.md`), idle
+        sprites and portraits for `escort_guard`, a portrait for `guards`, and THE END's picture `bg_the_end.png`. Every
+        other Chapter 5 character uses art from Chapters 1–4. The Three Owls Harmony Lock is drawn in code and needs no art.
+  - [ ] Chapter 5's sound exists: `sfx_torch_whoosh`.
   - [ ] The 25 Chapter 1 conversation lines that are too long for the DialogueBox in Godot's own font are split
         (§13 Q55), so a full playthrough logs no red "too long" errors.
   - [ ] Every flashback panel (`fb_*.png`) and mini-game picture (`mg_*.png`) has its art.
@@ -918,7 +980,7 @@ entry, and that entry (or key) is skipped.
     or R turns it back. Is that what the owner meant by "3 rings, 4 constellations"? (`data/ch3/minigames.json` can
     move any of it.)
 65. **Editor warnings in Stage 6 scripts.** With every GDScript warning shown, the editor marks six lines that this
-    stage did not write: `SaveManager.gd` 499 and 528, `GameUI.gd` 212 and 220, and `TitleScreen.gd` 527 and 642 (a
+    stage did not write: `SaveManager.gd` 499 and 528, `GameUI.gd` 218 and 226 (212 and 220 before Stage 11), and `TitleScreen.gd` 527 and 642 (a
     ternary with two types, a local named `name`, a parameter named `text`, and a static function called through the
     autoload). They do nothing
     in play and are not red errors. May a later stage tidy them?
@@ -960,6 +1022,58 @@ entry, and that entry (or key) is skipped.
     has told the partners about his lyre; until then Melo says to ask him first. Keep that order?
 75. **One suspect for two gods.** The pack has one Suspects entry for Hephaestus & Aphrodite, so the Scroll shows
     Hephaestus's portrait for both. Should Aphrodite get her own entry (and portrait in the Scroll)?
+76. **What comes along into Chapter 5.** **On to Chapter 5!** keeps Athena's Olive-Leaf Seal in the satchel
+    (`start_items` in `data/ch5/chapter.json`); every other earlier item stays behind, as before (Q48). If the seal is
+    missing anyway (an old save, or the console), Hector's opening gives it back on Melo's line "Show Hector and his
+    squad what Lady Athena gave us!", so nobody is stuck at the gate. Keep that safety net?
+77. **Chapter 5's lines not in the script.** The game needs 34 short lines the script does not have: locked hotspots,
+    Hector after the seal, Zenon's two wrong-clue reactions, Melo's three "what should we show him?" answers, the
+    close-up's intro, the mini-game's remarks, three of the seven hint objectives, and the vault's gift. §26 lists them
+    all. Please approve or rewrite them (as Q38 for the earlier chapters).
+78. **Zenon's suspect ID.** The pack's suspect `zenon` would clash with Chapter 3's suspect of the same ID (IDs are unique
+    across chapters, §10), so Chapter 5's entry is `zenon_mastermind`, with Zenon's portrait. The Suspects tab then lists
+    Zenon twice: the Head Astronomer of Chapter 3 and "Zenon (Mastermind)". Should the Chapter 3 entry be replaced by the
+    new one instead, once he is unmasked?
+79. **Which Chapter 5 items are used up.** Athena's Seal is shown to Hector and kept, then **used up by the Harmony
+    Lock**, because it goes into the lock's centre. Zenon's Chalk Note can be picked up after the close-up (`PICKUP`,
+    "The Archons will want to see this!") but is used for nothing. Should the seal stay as a keepsake, and should the
+    chalk note be used (for example, handed to the escort guard), or left out?
+80. **How Chapter 5's rooms join.** A straight climb: the Propylaea → the Erechtheion (up the stairs, once Hector has seen
+    the seal) → the Parthenon Vault (down the hidden stairs, once Melo flips the owl-latch) → the Parthenon Sunrise (up the
+    vault's other stairs, once Zenon is led away). The way back from the vault to the Erechtheion closes after the arrest,
+    and the sunrise has stairs back down into the vault. The Propylaea stairs say why they are shut; the hidden stairs
+    and the stairs up to the sunrise stay hidden until they open (the hollow slab says it needs a latch). The City Map pins sit on
+    the Acropolis hill at the bottom of the map's Athens (§26). Is that the intended order?
+81. **Zenon's three bluffs.** The cross-examination goes in the script's order: each bluff only accepts its own clues
+    (the Tall Cloaked Buyer or the Mint chalk, then the Three Owls Margin Sketch, then Eris's Golden Apple Crest), and any
+    other clue gets a gentle wrong-clue reaction. Leaving ("We need a moment to think.") and coming back starts at the
+    bluff the partners reached. Two of those clues (the Mint chalk and the margin sketch) were optional in Chapters 2
+    and 3, and earlier chapters cannot be revisited (Q49), so **"Melo, what should we show him?" also adds the clue she names** to the Scroll if it is
+    missing. Is that the right way to make sure nobody is stuck, or should the player have to find them earlier?
+82. **The Harmony Lock's rules.** Three niches around the lock (Craft at the upper left, Civic Trust at the upper right,
+    Knowledge at the bottom), an olive-leaf ring of 8 steps that starts 3 steps out, and the seal in the middle. The
+    seal goes in **last**: until the relics and the ring are done, Melo says "Not yet!". A wrong niche is gentle (a shake,
+    a remark, the relic goes back). **Ask Melo for Help** does one piece per press, in the order amphora, coin stamp,
+    astrolabe, ring, seal, so five presses always finish it. The vault trembles by one pixel and a little dust falls
+    while it is unsolved, more slowly as pieces go in. Keep it that way? (`data/ch5/minigames.json` can change the
+    order, the ring and Melo's order.)
+83. **The guards and Pegasus.** Every Acropolis Guard uses one sprite and portrait, `escort_guard`. At the Propylaea two
+    guards stand by Hector and two at the stairs; when Hector sends the escort, the two by him leave with the partners and
+    stand watch in the Erechtheion and the vault. Hector's whole squad speaks once, as the speaker `guards`. Pegasus
+    stands at the gate when the room fades in and leaves after Itaios's "Efcharisto, Pegasus!" (no animation yet, as in
+    Q61). Is that how the owner pictured it?
+84. **The reunions.** Each friend at the sunrise is a short conversation in the DialogueBox (with portraits), not a
+    subtitle, and says the same thing on every click. Eleni and Sarpedon share one, so do Thales, Kleobulina and Eudoxus,
+    and so do Philon and Argos. The script gives Eudoxus and Argos no words of their own, so clicking them plays their
+    group's lines. Kleon's line is split at its stage direction ("klepsydra drips dry"), which is kept as the second
+    line's `direction`. Should Eudoxus and Argos get their own lines?
+85. **The Final Curtain Call and after.** The Sunlit Acropolis Overlook can be clicked at any time in the sunrise room;
+    talking to every friend first is not required. THE END has only **Return to Title** (no credits), which saves first.
+    The finished profile stays in the sunrise room, so **Continue** goes back to the festival, where the reunions and the
+    Curtain Call (and THE END) can be played again. Should the Curtain Call wait until every friend has been greeted,
+    and should a finished profile show something special in the Profiles panel?
+86. **Chapter 5 and ending achievements.** The pack names none, so Stage 11 adds no `ch5_clear` and no "finished the
+    game" achievement. Should there be one, or both (each needs a Steam and Epic entry too, §12)? See also Q50.
 
 ---
 
@@ -996,6 +1110,9 @@ At the end of **every** stage:
 >
 > **Since Stage 10,** Chapter 3's banner (Stage 9, step 25) says "Their next case: Chapter 4, The Court of Mount
 > Olympus!" and has a third button, **On to Chapter 4!**.
+>
+> **Since Stage 11,** Chapter 4's banner (Stage 10, step 24) says "Their next case: Chapter 5, The Acropolis & The
+> Great Panathenaea!" and has a third button, **On to Chapter 5!**.
 
 - [x] **Stage 0: Foundation** (project setup only, no gameplay)
   - **Delivered:**
@@ -2627,15 +2744,244 @@ At the end of **every** stage:
   31. **Console:** press **F9**, then try `room ch4_athena_sanctuary`, `item item_winged_pass`,
       `inspect inspect_chaos_trinkets`, `minigame ch4_olympian_symbols`, `minigame solve` and `chapter`.
 
+- [x] **Stage 11: Full Chapter 5, "The Acropolis & The Great Panathenaea", and the game's ending** (the owner's QA'd
+  script and JSON pack)
+  - Built on Stage 10 (Stages 9 and 10 are still waiting in their own pull requests; this branch includes them).
+    Chapters 1–4 play as before; their data and scenes are unchanged.
+  - **Owner decisions in the request:**
+    - Four Chapter 5 rooms in `scenes/rooms/ch5/`, each inheriting `BaseRoom.tscn`, on the Acropolis.
+    - The Three Owls Harmony Lock (`scenes/minigames/AcropolisVaultMiniGame.tscn` +
+      `src/minigames/AcropolisVaultMiniGame.gd`): the Grand Panathenaic Amphora (Craft), the Silver Owl Coin Stamp
+      (Civic Trust) and the Bronze Astrolabe (Knowledge) into their niches, the olive-leaf ring turned into line, and
+      Athena's Olive-Leaf Seal in the centre, with **Ask Melo for Help**, which snaps one piece into place.
+    - The `data/ch5/` files filled in from the pack, and the whole script in `data/ch5/dialogue/`, word for word.
+    - Chapter 4's Chapter Complete banner leads into `ch5_propylaea`.
+    - The sunrise ends with the Final Curtain Call, a warm sunrise fade and **THE END** with **Return to Title**, and
+      **no credits roll**.
+  - **Delivered:**
+    - **Four rooms**, drawn as blockouts in the Stage 1 style (§26 has the map and the hotspots):
+      - the Propylaea (640 wide, scrolls), in pre-dawn twilight, with Pegasus, Guard Hector and his squad, the marble
+        gateway, the stairs and a flickering bronze torch
+      - the Erechtheion & Sacred Olive Tree (640 wide, scrolls), with two escort guards, the tree, the hollow paving
+        slab, the Porch of the Caryatids and its high cornice, and Poseidon's three rock hollows
+      - the Parthenon Vault of Wisdom, underground and torch-lit, with Zenon, the escort guards, the Harmony Lock on the
+        back wall and, once it is solved, the scrolls and the glowing olive seeds
+      - the Parthenon Sunrise (880 wide, scrolls), the Great Panathenaea: Mother, Meidias, Exekias, Hector, Eleni,
+        Sarpedon, Kallias, Philon and Argos, Kleon and his klepsydra, Thales, Kleobulina and Eudoxus in a row, and the
+        Sunlit Acropolis Overlook at the far right
+    - **The Three Owls Harmony Lock** (§20):
+      - a round stone lock on the left with three niches (Craft, Civic Trust, Knowledge) on plaques, the olive-leaf ring
+        around them and an owl-marked centre; the three relics and Athena's seal wait on a parchment tray on the right,
+        with a box that explains what is pointed at;
+      - drag a relic onto a niche, or click it and then click a niche; a right click puts it back. A wrong niche shakes,
+        says "not quite" and sends the relic back (no penalty);
+      - a left click on the ring turns it one step clockwise, a right click (or **R**) turns it back; lined up, it locks
+        with a chord;
+      - the seal goes in the centre **last**; earlier, Melo says "Not yet!";
+      - **Ask Melo for Help** places one piece per press (the amphora, the coin stamp, the astrolabe, the ring, then the
+        seal), so five presses always finish it;
+      - the vault trembles by one pixel and a little dust falls until it is solved, more gently as pieces go in;
+      - Leave keeps the pieces (also in the save); everything is drawn in code, so it needs no art.
+    - **THE END** (`scenes/ui/TheEnd.tscn` + `src/ui/TheEnd.gd`, layer 40, §20): the room fades to warm sunrise gold,
+      then a sunrise over the Acropolis with "THE END", Itaios and Melo side by side in identical portrait frames, and
+      one button, **Return to Title**. No credits. Its picture is `art/backgrounds/bg_the_end.png`, painted in code
+      while it is missing; its text is `data/ui/the_end.json`.
+    - **Data:** `data/ch5/` `chapter.json`, `items.json`, `clues.json`, `suspects.json`, `myths.json`,
+      `inspections.json`, `minigames.json`, `hints.json` and `rooms.json`:
+      - 1 item, 1 clue, 1 suspect and 2 Myth & History entries;
+      - the close-up `inspect_zenon_note`, with a pixel stand-in picture in `PottersEyeOverlay.tscn`;
+      - 7 hint objectives (the pack's 4, plus 3 for going down to the vault, up to the sunrise and the Curtain Call);
+      - 33 hotspots with their lines.
+    - **Fifteen conversations** (72 lines) from the script, listed in §26. New speakers in `data/ui/speakers.json`:
+      the Escort Guard and the Guards.
+    - **Chapter 4 → Chapter 5:** Chapter 4's banner now says "Their next case: Chapter 5, The Acropolis & The Great
+      Panathenaea!" and has **On to Chapter 5!**. It takes the partners to the Propylaea with **Athena's Olive-Leaf Seal**
+      still in the satchel (`start_items`), leaving Chapter 4's other items behind. Chapter 5 is the last chapter
+      (`finale`), so it shows THE END instead of a Chapter Complete banner.
+    - **Engine additions** (small, and every Stage 1–10 feature works as before):
+      - `chapter.json`'s `finale` and `start_items` (`GameData`); `GameUI` keeps or gives the start items when **On to
+        Chapter N!** is pressed, and in the finale chapter shows THE END instead of the banner (also for the console's
+        `chapter`).
+      - `DialogueManager`: the line key `open_ending` (`OVERLAY_ENDING`); `GameUI.show_the_end()` opens THE END once the
+        conversation has closed (§18).
+      - `MiniGame` and `tools/validate_data.py`: the new UI text keys, `finale`, `start_items`, `open_ending` and
+        `data/ui/the_end.json`.
+  - **Choices made in this stage** (please confirm or change; see §13 Q76–Q86):
+    - IDs are used as the pack gives them. Its four unprefixed flags got the `ch5_` prefix, and its suspect is
+      `zenon_mastermind`, because `zenon` is Chapter 3's.
+    - 34 connecting lines and a few labels were written where the script has none (§26 lists them).
+    - The seal carries over from Chapter 4 and is used up by the Harmony Lock. Zenon's Chalk Note is a keepsake.
+    - The rooms are a straight climb, and each way opens at a story step.
+    - Three arrival cutscenes start when their room fades in (Hector, the Erechtheion and Zenon).
+    - Zenon's three bluffs go in the script's order, and "Melo, what should we show him?" adds the clue she names if it
+      is missing.
+    - Every friend at the sunrise is a short conversation; the Curtain Call can be played at any time there.
+    - **Never stuck:**
+      - Every locked door or hotspot says what is missing, or stays hidden until it opens.
+      - Melo's hints cover every step.
+      - The Harmony Lock on the vault wall reopens the puzzle, and Ask Melo for Help can finish it.
+      - Zenon's Clue button is there from his first bluff, a wrong clue costs nothing, and Melo names the right one.
+      - Hector gives the seal back if it is somehow missing.
+  - **How it was verified:** this stage **ran in the official Godot 4.3 build** (Linux, GL Compatibility on a virtual
+    display), with real input to the game's own functions:
+    - `python3 tools/validate_data.py`: **105 files, 0 errors, 0 warnings**.
+    - A scripted playthrough from Chapter 4's banner to THE END and back to the title. **All 91 checks passed**,
+      including:
+      - Chapter 4's banner offering Chapter 5, and **On to Chapter 5!** landing at the Propylaea with only the seal in
+        the satchel;
+      - Hector's arrival, Pegasus leaving, the seal used on Hector (by the choice and from the satchel), the escort
+        guards going ahead, the stairs opening, and both optional hotspots and their story note;
+      - the Erechtheion's arrival, the tree locked before Driada Sense, the roots found, the slate close-up and its
+        clue, the chalk note, the Caryatids' story, the cornice and the hidden stairs;
+      - Zenon's arrival, a wrong clue, a bluff-2 clue presented too early, the three bluffs broken in order and the
+        confession;
+      - the Harmony Lock opening after the conversation, the seal used up, the gift's follow-up, Zenon and the guards
+        leaving, and the stairs up;
+      - all 13 friends at the sunrise, the Curtain Call setting `ch5_complete`, **no** chapter banner, THE END opening
+        and revealing, and **Return to Title** reaching the title screen.
+    - The Harmony Lock on its own. **All 20 checks passed**: the start, the hover labels with real mouse movement, a
+      wrong niche, the seal too early, both ring directions, the ring locking and staying locked, the saved progress
+      going through SaveManager's encode and decode and back, Melo's help order, the seal, and `minigame solve`.
+    - Every Chapter 5 conversation line (72) and, for the first time in Godot, every Chapter 4 line (115) was measured
+      in the real DialogueBox: **all fit** (the fullest uses 82% of the box).
+    - Each room was screenshotted with its hotspots and walk markers drawn over it, and checked by eye; so were the
+      lock, the close-up stand-in and THE END.
+    - All 36 scenes (every room of Chapters 1–5, the five mini-games, THE END, GameUI, the title screen and
+      Diagnostics) run on their own (F6) with no red errors. The two new scripts have no GDScript warnings with Godot's
+      default warnings raised to errors.
+    - **Not yet tried:** Chapter 4's rooms played through (Stage 10's steps), listening by ear (the test machine has no
+      sound card), Windows, macOS, gamepads and an exported build.
+
+  **Manual test: about 30 minutes. Open the project in Godot 4.3+ and press F5.**
+
+  > The quickest way in is the console: start a **New Adventure**, press **F9** and type `room ch4_banquet_balcony`.
+  > Click through the banquet's opening scene, press **F9** again and type `chapter`: Chapter 4's banner opens. (Or
+  > finish Chapter 4 as in Stage 10.) Press **H** at any time: Melo's hint names the next step. Every room is a blockout
+  > with checkerboard figures; that is expected until the art exists.
+
+  *Chapter 4 leads on*
+
+  1. **The banner.** Chapter 4's banner says **"Their next case: Chapter 5, The Acropolis & The Great Panathenaea!"**,
+     with three buttons: **Keep exploring**, **On to Chapter 5!** in the middle, and **Play again**.
+  2. Click **On to Chapter 5!**. The screen fades into **the Propylaea** in pre-dawn twilight. Press **I**: the satchel
+     holds only **Athena's Olive-Leaf Seal** (even if you came by the console).
+
+  *The Propylaea*
+
+  3. **Hector starts by himself.** Itaios thanks Pegasus, and the wide checkerboard figure on the far left (Pegasus)
+     disappears. Melo spots Hector's squad, Hector shouts *"Halt!"*, Itaios names Zenon, and Hector will not believe a
+     hunch. *Efcharisto* is in blue italics, followed by *(thank you)*. Then the menu: **Show him Athena's Olive-Leaf
+     Seal.** and **We'll be back soon!**. Pick **We'll be back soon!** for now.
+  4. Click the **stairs** behind the guards (middle): Itaios says Hector's guards won't let anyone up without proof.
+  5. Optional: the **Towering Marble Gateway** above the stairs (a story note, **The Acropolis & The Delian League**) and
+     the **Flickering Bronze Torch** (a gag: it hops, a placeholder sound plays, and Melo is chilly).
+  6. **The seal.** Press **I**, click **Athena's Olive-Leaf Seal**, then click **Hector**. (Talking to him and picking
+     **Show him Athena's Olive-Leaf Seal.** does the same.) Itaios explains about Eris, the **Guards** cry *"A true seal of
+     Athena! It's glowing!"*, Hector sends an escort, and Melo says *"Bravo, bronze-boots!"*. The two guards beside Hector
+     disappear (they go ahead), and the seal stays in the satchel.
+  7. Click the **stairs**: the Erechtheion.
+
+  *The Erechtheion & Sacred Olive Tree*
+
+  8. **The partners start by themselves.** Melo feels the Sacred Olive Tree, Itaios talks about the empty Acropolis and
+     the allies' "gifts", Melo teases him about the Delian League, they spot blue-green chalk, an **Escort Guard** wonders
+     where Zenon went, and Melo wants to use her Driada Sense.
+  9. Click the **Sacred Olive Tree** (left of middle): Melo asks you to press **Tab**.
+  10. **Driada Sense.** Press **Tab**. When the ring of leaves reaches the tree, Melo says *"Aha! Look where the roots
+      point…"*, and a **hollow marble slab** and **Zenon's dropped slate note** appear by the roots.
+  11. Click the **Hollow Marble Slab**: it won't budge, and Itaios says there must be a latch. Click the **High Marble
+      Cornice** above the stone maidens (right): Melo does not know what to look for yet.
+  12. **Potter's Eye.** Click **Zenon's Dropped Slate Note** (the cursor says **Inspect**). The close-up shows a chalk
+      slate: three owls, the Caryatid porch with six maidens, and a **gold owl-latch circled in chalk** above them. Click
+      the circled latch: clue **Hidden Caryatid Owl-Latch**. Close the close-up.
+  13. Where the slate lay, **Zenon's Chalk Note** can now be picked up: it goes into the satchel (*"The Archons will want
+      to see this!"*).
+  14. **Send Melo.** Hover the cornice: **Send Melo to High Marble Cornice**. Click it. Melo flies up in sparkles, flips
+      the latch and comes back: *"Opa! Secret passage, unlocked!"*. The slab is gone, and **hidden stairs** lead down.
+  15. Optional: the **Porch of the Caryatids** (a story note, **The Erechtheion & Porch of the Caryatids**) and the
+      **Three Rock Hollows** (far right: Poseidon's trident, and Melo's *"team olive tree wins every time"*).
+  16. Click the **hidden stairs**: the vault.
+
+  *The Parthenon Vault of Wisdom*
+
+  17. **Zenon starts by himself.** The Escort Guard shouts *"Halt, Citizen Zenon!"*, Zenon pretends he was rescuing the
+      relics, and the partners accuse him. Zenon's first bluff: *"Absurd! I am the Head Astronomer!…"*. A gold **Clue**
+      button is above the box, with two choices: **Melo, what should we show him?** and **We need a moment to think.**.
+  18. Optional: pick **We need a moment to think.** and click the **Harmony Lock** on the back wall: Melo wants the truth
+      from Zenon first. Click Zenon again: he repeats his first bluff.
+  19. **Three bluffs.**
+      - Click **Clue** and present **Hidden Caryatid Owl-Latch**: "Hmm…" and *"Ha! A pretty little clue, but it proves
+        nothing…"*. Present **Three Owls Margin Sketch** now: also "Hmm…", because it answers a later bluff.
+      - Present **Tall Cloaked Buyer** (or **Blue-Green Chalk at the Mint**): **"Aha!"**, Itaios answers, and Zenon tries
+        his second bluff, blaming Eudoxus.
+      - Present **Three Owls Margin Sketch**: **"Aha!"**, and Zenon's third bluff blames the gods.
+      - Present **Eris's Golden Apple Crest**: **"Aha!"**, Melo answers, Zenon confesses, the gears jam, and Itaios says
+        *"Don't panic!…"*.
+      - (Missing one of those clues? **Melo, what should we show him?** names it and adds it to the Scroll.)
+  20. **The Three Owls Harmony Lock.** When the conversation closes, the lock opens by itself:
+      - on the left a round stone lock with three empty niches (**Craft**, **Civic Trust**, **Knowledge**), the olive-leaf
+        ring around them and an empty centre; on the right a tray with the **Bronze Astrolabe**, the **Grand Panathenaic
+        Amphora**, the **Silver Owl Coin Stamp** and, below them, **Athena's seal**; "Lock pieces: 0 of 5" at the top.
+        Every so often the picture trembles a little and dust falls;
+      - point at a niche: its gift shows in the box. Point at a relic: its name;
+      - drag the **astrolabe** onto **Craft**: the niche shakes, a gentle remark, and it goes back to the tray;
+      - click the **seal**, then the centre: Melo says *"Not yet!…"*;
+      - drag the **amphora** onto **Craft**: a bell, sparkles, and it locks;
+      - **left-click** the olive-leaf ring to turn it a step, **right-click** (or **R**) to turn it back. When it lines
+        up, a chord plays and it locks;
+      - click **Ask Melo for Help**: a relic flies to its niche;
+      - press **Esc** (Leave), then click the **Harmony Lock** on the vault wall: Melo says *"Welcome back!"* and the
+        pieces are as you left them;
+      - with every relic and the ring in place, put the **seal** in the centre: a high bell, **"The vault is in
+        harmony!"**, and Melo's last remark. Click **Continue**.
+  21. **The gift.** Zenon cannot believe the treasure is scrolls and **olive seeds**, Itaios answers him, and the Escort
+      Guard leads him away: **Zenon and both guards disappear**, and the seal has left the satchel. The scrolls and
+      seeds now glow in the vault (click them: Melo's line). The stairs on the left now lead **up**.
+
+  *The Parthenon Sunrise*
+
+  22. Climb the stairs: **the Great Panathenaea at sunrise**. The room scrolls; your friends stand in a row.
+  23. **Reunions.** Click each friend: their line opens in the dialogue box. **Mother**, **Meidias** (his sandals),
+      **Exekias**, **Guard Hector** (a honey cake for Melo), **Eleni** and **Sarpedon** (both answer), **Kallias**,
+      **Philon** (or **Argos**), **Kleon** (he booms until his *klepsydra* runs dry) and **Thales**, **Kleobulina** or
+      **Eudoxus** (Kleobulina and Thales answer).
+  24. Press **H** three times: Melo's third hint names the Sunlit Acropolis Overlook. Press **M**: the four Chapter 5 pins
+      sit on the Acropolis hill at the bottom of the map.
+  25. **The Final Curtain Call.** Walk to the far right and click the **Sunlit Acropolis Overlook**. Itaios and Melo
+      look back on the case and ahead to new mysteries; Melo ends with *"Count on it, partner! Pame!"*.
+      - **No chapter banner** appears. The room fades to warm gold, a chime plays, and **THE END** appears: a painted
+        sunrise over the Acropolis, "THE END" in gold, Itaios and Melo side by side in identical frames, and one button,
+        **Return to Title**. There are no credits.
+      - A click or Space during the fade shows it at once. Esc does nothing here.
+  26. Click **Return to Title**: the title screen. Click **Continue**: you are back at the festival, and the friends and
+      the Curtain Call (and THE END) can be played again.
+  27. **Output panel:** only yellow `AssetLoader: missing …` lines, and **no red** (except the Chapter 1 lines of §13
+      Q55, if you played Chapter 1).
+
+  *Optional checks*
+
+  28. **Chapters 1–4 still work:** play Stage 7's to 10's steps. Chapter 4's banner now has the third button (step 1
+      above).
+  29. **Saving:** in the middle of Chapter 5, go back to the title (Esc, **Title screen**) and click **Continue**: you
+      are back in the same Chapter 5 room, with the same satchel and clues. A half-done Harmony Lock keeps its pieces.
+  30. **Data check:** in a terminal, run `python3 tools/validate_data.py`. It ends with `0 error(s), 0 warning(s)`.
+  31. **Each room on its own:** open any room in `scenes/rooms/ch5/` and press **F6**. It opens with no red errors, and
+      the Propylaea, the Erechtheion and the vault start their arrival scene.
+      `scenes/minigames/AcropolisVaultMiniGame.tscn` with **F6** starts the puzzle by itself.
+  32. **Console:** press **F9**, then try `room ch5_parthenon_vault`, `item item_athena_seal`,
+      `inspect inspect_zenon_note`, `minigame ch5_three_owls_lock`, `minigame solve` and `chapter` (in Chapter 5 it shows
+      THE END).
+
 ### Next stage (proposed, waiting for the owner's go-ahead)
-- **Stage 11, Chapter 5 (The Acropolis) and the Pause menu:**
+- **Stage 12, polish for release (every chapter is now built):**
   - The owner's answers to §13 Q1 (store SDKs), Q28 / Q34 (after the banner), Q32 (Readable font), Q37–Q45
-    (Chapter 1), Q46–Q55 (Chapter 2, and the 25 long Chapter 1 lines), Q56–Q65 (Chapter 3) and Q66–Q75 (Chapter 4).
-  - Stage 10's first live run in Godot, and fixes for anything it finds.
-  - Chapter 5 at the Acropolis, from the owner's script. Its `chapter.json` naming a `first_room` makes Chapter 4's
-    banner offer **On to Chapter 5!** by itself.
+    (Chapter 1), Q46–Q55 (Chapter 2, and the 25 long Chapter 1 lines), Q56–Q65 (Chapter 3), Q66–Q75 (Chapter 4) and
+    Q76–Q86 (Chapter 5 and the ending).
+  - Chapter 4 played through live in Godot (Stage 10's steps), and fixes for anything it finds.
+  - Splitting the 25 long Chapter 1 lines (§13 Q55), so a full playthrough logs no red errors.
   - A Pause menu (Resume, Settings, Detective Scroll, Title screen) on layer 40, if wanted instead of Esc opening Settings.
   - AudioManager: ducking music under voice, ready for voice acting.
+  - Then the art and sound passes (§12), which replace the blockouts and placeholders chapter by chapter.
 
 ---
 
@@ -2803,7 +3149,8 @@ It reports duplicate IDs and unknown items as red errors.
   `uninspect <id>` (forgets its found details), `hint` and `sense`. The State tab also shows the unread myths, the found
   details and the current hint objective.
 - Since Stage 5 also `flashback <id>` (plays it, even if already watched), `minigame <id>` (opens it), `minigame solve`
-  (finishes the open one at once) and `chapter` (shows the Chapter Complete banner).
+  (finishes the open one at once) and `chapter` (shows the Chapter Complete banner; since Stage 11, THE END in the
+  finale chapter).
 - Since Stage 6 also `save` (saves the profile now, if the game is settled), `load <slot>`, `slots` (lists the three
   slots), `ach` (lists this profile's achievements), `ach <id>` (unlocks one), `unach <id|all>` and `title`.
 - In a release build it deletes itself on start.
@@ -2865,6 +3212,7 @@ are all reported as red errors that name the file and line. Broken lines are ski
 | `add_item`, `remove_item` | no | One item ID or a list (Stage 5). Applied when the line appears; a new item plays the item blip. |
 | `pronunciation_notes`, `direction` | no | Notes for voice actors and artists (Stage 7): `{ "word": "how to say it" }` and a stage direction. Never shown. |
 | `open_inspection`, `open_minigame` | no | An inspection ID or a mini-game ID (Stage 10). When the conversation reaches its end, `DialogueManager` emits `overlay_requested(kind, id)` and `GameUI` opens that close-up or mini-game on the next frame. A conversation closed from outside opens nothing. |
+| `open_ending` | no | `true` (Stage 11). When the conversation reaches its end, `DialogueManager` emits `overlay_requested("ending", "")` and `GameUI.show_the_end()` fades THE END in over the room (§20). Chapter 5's Final Curtain Call works this way. A conversation closed from outside opens nothing. |
 
 | Choice key | Required | Meaning |
 |---|---|---|
@@ -3012,7 +3360,8 @@ finds, and Send Melo to the rafters for the scroll scrap (§22).
 | `VaseReconstructionMiniGame` | Chapter 1's mini-game (`scenes/minigames/`, `src/minigames/`). |
 | `RemarkStrip` (`src/ui/RemarkStrip.gd`) | A parchment strip that shows the partners' remarks one line at a time, with voice clips. Used by mini-games. |
 | `ChapterComplete` (layer 40) | The "Chapter complete!" banner. In `GameUI` (`GameUI.chapter_complete`). |
-| `GameUI` | `open_flashback(id)`, `open_minigame(id)`, `show_chapter_complete(chapter)`. `is_modal_open()` is also true while one of these is open, so the room ignores clicks and keys. |
+| `TheEnd` (layer 40) | The game's last screen (Stage 11). In `GameUI` (`GameUI.the_end`). |
+| `GameUI` | `open_flashback(id)`, `open_minigame(id)`, `show_chapter_complete(chapter)`, and since Stage 11 `show_the_end()`. `is_modal_open()` is also true while one of these is open, so the room ignores clicks and keys. |
 | `tools/validate_data.py` | Checks every data file before the game runs (below). |
 
 **Flashbacks** (`data/chN/flashbacks.json`, §10).
@@ -3131,6 +3480,37 @@ finds, and Send Melo to the rafters for the scroll scrap (§22).
 - Leaving keeps the matched symbols (`get_progress()`: `{"placed": [olympian IDs]}`), in the save too. Line
   situations: `intro`, `resume`, `snap`, `wrong`, `help` and `complete`.
 
+**The Three Owls Harmony Lock** (`ch5_three_owls_lock`, Stage 11, `AcropolisVaultMiniGame`).
+- Layout: the title, "Lock pieces: N of M" and the instructions along the top; the round stone lock of Athena's vault on
+  the left (a rim, the olive-leaf ring, one niche per relic with its gift on a plaque, and an owl-marked centre); a
+  parchment tray on the right with the relics, Athena's seal in a gold-rimmed slot below them, and a box that explains
+  what is pointed at; the remark strip at the bottom left; and **Ask Melo for Help** and **Leave** (then **Continue**) at
+  the bottom right.
+- Everything is drawn in code: the lock, and each relic and the seal as a 16×16 pixel picture shown at 1× or 2×, never at
+  an in-between size (§3). It needs no picture. The seal's name is the `seal_item`'s name from `items.json`.
+- `relics` lists 1 to 3 relics, clockwise from the upper left (Chapter 5: the Grand Panathenaic Amphora for Craft, the
+  Silver Owl Coin Stamp for Civic Trust and the Bronze Astrolabe for Knowledge). Pointing at a niche shows its gift;
+  pointing at a relic or the seal shows its name. The pieces are the relics, the ring and the seal (5 in Chapter 5).
+- Drag a relic onto a niche, or click it to pick it up and click a niche. A right click, or a click anywhere else, puts
+  it back. Picking one up plays `sfx_piece_lift`. The right niche locks it with a bell (`SOUND_CREST_CHIMES`: C, E, then
+  G) and sparkles, and a `snap` remark. A wrong niche is gentle: it shakes, `ui_wrong_clue` plays, a `wrong` remark, and
+  the relic goes back to the tray.
+- The olive-leaf ring has `ring_steps` steps (8) and starts `ring_start` steps out (3). A left click turns it one step
+  clockwise; a right click, or **R** over it, turns it back. The turn animates the short way, and every leaf is drawn
+  at a whole pixel. At step 0 it locks: the first star chord (`SOUND_STAR_CHORDS`), sparkles and a `ring` remark. A
+  locked ring no longer turns.
+- The seal goes in the centre **last**. Before the relics and the ring are done, it shakes back with a `seal_early`
+  remark. Placed, it rings the high C.
+- **Ask Melo for Help** does the next piece in `help_order` (relic IDs, `"ring"` and `"seal"`; the seal only once the
+  rest is done): a relic or the seal flies to its place (0.55 s), or the ring turns home, with a `help` remark and
+  `ui_hint`.
+- While it is unsolved the lock rumbles now and then: the picture trembles by one pixel and a little dust falls, less
+  often as pieces go in. Gentle, never scary (§2).
+- When every piece is in: the "Aha!" chime, the lock glows, "The vault is in harmony!", the `complete` lines, and Leave
+  becomes Continue. `consumes_item` (the seal) leaves the satchel at once.
+- Leaving keeps the pieces (`get_progress()`: `{"placed": [relic IDs], "ring": step, "ring_locked", "seal"}`), in the
+  save too. Line situations: `intro`, `resume`, `snap`, `wrong`, `ring`, `seal_early`, `help` and `complete`.
+
 **Chapter Complete.**
 - `data/chN/chapter.json` names the chapter's `complete_flag`. When that flag becomes set, `GameUI` waits until no
   conversation, overlay, City Map or room fade is in the way, then shows the banner with `ui_chapter_complete`. It shows once per game.
@@ -3146,13 +3526,33 @@ finds, and Send Melo to the rafters for the scroll scrap (§22).
   Chapter N!" with the two buttons.
 - Since Stage 9, a chapter's `chapter.json` may name the next chapter before it is built (`next_title`). While the next
   chapter has no `first_room`, the banner then says "Their next adventure: Chapter N, <next_title>!" (`next_teaser`)
-  with the two buttons. Chapter 3 named "Mount Olympus" until Stage 10 built Chapter 4; Chapter 4 names "The
-  Acropolis".
+  with the two buttons. Chapter 3 named "Mount Olympus" until Stage 10 built Chapter 4, and Chapter 4 named "The
+  Acropolis" until Stage 11 built Chapter 5.
+- Since Stage 11, the next chapter's `chapter.json` may list `start_items`: when **On to Chapter N!** is pressed, those
+  items stay in the satchel, or are given if missing, and every other earlier item is left behind as before. Chapter 5
+  brings Athena's Olive-Leaf Seal.
+- Since Stage 11, the game's last chapter (`"finale": true`, Chapter 5) never shows the banner: its last conversation
+  opens THE END instead (below). In that chapter the console's `chapter` shows THE END.
 - Since Stage 6, completing the chapter also counts as a solved puzzle (an auto-save), and **Play again** keeps the
   same profile slot, so the fresh game replaces the finished one at the next auto-save (§13 Q34). Achievements are kept.
 
+**THE END** (Stage 11, `TheEnd`, layer 40).
+- `GameUI.show_the_end()` opens it, when a conversation line with `open_ending` has been said (§18; Chapter 5's Final
+  Curtain Call) or with the console's `chapter` in the finale chapter. It does nothing without a room on screen or while
+  it is already open.
+- The room fades to warm sunrise gold (1.5 s), then the last screen fades in over it (1.3 s) with
+  `ui_chapter_complete`: a sunrise over the Acropolis, "THE END" in gold, Itaios and Melo side by side in identical
+  portrait frames (happy, §6), and one button, **Return to Title**. There is **no credits roll**.
+- The picture is `art/backgrounds/bg_the_end.png` (480×270) through AssetLoader; while it is missing, a sunrise is painted
+  in code. The text is `data/ui/the_end.json` (`heading`, `return_button`).
+- A left click, Space or Enter during the fade shows the whole screen at once; then only the button reacts. Esc does
+  nothing, so the Settings menu does not open over it. The satchel hides and the room ignores clicks and keys while it is
+  open (`is_modal_open()`).
+- **Return to Title** saves the profile and goes back to the title screen (`SaveManager.return_to_title()`), as the
+  Settings menu's **Title screen** does. The finished profile stays in the last room (§13 Q85).
+
 **The Chapter 1 vertical slice** that Stage 5 built was replaced in Stage 7 by the full chapter. §22 has its walkthrough,
-§23 has Chapter 2's, §24 Chapter 3's and §25 Chapter 4's.
+§23 has Chapter 2's, §24 Chapter 3's, §25 Chapter 4's and §26 Chapter 5's.
 
 **`tools/validate_data.py`** (Python 3 standard library only, in `tools/`, which Godot ignores).
 - Run `python3 tools/validate_data.py` from the project folder after every data change. It prints one line per problem
@@ -3836,3 +4236,144 @@ Cloud-Pillar", the mini-game's title "The Olympian Crest Lock", its instructions
 eight gods' domains and symbol names, the five suspects' alibis, and the UI texts "Symbols matched: {placed} of
 {total}", "The Crest Gate is open!", "Pick up the {name}", "Give the {item} to {name}" and "Point at a god or a symbol
 to learn more!".
+
+---
+
+## 26. Chapter 5: The Acropolis & The Great Panathenaea (built in Stage 11)
+
+Chapter 5 is the owner's QA'd script and JSON pack, in four rooms on the Acropolis, and it is the game's last chapter.
+Its data is in `data/ch5/` (`data/ch5/README.md` lists the files) and its rooms are in `scenes/rooms/ch5/`. As in
+Chapters 1–4, the script's words are used exactly: long speeches are split at sentence ends into two lines by the same
+speaker, and Kleon's reunion line is split at its stage direction. A line that says a word from the chapter's
+`pronunciation_guide` carries it in its `pronunciation_notes`, and the pack's stage directions are kept as `direction`
+(§10). The pack's hints had no speaker, so each tier was given to Itaios or Melo.
+
+The chapter starts from Chapter 4's banner (**On to Chapter 5!**, §20): `chapter.json`'s `first_room` is
+`ch5_propylaea`, and its `start_items` keep **Athena's Olive-Leaf Seal** in the satchel (§13 Q76). Chapter 4's other
+satchel items stay behind; clues, stories, flags and achievements carry over (§13 Q48). Its `finale` is `true`: when
+`ch5_complete` is set there is no Chapter Complete banner, and the Final Curtain Call opens **THE END** (§20).
+
+**The rooms.** A straight climb up the Acropolis (§13 Q80). Each room joins the City Map the first time the partners walk
+in; the Propylaea is on it from the start. The map shows only Chapter 5's rooms (§13 Q49), on the Acropolis hill at the
+bottom of the map's Athens.
+
+| Room (`room_id`) | Map pin | Ways out | Hotspots (type) | Notes |
+|---|---|---|---|---|
+| The Propylaea (`ch5_propylaea`) | 262, 214 | Erechtheion (the stairs, middle, needs `ch5_propylaea_open`) | Guard Hector (TALK), Towering Marble Gateway (a story), Flickering Bronze Torch (GAG) | 640 wide, pre-dawn. Arrival cutscene `ch5_hector`. NPCs Pegasus (96×72 frames, leaves at once), Hector, two escort guards (leave once the seal is shown) and two stair guards. The torch flickers (an `AnimationPlayer` in the blockout) |
+| Erechtheion & Sacred Olive Tree (`ch5_erechtheion`) | 286, 196 | Propylaea (left); the Parthenon Vault (the hidden stairs, shown once `ch5_vault_stairs_open`) | Athena's Sacred Olive Tree (EXAMINE, Driada Sense), Zenon's Dropped Slate Note (INSPECT_ZOOM), Zenon's Chalk Note (PICKUP), Hollow Marble Slab, High Marble Cornice (MELO_REACH), Porch of the Caryatids (a story), Three Rock Hollows | 640 wide. Arrival cutscene `ch5_erechtheion_arrival`. Two escort guards stand watch |
+| Parthenon Vault of Wisdom (`ch5_parthenon_vault`) | 306, 204 | Erechtheion (the stairs, left, until the arrest); the Parthenon Sunrise (the same stairs, after the arrest) | Zenon (TALK), Three Owls Harmony Lock (EXAMINE, the mini-game), Scrolls & Eternal Olive Seeds (after the mini-game) | Underground, torch-lit. Arrival cutscene `ch5_zenon`. Zenon and the escort guards leave after the arrest |
+| Parthenon Sunrise — Panathenaea (`ch5_panathenaea_sunrise`) | 326, 192 | the Parthenon Vault (the stairs, far left) | Mother, Meidias, Exekias, Guard Hector, Eleni, Sarpedon, Kallias, Philon, Argos, Kleon, Thales, Kleobulina, Eudoxus (all TALK), Sunlit Acropolis Overlook (EXAMINE, the Final Curtain Call) | 880 wide, the festival at sunrise. Every returning friend stands in a row; the overlook is at the far right |
+
+**Walkthrough.** Melo's hints (`data/ch5/hints.json`, 7 objectives: the pack's 4 and 3 written ones) follow this
+order. The optional story hotspots and the reunions can come at any time.
+
+| # | Where | How | What it gives | Flag set |
+|---|---|---|---|---|
+| 1 | Propylaea | Arriving: `ch5_hector` starts by itself; Pegasus leaves after Itaios's first line. If the seal is missing, Melo's line gives it back (§13 Q76) | | `ch5_met_hector`, `ch5_pegasus_departed` |
+| 2 | Propylaea | Use `item_athena_seal` on Hector (`item_starts`), or pick "Show him Athena's Olive-Leaf Seal." (the seal is kept) | The escort guards go ahead; the stairs open | `ch5_propylaea_open` |
+| 3 | Erechtheion | Arriving: `ch5_erechtheion_arrival` starts by itself | | `ch5_erechtheion_arrived` |
+| 4 | Erechtheion | Driada Sense reaches the olive tree (`sensed_flag`; the tree's `required_flag` until then) | Its `sensed` line; the slab and the slate note appear | `ch5_sensed_olive_roots` |
+| 5 | Erechtheion | Slate note (`INSPECT_ZOOM`, close-up `inspect_zenon_note`): detail `hs_caryatid_latch` | Clue `clue_vault_latch`; the chalk note appears | `ch5_found_vault_latch` |
+| 6 | Erechtheion | Chalk note (`PICKUP`, optional, §13 Q79) | Item `item_zenon_slate_note` | `ch5_took_slate_note` |
+| 7 | Erechtheion | Cornice (`MELO_REACH`, `required_flag = ch5_found_vault_latch`, conversation `ch5_vault_stairs`) | The slab hides and the hidden stairs show | `ch5_vault_stairs_open` |
+| 8 | Vault | Arriving: `ch5_zenon` starts by itself, ending on bluff 1 | Zenon joins the Suspects tab | `ch5_met_zenon` |
+| 9 | Vault | Present `clue_cloaked_buyer` or `clue_mint_chalk` (§13 Q81) | "Aha!" and bluff 2 | `ch5_bluff1_broken` |
+| 10 | Vault | Present `clue_three_owls_sketch` | "Aha!" and bluff 3 | `ch5_bluff2_broken` |
+| 11 | Vault | Present `clue_eris_apple_crest` | "Aha!", the confession; the last line's `open_minigame` opens the Harmony Lock when the conversation closes | `ch5_zenon_confessed` |
+| 12 | Vault | Solve the Harmony Lock (the Lock hotspot, `required_flag = ch5_zenon_confessed`, reopens it) | Uses up `item_athena_seal`; the follow-up `ch5_vault_gift`; Zenon and the guards leave; the gift shows; the stairs lead up | `ch5_vault_stabilized`, `ch5_zenon_arrested` |
+| 13 | Vault | The stairs up (`DOOR`, `sets_flag`) | The Parthenon Sunrise | `ch5_reached_sunrise` |
+| 14 | Sunrise | The reunions: 13 friends, 9 short conversations (optional, §13 Q84) | | |
+| 15 | Sunrise | The Sunlit Acropolis Overlook (`EXAMINE`, conversation `ch5_curtain_call`) | The last line's `open_ending` fades THE END in (§20) | `ch5_complete` |
+| 16 | – | `chapter.json`'s `complete_flag` is `ch5_complete`, and `finale` is `true` | No banner: THE END and **Return to Title** | |
+
+- Clues: 1, the Hidden Caryatid Owl-Latch, needed to finish. Stories: 2, both optional hotspots: the Towering Marble
+  Gateway (`myth_acropolis`) and the Porch of the Caryatids (`myth_erechtheion`). The cross-examination uses clues from
+  Chapters 1–4.
+- Suspects: `zenon_mastermind` ("Zenon (Mastermind)", Zenon's portrait, §13 Q78) joins when the partners meet him; his
+  second note appears once he confesses.
+- Chapter 5 has no `combinations.json` (Chapter 1's fallback lines play, §10) and no `has_mythic_magic` hotspot: Eris is
+  grounded, so Driada Sense finds the olive roots in gold only.
+- **Never stuck.** Every locked door or hotspot says what is missing, or stays hidden until it opens. Melo's tier-3 hint
+  always names the next step. Hector gives the seal back if it is missing. Zenon's Clue button is there from his first
+  bluff, a wrong clue costs nothing, and "Melo, what should we show him?" names the clue and adds it if it is missing.
+  The Harmony Lock on the vault wall reopens the puzzle, and Ask Melo for Help can finish it. The Curtain Call needs
+  nothing but reaching the sunrise.
+
+**The conversations** (`data/ch5/dialogue/`):
+
+| Conversation | Where and when | Notes |
+|---|---|---|
+| `ch5_hector` | Propylaea: arriving, Hector, and the seal | Scene 1: the arrival ends at a menu ("Show him Athena's Olive-Leaf Seal.", "We'll be back soon!"); later visits repeat Hector's doubt (`again`); `seal` (also by `item_starts`) opens the stairs; `after` once they are open |
+| `ch5_erechtheion_arrival` | Erechtheion: arriving the first time | Scene 2, lines 1–6. Line 7 is the olive tree's `sensed` line, line 8 the close-up's detail, and lines 9–10 are `ch5_vault_stairs` |
+| `ch5_vault_stairs` | Erechtheion: after Melo flips the owl-latch (the cornice's `conversation_id`) | Scene 2, lines 9–10 |
+| `ch5_zenon` | Vault: arriving, then Zenon | Scene 3, lines 1–10: three bluffs in order (`conditional_starts` resume at the current one), Present Clue with list targets and two wrong-clue reactions, a "what should we show him?" hint per bluff, the confession; `open_minigame` on its last line |
+| `ch5_vault_gift` | After the Harmony Lock (`follow_up_conversation`) | Scene 3, lines 11–14: the gift, and the guard leads Zenon away |
+| `ch5_reunion_mother`, `_meidias`, `_exekias`, `_hector`, `_agora`, `_kallias`, `_philon`, `_kleon`, `_philosophers` | Sunrise: each friend | Scene 4, lines 1–9. Eleni and Sarpedon share `_agora`, Philon and Argos `_philon`, Thales, Kleobulina and Eudoxus `_philosophers` |
+| `ch5_curtain_call` | Sunrise: the Sunlit Acropolis Overlook | Scene 4, lines 10–15; `open_ending` on its last line |
+
+The slate close-up's lines are in `inspections.json`, the mini-game's in `minigames.json`, and the optional hotspots'
+lines (the gateway, the torch, the Caryatids and the rock hollows) in `rooms.json`.
+
+**Engine additions** (all optional, so earlier content works unchanged):
+
+| Where | What | See |
+|---|---|---|
+| `chapter.json`, `GameData`, `GameUI` | `finale` (THE END instead of the banner) and `start_items` (kept or given on **On to Chapter N!**) | §10, §20 |
+| `DialogueManager`, `GameUI` | The line key `open_ending` (`OVERLAY_ENDING`); `GameUI.show_the_end()` | §10, §18 |
+| `TheEnd` | The game's last screen, and `data/ui/the_end.json` | §20 |
+| `AcropolisVaultMiniGame` | The Three Owls Harmony Lock and its `settings` | §10, §20 |
+| `PottersEyeOverlay.tscn` | The `inspect_zenon_note` pixel stand-in | §19 |
+| `MiniGame`, `tools/validate_data.py` | The new UI text keys, `finale`, `start_items`, `open_ending` and `the_end.json` | §20 |
+
+**Lines not in the script** (§13 Q77). The game needs these 34 lines, and the script does not have them. Their
+`line_id`s are in `data/ch5/` like every other line. Please approve or rewrite them.
+
+| # | Where | Line |
+|---|---|---|
+| 1 | Propylaea, stairs before the seal | **Itaios:** Hector's guards won't let anyone up those stairs—not without proof that Olympus isn't cursing Athens! |
+| 2 | Hector, after the seal | **Guard Hector:** What are you waiting for? Up the stairs—and stay close to my guards! |
+| 3 | Erechtheion, olive tree before Driada Sense | **Melo:** This old tree remembers every footstep... Let me use my Driada Sense on her roots—press Tab! |
+| 4 | Erechtheion, the hollow slab | **Itaios:** It's hollow underneath, all right—but it won't budge an inch. There must be a latch somewhere! |
+| 5 | Erechtheion, cornice before the close-up | **Melo:** That cornice is way up high... but what would I even look for up there? Let's find out where Zenon went first! |
+| 6 | Erechtheion, picking up the chalk note | **Itaios:** We'd better keep Zenon's note. The Archons will want to see this! |
+| 7 | Potter's Eye intro (the slate note) | **Itaios:** Potter's Eye time! Zenon's slate is covered in blue-green chalk scribbles... let's see what he was planning. |
+| 8 | Vault, the Harmony Lock before the confession | **Melo:** That's the lock Zenon was trying to force open! Let's get the truth out of him first. |
+| 9 | Zenon, bluff 1 hint (adds the Tall Cloaked Buyer and the Mint chalk if missing) | **Melo:** Who bought pale clay and blue-green chalk in the Kerameikos? Open the Clue button and show him the Tall Cloaked Buyer—or the chalk from the Mint! |
+| 10 | Zenon, bluff 2 hint (adds the margin sketch if missing) | **Melo:** Remember the sketch of three owls on Zenon's own desk? Open the Clue button and show him the Three Owls Margin Sketch! |
+| 11 | Zenon, bluff 3 hint (adds the Golden Apple Crest if missing) | **Melo:** Hephaestus found a tiny golden apple on every one of those chaos trinkets! Open the Clue button and show him Eris's Golden Apple Crest! |
+| 12 | Zenon, wrong clue 1 | **Zenon:** Ha! A pretty little clue, but it proves nothing against the Head Astronomer! |
+| 13 | Zenon, wrong clue 2 | **Zenon:** Is that the best you can do? I've seen cleverer reasoning from a sleepy owl! |
+| 14 | Mini-game, intro | **Itaios:** Three stone niches: Craft, Civic Trust and Knowledge! Each owl relic goes home, then we turn the olive-leaf ring, and Athena's Seal goes in the center! |
+| 15 | Mini-game, resume | **Melo:** Welcome back! The vault is still rumbling—let's hurry! |
+| 16 | Mini-game, snap | **Melo:** That one belongs right there! Listen—the rumbling is calming down! |
+| 17 | Mini-game, snap | **Itaios:** Click! A perfect fit. |
+| 18 | Mini-game, wrong | **Melo:** Hmm, not quite! Which of Athena's gifts does that relic stand for? |
+| 19 | Mini-game, wrong | **Itaios:** That relic belongs in a different niche. Let's try another one! |
+| 20 | Mini-game, ring | **Itaios:** The olive-leaf ring is lined up with the three owls! |
+| 21 | Mini-game, seal too early | **Melo:** Not yet! The Seal goes in last—once the three relics and the olive ring are in place. |
+| 22 | Mini-game, help | **Melo:** Here, let me help! Whoosh... right where it belongs. |
+| 23 | Mini-game, help | **Melo:** A little Dryad breeze, and... there! |
+| 24 | Mini-game, complete | **Melo:** The rumbling stopped! Craft, Civic Trust and Knowledge—all in harmony! |
+| 25 | Vault, the scrolls and seeds | **Melo:** Scrolls of craft, medicine and astronomy... and seeds for a thousand new olive trees. Best treasure ever! |
+| 26 | Hint: down to the vault 1 | **Melo:** The secret stairs are open! Zenon must be somewhere down below the Parthenon. |
+| 27 | Hint: down to the vault 2 | **Itaios:** Hector's guards are right behind us. Down the hidden stairs, partner! |
+| 28 | Hint: down to the vault 3 | **Melo:** Go down the hidden stairs beside the Sacred Olive Tree to the Parthenon Vault of Wisdom. |
+| 29 | Hint: up to the sunrise 1 | **Itaios:** The vault is safe and Zenon is on his way to the Archons. Listen—the whole city is celebrating up there! |
+| 30 | Hint: up to the sunrise 2 | **Melo:** The Great Panathenaea is starting! Everyone we helped must be up on the Acropolis by now. |
+| 31 | Hint: up to the sunrise 3 | **Melo:** Climb the stairs in the vault up into the sunrise! |
+| 32 | Hint: the Curtain Call 1 | **Melo:** Look who came to the festival! Let's say hello to all our friends. |
+| 33 | Hint: the Curtain Call 2 | **Itaios:** Meidias, Exekias, Hector, Eleni, Kallias, Philon, Kleon, Thales... even Mother! And what a view from up here! |
+| 34 | Hint: the Curtain Call 3 | **Melo:** When you're ready, click the Sunlit Acropolis Overlook for one last look over Athens. |
+
+Script lines used twice: Hector's doubt and Melo's *"Good thing we didn't come empty-handed!…"* (the arrival and later
+visits, `again`), Itaios's *"Don't panic!…"* (the confession, and talking to Zenon again before the lock is solved),
+Melo's *"Every olive tree in the city…"* (the arrival and the olive tree's `default`), and Melo's last line of the game
+(*"In a city full of clever mortals…"*: the Curtain Call and the hints' `all_done`).
+
+Other text written for Stage 11: the choice labels ("Show him Athena's Olive-Leaf Seal.", "Melo, what should we show
+him?", "We need a moment to think.", "We'll be back soon!"), the hotspot names "Hollow Marble Slab", "High Marble
+Cornice", "Three Owls Harmony Lock", "Scrolls & Eternal Olive Seeds" and "Sunlit Acropolis Overlook", Zenon's alibi,
+the mini-game's title "The Three Owls Harmony Lock" and instructions "Return each owl relic to its niche!", the UI
+texts "Lock pieces: {placed} of {total}", "The vault is in harmony!", "Pick up {name}", "Put {item} in the {name}
+niche", "The {name} niche", "Turn the olive-leaf ring", "Place {item} in the center" and "Point at a niche or a
+relic to learn more!", and THE END's "THE END" and "Return to Title".

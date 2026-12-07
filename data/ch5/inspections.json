@@ -1,0 +1,46 @@
+{
+  "inspections": [
+    {
+      "id": "inspect_zenon_note",
+      "title": "Zenon's Dropped Slate Note",
+      "intro_lines": [
+        [
+          {
+            "line_id": "ch5_inspect_note_0001",
+            "speaker": "itaios",
+            "text": "Potter's Eye time! Zenon's slate is covered in blue-green chalk scribbles... let's see what he was planning.",
+            "pronunciation_notes": {
+              "Zenon": "ZEH-nohn"
+            }
+          }
+        ]
+      ],
+      "complete_lines": [],
+      "details": [
+        {
+          "id": "hs_caryatid_latch",
+          "label": "Caryatid Owl-Latch Diagram",
+          "x": 0.54,
+          "y": 0.42,
+          "radius": 0.13,
+          "clue": "clue_vault_latch",
+          "sets_flag": "ch5_found_vault_latch",
+          "lines": [
+            [
+              {
+                "line_id": "ch5_inspect_note_0002",
+                "speaker": "itaios",
+                "text": "Look at Zenon's sketch! To open the hidden stairs beneath the Parthenon, there's a [b]bronze owl-latch[/b] tucked high up on the marble cornice right above the Caryatid statues! Way too high for me—Melo, you're up!",
+                "pronunciation_notes": {
+                  "Parthenon": "par-theh-NOHN",
+                  "Zenon": "ZEH-nohn"
+                },
+                "direction": "Potter's Eye on Zenon's dropped slate note -> unlocks clue_vault_latch"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "suspects": [
+    {
+      "id": "zenon_mastermind",
+      "name": "Zenon (Mastermind)",
+      "role": "Head Astronomer",
+      "alibi": "Claims he tracked the real thief into the vault to rescue the relics.",
+      "portrait": "zenon",
+      "appears_when": "ch5_met_zenon",
+      "notes": [
+        {
+          "id": "base",
+          "text": "Caught red-handed beneath the Parthenon with all three stolen Athena-owl relics."
+        },
+        {
+          "id": "zenon_confessed",
+          "text": "Confessed to stealing the three owl relics to seek mythical gold; arrested by Hector's guards.",
+          "required_flag": "ch5_zenon_confessed"
+        }
+      ]
+    }
+  ]
+}

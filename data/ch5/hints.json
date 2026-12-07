@@ -1,0 +1,246 @@
+{
+  "objectives": [
+    {
+      "id": "ch5_obj_propylaea",
+      "done_when": "ch5_propylaea_open",
+      "tiers": [
+        [
+          {
+            "line_id": "ch5_hint_0001",
+            "speaker": "melo",
+            "text": "Guard Hector and his squad need undeniable proof that Olympus isn't cursing Athens!",
+            "pronunciation_notes": {
+              "Hector": "EK-tohr"
+            }
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0002",
+            "speaker": "itaios",
+            "text": "Check your satchel for the glowing token Athena gave you on Mount Olympus."
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0003",
+            "speaker": "melo",
+            "text": "Use Athena's Olive-Leaf Seal on Guard Hector at the Propylaea gate.",
+            "pronunciation_notes": {
+              "Propylaea": "proh-pee-LEH-ah",
+              "Hector": "EK-tohr"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ch5_obj_vault_stairs",
+      "done_when": "ch5_vault_stairs_open",
+      "tiers": [
+        [
+          {
+            "line_id": "ch5_hint_0004",
+            "speaker": "melo",
+            "text": "Zenon's blue-green chalk trail stops near Athena's Sacred Olive Tree—let's sense where he went!",
+            "pronunciation_notes": {
+              "Zenon": "ZEH-nohn"
+            }
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0005",
+            "speaker": "itaios",
+            "text": "Use Driada Sense (Tab) near the Sacred Olive Tree, inspect Zenon's dropped slate note, then use Send Melo above the Caryatids.",
+            "pronunciation_notes": {
+              "Zenon": "ZEH-nohn"
+            }
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0006",
+            "speaker": "melo",
+            "text": "Inspect the slate note in Potter's Eye, then click Send Melo on the high marble cornice above the Porch of the Caryatids."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ch5_obj_vault_down",
+      "available_when": "ch5_vault_stairs_open",
+      "done_when": "ch5_met_zenon",
+      "tiers": [
+        [
+          {
+            "line_id": "ch5_hint_0007",
+            "speaker": "melo",
+            "text": "The secret stairs are open! Zenon must be somewhere down below the Parthenon.",
+            "pronunciation_notes": {
+              "Parthenon": "par-theh-NOHN",
+              "Zenon": "ZEH-nohn"
+            }
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0008",
+            "speaker": "itaios",
+            "text": "Hector's guards are right behind us. Down the hidden stairs, partner!",
+            "pronunciation_notes": {
+              "Hector": "EK-tohr"
+            }
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0009",
+            "speaker": "melo",
+            "text": "Go down the hidden stairs beside the Sacred Olive Tree to the Parthenon Vault of Wisdom.",
+            "pronunciation_notes": {
+              "Parthenon": "par-theh-NOHN"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ch5_obj_zenon",
+      "done_when": "ch5_zenon_confessed",
+      "tiers": [
+        [
+          {
+            "line_id": "ch5_hint_0010",
+            "speaker": "itaios",
+            "text": "Zenon is trying to bluff his way out—present clues from your Detective Scroll to break all three of his lies!",
+            "pronunciation_notes": {
+              "Zenon": "ZEH-nohn"
+            }
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0011",
+            "speaker": "melo",
+            "text": "Match each bluff to your clues: his chalk/clay purchase, his Three Owls desk sketch, and Eris's Golden Apple Crest."
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0012",
+            "speaker": "itaios",
+            "text": "Click Present Clue during Zenon's 3 bluffs: (1) Tall Cloaked Buyer or Mint Chalk, (2) Three Owls Sketch, (3) Eris's Golden Apple Crest.",
+            "pronunciation_notes": {
+              "Zenon": "ZEH-nohn"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ch5_obj_vault_lock",
+      "done_when": "ch5_vault_stabilized",
+      "tiers": [
+        [
+          {
+            "line_id": "ch5_hint_0013",
+            "speaker": "melo",
+            "text": "Match each stolen owl relic to Athena's three domains: Craft, Civic Trust, and Knowledge!"
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0014",
+            "speaker": "itaios",
+            "text": "Amphora = Craft, Coin Stamp = Civic Trust, Astrolabe = Knowledge—then place Athena's Seal in the center."
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0015",
+            "speaker": "melo",
+            "text": "Complete the Three Owls Harmony Lock mini-game (or tap Ask Melo for Help if any slot gets tricky)."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ch5_obj_sunrise",
+      "available_when": "ch5_zenon_arrested",
+      "done_when": "ch5_reached_sunrise",
+      "tiers": [
+        [
+          {
+            "line_id": "ch5_hint_0016",
+            "speaker": "itaios",
+            "text": "The vault is safe and Zenon is on his way to the Archons. Listen—the whole city is celebrating up there!",
+            "pronunciation_notes": {
+              "Zenon": "ZEH-nohn"
+            }
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0017",
+            "speaker": "melo",
+            "text": "The Great Panathenaea is starting! Everyone we helped must be up on the Acropolis by now.",
+            "pronunciation_notes": {
+              "Acropolis": "ah-KROH-poh-lees",
+              "Panathenaea": "pah-nah-thee-NEH-ah"
+            }
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0018",
+            "speaker": "melo",
+            "text": "Climb the stairs in the vault up into the sunrise!"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ch5_obj_curtain_call",
+      "done_when": "ch5_complete",
+      "tiers": [
+        [
+          {
+            "line_id": "ch5_hint_0019",
+            "speaker": "melo",
+            "text": "Look who came to the festival! Let's say hello to all our friends."
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0020",
+            "speaker": "itaios",
+            "text": "Meidias, Exekias, Hector, Eleni, Kallias, Philon, Kleon, Thales... even Mother! And what a view from up here!",
+            "pronunciation_notes": {
+              "Hector": "EK-tohr"
+            }
+          }
+        ],
+        [
+          {
+            "line_id": "ch5_hint_0021",
+            "speaker": "melo",
+            "text": "When you're ready, click the Sunlit Acropolis Overlook for one last look over Athens.",
+            "pronunciation_notes": {
+              "Acropolis": "ah-KROH-poh-lees"
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "all_done": [
+    [
+      {
+        "line_id": "ch5_hint_0022",
+        "speaker": "melo",
+        "text": "In a city full of clever mortals and dramatic Olympian gods? Count on it, partner! [greek=let's go]Pame[/greek]!"
+      }
+    ]
+  ]
+}

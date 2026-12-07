@@ -1,0 +1,82 @@
+{
+  "conversation_id": "ch5_erechtheion_arrival",
+  "participants": {
+    "left": "melo",
+    "right": "escort_guard"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_erechtheion_0001",
+        "speaker": "melo",
+        "expression": "surprised",
+        "text": "Whoa... Itaios, stop for a second. Do you feel that? This is [i]the[/i] [b]Sacred Olive Tree of Athena[/b]—the very first [greek=olive tree]elia[/greek] in Athens, the one that sprouted back after the Persian fire!",
+        "set_flag": "ch5_erechtheion_arrived"
+      },
+      {
+        "line_id": "ch5_erechtheion_0002",
+        "speaker": "melo",
+        "expression": "happy",
+        "text": "Every olive tree in the city—even my home tree—comes from her roots!"
+      },
+      {
+        "line_id": "ch5_erechtheion_0003",
+        "speaker": "itaios",
+        "expression": "happy",
+        "text": "I've climbed up to the [b]Acropolis[/b] dozens of times, Melo, but I've never seen it completely empty before sunrise!",
+        "pronunciation_notes": {
+          "Acropolis": "ah-KROH-poh-lees"
+        }
+      },
+      {
+        "line_id": "ch5_erechtheion_0004",
+        "speaker": "itaios",
+        "expression": "happy",
+        "text": "Usually Athens' sacred rocky citadel—the [b]Parthenon[/b], the [b]Erechtheion[/b], and the Temple of Athena Nike—is packed shoulder-to-shoulder!",
+        "pronunciation_notes": {
+          "Erechtheion": "eh-rekh-THEE-ohn",
+          "Parthenon": "par-theh-NOHN"
+        }
+      },
+      {
+        "line_id": "ch5_erechtheion_0005",
+        "speaker": "itaios",
+        "expression": "happy",
+        "text": "Pretty amazing that all these grand marble temples were built using the silver gifts our allies across Greece gave Athens to protect the Aegean!"
+      },
+      {
+        "line_id": "ch5_erechtheion_0006",
+        "speaker": "melo",
+        "expression": "suspicious",
+        "text": "'Gifts'? 'Allies'? [i]'Given'[/i]? Hmm... somehow I feel like the other Greek islands tell that story a little differently."
+      },
+      {
+        "line_id": "ch5_erechtheion_0007",
+        "speaker": "itaios",
+        "expression": "surprised",
+        "text": "Okay, fair point—let's save Delian League politics for Kleon! Look right beside the tree trunk—fresh smudges of [b]blue-green mineral chalk[/b] on the marble!"
+      },
+      {
+        "line_id": "ch5_erechtheion_0008",
+        "speaker": "itaios",
+        "expression": "thinking",
+        "text": "Zenon definitely came through here just minutes ago!",
+        "pronunciation_notes": {
+          "Zenon": "ZEH-nohn"
+        }
+      },
+      {
+        "line_id": "ch5_erechtheion_0009",
+        "speaker": "escort_guard",
+        "expression": "worried",
+        "text": "Strange... there's nowhere to hide up here, boy! Where could the Head Astronomer have vanished?"
+      },
+      {
+        "line_id": "ch5_erechtheion_0010",
+        "speaker": "melo",
+        "expression": "thinking",
+        "text": "Somewhere [i]underground[/i]! Let me tap my [b]Driada Sense[/b]—this ancient tree remembers every footstep!"
+      }
+    ]
+  }
+}

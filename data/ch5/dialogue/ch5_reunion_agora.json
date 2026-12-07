@@ -1,0 +1,23 @@
+{
+  "conversation_id": "ch5_reunion_agora",
+  "participants": {
+    "left": "itaios",
+    "right": "eleni"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_reunion_agora_0001",
+        "speaker": "eleni",
+        "expression": "happy",
+        "text": "The [greek]Herma[/greek] is quiet, the square is booming, and customers are lined up around the block! [greek=thank you]Efcharisto[/greek], kids!"
+      },
+      {
+        "line_id": "ch5_reunion_agora_0002",
+        "speaker": "sarpedon",
+        "expression": "happy",
+        "text": "Free figs for life, Itaios!"
+      }
+    ]
+  }
+}

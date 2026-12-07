@@ -1,0 +1,17 @@
+{
+  "conversation_id": "ch5_reunion_hector",
+  "participants": {
+    "left": "itaios",
+    "right": "hector"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_reunion_hector_0001",
+        "speaker": "hector",
+        "expression": "happy",
+        "text": "Athens owes you both a debt of honor! And a Guard always keeps his word—one honey cake for the bravest [greek=tree nymph]Driada[/greek] in Greece!"
+      }
+    ]
+  }
+}

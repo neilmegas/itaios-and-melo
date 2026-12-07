@@ -1,0 +1,10 @@
+{
+  "items": [
+    {
+      "id": "item_zenon_slate_note",
+      "name": "Zenon's Chalk Note",
+      "description": "A dropped slate fragment dusted with blue-green chalk showing a hidden bronze owl-latch above the Caryatids.",
+      "icon": "zenon_slate_note"
+    }
+  ]
+}

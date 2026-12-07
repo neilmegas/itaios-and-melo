@@ -133,5 +133,15 @@
     "name": "Eris",
     "blip": "npc",
     "blip_pitch": 1.45
+  },
+  "escort_guard": {
+    "name": "Escort Guard",
+    "blip": "npc",
+    "blip_pitch": 0.92
+  },
+  "guards": {
+    "name": "Guards",
+    "blip": "npc",
+    "blip_pitch": 0.85
   }
 }

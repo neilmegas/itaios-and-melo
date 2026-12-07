@@ -1,0 +1,37 @@
+{
+  "conversation_id": "ch5_vault_gift",
+  "participants": {
+    "left": "itaios",
+    "right": "zenon"
+  },
+  "nodes": {
+    "start": [
+      {
+        "line_id": "ch5_vault_gift_0002",
+        "speaker": "zenon",
+        "expression": "surprised",
+        "text": "Wait... [i]that's[/i] the legendary Gift of the Gods?! Old scrolls of craft... and [b]olive seeds[/b]?! No gold?! No secret power?!",
+        "direction": "Trembling stops; warm golden light reveals ancient scrolls of Athenian craft, medicine, and astronomy plus a crystal amphora of glowing eternal olive seeds!"
+      },
+      {
+        "line_id": "ch5_vault_gift_0003",
+        "speaker": "itaios",
+        "expression": "happy",
+        "text": "That's the real gift of Athena, Zenon—wisdom, craft, and knowledge meant to be shared with everyone in Athens, not locked away for one person.",
+        "pronunciation_notes": {
+          "Zenon": "ZEH-nohn"
+        }
+      },
+      {
+        "line_id": "ch5_vault_gift_0004",
+        "speaker": "escort_guard",
+        "expression": "happy",
+        "text": "Come along, Citizen Zenon. The [greek]Archons[/greek] will want a long word with you—right after we return these treasures! [greek=let's go]Pame[/greek] up into the sunrise!",
+        "set_flag": "ch5_zenon_arrested",
+        "pronunciation_notes": {
+          "Zenon": "ZEH-nohn"
+        }
+      }
+    ]
+  }
+}

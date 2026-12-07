@@ -1,0 +1,145 @@
+{
+  "minigames": [
+    {
+      "id": "ch5_three_owls_lock",
+      "scene": "AcropolisVaultMiniGame",
+      "title": "The Three Owls Harmony Lock",
+      "instructions": "Return each owl relic to its niche!",
+      "sets_flag": "ch5_vault_stabilized",
+      "consumes_item": "item_athena_seal",
+      "follow_up_conversation": "ch5_vault_gift",
+      "settings": {
+        "relics": [
+          {
+            "id": "amphora",
+            "name": "Grand Panathenaic Amphora",
+            "domain": "Craft",
+            "picture": "amphora"
+          },
+          {
+            "id": "coin_stamp",
+            "name": "Silver Owl Coin Stamp",
+            "domain": "Civic Trust",
+            "picture": "coin_stamp"
+          },
+          {
+            "id": "astrolabe",
+            "name": "Bronze Astrolabe",
+            "domain": "Knowledge",
+            "picture": "astrolabe"
+          }
+        ],
+        "tray_order": [
+          "astrolabe",
+          "amphora",
+          "coin_stamp"
+        ],
+        "seal_item": "item_athena_seal",
+        "ring_steps": 8,
+        "ring_start": 3,
+        "help_order": [
+          "amphora",
+          "coin_stamp",
+          "astrolabe",
+          "ring",
+          "seal"
+        ]
+      },
+      "lines": {
+        "intro": [
+          [
+            {
+              "line_id": "ch5_mg_vault_0001",
+              "speaker": "itaios",
+              "text": "Three stone niches: Craft, Civic Trust and Knowledge! Each owl relic goes home, then we turn the olive-leaf ring, and Athena's Seal goes in the center!"
+            }
+          ]
+        ],
+        "resume": [
+          [
+            {
+              "line_id": "ch5_mg_vault_0002",
+              "speaker": "melo",
+              "text": "Welcome back! The vault is still rumbling—let's hurry!"
+            }
+          ]
+        ],
+        "snap": [
+          [
+            {
+              "line_id": "ch5_mg_vault_0003",
+              "speaker": "melo",
+              "text": "That one belongs right there! Listen—the rumbling is calming down!"
+            }
+          ],
+          [
+            {
+              "line_id": "ch5_mg_vault_0004",
+              "speaker": "itaios",
+              "text": "Click! A perfect fit."
+            }
+          ]
+        ],
+        "wrong": [
+          [
+            {
+              "line_id": "ch5_mg_vault_0005",
+              "speaker": "melo",
+              "text": "Hmm, not quite! Which of Athena's gifts does that relic stand for?"
+            }
+          ],
+          [
+            {
+              "line_id": "ch5_mg_vault_0006",
+              "speaker": "itaios",
+              "text": "That relic belongs in a different niche. Let's try another one!"
+            }
+          ]
+        ],
+        "ring": [
+          [
+            {
+              "line_id": "ch5_mg_vault_0007",
+              "speaker": "itaios",
+              "text": "The olive-leaf ring is lined up with the three owls!"
+            }
+          ]
+        ],
+        "seal_early": [
+          [
+            {
+              "line_id": "ch5_mg_vault_0008",
+              "speaker": "melo",
+              "text": "Not yet! The Seal goes in last—once the three relics and the olive ring are in place."
+            }
+          ]
+        ],
+        "help": [
+          [
+            {
+              "line_id": "ch5_mg_vault_0009",
+              "speaker": "melo",
+              "text": "Here, let me help! Whoosh... right where it belongs."
+            }
+          ],
+          [
+            {
+              "line_id": "ch5_mg_vault_0010",
+              "speaker": "melo",
+              "text": "A little Dryad breeze, and... there!"
+            }
+          ]
+        ],
+        "complete": [
+          [
+            {
+              "line_id": "ch5_mg_vault_0011",
+              "speaker": "melo",
+              "text": "The rumbling stopped! Craft, Civic Trust and Knowledge—all in harmony!"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}
