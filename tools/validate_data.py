@@ -19,7 +19,9 @@ It checks:
 - flags that are checked somewhere but never set by anything (a warning: a dead end);
 - chapter.json's finale and start_items, and the open_ending line key (Stage 11);
 - data/achievements.json (Stage 6): unique IDs, text, store API names and each trigger (its flags,
-  stat names and chapters), and the required text of data/ui/settings.json and title_screen.json.
+  stat names and chapters), and the required text of data/ui/settings.json and title_screen.json;
+- project.godot: the six autoloads registered as global singletons at res://src/autoload/<name>.gd, in
+  order, with no class_name in their scripts, and run/main_scene set to a scene that exists.
 
 Errors make the exit code 1. Warnings are printed but do not fail. Python 3.10+, standard library only.
 """
@@ -1043,6 +1045,94 @@ def check_achievement_trigger(trigger: object, here: str) -> None:
             R.error(here, "counts %s of %s, but data/%s/%s.json does not exist" % (of, chapter, chapter, of))
 
 
+# --- Project settings --------------------------------------------------------------
+
+PROJECT_FILE = ROOT / "project.godot"
+# The global singletons, in the order Godot must load them (CLAUDE.md section 4, src/autoload/README.md).
+# Each one's script is src/autoload/<name>.gd.
+AUTOLOADS = ["GameState", "AudioManager", "SaveManager", "DialogueManager", "AchievementManager", "SceneRouter"]
+MAIN_SCENE = "res://scenes/ui/TitleScreen.tscn"
+
+
+def read_project_settings(path: Path) -> dict[str, dict[str, str]]:
+    """The key=value lines of project.godot, by section. Values stay raw text (quotes included)."""
+    sections: dict[str, dict[str, str]] = {}
+    current = ""
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        header = re.match(r"\[([^\]]+)\]\s*$", raw)
+        if header:
+            current = header.group(1)
+            sections.setdefault(current, {})
+            continue
+        match = re.match(r"([A-Za-z0-9_/.]+)=(.*)$", raw)
+        if match:
+            sections.setdefault(current, {})[match.group(1)] = match.group(2)
+    return sections
+
+
+def check_project_settings() -> None:
+    """project.godot registers every autoload and sets the main scene (CLAUDE.md sections 0, 3 and 4).
+
+    Without the autoloads, Godot cannot compile any script that names one, and the Output panel fills
+    with hundreds of 'Identifier "AudioManager" not declared in the current scope' parse errors.
+    """
+    where = rel(PROJECT_FILE)
+    if not PROJECT_FILE.exists():
+        R.error(where, "is missing: open the folder that holds the repository's project.godot in Godot")
+        return
+    sections = read_project_settings(PROJECT_FILE)
+
+    autoloads = sections.get("autoload")
+    if autoloads is None:
+        R.error(where, "has no [autoload] section, so none of %s is registered and every script that "
+                       "uses one fails with 'Identifier ... not declared in the current scope'" % ", ".join(AUTOLOADS))
+        autoloads = {}
+    for name in AUTOLOADS:
+        expected = '"*res://src/autoload/%s.gd"' % name
+        value = autoloads.get(name)
+        if value is None:
+            if "autoload" in sections:
+                R.error(where, "autoload %s is not registered, so every script that uses it fails with "
+                               "'Identifier \"%s\" not declared in the current scope'" % (name, name))
+        elif value != expected:
+            hint = ""
+            if not value.startswith('"*'):
+                hint = (" (without the '*' it is not a global variable: tick its Global Variable box in"
+                        " Project Settings > Globals > Autoload)")
+            elif "uid://" in value:
+                hint = " (Godot 4.3, the minimum version, has no script UIDs, so it needs the res:// path)"
+            R.error(where, "autoload %s is %s, but must be %s%s" % (name, value, expected, hint))
+        if not (ROOT / "src" / "autoload" / ("%s.gd" % name)).exists():
+            R.error(where, "autoload %s needs src/autoload/%s.gd, which does not exist" % (name, name))
+    registered = [name for name in autoloads if name in AUTOLOADS]
+    if set(registered) == set(AUTOLOADS) and registered != AUTOLOADS:
+        R.error(where, "the autoloads are in the order %s, but must be %s" % (", ".join(registered), ", ".join(AUTOLOADS)))
+    for name in autoloads:
+        if name not in AUTOLOADS:
+            R.warn(where, "autoload %s is not one of the game's singletons (CLAUDE.md section 4)" % name)
+    for script in sorted((ROOT / "src" / "autoload").glob("*.gd")):
+        if script.stem not in AUTOLOADS:
+            R.warn(rel(script), "is in src/autoload/, but is not one of the game's singletons (CLAUDE.md section 4)")
+        elif re.search(r"^class_name\b", script.read_text(encoding="utf-8"), re.M):
+            R.error(rel(script), "an autoload must not declare class_name: it clashes with the autoload's name")
+
+    main_scene = sections.get("application", {}).get("run/main_scene", "")
+    scene_path = main_scene[1:-1] if main_scene.startswith('"') and main_scene.endswith('"') else main_scene
+    if scene_path.startswith("uid://"):
+        owners = [s for s in sorted((ROOT / "scenes").rglob("*.tscn"))
+                  if 'uid="%s"' % scene_path in s.read_text(encoding="utf-8").split("\n", 1)[0]]
+        scene_path = "res://" + rel(owners[0]) if owners else ""
+        if not owners:
+            R.error(where, "run/main_scene is %s, which no scene in scenes/ has, so F5 cannot start the game" % main_scene)
+            return
+    if scene_path == "":
+        R.error(where, "run/main_scene is not set, so F5 asks for a main scene (it should be %s)" % MAIN_SCENE)
+    elif not (ROOT / scene_path[len("res://"):]).exists():
+        R.error(where, "run/main_scene is %s, which does not exist (it should be %s)" % (scene_path, MAIN_SCENE))
+    elif scene_path != MAIN_SCENE:
+        R.warn(where, "run/main_scene is %s; the game starts on the title screen, %s" % (scene_path, MAIN_SCENE))
+
+
 # --- Room scenes -------------------------------------------------------------------
 
 def parse_tscn_nodes(path: Path) -> list[dict]:
@@ -1258,6 +1348,7 @@ def main() -> int:
     elif not achievements.exists():
         R.warn(rel(achievements), "does not exist, so the game has no achievements")
 
+    check_project_settings()
     check_room_scenes()
 
     for kind, entry_id, where in I.refs:
