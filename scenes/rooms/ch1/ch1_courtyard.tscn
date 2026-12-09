@@ -290,7 +290,7 @@ position = Vector2(300, 224)
 script = ExtResource("4_npc")
 npc_id = "exekias"
 facing_left = true
-frame_size = Vector2i(31, 76)
+frame_size = Vector2i(36, 90)
 
 [node name="Blockout" type="Node2D" parent="ForegroundProps" groups=["blockout"]]
 

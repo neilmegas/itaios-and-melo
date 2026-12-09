@@ -189,7 +189,7 @@ position = Vector2(290, 246)
 script = ExtResource("4_npc")
 npc_id = "pegasus"
 facing_left = true
-frame_size = Vector2i(97, 100)
+frame_size = Vector2i(115, 118)
 hide_when_flag = "!ch3_pegasus_summoned"
 
 [node name="Shrine" type="Node2D" parent="YSortEntities" groups=["blockout"]]

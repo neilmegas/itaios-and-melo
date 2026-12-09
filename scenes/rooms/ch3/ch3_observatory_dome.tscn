@@ -194,7 +194,7 @@ script = ExtResource("4_npc")
 npc_id = "eudoxus"
 facing_left = true
 hide_when_flag = "ch3_eudoxus_left"
-frame_size = Vector2i(26, 64)
+frame_size = Vector2i(30, 72)
 
 [node name="StarTable" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(240, 222)

@@ -14,6 +14,10 @@ extends Control
 ## The right-hand frame mirrors real art so both characters face the middle.
 ## A missing file shows AssetLoader's labelled placeholder (never mirrored, so the
 ## label stays readable).
+##
+## Layout (Stage 13): the portrait is a child of the frame, anchored to fill it
+## inside the frame's 2 px border, and the frame clips it. So the portrait can never
+## be drawn outside its own frame, whatever size or position the frame is given.
 
 const PORTRAIT_SIZE := Vector2i(64, 64)
 const BORDER := 2
@@ -55,22 +59,31 @@ func _ready() -> void:
 	custom_minimum_size = Vector2(frame_size.x, frame_size.y + PLATE_HEIGHT + PLATE_GAP)
 	size = custom_minimum_size
 
+	# The frame sits under the name plate at its exact pixel size (68x68), and
+	# clips what is inside it.
 	_frame = TextureRect.new()
 	_frame.name = "Frame"
 	_frame.texture = PixelUI.make_portrait_frame(PORTRAIT_SIZE)
-	_frame.position = Vector2(0, PLATE_HEIGHT + PLATE_GAP)
+	_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_frame.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	_frame.clip_contents = true
+	_frame.custom_minimum_size = Vector2(frame_size)
 	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_frame)
+	_frame.position = Vector2(0, PLATE_HEIGHT + PLATE_GAP)
+	_frame.size = Vector2(frame_size)
 
+	# The portrait fills the frame inside its border, kept square and centred.
 	_atlas = AtlasTexture.new()
 	_portrait = TextureRect.new()
 	_portrait.name = "Portrait"
 	_portrait.texture = _atlas
-	_portrait.position = Vector2(BORDER, BORDER)
-	_portrait.size = Vector2(PORTRAIT_SIZE)
-	_portrait.stretch_mode = TextureRect.STRETCH_KEEP
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.add_child(_portrait)
+	_portrait.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_set_bob(0)
 
 	_plate = PanelContainer.new()
 	_plate.name = "NamePlate"
@@ -95,7 +108,7 @@ func _process(delta: float) -> void:
 	if _frame_count > 1:
 		_set_strip_frame(beat)
 	else:
-		_portrait.position.y = BORDER - beat  # 1 px bob for single-frame art
+		_set_bob(beat)  # 1 px bob for single-frame art
 
 
 ## Shows [param speaker_id] with [param display_name] on the plate and the given
@@ -122,7 +135,7 @@ func show_character(speaker_id: String, display_name: String, expression: String
 	_frame_count = maxi(1, floori(float(_strip.get_width()) / float(PORTRAIT_SIZE.x)))
 	_portrait.flip_h = mirror_art and is_real_art
 	_set_strip_frame(0)
-	_portrait.position.y = BORDER
+	_set_bob(0)
 
 
 ## Hides the frame (nobody on this side).
@@ -168,7 +181,16 @@ func set_talking(talking: bool) -> void:
 	if _atlas != null and _strip != null:
 		_set_strip_frame(0)
 	if _portrait != null:
-		_portrait.position.y = BORDER
+		_set_bob(0)
+
+
+## Places the portrait inside the frame's border, raised [param lift] pixels
+## (the talking bob of single-frame art). Offsets only: the anchors do the rest.
+func _set_bob(lift: int) -> void:
+	_portrait.offset_left = BORDER
+	_portrait.offset_right = -BORDER
+	_portrait.offset_top = BORDER - lift
+	_portrait.offset_bottom = -BORDER - lift
 
 
 func _set_strip_frame(index: int) -> void:

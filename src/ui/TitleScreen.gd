@@ -16,6 +16,10 @@ extends Node
 ## art/ui/ui_title_logo.png when it exists, otherwise the title in text.
 ## Itaios and Melo stand either side of the menu once both have idle art (equal
 ## partners, CLAUDE.md section 6); until then neither is shown.
+## Stage 13: every panel and dialog sits in a full-screen dim with a
+## CenterContainer, so it is always centred and whole at any window size, and the
+## menu buttons have the warm parchment, terracotta and bronze look
+## (PixelUI.style_menu_button). Enter in the name box starts the adventure.
 
 const TEXT_PATH := "res://data/ui/title_screen.json"
 const TEXT_KEYS: PackedStringArray = [
@@ -29,18 +33,22 @@ const TEXT_KEYS: PackedStringArray = [
 const MUSIC_PATH := "res://audio/music/mus_title.ogg"
 const LOGO_PATH := "res://art/ui/ui_title_logo.png"
 const PARTNER_IDLE_PATH := "res://art/characters/%s/%s_idle.png"
-const PARTNER_FRAME := Vector2i(48, 64)
+const PARTNER_FRAME := Vector2i(52, 70)
 const ACTION_BACK := &"pause_menu"
 const LOGO_FONT_SIZE := 26
 const SUBTITLE_FONT_SIZE := 9
 const MENU_FONT_SIZE := 10
+const MENU_BUTTON_SIZE := Vector2(128, 21)
 const SMALL_FONT_SIZE := 8
 const PANEL_TITLE_FONT_SIZE := 11
 const PANEL_FONT_SIZE := 9
 const NAME_FONT_SIZE := 10
 const MESSAGE_SECONDS := 3.5
-const PROFILES_SCROLL_SIZE := Vector2i(330, 240)
-const SLOT_ROW_SIZE := Vector2(290, 46)
+const PROFILES_SCROLL_SIZE := Vector2i(320, 236)
+const PROFILES_MARGIN := 20
+const SLOT_ROW_SIZE := Vector2(280, 46)
+## The dialogs' size. Their text wraps at this width, so a dialog never grows
+## wider and always fits the 480x270 screen (Stage 13).
 const DIALOG_SIZE := Vector2(236, 74)
 const LOGO_COLOR := Color("ffd45e")
 const LOGO_OUTLINE := Color("2a1a12")
@@ -128,7 +136,15 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed(ACTION_BACK) or SceneRouter.is_transitioning():
+	if SceneRouter.is_transitioning():
+		return
+	# Enter (or keypad Enter) anywhere in the name dialog confirms it, even when the
+	# name box is not being edited (Godot 4.4+ LineEdits can lose edit mode).
+	if _name_dialog.visible and _is_enter(event):
+		_confirm_name()
+		get_viewport().set_input_as_handled()
+		return
+	if not event.is_action_pressed(ACTION_BACK):
 		return
 	if _confirm_dialog.visible:
 		_close_confirm()
@@ -234,6 +250,7 @@ func _setup_menu() -> void:
 		var button: Button = entry[0]
 		button.text = _ui_text[String(entry[1])]
 		PixelUI.style_menu_button(button, MENU_FONT_SIZE)
+		button.custom_minimum_size = MENU_BUTTON_SIZE
 		button.pressed.connect(entry[2])
 	for label: Label in [_last_adventure, _version, _message]:
 		label.add_theme_font_size_override("font_size", SMALL_FONT_SIZE)
@@ -321,18 +338,23 @@ func _on_quit_pressed() -> void:
 
 func _build_profiles() -> void:
 	_profiles = _make_dim("Profiles")
+	# A fixed-size holder in the centre: the scroll fills it, the column sits inside
+	# its margins. Anchors, not pixel positions, so it is centred at any size.
+	var holder := Control.new()
+	holder.name = "ScrollHolder"
+	holder.custom_minimum_size = Vector2(PROFILES_SCROLL_SIZE)
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_center_of(_profiles).add_child(holder)
 	var scroll := TextureRect.new()
 	scroll.texture = PixelUI.make_scroll(PROFILES_SCROLL_SIZE)
-	scroll.position = (Vector2(480, 270) - Vector2(PROFILES_SCROLL_SIZE)) * 0.5
-	scroll.position = scroll.position.round()
+	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scroll.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_profiles.add_child(scroll)
+	holder.add_child(scroll)
 	var column := VBoxContainer.new()
-	column.position = scroll.position + Vector2(20, 20)
-	column.size = Vector2(PROFILES_SCROLL_SIZE) - Vector2(40, 40)
+	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, PROFILES_MARGIN)
 	column.add_theme_constant_override("separation", 3)
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
-	_profiles.add_child(column)
+	holder.add_child(column)
 	_profiles_title = _make_label("", PANEL_TITLE_FONT_SIZE, PixelUI.TERRACOTTA_DARK)
 	_profiles_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_profiles_title)
@@ -483,8 +505,9 @@ func _build_name_dialog() -> void:
 	_name_dialog = _make_dim("NameDialog")
 	var box := _make_dialog_box(_name_dialog)
 	var column := box.get_child(0) as VBoxContainer
-	_name_title = _make_label("", PANEL_FONT_SIZE, PixelUI.TERRACOTTA_DARK)
+	_name_title = _make_label("", PANEL_FONT_SIZE, PixelUI.TERRACOTTA_DARK, true)
 	_name_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_name_title.custom_minimum_size = Vector2(DIALOG_SIZE.x - 16, 0)
 	column.add_child(_name_title)
 	_name_edit = LineEdit.new()
 	_name_edit.max_length = SaveManager.MAX_NAME_LENGTH
@@ -500,6 +523,7 @@ func _build_name_dialog() -> void:
 	_name_edit.add_theme_stylebox_override("normal", PixelUI.make_box(PixelUI.CREAM, PixelUI.INK, Vector4i(4, 1, 4, 1)))
 	_name_edit.add_theme_stylebox_override("focus", PixelUI.make_box(Color(0, 0, 0, 0), PixelUI.TERRACOTTA, Vector4i(4, 1, 4, 1)))
 	_name_edit.text_submitted.connect(func(_text: String) -> void: _confirm_name())
+	_name_edit.gui_input.connect(_on_name_edit_gui_input)
 	column.add_child(_name_edit)
 	var buttons := _make_button_row(column)
 	_name_ok = _make_dialog_button(buttons, "name_start_button", _confirm_name, true)
@@ -518,6 +542,8 @@ func _ask_name(slot: int, rename: bool, current_name: String = "") -> void:
 	_set_focusable(_menu, false)
 	_name_dialog.visible = true
 	_name_edit.grab_focus()
+	if _name_edit.has_method("edit"):
+		_name_edit.call("edit")  # Godot 4.4+: start typing at once
 	_name_edit.caret_column = _name_edit.text.length()
 
 
@@ -538,6 +564,20 @@ func _confirm_name() -> void:
 	if not _starting:
 		_show_message(_ui_text["load_failed"])
 		_show_main()
+
+
+## Enter or keypad Enter in the name box starts the adventure (or saves the new
+## name), whether or not the box is in edit mode.
+func _on_name_edit_gui_input(event: InputEvent) -> void:
+	if _is_enter(event):
+		_name_edit.accept_event()
+		_confirm_name()
+
+
+static func _is_enter(event: InputEvent) -> bool:
+	var key := event as InputEventKey
+	return key != null and key.pressed and not key.echo and not key.alt_pressed \
+			and (key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER)
 
 
 func _close_name_dialog() -> void:
@@ -595,24 +635,35 @@ func _close_confirm() -> void:
 
 # --- Small helpers --------------------------------------------------------------
 
-## A full-screen dim that takes every click, added on top of the title.
+## A full-screen dim that takes every click, added on top of the title, with a
+## full-screen CenterContainer inside it (child 0) that centres whatever goes in it.
 func _make_dim(node_name: String) -> ColorRect:
 	var dim := ColorRect.new()
 	dim.name = node_name
 	dim.color = Color(0.047, 0.055, 0.118, 0.72)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	_root.add_child(dim)
+	var center := CenterContainer.new()
+	center.name = "Center"
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dim.add_child(center)
 	return dim
 
 
-## A centred parchment box with a column inside (child 0).
+## The CenterContainer inside a dim made by [method _make_dim].
+func _center_of(dim: Control) -> CenterContainer:
+	return dim.get_child(0) as CenterContainer
+
+
+## A centred parchment box with a column inside (child 0). Its content is kept
+## narrower than [constant DIALOG_MAX_SIZE], so the box always fits the screen.
 func _make_dialog_box(parent: Control) -> PanelContainer:
 	var box := PanelContainer.new()
 	box.add_theme_stylebox_override("panel", PixelUI.make_box(PixelUI.PARCHMENT, PixelUI.INK, Vector4i(8, 6, 8, 6)))
 	box.custom_minimum_size = DIALOG_SIZE
-	box.position = ((Vector2(480, 270) - DIALOG_SIZE) * 0.5).round()
-	parent.add_child(box)
+	_center_of(parent).add_child(box)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 5)
 	column.alignment = BoxContainer.ALIGNMENT_CENTER

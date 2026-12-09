@@ -208,7 +208,7 @@ position = Vector2(202, 229)
 position = Vector2(72, 236)
 script = ExtResource("4_npc")
 npc_id = "mother"
-frame_size = Vector2i(30, 72)
+frame_size = Vector2i(36, 85)
 
 [node name="BowlTable" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(210, 172)

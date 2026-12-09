@@ -171,14 +171,14 @@ position = Vector2(82, 237)
 position = Vector2(194, 208)
 script = ExtResource("4_npc")
 npc_id = "zeus"
-frame_size = Vector2i(50, 86)
+frame_size = Vector2i(59, 101)
 
 [node name="Hera" type="Node2D" parent="YSortEntities"]
 position = Vector2(262, 208)
 script = ExtResource("4_npc")
 npc_id = "hera"
 facing_left = true
-frame_size = Vector2i(40, 82)
+frame_size = Vector2i(48, 97)
 
 [node name="Eris" type="Node2D" parent="YSortEntities"]
 position = Vector2(392, 236)
@@ -186,7 +186,7 @@ script = ExtResource("4_npc")
 npc_id = "eris"
 facing_left = true
 hide_when_flag = "ch4_eris_banished"
-frame_size = Vector2i(61, 80)
+frame_size = Vector2i(72, 94)
 
 [node name="BanquetTable" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(240, 202)

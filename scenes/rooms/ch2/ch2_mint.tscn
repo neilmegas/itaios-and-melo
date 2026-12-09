@@ -174,7 +174,7 @@ position = Vector2(312, 233)
 position = Vector2(100, 234)
 script = ExtResource("4_npc")
 npc_id = "kallias"
-frame_size = Vector2i(36, 76)
+frame_size = Vector2i(43, 90)
 
 [node name="Anvil" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(300, 208)

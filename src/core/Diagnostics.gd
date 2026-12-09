@@ -112,7 +112,7 @@ func _build_world() -> void:
 	background.texture = AssetLoader.load_texture(BACKGROUND)
 	add_child(background)
 
-	# Equal partners: same 48x64 canvas, side by side, left of the background's
+	# Equal partners: same 52x70 canvas, side by side, left of the background's
 	# centred label so it stays readable. Melo floats a little higher.
 	_add_sprite("Itaios", ITAIOS_STANDEE, Vector2(64, 128))
 	_melo = _add_sprite("Melo", MELO_STANDEE, Vector2(120, 124))

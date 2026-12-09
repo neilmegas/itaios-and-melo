@@ -31,7 +31,7 @@ const FONT_EXTENSIONS := ["ttf", "otf", "woff2", "woff"]
 ## Default placeholder canvas per art folder (see the art canvas table in CLAUDE.md).
 const DEFAULT_SIZES := {
 	"res://art/backgrounds/": Vector2i(480, 270),
-	"res://art/characters/": Vector2i(48, 64),
+	"res://art/characters/": Vector2i(52, 70),
 	"res://art/portraits/": Vector2i(64, 64),
 	"res://art/items/": Vector2i(24, 24),
 	"res://art/ui/": Vector2i(16, 16),

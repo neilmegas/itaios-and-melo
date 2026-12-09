@@ -259,15 +259,15 @@ ROOMS = [
 ]
 
 # Sprite sheets: the figures in reading order, each with its height in game pixels at
-# depth scale 1.0 (props such as spears included). Adults are about 76 px, so they stand
-# a head taller than the partners' 64 px canvas, and in proportion to the furniture
-# painted in the room backgrounds.
+# depth scale 1.0 (props such as spears included). Since Stage 13 adults are about 90 px,
+# a third of the 480x270 room's height at mid-floor (where the depth scale is 1.0), and
+# the partners' 70 px canvas is about 75-80% of that (CLAUDE.md section 28).
 SPRITE_SHEETS = {
-    "sprites_ch1_npcs_sheet": [("mother", 72), ("meidias", 76), ("hector", 84), ("exekias", 76), ("sarpedon", 74)],
-    "sprites_ch2_npcs_sheet": [("eleni", 72), ("kallias", 76), ("philon", 76), ("kleon", 78), ("argos", 34)],
-    "sprites_ch3_npcs_sheet": [("thales", 78), ("kleobulina", 74), ("zenon", 80), ("eudoxus", 64), ("pegasus", 100)],
-    "sprites_ch4_olympians_a": [("hermes", 78), ("apollo", 82), ("hephaestus", 80), ("aphrodite", 80)],
-    "sprites_ch4_olympians_b": [("athena", 84), ("zeus", 86), ("hera", 82), ("eris", 80)],
+    "sprites_ch1_npcs_sheet": [("mother", 85), ("meidias", 90), ("hector", 99), ("exekias", 90), ("sarpedon", 87)],
+    "sprites_ch2_npcs_sheet": [("eleni", 85), ("kallias", 90), ("philon", 90), ("kleon", 92), ("argos", 40)],
+    "sprites_ch3_npcs_sheet": [("thales", 92), ("kleobulina", 87), ("zenon", 94), ("eudoxus", 72), ("pegasus", 118)],
+    "sprites_ch4_olympians_a": [("hermes", 92), ("apollo", 97), ("hephaestus", 94), ("aphrodite", 94)],
+    "sprites_ch4_olympians_b": [("athena", 99), ("zeus", 101), ("hera", 97), ("eris", 94)],
 }
 
 EXPRESSIONS = ["neutral", "happy", "surprised", "thinking", "worried", "suspicious"]
@@ -645,8 +645,8 @@ def _stairs(bg: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarray:
 # Itaios and Melo have no sprite sheet, so their in-world idle sprites are cut from the
 # store capsule painting, where both stand full length (CLAUDE.md section 27). The cut uses
 # OpenCV's GrabCut with hand-placed hints (boxes in the capsule's 480x270 pixels): "fg" is
-# surely the character, "bg" surely not. Both are drawn at one scale on the shared 48x64
-# canvas (section 6), feet on the bottom row.
+# surely the character, "bg" surely not. Both are drawn at one scale on the shared
+# PARTNER_CANVAS (section 6), feet on the bottom row.
 PARTNERS = {
     "melo": dict(
         rect=(78, 12, 240, 258),
@@ -657,12 +657,13 @@ PARTNERS = {
             (162, 232, 174, 258), (132, 124, 150, 138)]),
     "itaios": dict(
         rect=(214, 6, 332, 258),
-        fg=[(250, 20, 300, 70), (236, 80, 282, 200), (294, 92, 326, 122), (234, 205, 248, 250), (268, 205, 282, 250)],
-        bg=[(250, 186, 262, 244), (214, 96, 226, 112), (214, 140, 224, 258), (226, 15, 243, 75), (285, 135, 332, 175),
+        fg=[(250, 20, 300, 70), (236, 80, 282, 190), (294, 92, 326, 122), (234, 205, 243, 250), (268, 205, 282, 250)],
+        bg=[(250, 186, 262, 244), (244, 219, 263, 245), (246, 245, 263, 251), (214, 96, 226, 112), (214, 140, 224, 258), (226, 15, 243, 75), (285, 135, 332, 175),
             (284, 176, 332, 258)],
         keep_blue=(280, 66, 302, 96)),  # the magnifying glass's lens is pale blue
 }
-PARTNER_SCALE = 64 / 250  # capsule pixels to sprite pixels, the same for both partners
+PARTNER_SCALE = 70 / 244  # capsule pixels to sprite pixels, the same for both: Itaios (244 tall) fills the canvas
+PARTNER_CANVAS = (52, 70)  # Stage 13: was 48x64
 
 
 def import_partners(raw: Path) -> None:
@@ -704,7 +705,7 @@ def import_partners(raw: Path) -> None:
         figure = Image.fromarray(rgba, "RGBA")
         figure = figure.crop(figure.getbbox())
         small = shrink(figure, (round(figure.width * PARTNER_SCALE), round(figure.height * PARTNER_SCALE)))
-        save(on_canvas(small, (48, 64), anchor="bottom"), f"characters/{name}/{name}_idle.png")
+        save(on_canvas(small, PARTNER_CANVAS, anchor="bottom"), f"characters/{name}/{name}_idle.png")
 
 
 # Stand-ins made from art the pack does have, for things it has none of (CLAUDE.md

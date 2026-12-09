@@ -5,8 +5,9 @@ extends CanvasLayer
 ## (overlays, CLAUDE.md section 3).
 ##
 ## Opening and closing:
-## - Closed, only a thin lip shows at the bottom edge. Point at it to open the bar;
-##   it slides away again shortly after the mouse leaves.
+## - Closed, the bar is fully below the screen (Stage 13: nothing peeks in).
+##   Pointing at the bottom edge where it waits (an invisible strip, the "lip")
+##   slides it open; it slides away again shortly after the mouse leaves.
 ## - Clicking the satchel icon, or pressing I, pins it open (again to unpin).
 ## - It pops open for a moment whenever a new item arrives.
 ##
@@ -31,7 +32,8 @@ const SLOT_COUNT := 10
 const SLOT_SIZE := 24
 const SLOT_GAP := 3
 const BAR_HEIGHT := 32
-## Pixels of the bar that stay visible at the bottom edge while it is closed.
+## Height of the invisible strip at the bottom edge that opens the closed bar.
+## Nothing of the bar is drawn there (Stage 13; it used to peek in 5 px).
 const LIP_HEIGHT := 5
 const ICON_POSITION := Vector2(6, 7)
 const ARROW_WIDTH := 7
@@ -82,6 +84,7 @@ var _slide_tween: Tween
 var _icon_texture: Texture2D
 
 @onready var _bar: Control = $Bar
+@onready var _lip: Control = $Lip
 @onready var _info: PanelContainer = $Info
 @onready var _info_label: Label = $Info/Text
 
@@ -91,6 +94,8 @@ func _ready() -> void:
 	_bar.size = Vector2(_bar_width(), BAR_HEIGHT)
 	_bar.draw.connect(_draw_bar)
 	_bar.gui_input.connect(_on_bar_gui_input)
+	_lip.gui_input.connect(_on_bar_gui_input)
+	_lip.size = Vector2(_bar.size.x, LIP_HEIGHT)
 	_info.visible = false
 	_place_bar(false)
 	GameState.inventory_changed.connect(_on_inventory_changed)
@@ -106,8 +111,7 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if not visible:
 		return
-	var mouse := get_viewport().get_mouse_position()
-	var over := _bar.get_global_rect().grow(3.0 if _open else 0.0).has_point(mouse)
+	var over := is_mouse_over()
 	if over:
 		_close_timer = CLOSE_DELAY
 		if not _open:
@@ -160,9 +164,15 @@ func get_hovered_item() -> String:
 	return _item_in_slot(_hovered_slot)
 
 
-## True if the mouse is over the bar (open or as the closed lip).
+## True if the mouse is over the open bar, or over the strip where the closed bar
+## waits (the lip).
 func is_mouse_over() -> bool:
-	return visible and _bar.get_global_rect().has_point(get_viewport().get_mouse_position())
+	if not visible:
+		return false
+	var mouse := get_viewport().get_mouse_position()
+	if _open:
+		return _bar.get_global_rect().grow(3.0).has_point(mouse)
+	return _lip.get_global_rect().has_point(mouse)
 
 
 ## True while the bar is slid open.
@@ -255,7 +265,9 @@ func _item_in_slot(slot: int) -> String:
 func _place_bar(animate: bool) -> void:
 	var screen := get_viewport().get_visible_rect().size
 	var x := floorf((screen.x - _bar.size.x) * 0.5)
-	var y := screen.y - (BAR_HEIGHT if _open else LIP_HEIGHT)
+	var y := screen.y - BAR_HEIGHT if _open else screen.y  # closed: fully off screen
+	_lip.position = Vector2(x, screen.y - LIP_HEIGHT)
+	_lip.mouse_filter = Control.MOUSE_FILTER_IGNORE if _open else Control.MOUSE_FILTER_STOP
 	if _slide_tween != null and _slide_tween.is_valid():
 		_slide_tween.kill()
 	if not animate:

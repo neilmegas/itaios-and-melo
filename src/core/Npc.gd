@@ -16,8 +16,9 @@ extends Node2D
 @export var npc_id: String = ""
 ## Facing left at the start (art faces right).
 @export var facing_left: bool = false
-## Size of one animation frame. NPCs share the partners' 48x64 by default.
-@export var frame_size: Vector2i = Vector2i(48, 64)
+## Size of one animation frame: the NPC's own sprite size (Stage 12). The default
+## is the partners' 52x70 canvas.
+@export var frame_size: Vector2i = Vector2i(52, 70)
 ## Hidden while this flag condition holds ("!flag" = hidden until it is set).
 ## Empty = always shown. Hide its Hotspot with the same flag. (Stage 7)
 @export var hide_when_flag: String = ""

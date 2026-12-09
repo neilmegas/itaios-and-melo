@@ -11,8 +11,8 @@ stop and ask.
 
 | | |
 |---|---|
-| Current stage | **Stage 12, art integration: complete, run in Godot** (see §15 and §27): the owner's 77 generated pictures are wired into the game. Every room has its painting (all 27 rooms re-laid to match it, so they are now 480 wide and none scrolls), every character stands as a painted sprite with procedural breathing, talking nods and walking bob, every speaker has a portrait, every item and clue has an icon, the five close-ups, the flashback panels and the title picture are in, and the five mini-games use painted parts. `tools/import_raw_art.py` made the 153 files in `art/` from them; `raw_gpt_assets/` is gone. Before that: **Stage 11, Full Chapter 5 and the game's ending: complete, run in Godot** (see §15 and §26): "The Acropolis & The Great Panathenaea" in four rooms on the Acropolis, built from the owner's QA'd script and JSON pack, with the Three Owls Harmony Lock mini-game, a sunrise festival where every returning friend can be talked to, and the **THE END** screen with **Return to Title** (no credits roll). Chapter 4's banner now leads into it, and Athena's Olive-Leaf Seal comes along. Chapters 1–4 (§22–§25) are unchanged. Stage 11 ran in Godot 4.3: the whole of Chapter 5, from Chapter 4's banner to THE END and back to the title, plays with no red errors. Chapter 4 itself has still not been played through live (§12). |
-| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. (Its two-room Chapter 1 slice was replaced in Stage 7.) Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. Stage 7 (§22): **Chapter 1, "The Case of the Backwards Stamp", plays from start to finish** in seven blockout rooms, from Itaios's House to the Dipylon Gate, with the owner's script and placeholder art. The engine gained arrival cutscenes, item trades, Driada Sense discoveries, conditional Present Clue targets and NPCs who leave a room. Stage 8 (§23): **Chapter 2, "The Voice of the Herma", plays from start to finish** in five blockout rooms around the Agora, with the Agora Pipe mini-game (`AgoraPipeMiniGame`). The Chapter Complete banner gained **On to Chapter N!**, the City Map shows only the current chapter's rooms, and an item used on a mini-game hotspot can say its lines first. Stage 9 (§24): **Chapter 3, "The Backwards Sundial & The Sky Dome", plays from start to finish** in six blockout rooms, with the Constellation Dome mini-game (`ConstellationDomeMiniGame`). Hotspots gained `show_when_flag`, and the banner can name the next chapter before it is built (`next_title`). Stage 10 (§25): **Chapter 4, "The Court of Mount Olympus", is built from start to finish** in five blockout rooms, with the Olympian Crest Lock mini-game (`OlympianSymbolsMiniGame`). A conversation line can open a Potter's Eye close-up or a mini-game once the conversation ends (`open_inspection`, `open_minigame`). Stage 11 (§26): **Chapter 5, "The Acropolis & The Great Panathenaea", plays from start to finish** in four blockout rooms, with the Three Owls Harmony Lock (`AcropolisVaultMiniGame`), and ends the game with the **THE END** screen (`TheEnd`, opened by a line's `open_ending`). A chapter can bring earlier items along (`start_items`) and be the game's last (`finale`). |
+| Current stage | **Stage 13, fixes from the owner's Godot 4.7.2 test: complete, run in Godot 4.3 and 4.7.2** (see §15 and §28): the title screen says **Blame the Gods!**, its menu buttons are bronze-framed parchment, and every window on it (the name box, Profiles, Settings) is centred by a full-screen dim and a CenterContainer; Enter in the name box starts the adventure. Every character is drawn bigger: adults are 85–101 pixels, about a third of the room's height at mid-floor, and the partners' canvas is 52×70, about three quarters of an adult. The depth scale runs from 0.86 to 1.14. Portraits are anchored inside their frames, and the closed satchel bar is fully off screen. Walking, hovering and talking got more procedural motion, all in whole pixels: a stride bob and squash, a 1-pixel lean and Melo's wing flutter. Before that: **Stage 12, art integration: complete, run in Godot** (see §15 and §27): the owner's 77 generated pictures are wired into the game. Every room has its painting (all 27 rooms re-laid to match it, so they are now 480 wide and none scrolls), every character stands as a painted sprite with procedural breathing, talking nods and walking bob, every speaker has a portrait, every item and clue has an icon, the five close-ups, the flashback panels and the title picture are in, and the five mini-games use painted parts. `tools/import_raw_art.py` made the 153 files in `art/` from them; `raw_gpt_assets/` is gone. Before that: **Stage 11, Full Chapter 5 and the game's ending: complete, run in Godot** (see §15 and §26): "The Acropolis & The Great Panathenaea" in four rooms on the Acropolis, built from the owner's QA'd script and JSON pack, with the Three Owls Harmony Lock mini-game, a sunrise festival where every returning friend can be talked to, and the **THE END** screen with **Return to Title** (no credits roll). Chapter 4's banner now leads into it, and Athena's Olive-Leaf Seal comes along. Chapters 1–4 (§22–§25) are unchanged. Stage 11 ran in Godot 4.3: the whole of Chapter 5, from Chapter 4's banner to THE END and back to the title, plays with no red errors. Chapter 4 itself has still not been played through live (§12). |
+| Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. (Its two-room Chapter 1 slice was replaced in Stage 7.) Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. Stage 7 (§22): **Chapter 1, "The Case of the Backwards Stamp", plays from start to finish** in seven blockout rooms, from Itaios's House to the Dipylon Gate, with the owner's script and placeholder art. The engine gained arrival cutscenes, item trades, Driada Sense discoveries, conditional Present Clue targets and NPCs who leave a room. Stage 8 (§23): **Chapter 2, "The Voice of the Herma", plays from start to finish** in five blockout rooms around the Agora, with the Agora Pipe mini-game (`AgoraPipeMiniGame`). The Chapter Complete banner gained **On to Chapter N!**, the City Map shows only the current chapter's rooms, and an item used on a mini-game hotspot can say its lines first. Stage 9 (§24): **Chapter 3, "The Backwards Sundial & The Sky Dome", plays from start to finish** in six blockout rooms, with the Constellation Dome mini-game (`ConstellationDomeMiniGame`). Hotspots gained `show_when_flag`, and the banner can name the next chapter before it is built (`next_title`). Stage 10 (§25): **Chapter 4, "The Court of Mount Olympus", is built from start to finish** in five blockout rooms, with the Olympian Crest Lock mini-game (`OlympianSymbolsMiniGame`). A conversation line can open a Potter's Eye close-up or a mini-game once the conversation ends (`open_inspection`, `open_minigame`). Stage 11 (§26): **Chapter 5, "The Acropolis & The Great Panathenaea", plays from start to finish** in four blockout rooms, with the Three Owls Harmony Lock (`AcropolisVaultMiniGame`), and ends the game with the **THE END** screen (`TheEnd`, opened by a line's `open_ending`). A chapter can bring earlier items along (`start_items`) and be the game's last (`finale`). Stage 13 (§28): centred title-screen windows and Enter in the name box, bigger characters, portraits anchored in their frames, the satchel bar hidden when closed, and a livelier pixel-safe walk, hover and talk. |
 | Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot (in Itaios's House since Stage 7), **Continue** picks up the last game. Chapter 2 starts from Chapter 1's banner (**On to Chapter 2!**, Stage 8), Chapter 3 from Chapter 2's (**On to Chapter 3!**, Stage 9), Chapter 4 from Chapter 3's (**On to Chapter 4!**, Stage 10), and Chapter 5 from Chapter 4's (**On to Chapter 5!**, Stage 11). Chapter 5 ends with THE END, whose **Return to Title** goes back to the title screen. A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
 | Engine target | Godot **4.3** stable (minimum), GL Compatibility renderer. Also checked in **4.7.2** stable (the owner's editor): every script compiles and every scene runs with no red errors (§13 Q96) |
 
@@ -73,7 +73,8 @@ All of these are set in `project.godot`:
 - Sprite, character and camera positions are whole pixels. Base classes round them.
 - Never rotate or scale pixel art by non-integer amounts. Flipping is fine.
   - **Exception: character depth scaling** (owner-approved in Stage 1). Characters (Itaios, Melo, later NPCs)
-    scale with depth, from 0.78 at the back wall to 1.05 in the foreground by default (§16). The scale is snapped so
+    scale with depth, from 0.86 at the back wall to 1.14 in the foreground by default (§16; 0.78 and 1.05 before Stage
+    13, §28). The scale is snapped so
     the drawn height is always a whole number of pixels, and filtering stays Nearest. Backgrounds, props and UI never scale.
 - Imported PNGs use Godot's default 2D import: Lossless, no mipmaps. Never use VRAM compression on pixel art.
 
@@ -285,7 +286,7 @@ ID (IDs are unique across chapters), so it is `zenon_mastermind`, with Zenon's p
 **Melodeia, "Melo"** (data ID `melo`): a curly honey-blonde fairy Dryad with olive-leaf wings who floats gracefully beside Itaios. Melo is equal-partner-sized, never a tiny sidekick sprite.
 
 **Equal-partner rules:**
-- **Same in-world canvas.** Both use the same sprite canvas (default 48×64) and similar visible height. Melo floats with a gentle bob that moves in whole pixels.
+- **Same in-world canvas.** Both use the same sprite canvas (52×70 since Stage 13, 48×64 before, §28) and similar visible height. Melo floats with a gentle bob that moves in whole pixels.
 - **Identical dialogue portrait frames.** Both frames have the same size (64×64 canvas), border, name plate and text size. Neither frame is ever larger, smaller or lower in priority.
   - **Speaking state** (owner-approved in Stage 3): the frame that is listening dims slightly while the speaker's frame
     animates. The dim is the same for every character, so Itaios dims when Melo talks exactly as Melo dims when he talks.
@@ -298,7 +299,7 @@ ID (IDs are unique across chapters), so it is `zenon_mastermind`, with Zenon's p
 | Folder | Canvas |
 |---|---|
 | `art/backgrounds/` | 480×270 (scrolling rooms are wider; height stays 270) |
-| `art/characters/` | 48×64 per frame |
+| `art/characters/` | 52×70 per frame for the partners (Stage 13); every NPC at its own size (§28) |
 | `art/portraits/` | 64×64 |
 | `art/items/` | 24×24 |
 | `art/ui/` | 16×16 grid |
@@ -456,7 +457,8 @@ In use since Stage 6 (§21):
 - `toggle_fullscreen` (F11, Alt+Enter) is handled by `SaveManager` everywhere (title screen, menus, rooms, Diagnostics),
   and the choice is remembered in `settings.cfg`.
 - On the title screen, `pause_menu` (Esc) closes the open dialog or the Profiles panel. `ui_up` / `ui_down` /
-  `ui_accept` move between and press buttons; Enter in the name box starts the adventure.
+  `ui_accept` move between and press buttons; Enter in the name box starts the adventure (since Stage 13 also in
+  Godot 4.4 and later, where the name box keeps Enter for itself, §28).
 
 In use since Stage 11 (§20, §26):
 - **The Three Owls Harmony Lock:** drag a relic or the seal with the left mouse button, or click it and then click a
@@ -800,8 +802,10 @@ entry, and that entry (or key) is skipped.
   - [ ] The things painted into a room that stay visible after they are taken (§13 Q88) get "after" paintings or
         their own prop pictures.
   - [ ] The art that disagrees with the data (§13 Q91) is redrawn, or the data and lines are changed to match.
-  - [ ] Walking and flying strips for the partners (`itaios_walk_side.png`, `melo_fly_side.png`, 48×64 frames) are
+  - [ ] Walking and flying strips for the partners (`itaios_walk_side.png`, `melo_fly_side.png`, 52×70 frames) are
         drawn, or the owner accepts their still pose with the procedural bob (§13 Q94).
+  - [ ] The owner checks the Stage 13 title screen, its windows and the DialogueBox on Windows and macOS (§13 Q100).
+  - [ ] The owner decides the game's name (§13 Q97).
   - [ ] The Stage 12 room layouts (480 wide, §13 Q87) are played through chapter by chapter, and the blockouts are
         redrawn to match them or retired.
   - [ ] A Readable font is chosen and its license allows bundling (`art/ui/ui_font_readable.ttf`, §13 Q32), or the owner
@@ -1129,7 +1133,8 @@ entry, and that entry (or key) is skipped.
 94. **One still pose per character.** The pack has one standing pose per character and no sheets with several frames,
     so nothing could be sliced into animations: every character breathes, nods while talking and bobs while walking in
     code (§27). NPCs are drawn at their own sizes: adults 72–86 pixels tall (a head taller than the partners' 64),
-    Eudoxus 64, Argos 43×34 and Pegasus 97×100 (§13 Q60). Only Itaios and Melo have all six expressions; every other
+    Eudoxus 64, Argos 43×34 and Pegasus 97×100 (§13 Q60). *Stage 13* made everyone bigger: adults 85–101, the partners
+    70, Eudoxus 72, Argos 51×40 and Pegasus 115×118 (§28). Only Itaios and Melo have all six expressions; every other
     speaker shows the neutral face for every expression. Should the artist draw walk and fly strips (at least for the
     partners), two-frame talking portraits and more NPC expressions? Are the NPC sizes right?
 95. **Store art in the game.** The pack's `steam_capsule_art.png` is kept as `art/ui/store_capsule.png` (480×270; it is
@@ -1141,6 +1146,35 @@ entry, and that entry (or key) is skipped.
     do this. It changes nothing else, and the game runs the same. Godot 4.3, the minimum version (§3), does not use
     them. Commit them (and raise the minimum version to 4.4 or later), or leave them out of commits while 4.3 is the
     minimum?
+97. **"Blame the Gods!"** Stage 13 changed only the title screen's heading (`title` in `data/ui/title_screen.json`).
+    The window title and the project name (`application/config/name`, "Itaios & Melo"), the save folder
+    (`ItaiosAndMelo`), the store pages, `EXPORT_GUIDE.md` and this file keep the old name. Is "Blame the Gods!" the game's
+    new name everywhere (for example "Blame the Gods! An Itaios & Melo Mystery")? The save folder should stay as it is,
+    or existing saves would be lost.
+98. **How big the characters are.** The request asked for "roughly 1.5×–1.7×" and also for adults at 30–35% of the
+    room's height with the partners at 75–80% of an adult. Stage 13 followed the percentages: adults are 85–101 pixels
+    (31–37% of 270, median 92) and Itaios is 70 (76% of the median adult; Melo 67, and she hovers 13 above the floor).
+    With the depth scale also raised (0.86–1.14, so mid-floor is 1.0 instead of about 0.92), adults look about 1.3× and
+    the partners about 1.2× as big on screen as in Stage 12. A literal 1.5× would put adults at 37–43% of the room and
+    make the crowd scenes (the Propylaea, the Panathenaea) overlap heavily. Bigger still?
+99. **Pixel-safe animation.** The owner chose pixel-safe motion over real rotation and squash (Stage 13): the lean is
+    the upper body shifting 1 pixel, the squash and stretch repeat or leave out one row at the waist, and Melo's wings
+    are a slice of her art that moves 0–2 pixels. Nothing is rotated or resampled, so §2 and §3 are unchanged. Keep it,
+    or allow a real-rotation exception for the walk lean?
+100. **The bugs Stage 13 could not see.** The owner saw portraits overlapping their frames and dialogs cut off in Godot
+    4.7.2. On Linux, in Godot 4.3 and 4.7.2, at every window size tried, neither showed. The layouts were rebuilt anyway
+    (anchors, CenterContainers, the portrait inside its frame with `clip_contents`), so they cannot drift. Please check
+    them again on Windows and macOS.
+101. **Windows taller than 180.** The request suggested at most about 320×180 for a window on the title screen. The name
+    box is 236×74, but Profiles (320×236) and Settings (316×262) need their height for three slots and for every setting.
+    Both fit inside 480×270 with a margin and are centred. Should they scroll instead, to stay under 180?
+102. **The hidden satchel.** The closed bar is now fully off screen (no strip peeks in at the bottom). Pointing at the
+    bottom edge below it still slides it open, and I, or an item arriving, opens it too. Should there be a small visible
+    tab so new players find it?
+103. **Arrival spots moved.** With bigger characters, some arrivals put Melo or Itaios behind an NPC, so Stage 13 moved
+    them (§28 lists them): the Agora from the Bouleuterion, the Stoa Poikile, the Sky-Forge, the Erechtheion from the
+    vault, the Propylaea (Pegasus stands a little further back), the Parthenon Vault (the escort guards stand behind the
+    partners) and the Panathenaea. Are those places right?
 
 ---
 
@@ -1186,6 +1220,9 @@ At the end of **every** stage:
 > stand where the painting shows them rather than where the Stage 7–11 steps describe (§13 Q87). The steps still work:
 > hover with the mouse, or press **Tab**, to find each thing. Some painted items stay in the picture after they are
 > taken (§13 Q88). To see the blockouts again, move the `art` folder out of the project.
+>
+> **Since Stage 13,** the title says **Blame the Gods!** instead of "Itaios & Melo", every character is bigger, and in a
+> few rooms the partners arrive a little to one side of where they did (§28). The steps still work as written.
 
 - [x] **Stage 0: Foundation** (project setup only, no gameplay)
   - **Delivered:**
@@ -3180,12 +3217,112 @@ At the end of **every** stage:
   20. **Data check:** `python3 tools/validate_data.py` ends with `0 error(s), 0 warning(s)`.
   21. **Re-running the tool** (only with a copy of the raw pictures): see §27.
 
+- [x] **Stage 13: Fixes from the owner's Godot 4.7.2 test** (the title screen, character scale, dialogue portraits and
+  animation)
+  - Built on Stage 12. No data text, conversation, story step or hotspot changed, except the title screen's heading.
+  - **Owner decisions in the request:**
+    - Title screen: centre every window (the name box, Profiles, Settings) with a full-screen dim and a CenterContainer,
+      no hard-coded offsets; fit them inside 480×270; Enter in the name box confirms; the title becomes **"Blame the
+      Gods!"**; warm parchment, terracotta and bronze menu buttons. (`project.godot` was already 480×270,
+      `canvas_items`, `keep`.)
+    - Bigger characters in every room: adults about 30–35% of the room's height at mid-floor, Itaios and Melo about
+      75–80% of an adult, feet anchored at the bottom centre.
+    - Dialogue portraits inside their frames (full rect with a 2–3 px margin, keep aspect, clipped), both shown, the
+      speaker lit and the listener dimmed; the closed satchel bar must not peek into the bottom edge.
+    - Procedural animation for single-frame art. Asked during the stage, the owner chose **pixel-safe** motion over real
+      rotation and squash (§13 Q99): a 1-pixel lean, squash and stretch by repeating or leaving out one row, and Melo's
+      wing flutter as a slice of her art that moves 0–2 pixels. So §2 and §3 stay as they are.
+  - **Delivered** (§28 has the details):
+    - **Title screen** (`TitleScreen.gd` / `.tscn`, `data/ui/title_screen.json`): "Blame the Gods!"; every dialog and
+      the Profiles panel sit in a CenterContainer inside their dim; the name box (236×74) wraps its question; Enter (or
+      keypad Enter) in it starts the adventure in Godot 4.3 and 4.7.2. The partners stand beside the menu at their new
+      size.
+    - **Menu buttons** (`PixelUI.style_menu_button()`, new `make_menu_button_box()`): a parchment plate in a bronze
+      bevel with an ink outline, notched corners and a terracotta line; honey-gold with terracotta text when pointed at;
+      pressed sinks; disabled fades. The five title-menu buttons use it; the smaller buttons inside the windows keep
+      their Stage 6 gold style.
+    - **Settings menu** (`SettingsMenu.tscn`): Dim → CenterContainer → a 316×262 holder with the scroll and its content.
+      `SettingsMenu.gd` is unchanged.
+    - **Bigger characters:** `tools/import_raw_art.py` made the 26 character sprites again, larger (adults 85–101 px, the
+      partners on a 52×70 canvas), straight from the raw pictures, so nothing is scaled up at run time. Every NPC's
+      `frame_size` in the 23 rooms that have NPCs follows its sprite. The depth scale is now 0.86 at the back and 1.14 at
+      the front (`BaseRoom`), so mid-floor is 1.0. Melo hovers 13 px up and 39 px to the side. The import tool's hints
+      for Itaios were fixed, so the painting's floor no longer shows between his legs.
+    - **Arrival spots** moved in seven rooms, so nobody arrives hidden behind an NPC (§13 Q103).
+    - **Portraits** (`PortraitFrame.gd`): the picture is a child of its frame, anchored to the full rect inside the
+      border, keeping its aspect, and the frame clips it. The talking bob moves its anchors. Both frames stay one script.
+    - **Satchel** (`ItemSatchel.gd` / `.tscn`): the closed bar is fully off screen; a new invisible 5-px `Lip` control
+      at the bottom edge opens it.
+    - **Animation** (`CharacterSprite.gd`, rewritten; `Melo.tscn`): a stride that follows the distance walked (the
+      whole figure rises 1 px every other quarter step, the hips squash and stretch), a 1-px lean into the walk, a
+      talking bounce, the breathing of Stage 12, and Melo's wing flutter (faster while flying). Every move is in whole
+      pixels; nothing is rotated or resampled. The public functions are unchanged.
+  - **Choices made in this stage** (please confirm or change; see §13 Q97–Q103):
+    - Only the title screen's heading says "Blame the Gods!".
+    - The sizes follow the percentages, not the literal 1.5–1.7×.
+    - Profiles and Settings are taller than 180 to fit their rows.
+    - The closed satchel has no visible tab.
+  - **How it was verified:** this stage **ran in the official Godot 4.3 and 4.7.2 builds** (Linux, GL Compatibility on
+    a virtual display), with real mouse and key events:
+    - Both versions: the title screen, the name box (Enter starts the game), the replace question, Profiles and Settings
+      were screenshotted and are centred; the satchel opens at the bottom edge and closes again; the Detective Scroll,
+      the Chapter Complete banner and THE END show their portraits inside the frames; no script errors.
+    - Godot 4.3, on a fresh import: all 103 scripts and scenes load with no errors.
+    - Godot 4.7.2: all 27 rooms screenshotted and checked by eye; the arrivals through the doors of the seven changed
+      rooms shot again; a walk across Itaios's House recorded frame by frame and zoomed in, to see the stride, the
+      squash, the lean and the wing flutter. A script checked every entry marker against every NPC, and that every entry
+      marker is on its floor and clear of obstacles.
+    - `python3 tools/validate_data.py`: **105 files, 0 errors, 0 warnings**. With `--assets`, the same missing art as
+      in Stage 12 (the shoppers' portrait and the 11 achievement pictures), and the sounds.
+    - **Not reproduced:** the portraits overlapping their frames and the cut-off dialogs the owner saw did not show on
+      Linux at any window size (§13 Q100). The layouts were rebuilt anyway.
+    - **Not yet tried:** Windows, macOS, a real mouse, Retina screens, gamepads and an exported build.
+
+  **Manual test: about 15 minutes. Open the project in Godot 4.3+ and press F5.**
+
+  *The title screen*
+
+  1. The title says **Blame the Gods!** in gold. The five buttons are parchment plates in bronze frames; pointing at one
+     turns it honey-gold with terracotta letters. Itaios and Melo stand either side of the menu (Melo bobs).
+  2. Click **New Adventure**. The picture dims and the name box sits in the middle of the screen, nothing cut off. Type a
+     name and press **Enter**: the adventure starts (no need to click **Start!**).
+  3. Later, go back to the title (Esc, **Title screen**). **Profiles** and **Settings** each open in the middle of the
+     screen over a dim; Esc closes them. Drag the window's corner, or press F11: they stay centred.
+
+  *Bigger characters and their motion*
+
+  4. In Itaios's House, Mother is about a third as tall as the room, and Itaios about three quarters as tall as her.
+  5. Mother's conversation: both portraits sit inside their frames. The one listening is dimmer. While Mother's line
+     types, her figure in the room bounces gently.
+  6. Click the floor far to the left, then far to the right. Itaios rises a pixel every other step, his hips dip, and
+     his upper body leans a pixel into the walk; he turns to face the way he goes. Melo follows a moment later, floats
+     up and down, and her wings flutter (faster while she flies).
+  7. Stand still for a few seconds: everyone breathes, each at their own pace.
+  8. No strip shows at the bottom of the screen. Move the mouse to the very bottom edge, in the middle: the satchel
+     slides up. Move away: it slides down again. **I** pins it open.
+
+  *A tour*
+
+  9. Press **F9** and type `room ch5_propylaea`: Pegasus stands on the left and the partners in front of him. Try
+     `room ch5_panathenaea_sunrise`, `room ch5_parthenon_vault` and `room ch4_sky_forge`: nobody is hidden behind
+     someone else.
+  10. Press **J**, then **Suspects**: the portrait sits inside its frame. Type `chapter` in the console: the banner's
+      two portraits sit inside their frames.
+  11. **Output panel:** yellow `AssetLoader: missing …` lines only, and **no red** (except the Chapter 1 lines of §13
+      Q55, if you played them).
+
+  *Optional checks*
+
+  12. **Data check:** `python3 tools/validate_data.py` ends with `0 error(s), 0 warning(s)`.
+  13. **Re-running the art tool** (only with a copy of the raw pictures): see §27; it makes the Stage 13 sizes.
+
 ### Next stage (proposed, waiting for the owner's go-ahead)
-- **Stage 13, polish for release (every chapter is built, and its art is in):**
+- **Stage 14, polish for release (every chapter is built, and its art is in):**
   - The owner's answers to §13 Q1 (store SDKs), Q28 / Q34 (after the banner), Q32 (Readable font), Q37–Q45
     (Chapter 1), Q46–Q55 (Chapter 2, and the 25 long Chapter 1 lines), Q56–Q65 (Chapter 3), Q66–Q75 (Chapter 4),
-    Q76–Q86 (Chapter 5 and the ending) and Q87–Q95 (the art).
-  - Every chapter played through with the Stage 12 room layouts, and fixes for anything that stands in the wrong place.
+    Q76–Q86 (Chapter 5 and the ending), Q87–Q95 (the art) and Q97–Q103 (Stage 13).
+  - Every chapter played through with the Stage 12 room layouts and the Stage 13 sizes, and fixes for anything that
+    stands in the wrong place.
   - Chapter 4 played through live in Godot (Stage 10's steps), and fixes for anything it finds.
   - Splitting the 25 long Chapter 1 lines (§13 Q55), so a full playthrough logs no red errors.
   - A Pause menu (Resume, Settings, Detective Scroll, Title screen) on layer 40, if wanted instead of Esc opening Settings.
@@ -3195,12 +3332,12 @@ At the end of **every** stage:
 
 ---
 
-## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–12)
+## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–13)
 
 **Making a room.** Scene → *New Inherited Scene* from `scenes/core/BaseRoom.tscn`, save it as `scenes/rooms/chN/<room_id>.tscn`, then set:
 - `room_id`. The background loads from `art/backgrounds/bg_<room_id>.png`, or from `background_path` if set. The room also needs an entry in `data/chN/rooms.json` (§10) before doors and the City Map can reach it.
 - `room_size`. This is only used while the background art is missing; real art sets the size itself. Wider than 480 = a scrolling room.
-- `scale_at_top` and `scale_at_bottom` (defaults 0.78 and 1.05).
+- `scale_at_top` and `scale_at_bottom` (defaults 0.86 and 1.14 since Stage 13; 0.78 and 1.05 before).
 - `arrival_conversation_id` and `arrival_condition` (Stage 7): a conversation that starts by itself once the room has
   faded in, while the flag condition holds, for example `ch1_arrest` with `!ch1_saw_arrest`. Let the conversation set
   that flag, so it plays once. A room run on its own with F6 starts it too.
@@ -3210,7 +3347,7 @@ At the end of **every** stage:
 | `Background` | Nothing; BaseRoom loads it. Placeholder geometry goes in a child node in the **`blockout` group**. It shows only while the background art is missing, and hides the checkerboard. Since Stage 8, a blockout prop listed in a hotspot's `linked_visuals` stays hidden while the hotspot's `hide_when_flag` holds, also when the room reloads (`BaseRoom.is_blockout_shown()`). Since Stage 9 it also stays hidden until the hotspot's `show_when_flag` holds. A blockout may animate itself with an `AnimationPlayer` (Chapter 3's study lamps and Chapter 4's forge fire flicker), because it holds no art. Since Stage 12, a story change the painting cannot show is an `ArtProp` under `Background/ArtProps` (§27): it draws a painted picture over the painting while its `show_when_flag` holds, and nothing while the blockout shows. |
 | `WalkableArea` | Draw the floor **outline** in its NavigationPolygon. Add a `NavigationObstacle2D` child (with *Affect Navigation Mesh* on) over each piece of furniture on the floor. BaseRoom re-bakes the floor on load, so it never goes stale. |
 | `DepthBounds/TopY`, `BottomY` | Put TopY where the floor meets the back wall and BottomY at the front edge of the floor. Only their y matters. |
-| `YSortEntities` | Itaios, Melo, NPCs, and props people can walk behind. Each prop's origin goes at its base on the floor. An NPC is a `Node2D` with `src/core/Npc.gd` and its `npc_id` set, with its origin at the feet (art: `art/characters/<npc_id>/<npc_id>_idle.png`). Since Stage 7 its `hide_when_flag` hides it while a flag condition holds, for someone who leaves after a cutscene; hide its hotspot with the same flag. Start the condition with `!` for someone who arrives later (Chapter 3's Pegasus: `!ch3_pegasus_summoned`). Its `frame_size` (default 48×64) is the art's frame size; Pegasus is 96×72 (§13 Q60). Since Stage 12 each NPC's `frame_size` is its painted sprite's size (adults 72–86 tall, Pegasus 97×100, §27, §13 Q94). |
+| `YSortEntities` | Itaios, Melo, NPCs, and props people can walk behind. Each prop's origin goes at its base on the floor. An NPC is a `Node2D` with `src/core/Npc.gd` and its `npc_id` set, with its origin at the feet (art: `art/characters/<npc_id>/<npc_id>_idle.png`). Since Stage 7 its `hide_when_flag` hides it while a flag condition holds, for someone who leaves after a cutscene; hide its hotspot with the same flag. Start the condition with `!` for someone who arrives later (Chapter 3's Pegasus: `!ch3_pegasus_summoned`). Its `frame_size` (default 52×70 since Stage 13, 48×64 before) is the art's frame size; Pegasus is 96×72 (§13 Q60). Since Stage 12 each NPC's `frame_size` is its painted sprite's size (adults 72–86 tall, Pegasus 97×100, §27, §13 Q94); since Stage 13 adults are 85–101 tall and Pegasus 115×118 (§28). |
 | `ForegroundProps` | Things always in front of the characters. |
 | `Hotspots` | `Area2D` nodes with `src/core/Hotspot.gd` and a collision shape. Set `hotspot_id` (it must exist in `rooms.json`), `interaction_type` and `walk_marker_offset` (where Itaios stands, or where Melo flies for `MELO_REACH`; the editor draws it as a dashed line and a dot). The other properties are in §17. A `TALK` hotspot with a `conversation_id` starts that conversation (§18). |
 | `EntryMarkers` | One `EntryMarker` per way in. `Default` is used for the City Map, the console and fresh starts; add one named after each neighbouring room ID for its door. Tick `facing_left` to have the partners look left on arrival. |
@@ -3218,7 +3355,7 @@ At the end of **every** stage:
 
 **Characters.**
 - `Itaios.walk_to(target_pos, callback)` and `Melo.fly_to(target_pos, callback)`: a new call (or `Itaios.stop()`, or `Melo.follow()`) cancels the previous callback. This is how clicking elsewhere cancels a queued interaction.
-- Both use `CharacterSprite`, so they share the same 48×64 canvas, the same shadow and the same depth curve. Melo's node is the floor point she hovers above, so her depth and draw order match Itaios's when she is beside him.
+- Both use `CharacterSprite`, so they share the same 52×70 canvas (48×64 before Stage 13), the same shadow and the same depth curve. Melo's node is the floor point she hovers above, so her depth and draw order match Itaios's when she is beside him.
 - Body positions stay exact. Only the drawn art snaps to whole pixels, so slow walking stays smooth.
 - Characters move in `_process`, not `_physics_process`, so 120 Hz and 144 Hz screens stay smooth. NavigationAgent2D only plans the path.
 - Process order each frame: Itaios (0), then Melo (1, she follows his new position), then BaseRoom (10), then the camera (11). Nothing lags a frame behind.
@@ -3341,6 +3478,7 @@ It reports duplicate IDs and unknown items as red errors.
 
 **ItemSatchel (layer 30).**
 - A slim terracotta-and-parchment bar at the bottom middle. It slides up when the mouse touches its lip and when an item arrives. Press I (or click the bag icon) to pin it open.
+  Since Stage 13 the closed bar is fully off screen, and the lip is an invisible 5-pixel strip along the bottom edge below it (`ItemSatchel.is_mouse_over()`, §28).
 - Ten 24×24 slots, with scroll arrows if there are more items. Hovering a slot shows the item's name and description.
 - Left-click an item to hold it on the cursor. Click it again, click an empty slot, or right-click to put it back.
 - Click a held item onto another item to combine them (`combinations.json`), or hear a fallback line if they don't combine.
@@ -3918,7 +4056,9 @@ Statistics (`AchievementManager.record(stat, key)`; with a key, each key counts 
 - **Art:** `art/backgrounds/bg_title.png` (480×270) replaces the painted backdrop. `art/ui/ui_title_logo.png` (up to 300×64)
   replaces the text logo. `art/characters/<id>/<id>_idle.png` for **both** partners puts them beside the menu (first
   frame; Melo bobs).
-- **Music:** `audio/music/mus_title.ogg`. Text: `data/ui/title_screen.json`.
+- **Music:** `audio/music/mus_title.ogg`. Text: `data/ui/title_screen.json`. Since Stage 13 the heading is **Blame the
+  Gods!** (`title`), the menu buttons are drawn by `PixelUI.make_menu_button_box()`, and every dialog and panel is
+  centred by a dim and a CenterContainer (§28).
 - **Input:** Esc closes the open dialog or panel. Keyboard and gamepad move between buttons (`ui_*` actions).
 - It borrows the persistent SmartCursor as a plain arrow (`GameUI.set_menu_cursor(true)`), so the cursor looks the same
   everywhere.
@@ -4635,12 +4775,12 @@ texture Lossless with no mipmaps and no VRAM compression, and each `.import` fil
 | Raw picture | Becomes (in `art/`) | How |
 |---|---|---|
 | `<room_id>.png` (27) and `title_bg.png` | `backgrounds/bg_<room_id>.png`, `backgrounds/bg_title.png` | As they are, 480×270 |
-| `sprites_ch1_npcs_sheet.png` | `characters/<id>/<id>_idle.png` for mother, meidias, hector, exekias, sarpedon | Each figure shrunk to its height: 72, 76, 84, 76, 74 px |
-| `sprites_ch2_npcs_sheet.png` | eleni, kallias, philon, kleon, argos | 72, 76, 76, 78, 34 px |
-| `sprites_ch3_npcs_sheet.png` | thales, kleobulina, zenon, eudoxus, pegasus | 78, 74, 80, 64, 100 px |
-| `sprites_ch4_olympians_a.png` | hermes, apollo, hephaestus, aphrodite | 78, 82, 80, 80 px |
-| `sprites_ch4_olympians_b.png` | athena, zeus, hera, eris | 84, 86, 82, 80 px |
-| `steam_capsule_art.png` | `characters/itaios/itaios_idle.png`, `characters/melo/melo_idle.png` (48×64), `ui/store_capsule.png` | The partners are cut out of the painting (OpenCV GrabCut with hint boxes) and shrunk to 64 px tall, feet on the bottom row |
+| `sprites_ch1_npcs_sheet.png` | `characters/<id>/<id>_idle.png` for mother, meidias, hector, exekias, sarpedon | Each figure shrunk to its height: 85, 90, 99, 90, 87 px (Stage 13; 72, 76, 84, 76, 74 before) |
+| `sprites_ch2_npcs_sheet.png` | eleni, kallias, philon, kleon, argos | 85, 90, 90, 92, 40 px |
+| `sprites_ch3_npcs_sheet.png` | thales, kleobulina, zenon, eudoxus, pegasus | 92, 87, 94, 72, 118 px |
+| `sprites_ch4_olympians_a.png` | hermes, apollo, hephaestus, aphrodite | 92, 97, 94, 94 px |
+| `sprites_ch4_olympians_b.png` | athena, zeus, hera, eris | 99, 101, 97, 94 px |
+| `steam_capsule_art.png` | `characters/itaios/itaios_idle.png`, `characters/melo/melo_idle.png` (52×70), `ui/store_capsule.png` | The partners are cut out of the painting (OpenCV GrabCut with hint boxes) and shrunk at one scale, so Itaios is 70 px tall (Stage 13; 64 before), feet on the bottom row |
 | `<speaker>_neutral.png` (23) | `portraits/<speaker>/<speaker>_neutral.png` | A square around the head, 64×64 |
 | `itaios_portraits_sheet.png`, `melo_portraits_sheet.png` | `portraits/<partner>/<partner>_<expression>.png` (6 each) | A 3×2 grid: neutral, happy, surprised; thinking, worried, suspicious |
 | `items_ch1_sheet.png` … `items_ch4_sheet.png` | `items/<icon>.png`, the 18 items of Chapters 1–4 | Fitted in 22×22 with an outline, on 24×24 |
@@ -4695,14 +4835,14 @@ is a door hotspot along the room's edge. The blockouts were not changed, so they
 | Motion | When | How |
 |---|---|---|
 | Breathing | Standing (idle) | Every 2.6 s (each character 85–115% of that, starting at its own moment, so a crowd never moves in step), the upper body rises 1 px for 42% of the breath. The art is drawn in two parts split at 56% of its height, and the waist row is repeated, so the figure stays whole |
-| Talking | While this character's conversation line is typing | The upper body nods 1 px, five times a second |
-| Step bob | Walking or flying | 1 px, two steps a second (as before) |
+| Talking | While this character's conversation line is typing | The upper body nods 1 px, five times a second (Stage 13: a bounce, §28) |
+| Step bob | Walking or flying | 1 px, two steps a second (Stage 13: a stride that follows the distance walked, with a lean and a squash, and Melo's wing flutter, §28) |
 | Hover | Melo, always | Her float, as before (§16) |
 | Facing | Walking, turning to talk | A horizontal flip, as before |
 
 Strips with several frames animate themselves and get none of this. **Fallbacks:** a missing `walk_side` or `fly_side`
 strip uses the character's idle art (so the partners walk and fly in their standing pose); a missing portrait expression
-uses `_neutral` (`PortraitFrame`). Itaios and Melo are both 48×64, as §6 requires. Every NPC's `frame_size` is its
+uses `_neutral` (`PortraitFrame`). Itaios and Melo are both 52×70 (48×64 before Stage 13), as §6 requires. Every NPC's `frame_size` is its
 sprite's size, and the depth scale (§3) applies to all of them.
 
 **Not in the pack** (the game draws its own until they exist): the `shoppers` portrait, THE END's `bg_the_end.png`, the
@@ -4713,3 +4853,83 @@ sprite's size, and the depth scale (§3) applies to all of them.
 **Where the art and the data disagree** (§13 Q91): Aphrodite's medallion shows a rose and a mirror (her symbol is a
 dove); the forged-shard close-up has no test print (its intro line mentions one); the painted Sky Dome's constellations
 are not at the data's angles, so it only fades in once the rings are aligned.
+
+---
+
+## 28. The Owner's 4.7.2 Fixes: Title Screen, Scale, Portraits & Motion (built in Stage 13)
+
+**Title screen windows.** Every window on the title screen is built the same way, so none can be cut off or drift:
+
+| Window | Layout | Size |
+|---|---|---|
+| The name box, the replace and delete questions | `_make_dim()`: a full-screen `ColorRect` (stops clicks) holding a full-rect `CenterContainer` (ignores clicks); the box is its child | 236×74 (`DIALOG_SIZE`; the question wraps) |
+| Profiles | The same dim; in the CenterContainer a 320×236 holder with the scroll picture (full rect) and the slot column (full rect, 20 px margin) | 320×236 (`PROFILES_SCROLL_SIZE`) |
+| Settings (`SettingsMenu.tscn`) | Dim → `Center` (CenterContainer) → `Holder` (316×262) → `%Scroll` and `%Content` (full rect, 14/17 px margins) | 316×262 |
+
+- **Enter** in the name box: `_on_name_edit_gui_input()` takes Enter and keypad Enter (not with Alt) before the
+  LineEdit does, and `_unhandled_input()` does the same while the box is open. Opening the box focuses the LineEdit
+  (and calls `edit()` where it exists, Godot 4.4+).
+- **The title** is `title` in `data/ui/title_screen.json` ("Blame the Gods!"); the window title and project name are
+  unchanged (§13 Q97). The partners stand beside the menu in 52×70 frames.
+- **Menu buttons** (`PixelUI.style_menu_button()`): each state is a 12×12 picture made in code by
+  `PixelUI.make_menu_button_box(state)` (`normal`, `hover`, `pressed`, `disabled`), drawn as a 9-slice `StyleBoxTexture`
+  (margins 3, 3, 3, 4): an ink outline with notched corners, a bronze bevel (`BRONZE_LIGHT` top left, `BRONZE_DARK`
+  bottom right, the other way round when pressed), a terracotta line and a parchment face (`HONEY` when pointed at).
+  Focus is a gold outline. Title buttons are 128×21 (`MENU_BUTTON_SIZE`).
+
+**Character sizes.** At mid-floor (depth scale 1.0) the room is 270 pixels tall:
+
+| Who | Sprite (W×H) | Share of 270 |
+|---|---|---|
+| Adults (mother, meidias, hector, exekias, sarpedon, eleni, kallias, philon, kleon, thales, kleobulina, zenon, hermes, apollo, hephaestus, aphrodite, athena, zeus, hera, eris, escort_guard) | 85–101 tall (median 92) | 31–37% |
+| Itaios / Melo | 52×70 canvas; Itaios 70 tall, Melo 67 (she hovers 13 px up) | 26% (76% of the median adult) |
+| Eudoxus | 30×72 | 27% |
+| Argos | 51×40 | 15% |
+| Pegasus | 115×118 | 44% |
+
+- To change them: the heights are `SPRITE_SHEETS` in `tools/import_raw_art.py`, and the partners' `PARTNER_SCALE` and
+  `PARTNER_CANVAS`. Re-run the tool (§27), then set each `Npc` node's `frame_size` to its new sprite size.
+- The default canvas (52×70) is in `CharacterSprite.frame_size`, `Npc.frame_size` and `AssetLoader`'s placeholder size
+  for `art/characters/`.
+- `BaseRoom.scale_at_top` is 0.86 and `scale_at_bottom` 1.14 (was 0.78 and 1.05). Melo's `hover_height` is 13 and
+  `side_offset` 39 (was 12 and 36).
+- Melo takes the side behind the way Itaios faces, unless there is no room (less than half her offset from the room's
+  edge); then she takes the other side. An arrival spot near the left edge needs x ≥ about 1.5 × 39 × the depth scale,
+  or she swaps sides.
+
+**Arrival spots moved** (§13 Q103):
+
+| Room | What moved |
+|---|---|
+| `ch2_agora_square` | From the Bouleuterion: the partners face left, so Melo is not behind Eleni |
+| `ch2_stoa_poikile` | `Default` to (330, 252), in front of Argos; from the Agora to (420, 232) |
+| `ch4_sky_forge` | From Apollo's Terrace to (66, 246), in front of Hephaestus; from the Sanctuary to (418, 236) |
+| `ch5_erechtheion` | From the vault to (212, 222) |
+| `ch5_propylaea` | Pegasus at (40, 236), a little further back, so the partners stand in front of him; `Default` (128, 246) |
+| `ch5_parthenon_vault` | The escort guards at (126, 220) and (154, 228), behind the partners; the stairs arrivals at (66, 246); `Default` (230, 246) |
+| `ch5_panathenaea_sunrise` | `Default` and the vault's stairs at (64, 236), so Melo keeps the left side, clear of Mother |
+
+**Portrait frames** (`PortraitFrame`). The frame `TextureRect` (68×68, the border and background) has
+`clip_contents`. The portrait `TextureRect` is its child, anchored to the full rect inside the border
+(`PRESET_FULL_RECT`, offsets = the border), `EXPAND_IGNORE_SIZE` and `STRETCH_KEEP_ASPECT_CENTERED`. The talking bob
+moves its top and bottom offsets by the same pixel (`_set_bob()`), so the picture never leaves the frame. The speaker
+is lit and the listener dimmed, as before (§6, §18).
+
+**The satchel lip** (`ItemSatchel`). Closed, the bar sits just below the screen. A `Lip` control (invisible, 5 px tall,
+as wide as the bar, at the bottom edge) stops mouse clicks while the bar is closed and lets them through while it is
+open. Pointing at it opens the bar (`is_mouse_over()`), and a click on it opens it too.
+
+**Motion** (`CharacterSprite`). For single-frame art only; a strip with several frames animates itself instead. The art
+is drawn as up to three `Sprite2D` slices of the same texture: the legs (below 56% of the height), the upper body, and,
+for Melo (`flutter_wings`), her wings (the left 37% of the upper body). Slices move by whole pixels; where two meet, one
+row or column is repeated or left out, so the figure stays whole. Nothing is rotated or resampled (§2, §3).
+
+| Motion | Who, when | How |
+|---|---|---|
+| Stride | Walking | Every 30 px walked (at depth scale 1.0), four quarter steps. The whole figure rises 1 px for two of them, and the upper body squashes 1 px, then stretches 1 px (`STRIDE_BOBS`, `STRIDE_LIFTS`). A slower walk steps more slowly |
+| Lean | Walking or flying, while moving faster than 6 px/s | The upper body (and wings) shift 1 px the way the character faces |
+| Breathing | Standing | As in Stage 12 (§27): the upper body rises 1 px for 42% of a breath of about 2.6 s, each character at its own pace |
+| Talking | While this character's line types | A bounce of the upper body: up 1, up 1, level, down 1, eight beats a second |
+| Wing flutter | Melo | Her wings spread 0, 1, 2, 1 px outwards: 6 beats a second while hovering, 16 while flying |
+| Hover and follow | Melo | Her float (2 px, `bob_speed`) and her spring follow-lag behind Itaios (`follow_smooth_time` 0.35 s), as before (§16) |
+| Facing | Everyone | A horizontal flip; the slices are mirrored with it |
