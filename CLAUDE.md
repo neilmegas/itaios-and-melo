@@ -14,7 +14,7 @@ stop and ask.
 | Current stage | **Stage 12, art integration: complete, run in Godot** (see §15 and §27): the owner's 77 generated pictures are wired into the game. Every room has its painting (all 27 rooms re-laid to match it, so they are now 480 wide and none scrolls), every character stands as a painted sprite with procedural breathing, talking nods and walking bob, every speaker has a portrait, every item and clue has an icon, the five close-ups, the flashback panels and the title picture are in, and the five mini-games use painted parts. `tools/import_raw_art.py` made the 153 files in `art/` from them; `raw_gpt_assets/` is gone. Before that: **Stage 11, Full Chapter 5 and the game's ending: complete, run in Godot** (see §15 and §26): "The Acropolis & The Great Panathenaea" in four rooms on the Acropolis, built from the owner's QA'd script and JSON pack, with the Three Owls Harmony Lock mini-game, a sunrise festival where every returning friend can be talked to, and the **THE END** screen with **Return to Title** (no credits roll). Chapter 4's banner now leads into it, and Athena's Olive-Leaf Seal comes along. Chapters 1–4 (§22–§25) are unchanged. Stage 11 ran in Godot 4.3: the whole of Chapter 5, from Chapter 4's banner to THE END and back to the title, plays with no red errors. Chapter 4 itself has still not been played through live (§12). |
 | Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. (Its two-room Chapter 1 slice was replaced in Stage 7.) Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. Stage 7 (§22): **Chapter 1, "The Case of the Backwards Stamp", plays from start to finish** in seven blockout rooms, from Itaios's House to the Dipylon Gate, with the owner's script and placeholder art. The engine gained arrival cutscenes, item trades, Driada Sense discoveries, conditional Present Clue targets and NPCs who leave a room. Stage 8 (§23): **Chapter 2, "The Voice of the Herma", plays from start to finish** in five blockout rooms around the Agora, with the Agora Pipe mini-game (`AgoraPipeMiniGame`). The Chapter Complete banner gained **On to Chapter N!**, the City Map shows only the current chapter's rooms, and an item used on a mini-game hotspot can say its lines first. Stage 9 (§24): **Chapter 3, "The Backwards Sundial & The Sky Dome", plays from start to finish** in six blockout rooms, with the Constellation Dome mini-game (`ConstellationDomeMiniGame`). Hotspots gained `show_when_flag`, and the banner can name the next chapter before it is built (`next_title`). Stage 10 (§25): **Chapter 4, "The Court of Mount Olympus", is built from start to finish** in five blockout rooms, with the Olympian Crest Lock mini-game (`OlympianSymbolsMiniGame`). A conversation line can open a Potter's Eye close-up or a mini-game once the conversation ends (`open_inspection`, `open_minigame`). Stage 11 (§26): **Chapter 5, "The Acropolis & The Great Panathenaea", plays from start to finish** in four blockout rooms, with the Three Owls Harmony Lock (`AcropolisVaultMiniGame`), and ends the game with the **THE END** screen (`TheEnd`, opened by a line's `open_ending`). A chapter can bring earlier items along (`start_items`) and be the game's last (`finale`). |
 | Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot (in Itaios's House since Stage 7), **Continue** picks up the last game. Chapter 2 starts from Chapter 1's banner (**On to Chapter 2!**, Stage 8), Chapter 3 from Chapter 2's (**On to Chapter 3!**, Stage 9), Chapter 4 from Chapter 3's (**On to Chapter 4!**, Stage 10), and Chapter 5 from Chapter 4's (**On to Chapter 5!**, Stage 11). Chapter 5 ends with THE END, whose **Return to Title** goes back to the title screen. A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
-| Engine target | Godot **4.3** stable (minimum), GL Compatibility renderer |
+| Engine target | Godot **4.3** stable (minimum), GL Compatibility renderer. Also checked in **4.7.2** stable (the owner's editor): every script compiles and every scene runs with no red errors (§13 Q96) |
 
 ---
 
@@ -512,7 +512,8 @@ Since Stage 6, `ui/hud.json`'s `hud` section also has `settings_button` (the gea
 - IDs are lowercase snake_case and **unique across all chapters**. Files refer to each other by ID only.
 - Voice file = `audio/voice/chN/<line_id>.ogg`. Item icon = `art/items/<item_id>.png`.
 - `tools/validate_data.py` (Stage 5, §20) checks syntax, unique IDs and `line_id`s, cross-references, the room scenes'
-  hotspots and, with `--assets`, asset presence. Run `python3 tools/validate_data.py` after every data change.
+  hotspots, `project.godot`'s autoloads and main scene and, with `--assets`, asset presence. Run
+  `python3 tools/validate_data.py` after every data change.
 
 **Stage 2 schemas.** These hold the sample content. The data stage may add keys, but should keep these working.
 `GameData` (§17) merges every `data/ch1/` … `data/ch5/` folder; a chapter file that does not exist yet is skipped quietly.
@@ -1135,6 +1136,11 @@ entry, and that entry (or key) is skipped.
     the source of the partners' sprites). The game never shows it, but anything in `art/` ships in the export, and 480×270
     is not one of the Steam or Epic capsule sizes. Should store art live outside the project (for example a `store/`
     folder with a `.gdignore`), drawn at the stores' sizes?
+96. **Files a newer Godot adds.** Opening the project in Godot 4.7.2 adds a `.gd.uid` file beside each of the 52 scripts
+    and new default keys (`compress/uastc_level`, `process/channel_remap/…`) to every `.import` file; Godot 4.4 and later
+    do this. It changes nothing else, and the game runs the same. Godot 4.3, the minimum version (§3), does not use
+    them. Commit them (and raise the minimum version to 4.4 or later), or leave them out of commits while 4.3 is the
+    minimum?
 
 ---
 
@@ -3780,6 +3786,10 @@ layout, and the lock fades in once it is in harmony. The Vase Reconstruction cut
   - **Room scenes:** each `Hotspot` in `scenes/rooms/chN/*.tscn` must be listed in `rooms.json`, and the items, clues,
     inspections, conversations, flashbacks, mini-games and door targets it names must exist.
   - **Flags** that are tested somewhere but never set by anything (a warning: a dead end).
+  - **`project.godot`:** the six autoloads of §4 are registered as global singletons (the `*`) at
+    `res://src/autoload/<name>.gd`, in §4's order, and their scripts have no `class_name`; `run/main_scene` is set to a
+    scene that exists (the title screen). Without the autoloads, Godot cannot compile any script that uses one, and the
+    Output panel fills with hundreds of `Identifier "AudioManager" not declared in the current scope` parse errors.
 - `--assets` also lists missing art and audio as warnings, `--release` makes them errors (§12), and `--quiet` prints
   errors only.
 
