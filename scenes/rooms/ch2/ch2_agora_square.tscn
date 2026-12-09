@@ -321,7 +321,7 @@ polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
 position = Vector2(150, 228)
 script = ExtResource("4_npc")
 npc_id = "eleni"
-frame_size = Vector2i(27, 72)
+frame_size = Vector2i(32, 85)
 
 [node name="Basket" type="Node2D" parent="ForegroundProps" groups=["blockout"]]
 position = Vector2(588, 262)
@@ -443,6 +443,7 @@ script = ExtResource("3_entry")
 [node name="ch2_bouleuterion" type="Marker2D" parent="EntryMarkers"]
 position = Vector2(192, 208)
 script = ExtResource("3_entry")
+facing_left = true
 
 [node name="ch2_mint" type="Marker2D" parent="EntryMarkers"]
 position = Vector2(410, 208)

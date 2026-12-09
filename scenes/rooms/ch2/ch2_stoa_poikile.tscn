@@ -193,23 +193,23 @@ position = Vector2(240, 196)
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(320, 236)
+position = Vector2(330, 252)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(292, 233)
+position = Vector2(371, 249)
 
 [node name="ArgosDog" type="Node2D" parent="YSortEntities"]
 position = Vector2(372, 244)
 script = ExtResource("4_npc")
 npc_id = "argos"
-frame_size = Vector2i(43, 34)
+frame_size = Vector2i(51, 40)
 facing_left = true
 
 [node name="Philon" type="Node2D" parent="YSortEntities"]
 position = Vector2(270, 236)
 script = ExtResource("4_npc")
 npc_id = "philon"
-frame_size = Vector2i(41, 76)
+frame_size = Vector2i(49, 90)
 
 [node name="ScrollWeight" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(132, 38)
@@ -336,10 +336,10 @@ target_room_id = "ch2_agora_square"
 shape = SubResource("RectangleShape2D_dooragora")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(320, 236)
+position = Vector2(330, 252)
 facing_left = true
 
 [node name="ch2_agora_square" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(436, 232)
+position = Vector2(420, 232)
 script = ExtResource("3_entry")
 facing_left = true

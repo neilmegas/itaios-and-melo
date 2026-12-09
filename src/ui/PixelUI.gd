@@ -23,6 +23,11 @@ const WOOD_LIGHT := Color("b98a52")
 const PORTRAIT_BACKDROP := Color("ecd2a2")
 ## Ink used for faded text, such as conversation choices already picked.
 const INK_FADED := Color("8a7258")
+## Bronze for the bevel of the title screen's menu buttons (Stage 13).
+const BRONZE_LIGHT := Color("e8be6e")
+const BRONZE := Color("b9853f")
+const BRONZE_DARK := Color("74491c")
+const HONEY := Color("ffe2a0")
 
 ## One repeat of the Greek-key (meander) band: 6 px wide, 8 px tall.
 ## "#" = key colour, "." = band background.
@@ -177,23 +182,86 @@ static func style_text_button(button: Button, font_size: int, accent: bool = fal
 
 
 ## Gives [param button] the look of a big menu button (title screen): a
-## parchment box with an ink border, centred text, and a gold box on hover and
-## keyboard focus. Stage 6.
+## parchment face inside a terracotta line and a bronze bevel, with an ink
+## outline and notched corners; honey-gold on hover, pressed in when clicked,
+## and a gold ring for keyboard focus. Stage 6, restyled in Stage 13.
 static func style_menu_button(button: Button, font_size: int) -> void:
-	var margins := Vector4i(6, 2, 6, 2)
-	button.add_theme_stylebox_override("normal", make_box(PARCHMENT, INK, margins))
-	button.add_theme_stylebox_override("hover", make_box(GOLD, INK, margins))
-	button.add_theme_stylebox_override("pressed", make_box(PARCHMENT_SHADE, INK, margins))
-	button.add_theme_stylebox_override("hover_pressed", make_box(PARCHMENT_SHADE, INK, margins))
-	button.add_theme_stylebox_override("focus", make_box(Color(0, 0, 0, 0), TERRACOTTA, margins))
-	button.add_theme_stylebox_override("disabled", make_box(PARCHMENT_SHADE, INK_FADED, margins))
+	button.add_theme_stylebox_override("normal", make_menu_button_box("normal"))
+	button.add_theme_stylebox_override("hover", make_menu_button_box("hover"))
+	button.add_theme_stylebox_override("pressed", make_menu_button_box("pressed"))
+	button.add_theme_stylebox_override("hover_pressed", make_menu_button_box("pressed"))
+	button.add_theme_stylebox_override("disabled", make_menu_button_box("disabled"))
+	var focus := make_box(Color(0, 0, 0, 0), GOLD, Vector4i.ZERO)
+	focus.set_expand_margin_all(1)  # a gold ring just outside the outline
+	button.add_theme_stylebox_override("focus", focus)
 	button.add_theme_font_size_override("font_size", font_size)
-	for color_name: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
-		button.add_theme_color_override(color_name, INK)
+	button.add_theme_color_override("font_color", INK)
+	button.add_theme_color_override("font_focus_color", INK)
+	for color_name: String in ["font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		button.add_theme_color_override(color_name, TERRACOTTA_DARK)
 	button.add_theme_color_override("font_disabled_color", INK_FADED)
 	button.focus_mode = Control.FOCUS_ALL
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.mouse_default_cursor_shape = Control.CURSOR_ARROW
+
+
+## One state of the menu button ("normal", "hover", "pressed" or "disabled"):
+## a 12x12 picture drawn in code and 9-sliced, so the corners and edges keep
+## their exact pixels at any button size (only the flat middle stretches).
+## Rows from the top: ink outline, bronze bevel, terracotta line, face, and a
+## shaded last face row; the bevel is lit from the top left (dark when pressed).
+static func make_menu_button_box(state: String) -> StyleBoxTexture:
+	var rim_light := BRONZE_LIGHT
+	var rim_dark := BRONZE_DARK
+	var line := TERRACOTTA
+	var face := PARCHMENT
+	var shade := PARCHMENT_SHADE
+	var outline := INK
+	match state:
+		"hover":
+			rim_light = Color("fbe3a0")
+			rim_dark = BRONZE
+			face = HONEY
+			shade = GOLD
+		"pressed":
+			rim_light = BRONZE_DARK
+			rim_dark = BRONZE_LIGHT
+			line = TERRACOTTA_DARK
+			face = PARCHMENT_SHADE
+		"disabled":
+			rim_light = Color("cdb994")
+			rim_dark = Color("9c8664")
+			line = Color("c9a874")
+			face = Color("ead9b6")
+			shade = Color("dcc8a0")
+			outline = Color("5a4636")
+	var key := "menu_button|%s" % state
+	var texture: ImageTexture
+	if _cache.has(key):
+		texture = _cache[key]
+	else:
+		var image := Image.create(12, 12, false, Image.FORMAT_RGBA8)
+		image.fill(outline)
+		image.fill_rect(Rect2i(1, 1, 10, 10), rim_dark)
+		image.fill_rect(Rect2i(1, 1, 10, 1), rim_light)
+		image.fill_rect(Rect2i(1, 1, 1, 10), rim_light)
+		image.fill_rect(Rect2i(2, 2, 8, 8), line)
+		image.fill_rect(Rect2i(3, 3, 6, 6), face)
+		image.fill_rect(Rect2i(3, 8, 6, 1), shade)
+		for corner: Vector2i in [Vector2i(0, 0), Vector2i(11, 0), Vector2i(0, 11), Vector2i(11, 11)]:
+			image.set_pixelv(corner, Color(0, 0, 0, 0))
+		texture = _store(key, image)
+	var box := StyleBoxTexture.new()
+	box.texture = texture
+	box.texture_margin_left = 3
+	box.texture_margin_right = 3
+	box.texture_margin_top = 3
+	box.texture_margin_bottom = 4
+	box.content_margin_left = 8
+	box.content_margin_right = 8
+	box.content_margin_top = 4 if state == "pressed" else 3
+	box.content_margin_bottom = 3 if state == "pressed" else 4
+	return box
 
 
 ## Gives [param button] the look of one choice in a row of choices (Settings):

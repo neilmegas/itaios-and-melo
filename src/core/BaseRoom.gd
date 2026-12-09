@@ -62,10 +62,12 @@ const FLOOR_PICK_DISTANCE := 1.5
 ## Room size in pixels, used while the background art is missing.
 ## Real art sets the size itself. Wider than 480 = a scrolling room.
 @export var room_size: Vector2i = Vector2i(480, 270)
-## Character scale at TopY (the back wall).
-@export_range(0.25, 2.0, 0.01) var scale_at_top: float = 0.78
-## Character scale at BottomY (the foreground).
-@export_range(0.25, 2.0, 0.01) var scale_at_bottom: float = 1.05
+## Character scale at TopY (the back wall). Stage 13: 0.86 (was 0.78), so the
+## scale is 1.0 at mid-floor, where the art is drawn at its own size: adults
+## about a third of the room's height, the partners about 75-80% of an adult.
+@export_range(0.25, 2.0, 0.01) var scale_at_top: float = 0.86
+## Character scale at BottomY (the foreground). Stage 13: 1.14 (was 1.05).
+@export_range(0.25, 2.0, 0.01) var scale_at_bottom: float = 1.14
 ## How quickly the camera catches up with Itaios. 0 = locked to him.
 @export_range(0.0, 30.0, 0.5) var camera_follow_speed: float = 6.0
 ## A conversation (data/chN/dialogue/<id>.json) that starts by itself once the

@@ -303,16 +303,16 @@ position = Vector2(240, 190)
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(40, 236)
+position = Vector2(64, 236)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(12, 233)
+position = Vector2(24, 233)
 
 [node name="ArgosDog" type="Node2D" parent="YSortEntities"]
 position = Vector2(246, 262)
 script = ExtResource("4_npc")
 npc_id = "argos"
-frame_size = Vector2i(43, 34)
+frame_size = Vector2i(51, 40)
 facing_left = true
 
 [node name="Klepsydra" type="Node2D" parent="YSortEntities" groups=["blockout"]]
@@ -387,84 +387,84 @@ position = Vector2(110, 244)
 script = ExtResource("4_npc")
 npc_id = "mother"
 facing_left = true
-frame_size = Vector2i(30, 72)
+frame_size = Vector2i(36, 85)
 
 [node name="Meidias" type="Node2D" parent="YSortEntities"]
 position = Vector2(84, 210)
 script = ExtResource("4_npc")
 npc_id = "meidias"
 facing_left = true
-frame_size = Vector2i(32, 76)
+frame_size = Vector2i(38, 90)
 
 [node name="Exekias" type="Node2D" parent="YSortEntities"]
 position = Vector2(164, 244)
 script = ExtResource("4_npc")
 npc_id = "exekias"
 facing_left = true
-frame_size = Vector2i(31, 76)
+frame_size = Vector2i(36, 90)
 
 [node name="Hector" type="Node2D" parent="YSortEntities"]
 position = Vector2(138, 210)
 script = ExtResource("4_npc")
 npc_id = "hector"
 facing_left = true
-frame_size = Vector2i(48, 84)
+frame_size = Vector2i(56, 99)
 
 [node name="Eleni" type="Node2D" parent="YSortEntities"]
 position = Vector2(218, 244)
 script = ExtResource("4_npc")
 npc_id = "eleni"
 facing_left = true
-frame_size = Vector2i(27, 72)
+frame_size = Vector2i(32, 85)
 
 [node name="Sarpedon" type="Node2D" parent="YSortEntities"]
 position = Vector2(192, 210)
 script = ExtResource("4_npc")
 npc_id = "sarpedon"
 facing_left = true
-frame_size = Vector2i(48, 74)
+frame_size = Vector2i(57, 87)
 
 [node name="Kallias" type="Node2D" parent="YSortEntities"]
 position = Vector2(272, 244)
 script = ExtResource("4_npc")
 npc_id = "kallias"
 facing_left = true
-frame_size = Vector2i(36, 76)
+frame_size = Vector2i(43, 90)
 
 [node name="Philon" type="Node2D" parent="YSortEntities"]
 position = Vector2(246, 210)
 script = ExtResource("4_npc")
 npc_id = "philon"
 facing_left = true
-frame_size = Vector2i(41, 76)
+frame_size = Vector2i(49, 90)
 
 [node name="Kleon" type="Node2D" parent="YSortEntities"]
 position = Vector2(326, 244)
 script = ExtResource("4_npc")
 npc_id = "kleon"
 facing_left = true
-frame_size = Vector2i(52, 78)
+frame_size = Vector2i(62, 92)
 
 [node name="Thales" type="Node2D" parent="YSortEntities"]
 position = Vector2(300, 210)
 script = ExtResource("4_npc")
 npc_id = "thales"
 facing_left = true
-frame_size = Vector2i(37, 78)
+frame_size = Vector2i(44, 92)
 
 [node name="Kleobulina" type="Node2D" parent="YSortEntities"]
 position = Vector2(380, 244)
 script = ExtResource("4_npc")
 npc_id = "kleobulina"
 facing_left = true
-frame_size = Vector2i(31, 74)
+frame_size = Vector2i(36, 87)
 
 [node name="Eudoxus" type="Node2D" parent="YSortEntities"]
 position = Vector2(352, 210)
 script = ExtResource("4_npc")
 npc_id = "eudoxus"
 facing_left = true
-frame_size = Vector2i(26, 64)
+frame_size = Vector2i(30, 72)
 
 [node name="Mother" type="Area2D" parent="Hotspots"]
 position = Vector2(110, 209)
@@ -693,8 +693,8 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_stairsdown")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(40, 236)
+position = Vector2(64, 236)
 
 [node name="ch5_parthenon_vault" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(40, 236)
+position = Vector2(64, 236)
 script = ExtResource("3_entry")

@@ -235,14 +235,14 @@ position = Vector2(212, 237)
 position = Vector2(100, 236)
 script = ExtResource("4_npc")
 npc_id = "hephaestus"
-frame_size = Vector2i(45, 80)
+frame_size = Vector2i(53, 94)
 
 [node name="Aphrodite" type="Node2D" parent="YSortEntities"]
 position = Vector2(360, 232)
 script = ExtResource("4_npc")
 npc_id = "aphrodite"
 facing_left = true
-frame_size = Vector2i(46, 80)
+frame_size = Vector2i(54, 94)
 
 [node name="Anvil" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(106, 214)
@@ -404,10 +404,10 @@ shape = SubResource("RectangleShape2D_doorsanctuary")
 position = Vector2(240, 240)
 
 [node name="ch4_apollo_terrace" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(44, 234)
+position = Vector2(66, 246)
 script = ExtResource("3_entry")
 
 [node name="ch4_athena_sanctuary" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(436, 234)
+position = Vector2(418, 236)
 script = ExtResource("3_entry")
 facing_left = true

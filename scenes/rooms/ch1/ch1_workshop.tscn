@@ -457,14 +457,14 @@ position = Vector2(334, 228)
 script = ExtResource("4_npc")
 npc_id = "hector"
 hide_when_flag = "ch1_meidias_led_away"
-frame_size = Vector2i(48, 84)
+frame_size = Vector2i(56, 99)
 
 [node name="Meidias" type="Node2D" parent="YSortEntities"]
 position = Vector2(292, 222)
 script = ExtResource("4_npc")
 npc_id = "meidias"
 hide_when_flag = "ch1_meidias_led_away"
-frame_size = Vector2i(32, 76)
+frame_size = Vector2i(38, 90)
 
 [node name="PottersWheel" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(324, 206)

@@ -254,12 +254,12 @@ affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="EscortGuardAFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(86, 233, 106, 233, 106, 240, 86, 240)
+vertices = PackedVector2Array(116, 215, 136, 215, 136, 222, 116, 222)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="EscortGuardBFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(114, 249, 134, 249, 134, 256, 114, 256)
+vertices = PackedVector2Array(144, 223, 164, 223, 164, 230, 144, 230)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
@@ -270,10 +270,10 @@ position = Vector2(240, 210)
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(200, 240)
+position = Vector2(66, 246)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(172, 237)
+position = Vector2(25, 243)
 
 [node name="Zenon" type="Node2D" parent="YSortEntities"]
 position = Vector2(350, 240)
@@ -281,21 +281,21 @@ script = ExtResource("4_npc")
 npc_id = "zenon"
 facing_left = true
 hide_when_flag = "ch5_zenon_arrested"
-frame_size = Vector2i(42, 80)
+frame_size = Vector2i(50, 94)
 
 [node name="EscortGuardA" type="Node2D" parent="YSortEntities"]
-position = Vector2(96, 238)
+position = Vector2(126, 220)
 script = ExtResource("4_npc")
 npc_id = "escort_guard"
 hide_when_flag = "ch5_zenon_arrested"
-frame_size = Vector2i(48, 64)
+frame_size = Vector2i(56, 99)
 
 [node name="EscortGuardB" type="Node2D" parent="YSortEntities"]
-position = Vector2(124, 254)
+position = Vector2(154, 228)
 script = ExtResource("4_npc")
 npc_id = "escort_guard"
 hide_when_flag = "ch5_zenon_arrested"
-frame_size = Vector2i(48, 64)
+frame_size = Vector2i(56, 99)
 
 [node name="Zenon" type="Area2D" parent="Hotspots"]
 position = Vector2(350, 203)
@@ -381,12 +381,12 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_stairsup")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(200, 240)
+position = Vector2(230, 246)
 
 [node name="ch5_erechtheion" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(44, 238)
+position = Vector2(66, 246)
 script = ExtResource("3_entry")
 
 [node name="ch5_panathenaea_sunrise" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(44, 238)
+position = Vector2(66, 246)
 script = ExtResource("3_entry")

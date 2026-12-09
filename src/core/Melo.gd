@@ -28,13 +28,13 @@ const FLUTTER_SECONDS := 0.45
 const FLUTTER_HEIGHT := 4
 
 ## Whole pixels her body floats above her anchor and shadow.
-@export_range(0, 64) var hover_height: int = 12
+@export_range(0, 64) var hover_height: int = 13
 ## Height of the hover bob, in whole pixels.
 @export_range(0, 8) var bob_amplitude: int = 2
 ## Speed of the hover bob (radians per second).
 @export_range(0.1, 10.0, 0.1) var bob_speed: float = 2.2
 ## Distance beside Itaios (px at depth scale 1.0).
-@export_range(0.0, 80.0, 1.0) var side_offset: float = 36.0
+@export_range(0.0, 80.0, 1.0) var side_offset: float = 39.0
 ## How far behind Itaios (px, towards the back wall) she floats, so she is drawn
 ## behind him when they overlap.
 @export_range(0.0, 20.0, 0.5) var depth_offset: float = 3.0

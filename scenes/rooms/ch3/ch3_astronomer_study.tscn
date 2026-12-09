@@ -306,7 +306,7 @@ position = Vector2(320, 240)
 script = ExtResource("4_npc")
 npc_id = "zenon"
 facing_left = true
-frame_size = Vector2i(42, 80)
+frame_size = Vector2i(50, 94)
 
 [node name="Desk" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(200, 216)

@@ -10,3 +10,4 @@ script = ExtResource("1_melo")
 script = ExtResource("2_sprite")
 character_id = "melo"
 animations = PackedStringArray("idle", "fly_side")
+flutter_wings = true

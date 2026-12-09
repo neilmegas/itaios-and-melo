@@ -264,7 +264,7 @@ position = Vector2(222, 235)
 position = Vector2(176, 238)
 script = ExtResource("4_npc")
 npc_id = "thales"
-frame_size = Vector2i(37, 78)
+frame_size = Vector2i(44, 92)
 
 [node name="Sundial" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(320, 206)

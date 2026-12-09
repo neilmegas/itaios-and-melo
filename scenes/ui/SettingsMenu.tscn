@@ -16,21 +16,41 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0470588, 0.054902, 0.117647, 0.8)
 
-[node name="Scroll" type="TextureRect" parent="Dim"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 82.0
-offset_top = 4.0
-offset_right = 398.0
-offset_bottom = 266.0
+[node name="Center" type="CenterContainer" parent="Dim"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
-[node name="Content" type="VBoxContainer" parent="Dim"]
+[node name="Holder" type="Control" parent="Dim/Center"]
+custom_minimum_size = Vector2(316, 262)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Scroll" type="TextureRect" parent="Dim/Center/Holder"]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 96.0
-offset_top = 21.0
-offset_right = 384.0
-offset_bottom = 249.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Dim/Center/Holder"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 17.0
+offset_right = -14.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 1
 alignment = 1

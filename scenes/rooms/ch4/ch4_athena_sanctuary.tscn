@@ -218,7 +218,7 @@ position = Vector2(340, 236)
 script = ExtResource("4_npc")
 npc_id = "athena"
 facing_left = true
-frame_size = Vector2i(40, 84)
+frame_size = Vector2i(48, 99)
 
 [node name="OwlColumn" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(372, 200)

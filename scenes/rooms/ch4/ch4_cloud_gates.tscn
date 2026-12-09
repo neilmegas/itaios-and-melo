@@ -206,7 +206,7 @@ position = Vector2(202, 237)
 position = Vector2(420, 236)
 script = ExtResource("4_npc")
 npc_id = "pegasus"
-frame_size = Vector2i(97, 100)
+frame_size = Vector2i(115, 118)
 facing_left = true
 
 [node name="Hermes" type="Node2D" parent="YSortEntities"]
@@ -214,7 +214,7 @@ position = Vector2(116, 234)
 script = ExtResource("4_npc")
 npc_id = "hermes"
 facing_left = true
-frame_size = Vector2i(57, 78)
+frame_size = Vector2i(67, 92)
 
 [node name="PassDesk" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(368, 200)

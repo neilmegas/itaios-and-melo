@@ -189,7 +189,7 @@ position = Vector2(272, 236)
 script = ExtResource("4_npc")
 npc_id = "apollo"
 facing_left = true
-frame_size = Vector2i(50, 82)
+frame_size = Vector2i(59, 97)
 
 [node name="MusicStand" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(318, 204)

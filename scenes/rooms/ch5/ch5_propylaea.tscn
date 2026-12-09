@@ -272,7 +272,7 @@ autoplay = "flicker"
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
 [node name="PegasusFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(40, 247, 80, 247, 80, 254, 40, 254)
+vertices = PackedVector2Array(20, 231, 60, 231, 60, 238, 20, 238)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
@@ -308,16 +308,16 @@ position = Vector2(240, 214)
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(120, 246)
+position = Vector2(128, 246)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(92, 243)
+position = Vector2(87, 243)
 
 [node name="Pegasus" type="Node2D" parent="YSortEntities"]
-position = Vector2(60, 252)
+position = Vector2(40, 236)
 script = ExtResource("4_npc")
 npc_id = "pegasus"
-frame_size = Vector2i(97, 100)
+frame_size = Vector2i(115, 118)
 hide_when_flag = "ch5_pegasus_departed"
 
 [node name="Hector" type="Node2D" parent="YSortEntities"]
@@ -325,7 +325,7 @@ position = Vector2(210, 246)
 script = ExtResource("4_npc")
 npc_id = "hector"
 facing_left = true
-frame_size = Vector2i(48, 84)
+frame_size = Vector2i(56, 99)
 
 [node name="EscortGuardA" type="Node2D" parent="YSortEntities"]
 position = Vector2(250, 240)
@@ -333,7 +333,7 @@ script = ExtResource("4_npc")
 npc_id = "escort_guard"
 facing_left = true
 hide_when_flag = "ch5_propylaea_open"
-frame_size = Vector2i(48, 64)
+frame_size = Vector2i(56, 99)
 
 [node name="EscortGuardB" type="Node2D" parent="YSortEntities"]
 position = Vector2(280, 254)
@@ -341,21 +341,21 @@ script = ExtResource("4_npc")
 npc_id = "escort_guard"
 facing_left = true
 hide_when_flag = "ch5_propylaea_open"
-frame_size = Vector2i(48, 64)
+frame_size = Vector2i(56, 99)
 
 [node name="StairsGuardA" type="Node2D" parent="YSortEntities"]
 position = Vector2(170, 226)
 script = ExtResource("4_npc")
 npc_id = "escort_guard"
 facing_left = true
-frame_size = Vector2i(48, 64)
+frame_size = Vector2i(56, 99)
 
 [node name="StairsGuardB" type="Node2D" parent="YSortEntities"]
 position = Vector2(366, 226)
 script = ExtResource("4_npc")
 npc_id = "escort_guard"
 facing_left = true
-frame_size = Vector2i(48, 64)
+frame_size = Vector2i(56, 99)
 
 [node name="Hector" type="Area2D" parent="Hotspots"]
 position = Vector2(210, 206)
@@ -419,7 +419,7 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_stairs")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(120, 246)
+position = Vector2(128, 246)
 
 [node name="ch5_erechtheion" type="Marker2D" parent="EntryMarkers"]
 position = Vector2(316, 230)

@@ -176,7 +176,7 @@ position = Vector2(372, 235)
 position = Vector2(330, 238)
 script = ExtResource("4_npc")
 npc_id = "kleobulina"
-frame_size = Vector2i(31, 74)
+frame_size = Vector2i(36, 87)
 facing_left = true
 
 [node name="ScrollStand" type="Node2D" parent="YSortEntities" groups=["blockout"]]

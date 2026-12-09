@@ -339,14 +339,14 @@ position = Vector2(52, 237)
 position = Vector2(132, 240)
 script = ExtResource("4_npc")
 npc_id = "escort_guard"
-frame_size = Vector2i(48, 64)
+frame_size = Vector2i(56, 99)
 
 [node name="EscortGuardB" type="Node2D" parent="YSortEntities"]
 position = Vector2(430, 238)
 script = ExtResource("4_npc")
 npc_id = "escort_guard"
 facing_left = true
-frame_size = Vector2i(48, 64)
+frame_size = Vector2i(56, 99)
 
 [node name="OliveTree" type="Area2D" parent="Hotspots"]
 position = Vector2(60, 96)
@@ -504,5 +504,5 @@ position = Vector2(44, 236)
 script = ExtResource("3_entry")
 
 [node name="ch5_parthenon_vault" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(190, 220)
+position = Vector2(212, 222)
 script = ExtResource("3_entry")
