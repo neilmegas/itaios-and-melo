@@ -6,20 +6,20 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(8, 154, 472, 154, 476, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 194, 476, 194, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kallias"]
-size = Vector2(24, 48)
+size = Vector2(28, 75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_anvil"]
-size = Vector2(40, 32)
+size = Vector2(106, 62)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_silversack"]
-size = Vector2(28, 34)
+size = Vector2(52, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dooragora"]
-size = Vector2(40, 88)
+size = Vector2(22, 74)
 
 [node name="ch2_mint" instance=ExtResource("1_base")]
 room_id = "ch2_mint"
@@ -154,36 +154,27 @@ polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedIn
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
 [node name="KalliasFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(202, 174, 226, 174, 226, 182, 202, 182)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="AnvilFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(284, 200, 316, 200, 316, 210, 284, 210)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="SackFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(138, 210, 162, 210, 162, 218, 138, 218)
+vertices = PackedVector2Array(90, 229, 110, 229, 110, 236, 90, 236)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(240, 154)
+position = Vector2(240, 194)
 
 [node name="BottomY" parent="DepthBounds"]
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(404, 212)
+position = Vector2(340, 236)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(432, 209)
+position = Vector2(312, 233)
 
 [node name="Kallias" type="Node2D" parent="YSortEntities"]
-position = Vector2(214, 180)
+position = Vector2(100, 234)
 script = ExtResource("4_npc")
 npc_id = "kallias"
+frame_size = Vector2i(36, 76)
 
 [node name="Anvil" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(300, 208)
@@ -240,14 +231,14 @@ polygon = PackedVector2Array(-6, -28, -1, -28, -1, -24, -6, -24, 0, -27, 5, -27,
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
 
 [node name="Kallias" type="Area2D" parent="Hotspots"]
-position = Vector2(214, 154)
+position = Vector2(100, 199)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_mint_kallias"
 interaction_type = 3
-walk_marker_offset = Vector2(36, 14)
+walk_marker_offset = Vector2(40, 39)
 conversation_id = "ch2_kallias"
 hover_priority = 2
 
@@ -255,14 +246,14 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_kallias")
 
 [node name="Anvil" type="Area2D" parent="Hotspots"]
-position = Vector2(300, 193)
+position = Vector2(241, 161)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_mint_anvil"
 interaction_type = 0
-walk_marker_offset = Vector2(-36, 14)
+walk_marker_offset = Vector2(-1, 49)
 required_flag = "ch2_heard_about_philon"
 gives_clue_id = "clue_mint_chalk"
 sets_flag = "ch2_checked_anvil"
@@ -272,14 +263,14 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_anvil")
 
 [node name="SilverSack" type="Area2D" parent="Hotspots"]
-position = Vector2(150, 200)
+position = Vector2(154, 164)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_mint_silver_sack"
 interaction_type = 4
-walk_marker_offset = Vector2(32, 12)
+walk_marker_offset = Vector2(6, 44)
 linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/SilverSack")])
 hover_priority = 1
 
@@ -287,24 +278,24 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_silversack")
 
 [node name="DoorAgora" type="Area2D" parent="Hotspots"]
-position = Vector2(460, 106)
+position = Vector2(469, 231)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_mint_door_agora"
 interaction_type = 7
-walk_marker_offset = Vector2(-16, 70)
+walk_marker_offset = Vector2(-5, 1)
 target_room_id = "ch2_agora_square"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/DoorAgora"]
 shape = SubResource("RectangleShape2D_dooragora")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(404, 212)
+position = Vector2(340, 236)
 facing_left = true
 
 [node name="ch2_agora_square" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(432, 196)
+position = Vector2(436, 232)
 script = ExtResource("3_entry")
 facing_left = true

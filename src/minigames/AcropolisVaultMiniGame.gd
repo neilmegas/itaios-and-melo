@@ -37,6 +37,11 @@ extends MiniGame
 ##
 ## Everything is drawn in code (16x16 pixel pictures, shown at 1x or 2x, never
 ## at an in-between size, CLAUDE.md section 3), so the puzzle needs no art.
+## Since Stage 12, art/backgrounds/mg_ch5_three_owls_lock.png adds painted parts
+## when it exists: the lock in harmony (ART_LOCK_SIZE, on the left), which fades
+## in over the lock once it is solved, and the relic and seal tokens to its right
+## (ART_TOKENS, 32 px on the top row and 16 px below). The niches then sit where
+## the painted lock has them (ART_NICHE_ANGLES, ART_NICHE_RING).
 ## Player-facing text comes from the record, items.json and data/ui/minigames.json.
 
 const PLAY_SIZE := Vector2i(464, 198)
@@ -56,6 +61,16 @@ const PLAQUE_START := 92
 const PLAQUE_HEIGHT := 11
 ## The niches sit clockwise from the upper left (degrees clockwise from the top).
 const NICHE_ANGLES: Array[float] = [300.0, 60.0, 180.0]
+## The painted lock (Stage 12): its size, the middle of its face in the picture,
+## the tokens to its right, and where its medallions are (by relic picture).
+const ART_LOCK_SIZE := Vector2i(150, 180)
+const ART_LOCK_CENTER := Vector2i(75, 104)
+const ART_TOKENS: Array[String] = ["amphora", "coin_stamp", "astrolabe", "seal"]
+const ART_BIG := 32
+const ART_SMALL := 16
+const ART_NICHE_ANGLES := {"amphora": 0.0, "coin_stamp": 248.0, "astrolabe": 113.0}
+const ART_NICHE_RING := 49
+const REVEAL_SECONDS := 1.2
 const LEAF_COUNT := 16
 const LEAF_GAP_DEGREES := 13.0
 ## The parchment tray with the relics and the seal, and the box that explains
@@ -257,6 +272,11 @@ var _started: bool = false
 var _wall: ImageTexture
 var _lock: ImageTexture
 var _pictures: Dictionary = {}  # picture ID -> ImageTexture
+var _art_pictures: Dictionary = {}  # "<picture ID>@<zoom>" -> AtlasTexture (Stage 12)
+var _lock_art: AtlasTexture = null  # the painted lock in harmony, or null
+var _reveal: float = 0.0  # 0..1, how far the painted lock has faded in
+var _niche_angles: Array[float] = NICHE_ANGLES.duplicate()
+var _niche_ring: int = NICHE_RING
 var _plaques: Array[Label] = []
 var _plaque_rects: Array[Rect2i] = []
 var _info_title: Label
@@ -325,6 +345,9 @@ func _process(delta: float) -> void:
 			_shake_target = -2
 	if _advance_rumble(delta):
 		redraw = true
+	if is_solved() and _lock_art != null and _reveal < 1.0:
+		_reveal = minf(_reveal + delta / REVEAL_SECONDS, 1.0)
+		redraw = true
 	if _aha_timer >= 0.0:
 		_aha_timer -= delta
 		if _aha_timer < 0.0:
@@ -365,6 +388,7 @@ func _begin(progress: Dictionary) -> void:
 	if not progress.is_empty():
 		_restore(progress)
 	_ring_shown = _step_degrees(_ring_step)
+	_load_art()
 	_build_background()
 	_build_labels()
 	_started = true
@@ -887,9 +911,9 @@ func _rumble_offset() -> Vector2i:
 # --- Geometry -------------------------------------------------------------------
 
 func _niche_angle(index: int) -> float:
-	if _relics.size() == NICHE_ANGLES.size():
-		return NICHE_ANGLES[index]
-	return wrapf(NICHE_ANGLES[0] + 360.0 * float(index) / float(maxi(_relics.size(), 1)), 0.0, 360.0)
+	if _relics.size() == _niche_angles.size():
+		return _niche_angles[index]
+	return wrapf(_niche_angles[0] + 360.0 * float(index) / float(maxi(_relics.size(), 1)), 0.0, 360.0)
 
 
 func _ring_mid() -> float:
@@ -904,7 +928,7 @@ func _ring_point(degrees: float, radius: float) -> Vector2i:
 
 
 func _niche_center(index: int) -> Vector2i:
-	return _ring_point(_niche_angle(index), float(NICHE_RING))
+	return _ring_point(_niche_angle(index), float(_niche_ring))
 
 
 func _slot_center(token: int) -> Vector2i:
@@ -1142,6 +1166,33 @@ func _draw_play_area() -> void:
 	if _held >= 0:
 		var mouse := _play.get_local_mouse_position()
 		_draw_picture(_token_picture(_held), Vector2i(roundi(mouse.x), roundi(mouse.y)), 2)
+	if _lock_art != null and _reveal > 0.0:
+		_play.draw_texture(_lock_art, Vector2(LOCK_CENTER - ART_LOCK_CENTER), Color(1, 1, 1, _reveal))
+
+
+## The painted parts, if the picture exists (Stage 12): the tokens, the lock in
+## harmony, and the niches moved to where the painted lock has them.
+func _load_art() -> void:
+	_art_pictures.clear()
+	_lock_art = null
+	_niche_angles = NICHE_ANGLES.duplicate()
+	_niche_ring = NICHE_RING
+	var art := load_art()
+	if art == null or art.get_width() < ART_LOCK_SIZE.x + ART_BIG * ART_TOKENS.size() or art.get_height() < ART_LOCK_SIZE.y:
+		return
+	_lock_art = art_region(art, Rect2i(Vector2i.ZERO, ART_LOCK_SIZE))
+	for index in ART_TOKENS.size():
+		var x := ART_LOCK_SIZE.x + index * ART_BIG
+		_art_pictures["%s@2" % ART_TOKENS[index]] = art_region(art, Rect2i(x, 0, ART_BIG, ART_BIG))
+		_art_pictures["%s@1" % ART_TOKENS[index]] = art_region(art, Rect2i(x, ART_BIG, ART_SMALL, ART_SMALL))
+	var angles: Array[float] = []
+	for relic: Dictionary in _relics:
+		var picture := String(relic.get("picture", ""))
+		if not ART_NICHE_ANGLES.has(picture):
+			return
+		angles.append(float(ART_NICHE_ANGLES[picture]))
+	_niche_angles = angles
+	_niche_ring = ART_NICHE_RING
 
 
 ## The olive leaves and the three golden owls on the turning ring. Once it is
@@ -1166,7 +1217,7 @@ func _draw_ring(shake: Vector2i) -> void:
 		var owl := _ring_point(_niche_angle(index) + _ring_shown, mid) + shake
 		if _ring_locked:
 			var bright := C_GOLD_LIGHT if (_glow + index) % 6 == 0 else C_GOLD
-			for step in range(4, int(mid) - NICHE_RING - NICHE_RADIUS, 3):
+			for step in range(4, int(mid) - _niche_ring - NICHE_RADIUS, 3):
 				var dot := _ring_point(_niche_angle(index), mid - float(step)) + shake
 				_rect(Rect2i(dot, Vector2i(1, 1)), bright)
 		_draw_picture("owl_mark", owl, 1)
@@ -1225,6 +1276,11 @@ func _draw_dust() -> void:
 ## Draws picture [param picture_id] centred on [param center], at whole-number
 ## [param zoom] (1 or 2), so its pixels stay square.
 func _draw_picture(picture_id: String, center: Vector2i, zoom: int) -> void:
+	var art: AtlasTexture = _art_pictures.get("%s@%d" % [picture_id, zoom])
+	if art != null:
+		var size := Vector2i(art.get_size())
+		_play.draw_texture(art, Vector2(center - Vector2i(size.x >> 1, size.y >> 1)))
+		return
 	var texture: ImageTexture = _pictures.get(picture_id, _pictures.get(FALLBACK_PICTURE))
 	if texture == null:
 		return

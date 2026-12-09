@@ -6,23 +6,23 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(6, 168, 474, 168, 476, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 190, 476, 190, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mirror"]
-size = Vector2(26, 26)
+size = Vector2(70, 112)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pool"]
-size = Vector2(94, 28)
+size = Vector2(122, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_laurel"]
-size = Vector2(62, 76)
+size = Vector2(80, 134)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_urania"]
-size = Vector2(32, 66)
+size = Vector2(64, 148)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doorcourtyard"]
-size = Vector2(38, 60)
+size = Vector2(78, 100)
 
 [node name="ch3_muses_garden" instance=ExtResource("1_base")]
 room_id = "ch3_muses_garden"
@@ -153,32 +153,17 @@ polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedIn
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="PoolFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(272, 202, 368, 202, 368, 228, 272, 228)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="LaurelFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(408, 184, 434, 184, 434, 194, 408, 194)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="UraniaFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(74, 176, 104, 176, 104, 186, 74, 186)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(240, 168)
+position = Vector2(240, 190)
 
 [node name="BottomY" parent="DepthBounds"]
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(100, 226)
+position = Vector2(130, 236)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(72, 223)
+position = Vector2(102, 233)
 
 [node name="ArchMirror" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(178, 58)
@@ -343,14 +328,14 @@ polygon = PackedVector2Array(12, -50, 13, -50, 13, -49, 12, -49, 15, -47, 16, -4
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
 
 [node name="Mirror" type="Area2D" parent="Hotspots"]
-position = Vector2(178, 56)
+position = Vector2(395, 70)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_garden_mirror"
 interaction_type = 5
-walk_marker_offset = Vector2(0, 34)
+walk_marker_offset = Vector2(0, 80)
 hide_when_flag = "ch3_took_mirror"
 gives_item_id = "item_bronze_mirror"
 sets_flag = "ch3_took_mirror"
@@ -361,14 +346,14 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_mirror")
 
 [node name="Pool" type="Area2D" parent="Hotspots"]
-position = Vector2(320, 210)
+position = Vector2(289, 159)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_garden_pool"
 interaction_type = 0
-walk_marker_offset = Vector2(-64, 8)
+walk_marker_offset = Vector2(1, 45)
 required_flag = "ch3_sensed_pool_magic"
 hide_when_flag = "ch3_found_mirror_prism"
 show_when_flag = "ch3_took_mirror"
@@ -382,49 +367,49 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_pool")
 
 [node name="Laurel" type="Area2D" parent="Hotspots"]
-position = Vector2(420, 140)
+position = Vector2(290, 67)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_garden_laurel"
 interaction_type = 0
-walk_marker_offset = Vector2(-42, 48)
+walk_marker_offset = Vector2(10, 137)
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Laurel"]
 shape = SubResource("RectangleShape2D_laurel")
 
 [node name="Urania" type="Area2D" parent="Hotspots"]
-position = Vector2(90, 148)
+position = Vector2(214, 104)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_garden_urania"
 interaction_type = 4
-walk_marker_offset = Vector2(40, 46)
+walk_marker_offset = Vector2(0, 100)
 linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/Urania")])
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Urania"]
 shape = SubResource("RectangleShape2D_urania")
 
 [node name="DoorCourtyard" type="Area2D" parent="Hotspots"]
-position = Vector2(22, 136)
+position = Vector2(59, 86)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_garden_door_courtyard"
 interaction_type = 7
-walk_marker_offset = Vector2(12, 56)
+walk_marker_offset = Vector2(1, 120)
 target_room_id = "ch3_sundial_courtyard"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/DoorCourtyard"]
 shape = SubResource("RectangleShape2D_doorcourtyard")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(100, 226)
+position = Vector2(130, 236)
 
 [node name="ch3_sundial_courtyard" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(40, 206)
+position = Vector2(62, 216)
 script = ExtResource("3_entry")

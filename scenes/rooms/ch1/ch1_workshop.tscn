@@ -1,46 +1,49 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/core/BaseRoom.tscn" id="1_base"]
 [ext_resource type="Script" path="res://src/core/Hotspot.gd" id="2_hotspot"]
 [ext_resource type="Script" path="res://src/core/EntryMarker.gd" id="3_entry"]
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
+[ext_resource type="Script" path="res://src/core/ArtProp.gd" id="9_artprop"]
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(12, 152, 572, 152, 572, 146, 620, 146, 620, 152, 630, 152, 636, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 188, 476, 188, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_freshclay"]
-size = Vector2(24, 22)
+size = Vector2(50, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pigmentshelf"]
-size = Vector2(100, 44)
+size = Vector2(112, 58)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kilnamphora"]
-size = Vector2(24, 38)
+size = Vector2(48, 72)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_owlsketch"]
-size = Vector2(84, 60)
+size = Vector2(52, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_window"]
-size = Vector2(76, 74)
+size = Vector2(144, 90)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_workbench"]
-size = Vector2(88, 40)
+size = Vector2(112, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_decoy"]
-size = Vector2(24, 38)
+size = Vector2(32, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lanedoor"]
-size = Vector2(60, 100)
+size = Vector2(22, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_courtyarddoor"]
-size = Vector2(20, 100)
+size = Vector2(22, 80)
 
 [node name="ch1_workshop" instance=ExtResource("1_base")]
 room_id = "ch1_workshop"
-room_size = Vector2i(640, 270)
+room_size = Vector2i(480, 270)
 arrival_conversation_id = "ch1_arrest"
 arrival_condition = "!ch1_saw_arrest"
+
+[node name="Background" parent="."]
 
 [node name="Blockout" type="Node2D" parent="Background" groups=["blockout"]]
 
@@ -416,52 +419,52 @@ polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
 color = Color(0.784314, 0.721569, 0.588235, 1)
 polygon = PackedVector2Array(0, 150, 22, 150, 22, 154, 0, 154)
 
+[node name="ArtProps" type="Node2D" parent="Background"]
+
+[node name="DecoyAmphora" type="Node2D" parent="Background/ArtProps"]
+position = Vector2(304, 101)
+script = ExtResource("9_artprop")
+texture_path = "res://art/backgrounds/prop_ch1_workshop_decoy.png"
+show_when_flag = "ch1_vase_rebuilt"
+
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="KilnFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(100, 148, 206, 148, 206, 168, 100, 168)
+[node name="HectorFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(324, 223, 344, 223, 344, 230, 324, 230)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="BenchFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(418, 148, 506, 148, 506, 162, 418, 162)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="WheelFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(308, 199, 340, 199, 340, 210, 308, 210)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="KilnAmphoraFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(212, 166, 232, 166, 232, 174, 212, 174)
+[node name="MeidiasFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(282, 217, 302, 217, 302, 224, 282, 224)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(320, 152)
+position = Vector2(240, 188)
 
 [node name="BottomY" parent="DepthBounds"]
-position = Vector2(320, 266)
+position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(320, 226)
+position = Vector2(240, 234)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(292, 223)
+position = Vector2(212, 231)
 
 [node name="Hector" type="Node2D" parent="YSortEntities"]
-position = Vector2(514, 202)
+position = Vector2(334, 228)
 script = ExtResource("4_npc")
 npc_id = "hector"
 hide_when_flag = "ch1_meidias_led_away"
+frame_size = Vector2i(48, 84)
 
 [node name="Meidias" type="Node2D" parent="YSortEntities"]
-position = Vector2(470, 196)
+position = Vector2(292, 222)
 script = ExtResource("4_npc")
 npc_id = "meidias"
 hide_when_flag = "ch1_meidias_led_away"
+frame_size = Vector2i(32, 76)
 
 [node name="PottersWheel" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(324, 206)
@@ -648,14 +651,14 @@ polygon = PackedVector2Array(606, 198, 610, 198, 610, 199, 606, 199, 620, 196, 6
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19)]
 
 [node name="FreshClay" type="Area2D" parent="Hotspots"]
-position = Vector2(324, 182)
+position = Vector2(175, 134)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_fresh_clay"
 interaction_type = 1
-walk_marker_offset = Vector2(-30, 30)
+walk_marker_offset = Vector2(0, 68)
 hide_when_flag = "ch1_took_soft_clay"
 gives_item_id = "item_soft_clay"
 sets_flag = "ch1_took_soft_clay"
@@ -666,28 +669,28 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_freshclay")
 
 [node name="PigmentShelf" type="Area2D" parent="Hotspots"]
-position = Vector2(258, 66)
+position = Vector2(180, 81)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_pigment_shelf"
 interaction_type = 0
-walk_marker_offset = Vector2(0, 104)
+walk_marker_offset = Vector2(16, 119)
 gives_myth_id = "myth_kerameikos"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/PigmentShelf"]
 shape = SubResource("RectangleShape2D_pigmentshelf")
 
 [node name="KilnAmphora" type="Area2D" parent="Hotspots"]
-position = Vector2(222, 154)
+position = Vector2(374, 148)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_kiln_amphora"
 interaction_type = 4
-walk_marker_offset = Vector2(16, 32)
+walk_marker_offset = Vector2(-2, 54)
 linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/KilnAmphora")])
 hover_priority = 1
 
@@ -695,40 +698,40 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_kilnamphora")
 
 [node name="OwlSketch" type="Area2D" parent="Hotspots"]
-position = Vector2(362, 66)
+position = Vector2(40, 131)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_owl_sketch"
 interaction_type = 0
-walk_marker_offset = Vector2(0, 106)
+walk_marker_offset = Vector2(8, 71)
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/OwlSketch"]
 shape = SubResource("RectangleShape2D_owlsketch")
 
 [node name="Window" type="Area2D" parent="Hotspots"]
-position = Vector2(60, 72)
+position = Vector2(316, 81)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_window"
 interaction_type = 0
-walk_marker_offset = Vector2(0, 104)
+walk_marker_offset = Vector2(0, 119)
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Window"]
 shape = SubResource("RectangleShape2D_window")
 
 [node name="Workbench" type="Area2D" parent="Hotspots"]
-position = Vector2(462, 136)
+position = Vector2(290, 156)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_workbench"
 interaction_type = 2
-walk_marker_offset = Vector2(0, 40)
+walk_marker_offset = Vector2(-22, 48)
 required_item_id = "item_shard_bag"
 minigame_id = "ch1_vase_reconstruction"
 
@@ -736,14 +739,14 @@ minigame_id = "ch1_vase_reconstruction"
 shape = SubResource("RectangleShape2D_workbench")
 
 [node name="Decoy" type="Area2D" parent="Hotspots"]
-position = Vector2(452, 108)
+position = Vector2(316, 119)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_decoy"
 interaction_type = 0
-walk_marker_offset = Vector2(0, 68)
+walk_marker_offset = Vector2(0, 83)
 hide_when_flag = "!ch1_vase_rebuilt"
 linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/DecoyAmphora")])
 hover_priority = 2
@@ -752,41 +755,41 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_decoy")
 
 [node name="LaneDoor" type="Area2D" parent="Hotspots"]
-position = Vector2(596, 98)
+position = Vector2(469, 228)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_door_lane"
 interaction_type = 7
-walk_marker_offset = Vector2(-4, 72)
+walk_marker_offset = Vector2(-5, 2)
 target_room_id = "ch1_olive_lane"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/LaneDoor"]
 shape = SubResource("RectangleShape2D_lanedoor")
 
 [node name="CourtyardDoor" type="Area2D" parent="Hotspots"]
-position = Vector2(10, 104)
+position = Vector2(11, 228)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_workshop_door_courtyard"
 interaction_type = 7
-walk_marker_offset = Vector2(16, 72)
+walk_marker_offset = Vector2(5, 2)
 target_room_id = "ch1_courtyard"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/CourtyardDoor"]
 shape = SubResource("RectangleShape2D_courtyarddoor")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(320, 226)
+position = Vector2(240, 234)
 
 [node name="ch1_olive_lane" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(592, 172)
+position = Vector2(436, 230)
 script = ExtResource("3_entry")
 facing_left = true
 
 [node name="ch1_courtyard" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(32, 178)
+position = Vector2(44, 230)
 script = ExtResource("3_entry")

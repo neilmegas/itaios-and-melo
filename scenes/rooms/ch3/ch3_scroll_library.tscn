@@ -6,20 +6,20 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(6, 168, 474, 168, 476, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 202, 476, 202, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kleobulina"]
-size = Vector2(24, 52)
+size = Vector2(24, 73)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_scrollstand"]
-size = Vector2(38, 44)
+size = Vector2(72, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riddlescrolls"]
-size = Vector2(56, 34)
+size = Vector2(110, 84)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doorcourtyard"]
-size = Vector2(28, 72)
+size = Vector2(22, 66)
 
 [node name="ch3_scroll_library" instance=ExtResource("1_base")]
 room_id = "ch3_scroll_library"
@@ -155,32 +155,29 @@ polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedIn
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="StandFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(186, 192, 214, 192, 214, 202, 186, 202)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="TableFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(360, 206, 420, 206, 420, 218, 360, 218)
+[node name="KleobulinaFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(320, 233, 340, 233, 340, 240, 320, 240)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(240, 168)
+position = Vector2(240, 202)
 
 [node name="BottomY" parent="DepthBounds"]
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(412, 224)
+position = Vector2(400, 238)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(440, 221)
+position = Vector2(372, 235)
 
 [node name="Kleobulina" type="Node2D" parent="YSortEntities"]
-position = Vector2(296, 204)
+position = Vector2(330, 238)
 script = ExtResource("4_npc")
 npc_id = "kleobulina"
+frame_size = Vector2i(31, 74)
+facing_left = true
 
 [node name="ScrollStand" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(200, 200)
@@ -262,14 +259,14 @@ polygon = PackedVector2Array(18, -4, 22, -4, 22, -3, 18, -3, -22, -4, -19, -4, -
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
 
 [node name="Kleobulina" type="Area2D" parent="Hotspots"]
-position = Vector2(296, 178)
+position = Vector2(330, 204)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_library_kleobulina"
 interaction_type = 3
-walk_marker_offset = Vector2(38, 26)
+walk_marker_offset = Vector2(-36, 38)
 conversation_id = "ch3_kleobulina"
 hover_priority = 2
 
@@ -277,28 +274,28 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_kleobulina")
 
 [node name="ScrollStand" type="Area2D" parent="Hotspots"]
-position = Vector2(200, 180)
+position = Vector2(240, 158)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_library_scroll_stand"
 interaction_type = 0
-walk_marker_offset = Vector2(-36, 24)
+walk_marker_offset = Vector2(0, 56)
 hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/ScrollStand"]
 shape = SubResource("RectangleShape2D_scrollstand")
 
 [node name="RiddleScrolls" type="Area2D" parent="Hotspots"]
-position = Vector2(390, 198)
+position = Vector2(85, 156)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_library_riddle_scrolls"
 interaction_type = 4
-walk_marker_offset = Vector2(-48, 26)
+walk_marker_offset = Vector2(1, 58)
 linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/RiddleScrolls")])
 hover_priority = 1
 
@@ -306,24 +303,24 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_riddlescrolls")
 
 [node name="DoorCourtyard" type="Area2D" parent="Hotspots"]
-position = Vector2(457, 128)
+position = Vector2(469, 235)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_library_door_courtyard"
 interaction_type = 7
-walk_marker_offset = Vector2(-4, 62)
+walk_marker_offset = Vector2(-5, -1)
 target_room_id = "ch3_sundial_courtyard"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/DoorCourtyard"]
 shape = SubResource("RectangleShape2D_doorcourtyard")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(412, 224)
+position = Vector2(400, 238)
 facing_left = true
 
 [node name="ch3_sundial_courtyard" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(440, 204)
+position = Vector2(436, 234)
 script = ExtResource("3_entry")
 facing_left = true

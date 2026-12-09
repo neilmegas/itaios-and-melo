@@ -6,20 +6,20 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(8, 158, 472, 158, 476, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 188, 476, 188, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sarpedon"]
-size = Vector2(24, 48)
+size = Vector2(36, 71)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bluebowl"]
-size = Vector2(28, 14)
+size = Vector2(74, 36)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_goat"]
-size = Vector2(44, 28)
+size = Vector2(76, 58)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
-size = Vector2(42, 78)
+size = Vector2(22, 80)
 
 [node name="ch1_pigment_alley" instance=ExtResource("1_base")]
 room_id = "ch1_pigment_alley"
@@ -200,33 +200,29 @@ polygon = PackedVector2Array(0, 154, 480, 154, 480, 157, 0, 157)
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="GoatFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(90, 200, 126, 200, 126, 208, 90, 208)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
 [node name="SarpedonFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(318, 174, 342, 174, 342, 182, 318, 182)
+vertices = PackedVector2Array(290, 219, 310, 219, 310, 226, 290, 226)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(240, 158)
+position = Vector2(240, 188)
 
 [node name="BottomY" parent="DepthBounds"]
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(220, 214)
+position = Vector2(200, 234)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(192, 211)
+position = Vector2(172, 231)
 
 [node name="Sarpedon" type="Node2D" parent="YSortEntities"]
-position = Vector2(330, 180)
+position = Vector2(300, 224)
 script = ExtResource("4_npc")
 npc_id = "sarpedon"
 facing_left = true
+frame_size = Vector2i(48, 74)
 
 [node name="Goat" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(110, 206)
@@ -287,14 +283,14 @@ color = Color(0.909804, 0.705882, 0.235294, 1)
 polygon = PackedVector2Array(452, 244, 470, 244, 470, 248, 452, 248)
 
 [node name="Sarpedon" type="Area2D" parent="Hotspots"]
-position = Vector2(330, 154)
+position = Vector2(300, 191)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_alley_sarpedon"
 interaction_type = 3
-walk_marker_offset = Vector2(-38, 18)
+walk_marker_offset = Vector2(-40, 37)
 conversation_id = "ch1_sarpedon"
 hover_priority = 2
 
@@ -302,50 +298,50 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_sarpedon")
 
 [node name="BlueBowl" type="Area2D" parent="Hotspots"]
-position = Vector2(311, 110)
+position = Vector2(203, 114)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_alley_blue_bowl"
 interaction_type = 0
-walk_marker_offset = Vector2(-14, 72)
+walk_marker_offset = Vector2(1, 90)
 hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/BlueBowl"]
 shape = SubResource("RectangleShape2D_bluebowl")
 
 [node name="Goat" type="Area2D" parent="Hotspots"]
-position = Vector2(112, 194)
+position = Vector2(382, 145)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_alley_goat"
 interaction_type = 4
-walk_marker_offset = Vector2(40, 6)
+walk_marker_offset = Vector2(-6, 55)
 linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/Goat")])
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Goat"]
 shape = SubResource("RectangleShape2D_goat")
 
 [node name="Exit" type="Area2D" parent="Hotspots"]
-position = Vector2(39, 116)
+position = Vector2(11, 228)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_alley_exit"
 interaction_type = 7
-walk_marker_offset = Vector2(6, 60)
+walk_marker_offset = Vector2(5, 2)
 target_room_id = "ch1_courtyard"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Exit"]
 shape = SubResource("RectangleShape2D_exit")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(220, 214)
+position = Vector2(200, 234)
 
 [node name="ch1_courtyard" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(48, 180)
+position = Vector2(44, 230)
 script = ExtResource("3_entry")

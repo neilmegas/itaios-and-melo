@@ -16,4 +16,8 @@ and `shoppers` (the fleeing crowd); Chapter 3 (Stage 9) `thales`, `kleobulina`, 
 `zeus`, `hera` and `eris`; Chapter 5 (Stage 11) `escort_guard` (one of the escort guards) and `guards` (Hector's
 whole squad, who speak together once).
 
+**Stage 12:** Itaios and Melo have all six emotions; every other speaker has `_neutral` only, which the game uses for
+every emotion (CLAUDE.md §27). Still missing: `shoppers` (`shoppers/shoppers_worried.png`). `herma`, `escort_guard` and
+`guards` are stand-ins made from other art.
+
 See `CLAUDE.md` at the project root for the full contract.

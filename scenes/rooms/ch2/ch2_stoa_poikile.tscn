@@ -6,20 +6,20 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(8, 154, 472, 154, 476, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 196, 476, 196, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_philon"]
-size = Vector2(24, 48)
+size = Vector2(32, 75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge"]
-size = Vector2(44, 22)
+size = Vector2(54, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_argos"]
-size = Vector2(34, 24)
+size = Vector2(35, 37)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dooragora"]
-size = Vector2(36, 96)
+size = Vector2(22, 72)
 
 [node name="ch2_stoa_poikile" instance=ExtResource("1_base")]
 room_id = "ch2_stoa_poikile"
@@ -177,31 +177,39 @@ polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
 [node name="PhilonFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(238, 180, 262, 180, 262, 188, 238, 188)
+vertices = PackedVector2Array(260, 231, 280, 231, 280, 238, 260, 238)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="ArgosFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(332, 212, 362, 212, 362, 220, 332, 220)
+[node name="ArgosDogFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(358, 239, 386, 239, 386, 246, 358, 246)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(240, 154)
+position = Vector2(240, 196)
 
 [node name="BottomY" parent="DepthBounds"]
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(394, 216)
+position = Vector2(320, 236)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(422, 213)
+position = Vector2(292, 233)
+
+[node name="ArgosDog" type="Node2D" parent="YSortEntities"]
+position = Vector2(372, 244)
+script = ExtResource("4_npc")
+npc_id = "argos"
+frame_size = Vector2i(43, 34)
+facing_left = true
 
 [node name="Philon" type="Node2D" parent="YSortEntities"]
-position = Vector2(250, 186)
+position = Vector2(270, 236)
 script = ExtResource("4_npc")
 npc_id = "philon"
+frame_size = Vector2i(41, 76)
 
 [node name="ScrollWeight" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(132, 38)
@@ -265,14 +273,14 @@ polygon = PackedVector2Array(-16, -13, -12, -13, -12, -10, -16, -10, -14, -10, -
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
 
 [node name="Philon" type="Area2D" parent="Hotspots"]
-position = Vector2(250, 160)
+position = Vector2(270, 200)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_stoa_philon"
 interaction_type = 3
-walk_marker_offset = Vector2(-36, 14)
+walk_marker_offset = Vector2(-38, 40)
 conversation_id = "ch2_philon"
 hover_priority = 2
 
@@ -280,14 +288,14 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_philon")
 
 [node name="Ledge" type="Area2D" parent="Hotspots"]
-position = Vector2(132, 34)
+position = Vector2(447, 30)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_stoa_ledge"
 interaction_type = 5
-walk_marker_offset = Vector2(0, 46)
+walk_marker_offset = Vector2(-1, 46)
 conversation_id = "ch2_philon"
 gives_item_id = "item_scroll_weight"
 sets_flag = "ch2_got_scroll_weight"
@@ -298,40 +306,40 @@ linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/ScrollWeight")])
 shape = SubResource("RectangleShape2D_ledge")
 
 [node name="Argos" type="Area2D" parent="Hotspots"]
-position = Vector2(346, 206)
+position = Vector2(372, 228)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_stoa_argos"
 interaction_type = 4
-walk_marker_offset = Vector2(-36, 10)
+walk_marker_offset = Vector2(-34, 18)
 gives_myth_id = "myth_argos"
-linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/Argos")])
+linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/Argos"), NodePath("../../YSortEntities/ArgosDog")])
 hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Argos"]
 shape = SubResource("RectangleShape2D_argos")
 
 [node name="DoorAgora" type="Area2D" parent="Hotspots"]
-position = Vector2(462, 104)
+position = Vector2(469, 232)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_stoa_door_agora"
 interaction_type = 7
-walk_marker_offset = Vector2(-16, 72)
+walk_marker_offset = Vector2(-5, 0)
 target_room_id = "ch2_agora_square"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/DoorAgora"]
 shape = SubResource("RectangleShape2D_dooragora")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(394, 216)
+position = Vector2(320, 236)
 facing_left = true
 
 [node name="ch2_agora_square" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(432, 196)
+position = Vector2(436, 232)
 script = ExtResource("3_entry")
 facing_left = true

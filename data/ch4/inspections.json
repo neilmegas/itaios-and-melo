@@ -9,7 +9,7 @@
         ]
       ],
       "details": [
-        {"id": "hs_golden_apple", "label": "Microscopic Golden Apple Crest", "x": 0.52, "y": 0.48, "radius": 0.12, "clue": "clue_eris_apple_crest", "sets_flag": "ch4_found_eris_crest", "lines": [[{"line_id": "ch4_insp_trinkets_0002", "speaker": "itaios", "text": "Look right inside the crystal—a tiny [b]Golden Apple[/b]!"}]]}
+        {"id": "hs_golden_apple", "label": "Microscopic Golden Apple Crest", "x": 0.49, "y": 0.5, "radius": 0.2, "clue": "clue_eris_apple_crest", "sets_flag": "ch4_found_eris_crest", "lines": [[{"line_id": "ch4_insp_trinkets_0002", "speaker": "itaios", "text": "Look right inside the crystal—a tiny [b]Golden Apple[/b]!"}]]}
       ],
       "complete_lines": [
         [

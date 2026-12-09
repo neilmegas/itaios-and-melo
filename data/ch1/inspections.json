@@ -13,9 +13,9 @@
         {
           "id": "hs_backwards_stamp",
           "label": "Kiln-Stamp Mark",
-          "x": 0.45,
-          "y": 0.45,
-          "radius": 0.11,
+          "x": 0.59,
+          "y": 0.52,
+          "radius": 0.16,
           "clue": "clue_backwards_stamp",
           "sets_flag": "ch1_found_backwards_stamp",
           "lines": [
@@ -31,8 +31,8 @@
         {
           "id": "hs_pale_clay",
           "label": "Broken Clay Edge",
-          "x": 0.81,
-          "y": 0.66,
+          "x": 0.85,
+          "y": 0.67,
           "radius": 0.08,
           "sets_flag": "ch1_found_pale_clay",
           "lines": [

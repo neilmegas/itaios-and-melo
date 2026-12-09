@@ -6,29 +6,29 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(6, 174, 474, 174, 476, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 194, 476, 194, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hephaestus"]
-size = Vector2(26, 54)
+size = Vector2(35, 79)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aphrodite"]
-size = Vector2(24, 52)
+size = Vector2(36, 78)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_forgelens"]
-size = Vector2(36, 46)
+size = Vector2(60, 70)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rosemirror"]
-size = Vector2(48, 56)
+size = Vector2(112, 94)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_clockworkowl"]
-size = Vector2(26, 32)
+size = Vector2(52, 36)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doorterrace"]
-size = Vector2(36, 76)
+size = Vector2(22, 74)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doorsanctuary"]
-size = Vector2(36, 76)
+size = Vector2(22, 74)
 
 [sub_resource type="Animation" id="Animation_flicker"]
 resource_name = "flicker"
@@ -209,38 +209,40 @@ autoplay = "flicker"
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="AnvilFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(88, 208, 124, 208, 124, 218, 88, 218)
+[node name="HephaestusFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(90, 231, 110, 231, 110, 238, 90, 238)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="LensFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(232, 198, 260, 198, 260, 206, 232, 206)
+[node name="AphroditeFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(350, 227, 370, 227, 370, 234, 350, 234)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(240, 174)
+position = Vector2(240, 194)
 
 [node name="BottomY" parent="DepthBounds"]
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(214, 238)
+position = Vector2(240, 240)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(186, 235)
+position = Vector2(212, 237)
 
 [node name="Hephaestus" type="Node2D" parent="YSortEntities"]
-position = Vector2(150, 212)
+position = Vector2(100, 236)
 script = ExtResource("4_npc")
 npc_id = "hephaestus"
+frame_size = Vector2i(45, 80)
 
 [node name="Aphrodite" type="Node2D" parent="YSortEntities"]
-position = Vector2(338, 206)
+position = Vector2(360, 232)
 script = ExtResource("4_npc")
 npc_id = "aphrodite"
 facing_left = true
+frame_size = Vector2i(46, 80)
 
 [node name="Anvil" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(106, 214)
@@ -296,14 +298,14 @@ polygon = PackedVector2Array(-5, -52, -2, -52, -2, -49, -5, -49, -2, -54, 0, -54
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
 
 [node name="Hephaestus" type="Area2D" parent="Hotspots"]
-position = Vector2(150, 186)
+position = Vector2(100, 198)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch4_forge_hephaestus"
 interaction_type = 3
-walk_marker_offset = Vector2(40, 30)
+walk_marker_offset = Vector2(40, 42)
 conversation_id = "ch4_sky_forge"
 hover_priority = 2
 
@@ -311,14 +313,14 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_hephaestus")
 
 [node name="Aphrodite" type="Area2D" parent="Hotspots"]
-position = Vector2(338, 180)
+position = Vector2(360, 195)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch4_forge_aphrodite"
 interaction_type = 3
-walk_marker_offset = Vector2(-38, 34)
+walk_marker_offset = Vector2(-40, 41)
 conversation_id = "ch4_sky_forge"
 hover_priority = 2
 
@@ -326,14 +328,14 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_aphrodite")
 
 [node name="ForgeLens" type="Area2D" parent="Hotspots"]
-position = Vector2(246, 164)
+position = Vector2(148, 105)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch4_forge_lens"
 interaction_type = 6
-walk_marker_offset = Vector2(0, 58)
+walk_marker_offset = Vector2(2, 105)
 required_flag = "ch4_asked_forge_lens"
 inspection_id = "inspect_chaos_trinkets"
 hover_priority = 1
@@ -342,56 +344,56 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_forgelens")
 
 [node name="RoseMirror" type="Area2D" parent="Hotspots"]
-position = Vector2(390, 92)
+position = Vector2(386, 103)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch4_forge_rose_mirror"
 interaction_type = 4
-walk_marker_offset = Vector2(-4, 112)
+walk_marker_offset = Vector2(6, 107)
 linked_visuals = Array[NodePath]([NodePath("../../Background/Blockout/MirrorPetals"), NodePath("../../Background/Blockout/MirrorFrame"), NodePath("../../Background/Blockout/MirrorGlass"), NodePath("../../Background/Blockout/MirrorShine")])
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/RoseMirror"]
 shape = SubResource("RectangleShape2D_rosemirror")
 
 [node name="ClockworkOwl" type="Area2D" parent="Hotspots"]
-position = Vector2(79, 112)
+position = Vector2(196, 126)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch4_forge_clockwork_owl"
 interaction_type = 4
-walk_marker_offset = Vector2(1, 88)
+walk_marker_offset = Vector2(0, 84)
 linked_visuals = Array[NodePath]([NodePath("../../Background/Blockout/ClockworkOwl"), NodePath("../../Background/Blockout/ClockworkOwlEyes"), NodePath("../../Background/Blockout/ClockworkOwlGears")])
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/ClockworkOwl"]
 shape = SubResource("RectangleShape2D_clockworkowl")
 
 [node name="DoorTerrace" type="Area2D" parent="Hotspots"]
-position = Vector2(22, 138)
+position = Vector2(11, 231)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch4_forge_door_terrace"
 interaction_type = 7
-walk_marker_offset = Vector2(18, 68)
+walk_marker_offset = Vector2(5, 3)
 target_room_id = "ch4_apollo_terrace"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/DoorTerrace"]
 shape = SubResource("RectangleShape2D_doorterrace")
 
 [node name="DoorSanctuary" type="Area2D" parent="Hotspots"]
-position = Vector2(458, 138)
+position = Vector2(469, 231)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch4_forge_door_sanctuary"
 interaction_type = 7
-walk_marker_offset = Vector2(-18, 68)
+walk_marker_offset = Vector2(-5, 3)
 target_room_id = "ch4_athena_sanctuary"
 required_flag = "ch4_found_eris_crest"
 
@@ -399,13 +401,13 @@ required_flag = "ch4_found_eris_crest"
 shape = SubResource("RectangleShape2D_doorsanctuary")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(214, 238)
+position = Vector2(240, 240)
 
 [node name="ch4_apollo_terrace" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(50, 210)
+position = Vector2(44, 234)
 script = ExtResource("3_entry")
 
 [node name="ch4_athena_sanctuary" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(430, 210)
+position = Vector2(436, 234)
 script = ExtResource("3_entry")
 facing_left = true

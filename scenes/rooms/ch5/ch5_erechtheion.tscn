@@ -1,46 +1,49 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/core/BaseRoom.tscn" id="1_base"]
 [ext_resource type="Script" path="res://src/core/Hotspot.gd" id="2_hotspot"]
 [ext_resource type="Script" path="res://src/core/EntryMarker.gd" id="3_entry"]
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
+[ext_resource type="Script" path="res://src/core/ArtProp.gd" id="9_artprop"]
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(4, 188, 636, 188, 636, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 204, 476, 204, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_olivetree"]
-size = Vector2(90, 100)
+size = Vector2(120, 132)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_slatenote"]
-size = Vector2(18, 14)
+size = Vector2(30, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chalknote"]
-size = Vector2(18, 14)
+size = Vector2(30, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_slab"]
-size = Vector2(46, 16)
+size = Vector2(60, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vaultstairs"]
-size = Vector2(46, 16)
+size = Vector2(66, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cornice"]
-size = Vector2(100, 16)
+size = Vector2(168, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_caryatids"]
-size = Vector2(96, 72)
+size = Vector2(150, 62)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tridentmark"]
-size = Vector2(46, 14)
+size = Vector2(64, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doorpropylaea"]
-size = Vector2(32, 44)
+size = Vector2(22, 64)
 
 [node name="ch5_erechtheion" instance=ExtResource("1_base")]
 room_id = "ch5_erechtheion"
-room_size = Vector2i(640, 270)
+room_size = Vector2i(480, 270)
 arrival_conversation_id = "ch5_erechtheion_arrival"
 arrival_condition = "!ch5_erechtheion_arrived"
+
+[node name="Background" parent="."]
 
 [node name="Blockout" type="Node2D" parent="Background" groups=["blockout"]]
 
@@ -299,46 +302,61 @@ color = Color(0.556863, 0.462745, 0.431373, 1)
 polygon = PackedVector2Array(0, 196, 36, 196, 36, 198, 0, 198, 0, 208, 33, 208, 33, 210, 0, 210, 0, 220, 31, 220, 31, 222, 0, 222)
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
 
+[node name="ArtProps" type="Node2D" parent="Background"]
+
+[node name="VaultStairs" type="Node2D" parent="Background/ArtProps"]
+position = Vector2(164, 166)
+script = ExtResource("9_artprop")
+texture_path = "res://art/backgrounds/prop_ch5_erechtheion_vault_stairs.png"
+show_when_flag = "ch5_vault_stairs_open"
+
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="OliveFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(236, 186, 266, 186, 266, 194, 236, 194)
+[node name="EscortGuardAFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(122, 235, 142, 235, 142, 242, 122, 242)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="EscortGuardBFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(420, 233, 440, 233, 440, 240, 420, 240)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(320, 186)
+position = Vector2(240, 204)
 
 [node name="BottomY" parent="DepthBounds"]
-position = Vector2(320, 266)
+position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(70, 224)
+position = Vector2(80, 240)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(44, 220)
+position = Vector2(52, 237)
 
 [node name="EscortGuardA" type="Node2D" parent="YSortEntities"]
-position = Vector2(156, 204)
+position = Vector2(132, 240)
 script = ExtResource("4_npc")
 npc_id = "escort_guard"
+frame_size = Vector2i(48, 64)
 
 [node name="EscortGuardB" type="Node2D" parent="YSortEntities"]
-position = Vector2(600, 206)
+position = Vector2(430, 238)
 script = ExtResource("4_npc")
 npc_id = "escort_guard"
 facing_left = true
+frame_size = Vector2i(48, 64)
 
 [node name="OliveTree" type="Area2D" parent="Hotspots"]
-position = Vector2(252, 140)
+position = Vector2(60, 96)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_erechtheion_olive_tree"
 interaction_type = 0
-walk_marker_offset = Vector2(-40, 66)
+walk_marker_offset = Vector2(40, 120)
 required_flag = "ch5_sensed_olive_roots"
 hover_priority = 1
 sensed_flag = "ch5_sensed_olive_roots"
@@ -347,51 +365,51 @@ sensed_flag = "ch5_sensed_olive_roots"
 shape = SubResource("RectangleShape2D_olivetree")
 
 [node name="SlateNote" type="Area2D" parent="Hotspots"]
-position = Vector2(352, 224)
+position = Vector2(59, 192)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_erechtheion_slate_note"
 interaction_type = 6
-walk_marker_offset = Vector2(-10, 14)
+walk_marker_offset = Vector2(23, 22)
 hide_when_flag = "ch5_found_vault_latch"
 show_when_flag = "ch5_sensed_olive_roots"
 inspection_id = "inspect_zenon_note"
 linked_visuals = Array[NodePath]([NodePath("../../Background/Blockout/SlateNote"), NodePath("../../Background/Blockout/SlateNoteChalk")])
-hover_priority = 4
+hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/SlateNote"]
 shape = SubResource("RectangleShape2D_slatenote")
 
 [node name="ChalkNote" type="Area2D" parent="Hotspots"]
-position = Vector2(352, 224)
+position = Vector2(59, 192)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_erechtheion_chalk_note"
 interaction_type = 1
-walk_marker_offset = Vector2(-10, 14)
+walk_marker_offset = Vector2(23, 22)
 hide_when_flag = "ch5_took_slate_note"
 show_when_flag = "ch5_found_vault_latch"
 gives_item_id = "item_zenon_slate_note"
 sets_flag = "ch5_took_slate_note"
 linked_visuals = Array[NodePath]([NodePath("../../Background/Blockout/ChalkNote"), NodePath("../../Background/Blockout/ChalkNoteChalk")])
-hover_priority = 4
+hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/ChalkNote"]
 shape = SubResource("RectangleShape2D_chalknote")
 
 [node name="Slab" type="Area2D" parent="Hotspots"]
-position = Vector2(320, 219)
+position = Vector2(190, 181)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_erechtheion_slab"
 interaction_type = 0
-walk_marker_offset = Vector2(-34, 16)
+walk_marker_offset = Vector2(0, 35)
 hide_when_flag = "ch5_vault_stairs_open"
 show_when_flag = "ch5_sensed_olive_roots"
 hover_priority = 3
@@ -400,14 +418,14 @@ hover_priority = 3
 shape = SubResource("RectangleShape2D_slab")
 
 [node name="VaultStairs" type="Area2D" parent="Hotspots"]
-position = Vector2(320, 219)
+position = Vector2(189, 182)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_erechtheion_vault_stairs"
 interaction_type = 7
-walk_marker_offset = Vector2(0, 20)
+walk_marker_offset = Vector2(1, 32)
 target_room_id = "ch5_parthenon_vault"
 show_when_flag = "ch5_vault_stairs_open"
 linked_visuals = Array[NodePath]([NodePath("../../Background/Blockout/StairsOpening"), NodePath("../../Background/Blockout/StairsSteps"), NodePath("../../Background/Blockout/StairsGlow")])
@@ -417,14 +435,14 @@ hover_priority = 3
 shape = SubResource("RectangleShape2D_vaultstairs")
 
 [node name="Cornice" type="Area2D" parent="Hotspots"]
-position = Vector2(431, 103)
+position = Vector2(270, 75)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_erechtheion_cornice"
 interaction_type = 5
-walk_marker_offset = Vector2(0, 40)
+walk_marker_offset = Vector2(66, 37)
 required_flag = "ch5_found_vault_latch"
 hide_when_flag = "ch5_vault_stairs_open"
 conversation_id = "ch5_vault_stairs"
@@ -435,14 +453,14 @@ hover_priority = 3
 shape = SubResource("RectangleShape2D_cornice")
 
 [node name="Caryatids" type="Area2D" parent="Hotspots"]
-position = Vector2(431, 148)
+position = Vector2(275, 121)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_erechtheion_caryatids"
 interaction_type = 0
-walk_marker_offset = Vector2(-2, 62)
+walk_marker_offset = Vector2(-5, 95)
 hover_priority = 2
 gives_myth_id = "myth_erechtheion"
 
@@ -450,28 +468,28 @@ gives_myth_id = "myth_erechtheion"
 shape = SubResource("RectangleShape2D_caryatids")
 
 [node name="TridentMark" type="Area2D" parent="Hotspots"]
-position = Vector2(570, 240)
+position = Vector2(108, 176)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_erechtheion_trident_mark"
 interaction_type = 0
-walk_marker_offset = Vector2(-36, 8)
+walk_marker_offset = Vector2(4, 40)
 hover_priority = 2
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/TridentMark"]
 shape = SubResource("RectangleShape2D_tridentmark")
 
 [node name="DoorPropylaea" type="Area2D" parent="Hotspots"]
-position = Vector2(16, 208)
+position = Vector2(11, 236)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_erechtheion_door_propylaea"
 interaction_type = 7
-walk_marker_offset = Vector2(16, 14)
+walk_marker_offset = Vector2(5, 0)
 target_room_id = "ch5_propylaea"
 hover_priority = 1
 
@@ -479,12 +497,12 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_doorpropylaea")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(70, 224)
+position = Vector2(80, 240)
 
 [node name="ch5_propylaea" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(60, 222)
+position = Vector2(44, 236)
 script = ExtResource("3_entry")
 
 [node name="ch5_parthenon_vault" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(320, 240)
+position = Vector2(190, 220)
 script = ExtResource("3_entry")

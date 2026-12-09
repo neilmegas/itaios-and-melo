@@ -6,26 +6,26 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(6, 174, 474, 174, 476, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 200, 476, 200, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eudoxus"]
-size = Vector2(24, 52)
+size = Vector2(20, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_startable"]
-size = Vector2(80, 34)
+size = Vector2(108, 82)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mural"]
-size = Vector2(100, 60)
+size = Vector2(340, 54)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sightingtube"]
-size = Vector2(44, 56)
+size = Vector2(62, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doorstudy"]
-size = Vector2(34, 60)
+size = Vector2(22, 68)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dooroverlook"]
-size = Vector2(38, 76)
+size = Vector2(22, 68)
 
 [node name="ch3_observatory_dome" instance=ExtResource("1_base")]
 room_id = "ch3_observatory_dome"
@@ -171,34 +171,30 @@ polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedIn
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="TableFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(206, 208, 274, 208, 274, 224, 206, 224)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="TubeFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(386, 196, 416, 196, 416, 206, 386, 206)
+[node name="EudoxusFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(320, 233, 340, 233, 340, 240, 320, 240)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(240, 174)
+position = Vector2(240, 200)
 
 [node name="BottomY" parent="DepthBounds"]
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(110, 226)
+position = Vector2(110, 238)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(82, 223)
+position = Vector2(82, 235)
 
 [node name="Eudoxus" type="Node2D" parent="YSortEntities"]
-position = Vector2(320, 208)
+position = Vector2(330, 238)
 script = ExtResource("4_npc")
 npc_id = "eudoxus"
 facing_left = true
 hide_when_flag = "ch3_eudoxus_left"
+frame_size = Vector2i(26, 64)
 
 [node name="StarTable" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(240, 222)
@@ -272,14 +268,14 @@ color = Color(0.658824, 0.847059, 0.909804, 1)
 polygon = PackedVector2Array(-20, -62, -18, -62, -18, -59, -20, -59)
 
 [node name="Eudoxus" type="Area2D" parent="Hotspots"]
-position = Vector2(320, 182)
+position = Vector2(330, 208)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_dome_eudoxus"
 interaction_type = 3
-walk_marker_offset = Vector2(38, 24)
+walk_marker_offset = Vector2(-34, 34)
 hide_when_flag = "ch3_eudoxus_left"
 conversation_id = "ch3_eudoxus"
 hover_priority = 2
@@ -288,14 +284,14 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_eudoxus")
 
 [node name="StarTable" type="Area2D" parent="Hotspots"]
-position = Vector2(240, 206)
+position = Vector2(168, 157)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_dome_star_table"
 interaction_type = 2
-walk_marker_offset = Vector2(0, 32)
+walk_marker_offset = Vector2(0, 57)
 required_item_id = "item_gear_key"
 consumes_required_item = true
 required_flag = "ch3_eudoxus_cleared"
@@ -307,28 +303,28 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_startable")
 
 [node name="Mural" type="Area2D" parent="Hotspots"]
-position = Vector2(84, 106)
+position = Vector2(240, 29)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_dome_mural"
 interaction_type = 0
-walk_marker_offset = Vector2(10, 90)
+walk_marker_offset = Vector2(0, 185)
 gives_myth_id = "myth_constellations"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Mural"]
 shape = SubResource("RectangleShape2D_mural")
 
 [node name="SightingTube" type="Area2D" parent="Hotspots"]
-position = Vector2(398, 180)
+position = Vector2(341, 158)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_dome_sighting_tube"
 interaction_type = 4
-walk_marker_offset = Vector2(-42, 28)
+walk_marker_offset = Vector2(9, 56)
 linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/SightingTube")])
 hover_priority = 1
 
@@ -336,28 +332,28 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_sightingtube")
 
 [node name="DoorStudy" type="Area2D" parent="Hotspots"]
-position = Vector2(17, 140)
+position = Vector2(11, 234)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_dome_door_study"
 interaction_type = 7
-walk_marker_offset = Vector2(19, 54)
+walk_marker_offset = Vector2(5, 0)
 target_room_id = "ch3_astronomer_study"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/DoorStudy"]
 shape = SubResource("RectangleShape2D_doorstudy")
 
 [node name="DoorOverlook" type="Area2D" parent="Hotspots"]
-position = Vector2(461, 134)
+position = Vector2(469, 234)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_dome_door_overlook"
 interaction_type = 7
-walk_marker_offset = Vector2(-15, 64)
+walk_marker_offset = Vector2(-5, 0)
 target_room_id = "ch3_starlight_overlook"
 required_flag = "ch3_dome_aligned"
 
@@ -365,13 +361,13 @@ required_flag = "ch3_dome_aligned"
 shape = SubResource("RectangleShape2D_dooroverlook")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(110, 226)
+position = Vector2(110, 238)
 
 [node name="ch3_astronomer_study" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(46, 206)
+position = Vector2(44, 234)
 script = ExtResource("3_entry")
 
 [node name="ch3_starlight_overlook" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(438, 206)
+position = Vector2(436, 234)
 script = ExtResource("3_entry")
 facing_left = true

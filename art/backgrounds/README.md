@@ -48,5 +48,15 @@
   vault's lock, relics and glowing seeds, the hidden stairs and the festival crowd are separate nodes, so they will
   need their own sprites (§13 Q8). The Three Owls Harmony Lock is drawn in code and needs no picture.
 - A missing file shows up in game as a labeled checkerboard placeholder. The game never crashes.
+- **Stage 12:** every room painting, the title picture, the five close-ups, the three flashback panels and the five
+  mini-game pictures are here, made by `tools/import_raw_art.py` from the owner's generated pack (CLAUDE.md §27). The
+  room paintings are all **480x270**, so no room scrolls now (§13 Q87). Still missing: `bg_the_end.png` (THE END paints
+  its own sunrise).
+- Painted props (Stage 12): `prop_<room_id>_<thing>.png`, small pictures an `ArtProp` node draws over a room painting
+  while a story flag holds (the satchel gone, the decoy on the workbench, the open grate, the tuning key gone, the
+  vault stairs). CLAUDE.md §27 lists them.
+- Mini-game pictures that the puzzles drawn in code use for their parts have fixed layouts (CLAUDE.md §20 and §27):
+  `mg_ch2_agora_pipes.png` is six 32x32 tiles in a row; `mg_ch4_olympian_symbols.png` and `mg_ch5_three_owls_lock.png`
+  hold 32x32 pictures with 16x16 copies below them.
 
 See `CLAUDE.md` at the project root for the full contract.

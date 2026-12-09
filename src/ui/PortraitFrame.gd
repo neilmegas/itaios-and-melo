@@ -111,6 +111,12 @@ func show_character(speaker_id: String, display_name: String, expression: String
 	_speaker_id = speaker_id
 	_expression = expression
 	var path := ART_PATH % [speaker_id, speaker_id, expression]
+	# A character drawn with only a neutral face uses it for every expression
+	# (Stage 12), instead of a checkerboard.
+	if expression != DEFAULT_EXPRESSION and not AssetLoader.has_texture(path):
+		var neutral := ART_PATH % [speaker_id, speaker_id, DEFAULT_EXPRESSION]
+		if AssetLoader.has_texture(neutral):
+			path = neutral
 	var is_real_art := AssetLoader.has_texture(path)
 	_strip = AssetLoader.load_texture(path, PORTRAIT_SIZE)
 	_frame_count = maxi(1, floori(float(_strip.get_width()) / float(PORTRAIT_SIZE.x)))

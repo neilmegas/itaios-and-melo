@@ -20,9 +20,9 @@
         {
           "id": "hs_caryatid_latch",
           "label": "Caryatid Owl-Latch Diagram",
-          "x": 0.54,
-          "y": 0.42,
-          "radius": 0.13,
+          "x": 0.57,
+          "y": 0.32,
+          "radius": 0.1,
           "clue": "clue_vault_latch",
           "sets_flag": "ch5_found_vault_latch",
           "lines": [

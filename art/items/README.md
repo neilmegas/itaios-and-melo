@@ -16,5 +16,8 @@
 - Requested by Chapter 5 (Stage 11): `zenon_slate_note.png` and the clue picture `clue_vault_latch.png`. Athena's
   Olive-Leaf Seal comes along from Chapter 4 (`athena_seal.png`). The Three Owls Harmony Lock draws its relics and
   the seal in code.
+- **Stage 12:** every item icon and clue picture above is here (CLAUDE.md §27). The clue pictures, the chalk note and
+  a few others are cut from other art (a close-up, a room painting or a portrait); §27 says which, so they can be
+  redrawn under the same name.
 
 See `CLAUDE.md` at the project root for the full contract.

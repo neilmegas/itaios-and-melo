@@ -6,24 +6,24 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(6, 172, 634, 172, 636, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 192, 476, 192, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hermes"]
-size = Vector2(24, 52)
+size = Vector2(45, 77)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pegasus"]
-size = Vector2(84, 66)
+size = Vector2(77, 98)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_overlook"]
-size = Vector2(124, 52)
+size = Vector2(86, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doorterrace"]
-size = Vector2(60, 112)
+size = Vector2(124, 112)
 
 [node name="ch4_cloud_gates" instance=ExtResource("1_base")]
 room_id = "ch4_cloud_gates"
-room_size = Vector2i(640, 270)
+room_size = Vector2i(480, 270)
 arrival_conversation_id = "ch4_hermes"
 arrival_condition = "!ch4_met_hermes"
 
@@ -180,34 +180,41 @@ polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedIn
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="DeskFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(354, 194, 382, 194, 382, 204, 354, 204)
+[node name="PegasusFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(400, 231, 440, 231, 440, 238, 400, 238)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="HermesFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(106, 229, 126, 229, 126, 236, 106, 236)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(320, 172)
+position = Vector2(240, 192)
 
 [node name="BottomY" parent="DepthBounds"]
-position = Vector2(320, 266)
+position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(232, 226)
+position = Vector2(230, 240)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(204, 223)
+position = Vector2(202, 237)
 
 [node name="Pegasus" type="Node2D" parent="YSortEntities"]
-position = Vector2(96, 214)
+position = Vector2(420, 236)
 script = ExtResource("4_npc")
 npc_id = "pegasus"
-frame_size = Vector2i(96, 72)
+frame_size = Vector2i(97, 100)
+facing_left = true
 
 [node name="Hermes" type="Node2D" parent="YSortEntities"]
-position = Vector2(340, 206)
+position = Vector2(116, 234)
 script = ExtResource("4_npc")
 npc_id = "hermes"
 facing_left = true
+frame_size = Vector2i(57, 78)
 
 [node name="PassDesk" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(368, 200)
@@ -229,14 +236,14 @@ color = Color(1, 0.972549, 0.894118, 1)
 polygon = PackedVector2Array(-8, -27, 6, -27, 6, -23, -8, -23)
 
 [node name="Hermes" type="Area2D" parent="Hotspots"]
-position = Vector2(340, 180)
+position = Vector2(116, 198)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch4_gates_hermes"
 interaction_type = 3
-walk_marker_offset = Vector2(-40, 34)
+walk_marker_offset = Vector2(40, 40)
 conversation_id = "ch4_hermes"
 hover_priority = 2
 
@@ -244,41 +251,41 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_hermes")
 
 [node name="Pegasus" type="Area2D" parent="Hotspots"]
-position = Vector2(96, 180)
+position = Vector2(420, 189)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch4_gates_pegasus"
 interaction_type = 0
-walk_marker_offset = Vector2(64, 40)
+walk_marker_offset = Vector2(-64, 51)
 hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Pegasus"]
 shape = SubResource("RectangleShape2D_pegasus")
 
 [node name="Overlook" type="Area2D" parent="Hotspots"]
-position = Vector2(454, 136)
+position = Vector2(43, 138)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch4_gates_overlook"
 interaction_type = 0
-walk_marker_offset = Vector2(0, 54)
+walk_marker_offset = Vector2(7, 70)
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Overlook"]
 shape = SubResource("RectangleShape2D_overlook")
 
 [node name="DoorTerrace" type="Area2D" parent="Hotspots"]
-position = Vector2(588, 116)
+position = Vector2(202, 106)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch4_gates_door_terrace"
 interaction_type = 7
-walk_marker_offset = Vector2(-8, 84)
+walk_marker_offset = Vector2(2, 98)
 target_room_id = "ch4_apollo_terrace"
 required_flag = "ch4_has_winged_pass"
 
@@ -286,9 +293,8 @@ required_flag = "ch4_has_winged_pass"
 shape = SubResource("RectangleShape2D_doorterrace")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(232, 226)
+position = Vector2(230, 240)
 
 [node name="ch4_apollo_terrace" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(566, 208)
+position = Vector2(204, 212)
 script = ExtResource("3_entry")
-facing_left = true

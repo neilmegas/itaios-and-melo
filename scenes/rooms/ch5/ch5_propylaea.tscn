@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(4, 188, 636, 188, 636, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 214, 476, 214, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="Animation" id="Animation_flicker"]
@@ -56,20 +56,20 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hector"]
-size = Vector2(24, 52)
+size = Vector2(38, 83)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gateway"]
-size = Vector2(236, 70)
+size = Vector2(244, 98)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_torch"]
-size = Vector2(24, 30)
+size = Vector2(26, 38)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_stairs"]
-size = Vector2(48, 56)
+size = Vector2(94, 104)
 
 [node name="ch5_propylaea" instance=ExtResource("1_base")]
 room_id = "ch5_propylaea"
-room_size = Vector2i(640, 270)
+room_size = Vector2i(480, 270)
 arrival_conversation_id = "ch5_hector"
 arrival_condition = "!ch5_met_hector"
 
@@ -271,86 +271,116 @@ autoplay = "flicker"
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="TorchFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(242, 184, 262, 184, 262, 192, 242, 192)
+[node name="PegasusFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(40, 247, 80, 247, 80, 254, 40, 254)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="HectorFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(200, 241, 220, 241, 220, 248, 200, 248)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="EscortGuardAFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(240, 235, 260, 235, 260, 242, 240, 242)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="EscortGuardBFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(270, 249, 290, 249, 290, 256, 270, 256)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="StairsGuardAFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(160, 221, 180, 221, 180, 228, 160, 228)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="StairsGuardBFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(356, 221, 376, 221, 376, 228, 356, 228)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(320, 186)
+position = Vector2(240, 214)
 
 [node name="BottomY" parent="DepthBounds"]
-position = Vector2(320, 266)
+position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(150, 230)
+position = Vector2(120, 246)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(122, 226)
+position = Vector2(92, 243)
 
 [node name="Pegasus" type="Node2D" parent="YSortEntities"]
-position = Vector2(78, 222)
+position = Vector2(60, 252)
 script = ExtResource("4_npc")
 npc_id = "pegasus"
-frame_size = Vector2i(96, 72)
+frame_size = Vector2i(97, 100)
 hide_when_flag = "ch5_pegasus_departed"
 
 [node name="Hector" type="Node2D" parent="YSortEntities"]
-position = Vector2(360, 210)
+position = Vector2(210, 246)
 script = ExtResource("4_npc")
 npc_id = "hector"
 facing_left = true
+frame_size = Vector2i(48, 84)
 
 [node name="EscortGuardA" type="Node2D" parent="YSortEntities"]
-position = Vector2(410, 200)
+position = Vector2(250, 240)
 script = ExtResource("4_npc")
 npc_id = "escort_guard"
 facing_left = true
 hide_when_flag = "ch5_propylaea_open"
+frame_size = Vector2i(48, 64)
 
 [node name="EscortGuardB" type="Node2D" parent="YSortEntities"]
-position = Vector2(466, 200)
+position = Vector2(280, 254)
 script = ExtResource("4_npc")
 npc_id = "escort_guard"
 facing_left = true
 hide_when_flag = "ch5_propylaea_open"
+frame_size = Vector2i(48, 64)
 
 [node name="StairsGuardA" type="Node2D" parent="YSortEntities"]
-position = Vector2(524, 198)
+position = Vector2(170, 226)
 script = ExtResource("4_npc")
 npc_id = "escort_guard"
 facing_left = true
+frame_size = Vector2i(48, 64)
 
 [node name="StairsGuardB" type="Node2D" parent="YSortEntities"]
-position = Vector2(572, 206)
+position = Vector2(366, 226)
 script = ExtResource("4_npc")
 npc_id = "escort_guard"
 facing_left = true
+frame_size = Vector2i(48, 64)
 
 [node name="Hector" type="Area2D" parent="Hotspots"]
-position = Vector2(360, 184)
+position = Vector2(210, 206)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_propylaea_hector"
 interaction_type = 3
-walk_marker_offset = Vector2(-38, 34)
+walk_marker_offset = Vector2(-38, 44)
 conversation_id = "ch5_hector"
-hover_priority = 3
+hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Hector"]
 shape = SubResource("RectangleShape2D_hector")
 
 [node name="Gateway" type="Area2D" parent="Hotspots"]
-position = Vector2(436, 70)
+position = Vector2(268, 55)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_propylaea_gateway"
 interaction_type = 0
-walk_marker_offset = Vector2(-20, 136)
+walk_marker_offset = Vector2(32, 181)
 hover_priority = 1
 gives_myth_id = "myth_acropolis"
 
@@ -358,14 +388,14 @@ gives_myth_id = "myth_acropolis"
 shape = SubResource("RectangleShape2D_gateway")
 
 [node name="Torch" type="Area2D" parent="Hotspots"]
-position = Vector2(252, 110)
+position = Vector2(179, 159)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_propylaea_torch"
 interaction_type = 4
-walk_marker_offset = Vector2(-26, 98)
+walk_marker_offset = Vector2(17, 69)
 linked_visuals = Array[NodePath]([NodePath("../../Background/Blockout/TorchFlame"), NodePath("../../Background/Blockout/TorchFlameCore")])
 hover_priority = 2
 
@@ -373,14 +403,14 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_torch")
 
 [node name="Stairs" type="Area2D" parent="Hotspots"]
-position = Vector2(436, 134)
+position = Vector2(269, 160)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_propylaea_stairs"
 interaction_type = 7
-walk_marker_offset = Vector2(0, 64)
+walk_marker_offset = Vector2(31, 66)
 target_room_id = "ch5_erechtheion"
 required_flag = "ch5_propylaea_open"
 hover_priority = 2
@@ -389,9 +419,9 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_stairs")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(150, 230)
+position = Vector2(120, 246)
 
 [node name="ch5_erechtheion" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(436, 204)
+position = Vector2(316, 230)
 script = ExtResource("3_entry")
 facing_left = true

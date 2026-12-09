@@ -6,20 +6,20 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(8, 160, 472, 160, 476, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 202, 476, 202, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hector"]
-size = Vector2(24, 48)
+size = Vector2(38, 82)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_meidias"]
-size = Vector2(24, 48)
+size = Vector2(23, 68)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_roadcourtyard"]
-size = Vector2(38, 80)
+size = Vector2(90, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pavilion"]
-size = Vector2(36, 80)
+size = Vector2(80, 80)
 
 [node name="ch1_dipylon_gate" instance=ExtResource("1_base")]
 room_id = "ch1_dipylon_gate"
@@ -176,37 +176,39 @@ polygon = PackedVector2Array(0, 156, 480, 156, 480, 159, 0, 159)
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
 [node name="HectorFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(228, 196, 252, 196, 252, 204, 228, 204)
+vertices = PackedVector2Array(216, 233, 236, 233, 236, 240, 216, 240)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="MeidiasFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(392, 166, 416, 166, 416, 174, 392, 174)
+vertices = PackedVector2Array(380, 213, 400, 213, 400, 220, 380, 220)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(240, 160)
+position = Vector2(240, 202)
 
 [node name="BottomY" parent="DepthBounds"]
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(170, 220)
+position = Vector2(150, 240)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(142, 217)
+position = Vector2(122, 237)
 
 [node name="Hector" type="Node2D" parent="YSortEntities"]
-position = Vector2(240, 202)
+position = Vector2(226, 238)
 script = ExtResource("4_npc")
 npc_id = "hector"
+frame_size = Vector2i(48, 84)
 
 [node name="Meidias" type="Node2D" parent="YSortEntities"]
-position = Vector2(404, 172)
+position = Vector2(390, 218)
 script = ExtResource("4_npc")
 npc_id = "meidias"
 facing_left = true
+frame_size = Vector2i(32, 76)
 
 [node name="Cart" type="Node2D" parent="ForegroundProps" groups=["blockout"]]
 
@@ -230,14 +232,14 @@ polygon = PackedVector2Array(27, 247, 31, 247, 31, 251, 27, 251, 63, 247, 67, 24
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
 
 [node name="Hector" type="Area2D" parent="Hotspots"]
-position = Vector2(240, 176)
+position = Vector2(226, 199)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_gate_hector"
 interaction_type = 3
-walk_marker_offset = Vector2(-36, 10)
+walk_marker_offset = Vector2(-40, 41)
 conversation_id = "ch1_hector"
 hover_priority = 2
 
@@ -245,14 +247,14 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_hector")
 
 [node name="Meidias" type="Area2D" parent="Hotspots"]
-position = Vector2(404, 146)
+position = Vector2(390, 186)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_gate_meidias"
 interaction_type = 3
-walk_marker_offset = Vector2(-36, 14)
+walk_marker_offset = Vector2(-38, 38)
 conversation_id = "ch1_meidias_gate"
 hover_priority = 2
 
@@ -260,28 +262,28 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_meidias")
 
 [node name="RoadCourtyard" type="Area2D" parent="Hotspots"]
-position = Vector2(19, 118)
+position = Vector2(173, 160)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_gate_road_courtyard"
 interaction_type = 7
-walk_marker_offset = Vector2(14, 58)
+walk_marker_offset = Vector2(-1, 52)
 target_room_id = "ch1_courtyard"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/RoadCourtyard"]
 shape = SubResource("RectangleShape2D_roadcourtyard")
 
 [node name="Pavilion" type="Area2D" parent="Hotspots"]
-position = Vector2(462, 118)
+position = Vector2(290, 160)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_gate_pavilion"
 interaction_type = 7
-walk_marker_offset = Vector2(-20, 58)
+walk_marker_offset = Vector2(0, 52)
 target_room_id = "ch1_pavilion"
 required_flag = "ch1_hector_allowed_pavilion"
 
@@ -289,13 +291,13 @@ required_flag = "ch1_hector_allowed_pavilion"
 shape = SubResource("RectangleShape2D_pavilion")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(170, 220)
+position = Vector2(150, 240)
 
 [node name="ch1_courtyard" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(40, 182)
+position = Vector2(172, 220)
 script = ExtResource("3_entry")
 
 [node name="ch1_pavilion" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(440, 182)
+position = Vector2(290, 220)
 script = ExtResource("3_entry")
 facing_left = true

@@ -6,23 +6,23 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(6, 172, 430, 172, 476, 196, 476, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 206, 476, 206, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_zenon"]
-size = Vector2(24, 52)
+size = Vector2(33, 79)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_desk"]
-size = Vector2(84, 34)
+size = Vector2(198, 50)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sphere"]
-size = Vector2(34, 50)
+size = Vector2(40, 46)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doorcourtyard"]
-size = Vector2(36, 84)
+size = Vector2(22, 62)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doordome"]
-size = Vector2(50, 108)
+size = Vector2(22, 62)
 
 [sub_resource type="Animation" id="Animation_flicker"]
 resource_name = "flicker"
@@ -279,33 +279,34 @@ autoplay = "flicker"
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="DeskFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(160, 204, 240, 204, 240, 216, 160, 216)
+[node name="StoolFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(56, 206, 110, 206, 110, 222, 56, 222)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="SphereFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(388, 208, 414, 208, 414, 218, 388, 218)
+[node name="ZenonFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(310, 235, 330, 235, 330, 242, 310, 242)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(240, 172)
+position = Vector2(240, 206)
 
 [node name="BottomY" parent="DepthBounds"]
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(100, 226)
+position = Vector2(200, 240)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(72, 223)
+position = Vector2(172, 237)
 
 [node name="Zenon" type="Node2D" parent="YSortEntities"]
-position = Vector2(304, 206)
+position = Vector2(320, 240)
 script = ExtResource("4_npc")
 npc_id = "zenon"
 facing_left = true
+frame_size = Vector2i(42, 80)
 
 [node name="Desk" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(200, 216)
@@ -403,14 +404,14 @@ polygon = PackedVector2Array(-12, -48, -10, -48, -10, -46, -12, -46, 10, -36, 12
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
 
 [node name="Zenon" type="Area2D" parent="Hotspots"]
-position = Vector2(304, 180)
+position = Vector2(320, 203)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_study_zenon"
 interaction_type = 3
-walk_marker_offset = Vector2(-38, 24)
+walk_marker_offset = Vector2(-38, 41)
 conversation_id = "ch3_zenon"
 hover_priority = 2
 
@@ -418,14 +419,14 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_zenon")
 
 [node name="Desk" type="Area2D" parent="Hotspots"]
-position = Vector2(200, 196)
+position = Vector2(113, 175)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_study_desk"
 interaction_type = 0
-walk_marker_offset = Vector2(0, 32)
+walk_marker_offset = Vector2(37, 55)
 gives_clue_id = "clue_three_owls_sketch"
 sets_flag = "ch3_saw_three_owls_sketch"
 hover_priority = 1
@@ -434,14 +435,14 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_desk")
 
 [node name="Sphere" type="Area2D" parent="Hotspots"]
-position = Vector2(400, 192)
+position = Vector2(116, 127)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_study_sphere"
 interaction_type = 4
-walk_marker_offset = Vector2(-38, 26)
+walk_marker_offset = Vector2(12, 103)
 linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/Sphere")])
 hover_priority = 1
 
@@ -449,28 +450,28 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_sphere")
 
 [node name="DoorCourtyard" type="Area2D" parent="Hotspots"]
-position = Vector2(24, 126)
+position = Vector2(11, 237)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_study_door_courtyard"
 interaction_type = 7
-walk_marker_offset = Vector2(14, 66)
+walk_marker_offset = Vector2(5, -1)
 target_room_id = "ch3_sundial_courtyard"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/DoorCourtyard"]
 shape = SubResource("RectangleShape2D_doorcourtyard")
 
 [node name="DoorDome" type="Area2D" parent="Hotspots"]
-position = Vector2(455, 110)
+position = Vector2(469, 237)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch3_study_door_dome"
 interaction_type = 7
-walk_marker_offset = Vector2(-24, 86)
+walk_marker_offset = Vector2(-5, -1)
 target_room_id = "ch3_observatory_dome"
 required_flag = "ch3_asked_zenon_suspect"
 
@@ -478,13 +479,13 @@ required_flag = "ch3_asked_zenon_suspect"
 shape = SubResource("RectangleShape2D_doordome")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(100, 226)
+position = Vector2(200, 240)
 
 [node name="ch3_sundial_courtyard" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(52, 204)
+position = Vector2(44, 236)
 script = ExtResource("3_entry")
 
 [node name="ch3_observatory_dome" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(426, 204)
+position = Vector2(436, 236)
 script = ExtResource("3_entry")
 facing_left = true

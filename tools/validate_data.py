@@ -786,7 +786,12 @@ def load_dialogue(path: Path, data: object, chapter: str) -> None:
                 R.error(line_here, "expression '%s' must be one of %s" % (expression, ", ".join(sorted(EXPRESSIONS))))
             elif isinstance(line.get("speaker"), str):
                 speaker = line["speaker"]
-                I.textures.append(("res://art/portraits/%s/%s_%s.png" % (speaker, speaker, expression), line_here))
+                # The game shows the neutral face when an expression is not drawn (Stage 12).
+                path = "res://art/portraits/%s/%s_%s.png" % (speaker, speaker, expression)
+                neutral = "res://art/portraits/%s/%s_neutral.png" % (speaker, speaker)
+                if not asset_exists(path, TEXTURE_EXTENSIONS) and asset_exists(neutral, TEXTURE_EXTENSIONS):
+                    path = neutral
+                I.textures.append((path, line_here))
             for flag in as_list(line.get("set_flag")):
                 I.set_flag(flag, line_here)
             for clue in as_list(line.get("add_clue")):
@@ -1076,6 +1081,7 @@ def check_room_scenes() -> None:
             text = scene.read_text(encoding="utf-8")
             hotspot_script = re.search(r'\[ext_resource type="Script" path="res://src/core/Hotspot.gd" id="([^"]+)"\]', text)
             npc_script = re.search(r'\[ext_resource type="Script" path="res://src/core/Npc.gd" id="([^"]+)"\]', text)
+            prop_script = re.search(r'\[ext_resource type="Script" path="res://src/core/ArtProp.gd" id="([^"]+)"\]', text)
             room_id = tscn_string(nodes[0]["props"], "room_id") if nodes else ""
             if nodes:  # Stage 7: a conversation that starts by itself on arrival
                 root = nodes[0]["props"]
@@ -1087,7 +1093,21 @@ def check_room_scenes() -> None:
                     if node["props"].get("script") == npc_ref:
                         here = "%s (Npc %s)" % (where, node["header"].get("name", "?"))
                         I.ref("speaker", tscn_string(node["props"], "npc_id"), here)
+                        npc = tscn_string(node["props"], "npc_id")
+                        if npc:
+                            I.textures.append(("res://art/characters/%s/%s_idle.png" % (npc, npc), here))
                         I.use_flags(conditions(tscn_string(node["props"], "hide_when_flag"), here, "hide_when_flag"), here)
+            if prop_script is not None:  # Stage 12: painted props over the room's art
+                prop_ref = 'ExtResource("%s")' % prop_script.group(1)
+                for node in nodes:
+                    if node["props"].get("script") == prop_ref:
+                        here = "%s (ArtProp %s)" % (where, node["header"].get("name", "?"))
+                        picture = tscn_string(node["props"], "texture_path")
+                        if not picture.startswith("res://art/"):
+                            R.error(here, "texture_path must be a picture in res://art/")
+                        else:
+                            I.textures.append((picture, here))
+                        I.use_flags(conditions(tscn_string(node["props"], "show_when_flag"), here, "show_when_flag"), here)
             if room_id != scene.stem:
                 R.error(where, "room_id must equal the file name ('%s')" % scene.stem)
             if not I.has("room", scene.stem):
@@ -1149,7 +1169,15 @@ def asset_exists(res_path: str, extensions: list[str]) -> bool:
     return any(stem.with_suffix(ext).exists() for ext in [path.suffix] + extensions)
 
 
+# The partners' animations (src/core/Itaios.gd and Melo.gd).
+# Stage 12: the walk and fly strips are optional; without them the partners move with their
+# idle pose and a procedural bob (CharacterSprite).
+PARTNER_ART = ["itaios/itaios_idle", "melo/melo_idle"]
+
+
 def check_assets(as_errors: bool) -> None:
+    for art in PARTNER_ART:
+        I.textures.append(("res://art/characters/%s.png" % art, "src/core (Itaios and Melo)"))
     for kind, entries, extensions in (("texture", I.textures, TEXTURE_EXTENSIONS), ("audio", I.audio, AUDIO_EXTENSIONS)):
         missing: dict[str, str] = {}
         for res_path, where in entries:
