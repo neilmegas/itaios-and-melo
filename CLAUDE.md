@@ -11,7 +11,7 @@ stop and ask.
 
 | | |
 |---|---|
-| Current stage | **Stage 11, Full Chapter 5 and the game's ending: complete, run in Godot** (see §15 and §26): "The Acropolis & The Great Panathenaea" in four rooms on the Acropolis, built from the owner's QA'd script and JSON pack, with the Three Owls Harmony Lock mini-game, a sunrise festival where every returning friend can be talked to, and the **THE END** screen with **Return to Title** (no credits roll). Chapter 4's banner now leads into it, and Athena's Olive-Leaf Seal comes along. Chapters 1–4 (§22–§25) are unchanged. Stage 11 ran in Godot 4.3: the whole of Chapter 5, from Chapter 4's banner to THE END and back to the title, plays with no red errors. Chapter 4 itself has still not been played through live (§12). |
+| Current stage | **Stage 12, art integration: complete, run in Godot** (see §15 and §27): the owner's 77 generated pictures are wired into the game. Every room has its painting (all 27 rooms re-laid to match it, so they are now 480 wide and none scrolls), every character stands as a painted sprite with procedural breathing, talking nods and walking bob, every speaker has a portrait, every item and clue has an icon, the five close-ups, the flashback panels and the title picture are in, and the five mini-games use painted parts. `tools/import_raw_art.py` made the 153 files in `art/` from them; `raw_gpt_assets/` is gone. Before that: **Stage 11, Full Chapter 5 and the game's ending: complete, run in Godot** (see §15 and §26): "The Acropolis & The Great Panathenaea" in four rooms on the Acropolis, built from the owner's QA'd script and JSON pack, with the Three Owls Harmony Lock mini-game, a sunrise festival where every returning friend can be talked to, and the **THE END** screen with **Return to Title** (no credits roll). Chapter 4's banner now leads into it, and Athena's Olive-Leaf Seal comes along. Chapters 1–4 (§22–§25) are unchanged. Stage 11 ran in Godot 4.3: the whole of Chapter 5, from Chapter 4's banner to THE END and back to the title, plays with no red errors. Chapter 4 itself has still not been played through live (§12). |
 | Gameplay code | Rooms, movement and cursor (§16). The interaction loop (§17): GameState, hotspot actions, spoken lines as subtitles, the Item Satchel with combining, door and City Map travel with fades, and the F9 DebugConsole. Conversations (§18): AudioManager, DialogueManager and the DialogueBox with two equal portrait frames, choices, flags, clues and Present Clue, plus the Detective Scroll. The signature mechanics (§19): a three-tab Detective Scroll (Clues, Suspects, Myth & History), Potter's Eye close-ups, and Melo's toolkit (3-tier hints, Send Melo, Driada Sense). Stage 5 (§20): storybook flashbacks, mini-games (the Vase Reconstruction), the Chapter Complete banner and `tools/validate_data.py`. (Its two-room Chapter 1 slice was replaced in Stage 7.) Stage 6 (§21): `SaveManager` (three profile slots plus silent auto-save), `TitleScreen`, `SettingsMenu` (volumes, text speed, readable font, display), `AchievementManager` with its toast, and the export guide. Stage 7 (§22): **Chapter 1, "The Case of the Backwards Stamp", plays from start to finish** in seven blockout rooms, from Itaios's House to the Dipylon Gate, with the owner's script and placeholder art. The engine gained arrival cutscenes, item trades, Driada Sense discoveries, conditional Present Clue targets and NPCs who leave a room. Stage 8 (§23): **Chapter 2, "The Voice of the Herma", plays from start to finish** in five blockout rooms around the Agora, with the Agora Pipe mini-game (`AgoraPipeMiniGame`). The Chapter Complete banner gained **On to Chapter N!**, the City Map shows only the current chapter's rooms, and an item used on a mini-game hotspot can say its lines first. Stage 9 (§24): **Chapter 3, "The Backwards Sundial & The Sky Dome", plays from start to finish** in six blockout rooms, with the Constellation Dome mini-game (`ConstellationDomeMiniGame`). Hotspots gained `show_when_flag`, and the banner can name the next chapter before it is built (`next_title`). Stage 10 (§25): **Chapter 4, "The Court of Mount Olympus", is built from start to finish** in five blockout rooms, with the Olympian Crest Lock mini-game (`OlympianSymbolsMiniGame`). A conversation line can open a Potter's Eye close-up or a mini-game once the conversation ends (`open_inspection`, `open_minigame`). Stage 11 (§26): **Chapter 5, "The Acropolis & The Great Panathenaea", plays from start to finish** in four blockout rooms, with the Three Owls Harmony Lock (`AcropolisVaultMiniGame`), and ends the game with the **THE END** screen (`TheEnd`, opened by a line's `open_ending`). A chapter can bring earlier items along (`start_items`) and be the game's last (`finale`). |
 | Main scene | `res://scenes/ui/TitleScreen.tscn` (since Stage 6). F5 opens the title screen: **New Adventure** starts Chapter 1 in a profile slot (in Itaios's House since Stage 7), **Continue** picks up the last game. Chapter 2 starts from Chapter 1's banner (**On to Chapter 2!**, Stage 8), Chapter 3 from Chapter 2's (**On to Chapter 3!**, Stage 9), Chapter 4 from Chapter 3's (**On to Chapter 4!**, Stage 10), and Chapter 5 from Chapter 4's (**On to Chapter 5!**, Stage 11). Chapter 5 ends with THE END, whose **Return to Title** goes back to the title screen. A room scene run on its own with F6 still starts a fresh, unsaved game. The Stage 0 self-test still runs with F6 on `scenes/core/Diagnostics.tscn`. |
 | Engine target | Godot **4.3** stable (minimum), GL Compatibility renderer |
@@ -142,6 +142,7 @@ src/
                            Hotspot.gd         ✔ clickable area with 8 interaction types (§17)
                            EntryMarker.gd     ✔ where the partners appear on entering a room
                            Diagnostics.gd     ✔ dev self-test (not gameplay)
+                           ArtProp.gd         ✔ a painted prop over a room painting, shown by a flag (Stage 12, §27)
   ui/                      GameUI.gd ✔ (persistent UI root), SmartCursor.gd ✔, HUD.gd ✔,
                            Subtitles.gd ✔, ItemSatchel.gd ✔, CityMap.gd ✔, DebugConsole.gd ✔,
                            DialogueBox.gd ✔, DetectiveScroll.gd ✔ (three tabs), PottersEyeOverlay.gd ✔,
@@ -205,7 +206,8 @@ art/
   backgrounds/ characters/ portraits/ items/ ui/
 audio/
   music/ sfx/ voice/ch1/ … ch5/
-tools/                     Python helpers: validate_data.py ✔ (Stage 5, §20), export_voice_sheet.py (planned)
+tools/                     Python helpers: validate_data.py ✔ (Stage 5, §20), import_raw_art.py ✔ (Stage 12, §27),
+                           export_voice_sheet.py (planned)
                            Contains .gdignore, so Godot never imports or exports this folder.
 EXPORT_GUIDE.md            How to export Windows and macOS builds and upload them to Steam and Epic (Stage 6) ✔
 ```
@@ -228,6 +230,7 @@ Empty folders hold a `README.md` describing what goes there, because Git does no
 | Clue pictures | `<clue_id>.png` in `art/items/`, 24×24 (Stage 4, §13 Q20) | `art/items/clue_fresh_break.png` |
 | Flashback panels | `fb_<flashback_id>_<panel number>.png` in `art/backgrounds/`, 320×180, numbered from 1 (Stage 5, §13 Q26) | `fb_ch1_origin_memory_1.png` |
 | Mini-game pictures | `mg_<minigame_id>.png` in `art/backgrounds/`, up to 280×176, transparent background (Stage 5, §13 Q26) | `mg_ch1_vase_reconstruction.png` |
+| Painted props (Stage 12) | `prop_<room_id>_<thing>.png` in `art/backgrounds/`, drawn over the room painting by an `ArtProp` node (§27) | `prop_ch1_workshop_decoy.png` |
 | Mini-game scenes and scripts | PascalCase, the same name in `scenes/minigames/` and `src/minigames/` | `VaseReconstructionMiniGame.tscn` ↔ `.gd` |
 | Flashback and mini-game IDs | `<chapter>_<what>` | `ch1_origin_memory`, `ch1_vase_reconstruction` |
 | Character sprites | `<character>/<character>_<anim>.png`. Animations in use: `idle` (everyone), `walk_side` (Itaios), `fly_side` (Melo) | `art/characters/itaios/itaios_walk_side.png` |
@@ -736,15 +739,15 @@ entry, and that entry (or key) is skipped.
   - [x] `run/main_scene` points to TitleScreen, not the Stage 1 sandbox (Stage 6).
   - [x] The Stage 1–2 sample content (the workshop and courtyard hotspots, the clay, sponge and soft-clay items, the amphora gag and their lines) was replaced by real Chapter 1 content (Stage 7).
   - [x] The Stage 3 test conversation (`ch1_meidias_test`) was replaced in Stage 5 by the vertical slice's `ch1_meidias`.
-  - [x] The placeholder Master Meidias was replaced by the script's Meidias (Stage 7). He is still a blockout NPC
-        until his art exists (see the art item below).
+  - [x] The placeholder Master Meidias was replaced by the script's Meidias (Stage 7). Since Stage 12 he stands
+        as a painted sprite (§27).
   - [x] The Stage 4 samples (the broken amphora close-up, the purple thread, fresh break and golden apple clues, the
         Eris suspect, their stories, the Stage 4 hints and the giant amphora's magic) were replaced in Stage 7 (§22).
-  - [ ] Every inspection has its close-up art, so no `PixelBlockout` stand-in is ever shown.
+  - [x] Every inspection has its close-up art, so no `PixelBlockout` stand-in is ever shown (Stage 12, §27).
   - [x] The Stage 5 vertical slice was replaced in Stage 7 by the owner's final Chapter 1 script (§22).
   - [ ] The owner approves the 67 connecting lines that Stage 7 wrote where the script has none (§22, §13 Q38), or
         replaces them.
-  - [ ] Chapter 1's art is drawn: the seven backgrounds (`bg_ch1_<room>.png`), the close-up
+  - [x] Chapter 1's art is drawn (Stage 12, from the owner's pack, §27): the seven backgrounds (`bg_ch1_<room>.png`), the close-up
         `insp_inspect_forged_shard.png`, the flashback panels `fb_ch1_origin_memory_1.png` … `_3.png`, the puzzle picture
         `mg_ch1_vase_reconstruction.png` (the chicken decoy), the seven item icons and five clue pictures
         (`art/items/README.md`), and idle sprites and portraits for `mother`, `meidias`, `hector`, `exekias` and
@@ -756,10 +759,12 @@ entry, and that entry (or key) is skipped.
         `insp_inspect_herma_base.png` (§13 Q46), the four item icons and four clue pictures (`art/items/README.md`), and
         idle sprites for `eleni`, `kallias`, `philon` and `kleon`, plus portraits for them and for `herma`, `argos` and
         `shoppers` (the three speak in conversations). The Agora Pipe puzzle is drawn in code and needs no art.
+        *Stage 12:* all in from the owner's pack (§27), except the **`shoppers` portrait**
+        (`portraits/shoppers/shoppers_worried.png`), which has no source picture. The Herma's portrait is a stand-in.
   - [ ] Chapter 2's sounds exist: `sfx_silver_clink`, `sfx_dog_bark`, `sfx_water_splash` and `sfx_water_drip`.
   - [ ] The owner approves the 31 connecting lines (and a few labels) that Stage 9 wrote where the Chapter 3 script
         has none (§24, §13 Q38), or replaces them.
-  - [ ] Chapter 3's art is drawn: the six backgrounds (`bg_ch3_<room>.png`), the close-up
+  - [x] Chapter 3's art is drawn (Stage 12, §27; Pegasus's frames are 97×100, §13 Q94): the six backgrounds (`bg_ch3_<room>.png`), the close-up
         `insp_inspect_sundial_base.png`, the three item icons and three clue pictures (`art/items/README.md`), idle
         sprites for `thales`, `kleobulina`, `zenon` and `eudoxus` (48×64) and `pegasus` (96×72, §13 Q60), and
         portraits for all five. The Constellation Dome is drawn in code and needs no art.
@@ -768,7 +773,7 @@ entry, and that entry (or key) is skipped.
         Chapter 4's banner and measured all its conversation lines in Godot, but did not play its rooms.)
   - [ ] The owner approves the 18 connecting lines (and a few labels) that Stage 10 wrote where the Chapter 4 script
         has none (§25, §13 Q38), or replaces them.
-  - [ ] Chapter 4's art is drawn: the five backgrounds (`bg_ch4_<room>.png`), the close-up
+  - [x] Chapter 4's art is drawn (Stage 12, §27): the five backgrounds (`bg_ch4_<room>.png`), the close-up
         `insp_inspect_chaos_trinkets.png`, the four item icons and three clue pictures (`art/items/README.md`), and idle
         sprites and portraits for `hermes`, `apollo`, `hephaestus`, `aphrodite`, `athena`, `zeus`, `hera` and `eris`
         (Pegasus's art is Chapter 3's). The Olympian Crest Lock is drawn in code and needs no art.
@@ -780,13 +785,24 @@ entry, and that entry (or key) is skipped.
         the item icon `zenon_slate_note.png` and the clue picture `clue_vault_latch.png` (`art/items/README.md`), idle
         sprites and portraits for `escort_guard`, a portrait for `guards`, and THE END's picture `bg_the_end.png`. Every
         other Chapter 5 character uses art from Chapters 1–4. The Three Owls Harmony Lock is drawn in code and needs no art.
+        *Stage 12:* all in (§27) except **`bg_the_end.png`** (THE END still paints its own sunrise). The escort guards'
+        sprite and portrait and the Guards' portrait are stand-ins (Hector, recoloured).
   - [ ] Chapter 5's sound exists: `sfx_torch_whoosh`.
   - [ ] The 25 Chapter 1 conversation lines that are too long for the DialogueBox in Godot's own font are split
         (§13 Q55), so a full playthrough logs no red "too long" errors.
-  - [ ] Every flashback panel (`fb_*.png`) and mini-game picture (`mg_*.png`) has its art.
+  - [x] Every flashback panel (`fb_*.png`) and mini-game picture (`mg_*.png`) has its art (Stage 12, §27).
   - [ ] Export with a **release** template, then check that F9 and `` ` `` do nothing (the DebugConsole removes itself when `OS.is_debug_build()` is false).
   - [ ] The title background (`art/backgrounds/bg_title.png`), the Settings gear (`ui_hud_settings.png`) and every
-        achievement picture (`ui_ach_<id>.png`) are drawn, so none of the built-in stand-ins show.
+        achievement picture (`ui_ach_<id>.png`) are drawn, so none of the built-in stand-ins show. *Stage 12:* the title
+        background and the gear are in; the **11 achievement pictures** are still missing (the laurel wreath shows).
+  - [ ] The owner approves the Stage 12 stand-ins made from other art (§27, §13 Q90), or the artist draws them.
+  - [ ] The things painted into a room that stay visible after they are taken (§13 Q88) get "after" paintings or
+        their own prop pictures.
+  - [ ] The art that disagrees with the data (§13 Q91) is redrawn, or the data and lines are changed to match.
+  - [ ] Walking and flying strips for the partners (`itaios_walk_side.png`, `melo_fly_side.png`, 48×64 frames) are
+        drawn, or the owner accepts their still pose with the procedural bob (§13 Q94).
+  - [ ] The Stage 12 room layouts (480 wide, §13 Q87) are played through chapter by chapter, and the blockouts are
+        redrawn to match them or retired.
   - [ ] A Readable font is chosen and its license allows bundling (`art/ui/ui_font_readable.ttf`, §13 Q32), or the owner
         accepts the computer's own sans-serif font.
   - [ ] Every achievement in `data/achievements.json` exists in the Steamworks and Epic dashboards with the same API
@@ -1075,6 +1091,51 @@ entry, and that entry (or key) is skipped.
 86. **Chapter 5 and ending achievements.** The pack names none, so Stage 11 adds no `ch5_clear` and no "finished the
     game" achievement. Should there be one, or both (each needs a Steam and Epic entry too, §12)? See also Q50.
 
+87. **The rooms are now 480 wide.** Every room painting in the owner's pack is 480×270, so Stage 12 re-laid all 27
+    rooms to match their painting: the floor, the hotspots, the walk and entry markers and the NPCs now sit where the
+    painting shows them. Seven rooms that used to scroll (the Workshop, the Agora, the Sundial Courtyard, the Cloud
+    Gates, the Propylaea, the Erechtheion and the Sunrise) are now one screen wide, and the sunrise crowd stands in two
+    rows. The blockouts (shown only while a painting is missing) were not redrawn, so they no longer line up with the
+    hotspots. Should those seven rooms get wider paintings later, and should the blockouts be redrawn to match, or
+    retired once the art is final?
+88. **Painted things that stay after they are taken.** Some things the partners take or open are part of the room
+    painting: the apron on the rafter, the fresh clay on the wheel, the bronze-lion scroll-weight on the Stoa's ledge,
+    the mirror on the garden arch, the Crest Lock on Athena's gate, the vault's lock and Zenon's slate note. Code cannot
+    take them out of the painting, so they stay visible after they are taken (their hotspot is gone, so a click does
+    nothing). Stage 12 covered the satchel and Apollo's tuning key with patches made from the painting itself, and
+    added the decoy on the workbench, the open grate and the hidden stairs as painted props (§27). For the others,
+    should the artist paint "after" versions of those rooms, or paint each item separately (§13 Q8)?
+89. **Where painted props live.** They are `art/backgrounds/prop_<room_id>_<thing>.png`, because §4 has no props
+    folder (like Q8, Q22 and Q26). Proposal: `art/props/`.
+90. **Stand-ins made from other art.** The pack has no picture of some things, so Stage 12 made them from pictures it
+    does have (§27 lists every one): Itaios's and Melo's sprites (cut from the store capsule painting, the only
+    full-length view of them), the escort guards and the Guards' portrait (Hector, recoloured red), the Herma's portrait
+    (cut from the Agora painting), and several clue pictures (cut from rooms, close-ups and portraits; the Tall Cloaked
+    Buyer is Zenon's silhouette). Keep them, or should the artist draw these?
+91. **Art that disagrees with the data.**
+    - The Crest Lock's Aphrodite medallion shows a rose and a mirror; her symbol in the data and on the tray is a dove.
+    - The forged-shard close-up has no round red test print, but its intro line says "Our real stamp impression on
+      the left".
+    - The painted Sky Dome's constellations are not where the data puts them, so the painting only fades in once the
+      rings are aligned (the rings themselves are still drawn in code).
+    Redraw the art, or change the data and lines to match?
+92. **The UI frame kit.** The pack's parchment panel, satchel bar and scroll are in `art/ui/`
+    (`ui_panel_parchment.png`, `ui_satchel_bar.png`, `ui_scroll_parchment.png`) but not used: the interface chrome is
+    drawn in code (Q19), and they are not cut for 9-slicing. Only the four HUD buttons are used. Should a later stage
+    draw the DialogueBox, the satchel and the Scroll from them?
+93. **Exits with no painted door.** Where a room painting shows no door for a way out, its door hotspot is a strip
+    along the room's edge (the cursor still says "Go to …"). Should those rooms get a painted doorway or path?
+94. **One still pose per character.** The pack has one standing pose per character and no sheets with several frames,
+    so nothing could be sliced into animations: every character breathes, nods while talking and bobs while walking in
+    code (§27). NPCs are drawn at their own sizes: adults 72–86 pixels tall (a head taller than the partners' 64),
+    Eudoxus 64, Argos 43×34 and Pegasus 97×100 (§13 Q60). Only Itaios and Melo have all six expressions; every other
+    speaker shows the neutral face for every expression. Should the artist draw walk and fly strips (at least for the
+    partners), two-frame talking portraits and more NPC expressions? Are the NPC sizes right?
+95. **Store art in the game.** The pack's `steam_capsule_art.png` is kept as `art/ui/store_capsule.png` (480×270; it is
+    the source of the partners' sprites). The game never shows it, but anything in `art/` ships in the export, and 480×270
+    is not one of the Steam or Epic capsule sizes. Should store art live outside the project (for example a `store/`
+    folder with a `.gdignore`), drawn at the stores' sizes?
+
 ---
 
 ## 14. Stage Discipline (LOCKED)
@@ -1113,6 +1174,12 @@ At the end of **every** stage:
 >
 > **Since Stage 11,** Chapter 4's banner (Stage 10, step 24) says "Their next case: Chapter 5, The Acropolis & The
 > Great Panathenaea!" and has a third button, **On to Chapter 5!**.
+>
+> **Since Stage 12,** every room shows its painting instead of its blockout, and the people are painted figures
+> instead of checkerboards (§27). The rooms are 480 wide now, so the seven that scrolled no longer do, and things
+> stand where the painting shows them rather than where the Stage 7–11 steps describe (§13 Q87). The steps still work:
+> hover with the mouse, or press **Tab**, to find each thing. Some painted items stay in the picture after they are
+> taken (§13 Q88). To see the blockouts again, move the `art` folder out of the project.
 
 - [x] **Stage 0: Foundation** (project setup only, no gameplay)
   - **Delivered:**
@@ -2972,20 +3039,157 @@ At the end of **every** stage:
       `inspect inspect_zenon_note`, `minigame ch5_three_owls_lock`, `minigame solve` and `chapter` (in Chapter 5 it shows
       THE END).
 
+- [x] **Stage 12: Art integration** (the owner's 77 generated pictures, wired into every room, character, portrait,
+  item, close-up, flashback and mini-game)
+  - Built on Stage 11. No data text, conversation or story step changed; only where things stand in the rooms and the
+    hidden spots of the five close-ups moved, to match the art.
+  - **Owner decisions in the request:**
+    - Map every PNG in `raw_gpt_assets/` to the paths the game loads, crisp (Nearest, no mipmaps), with flat
+      backgrounds removed from sprites, portraits and items.
+    - Slice sprite sheets into animations; give single poses procedural motion (breathing, a walking bounce with
+      flipping, Melo's float).
+    - Replace the placeholders everywhere, check that no path is broken, and remove `raw_gpt_assets/`.
+  - **Where this differs from the request** (the LOCKED rules win, and the owner was told):
+    - The files go in `art/`, not `assets/` (§4), and mini-game pictures in `art/backgrounds/mg_<id>.png` (§5); there
+      is no `minigames/` art folder.
+    - No `SpriteFrames` `.tres` files: art may not be an `ext_resource` (§7). Animations are built at run time by
+      `CharacterSprite` from the PNG strips, as before.
+    - The pack has **no multi-frame sheets**: each character sheet holds one still pose per character. So nothing was
+      sliced into animation frames, and every character got procedural motion (§27, §13 Q94).
+  - **Delivered:**
+    - **`tools/import_raw_art.py`** (Python 3, Pillow and NumPy; OpenCV for the partners' sprites): turns the raw folder
+      into the **153 files** now in `art/` (§27 has the full map). It removes only the background colour connected to
+      the picture's edge (so white clothes stay white), shrinks each figure with a filtered resize to its in-game size,
+      and makes every edge fully opaque or fully clear, so nothing is scaled at run time and Nearest filtering stays crisp.
+      - 27 room paintings and the title picture (480×270, as they are);
+      - 26 character sprites (`<id>_idle.png`, one still pose each, feet on the bottom row);
+      - 38 portraits (64×64): all six expressions for Itaios and Melo, `_neutral` for 26 other speakers;
+      - 35 item and clue icons (24×24, with a 1 px dark outline);
+      - 5 close-ups (256×192), 3 flashback panels (320×180) and 5 mini-game pictures;
+      - 4 HUD buttons (16×16), the UI kit and the store capsule;
+      - 5 painted props for story changes in a room (below).
+    - **All 27 rooms re-laid** to their painting (§13 Q87): the floor outline and obstacles, every hotspot's shape and
+      walk marker, the entry markers, the depth lines and every NPC. Two NPC nodes were added for Argos (the Stoa Poikile
+      and the sunrise), where only a hotspot stood.
+    - **`ArtProp`** (`src/core/ArtProp.gd`): a small painted picture drawn over a room painting while a flag condition
+      holds, for story changes the painting cannot show (§27). Five rooms use one: the satchel gone from under the stool,
+      the chicken decoy on the workbench, the open grate and pipe in the Fountain House, the tuning key gone from Apollo's
+      pillar, and the hidden stairs in the Erechtheion.
+    - **Procedural motion** (`CharacterSprite`): single-frame art breathes (the upper body rises 1 px every few seconds,
+      each character at its own pace), nods while its own conversation line types, and bobs a pixel per step while
+      walking or flying. Itaios and Melo walk and fly with their idle pose while their strips are missing. Melo's float,
+      the flipping and the depth scale are unchanged. Every move is in whole pixels.
+    - **Portraits:** a speaker with only a `_neutral` portrait uses it for every expression (`PortraitFrame`), instead
+      of a checkerboard.
+    - **Mini-games** use their painted parts when the picture exists, and draw themselves in code when it does not
+      (`MiniGame.load_art()` and `art_region()`, §20): the decoy amphora's shards, the terracotta pipe tiles (with a warm
+      glow along the echo), the painted Sky Dome fading in once aligned, the eight Olympian medallions, and the vault's
+      relics, seal and painted lock fading in once in harmony.
+    - **Close-ups:** the hidden spots in `data/ch1`–`ch5/inspections.json` moved onto the painted details.
+    - **Import settings:** `project.godot` gains `[importer_defaults]` for textures (Lossless, no mipmaps, no VRAM
+      compression for 3D), and every `.import` file in `art/` says the same (§3).
+    - **`tools/validate_data.py`:** NPC idle art and the partners' idle art are now expected (`--assets`); a portrait
+      expression may fall back to `_neutral`; walk and fly strips are optional; `ArtProp` paths and flags are checked.
+    - **Removed:** `raw_gpt_assets/` (its pictures are in `art/`; the tool can make them again from a copy).
+  - **Choices made in this stage** (please confirm or change; see §13 Q87–Q95):
+    - The rooms follow their 480-wide paintings, and the sunrise crowd stands in two rows.
+    - Painted items that are taken but cannot be covered cleanly stay in the picture.
+    - Stand-ins are made from other art for what the pack lacks (§27 lists them).
+    - Adults are drawn a head taller than the partners; each NPC's `frame_size` is its sprite's size.
+    - The UI kit's panels are imported but not used; the store capsule is kept in `art/ui/`.
+  - **How it was verified:** this stage **ran in the official Godot 4.3 build** (Linux, GL Compatibility on a virtual
+    display), with the art imported by Godot itself:
+    - `python3 tools/validate_data.py`: **105 files, 0 errors, 0 warnings**. With `--assets`, the only missing pictures
+      are the `shoppers` portrait and the 11 achievement pictures (and the sounds and voices, as before).
+    - Every one of the 27 rooms was screenshotted and checked by eye: the painting, the partners and the NPCs standing
+      on the painted floor at a believable size, with hotspots and walk markers drawn over it.
+    - Each painted prop was shown with its flag off and on; Itaios walked left and right; a conversation showed both
+      portrait frames; the satchel and the Scroll showed their icons; the forged-shard close-up and the flashback
+      opened; every mini-game was shown unsolved and solved; the Chapter Complete banner, THE END and the title screen
+      showed their portraits and pictures. **No script errors.**
+    - With `art/` moved out of the project, the 27 rooms and the 5 mini-games were shown again: the blockouts and
+      code-drawn puzzles came back, with no errors.
+    - **Not yet tried:** each chapter played from start to finish with the new room layouts, Windows, macOS, Retina
+      screens and an exported build.
+
+  **Manual test: about 20 minutes. Open the project in Godot 4.3+ and let it import (the first time takes a minute), then
+  press F5.**
+
+  > Most steps use the console (**F9**) to jump around. Type a command and press Enter; F9 closes it again.
+
+  *Title and the first room*
+
+  1. **The title screen** shows the painted evening picture, and **Itaios and Melo** stand beside the menu (Melo bobs).
+  2. Click **New Adventure**, type a name and click **Start!**. **Itaios's House** is a painting, not a blockout.
+     Mother, Itaios and Melo are painted figures; nobody is a checkerboard.
+  3. **Mother's conversation** shows painted portraits in both frames. While Mother's line types, her figure in the room
+     nods a little; when Itaios or Melo speak, their face changes with the line (happy, surprised…). Every other speaker
+     keeps one face.
+  4. **Breathing:** after the conversation, watch Mother and the partners for a few seconds. Each one's upper body rises
+     by one pixel now and then, at a different pace. Melo also floats up and down.
+  5. **Walking:** click the floor left and right. Itaios turns to face the way he walks, bobs a pixel per step, and is
+     smaller near the back. Melo follows.
+  6. The top-left map and Scroll buttons, the Melo button and the gear are painted icons now.
+  7. Press **Tab**, then click the **Satchel** under the stool: it disappears from the painting (a painted patch).
+     Fetch the apron with Melo: it goes into the satchel (press **I**: painted icons), but the apron stays painted on the
+     rafter (§13 Q88).
+
+  *A tour of the rooms*
+
+  8. Press **F9** and type `room ch1_workshop`, then `room ch2_agora_square`, `room ch3_sundial_courtyard`,
+     `room ch4_cloud_gates`, `room ch5_panathenaea_sunrise` (or click names in the **Rooms** tab). Each room is its
+     painting, one screen wide, with its NPCs on the floor. Pegasus at the Cloud Gates is a big winged horse; Argos the
+     dog stands at the sunrise. Press **Tab** in each: the outlines sit on the painted things.
+  9. **Painted props:** in the console, go to the room, then type the flag:
+     - `room ch1_workshop`, then `flag ch1_vase_rebuilt true`: the chicken decoy appears on the workbench.
+     - `room ch2_fountain_house`, then `flag ch2_pipes_solved true`: the grate opens on a clay pipe.
+     - `room ch4_apollo_terrace`, then `flag ch4_got_tuning_key true`: the key on the pillar is gone.
+     - `room ch5_erechtheion`, then `flag ch5_vault_stairs_open true`: stairs appear by the olive tree.
+     `unflag <name>` puts each back.
+
+  *Close-ups, the flashback and the puzzles*
+
+  10. `inspect inspect_forged_shard`: the painted shard. Click the **stamp in the middle**: it is found. Try
+      `inspect inspect_herma_base`, `inspect inspect_sundial_base`, `inspect inspect_chaos_trinkets` and
+      `inspect inspect_zenon_note` too.
+  11. `flashback ch1_origin_memory`: three painted storybook panels.
+  12. `minigame ch1_vase_reconstruction`: the painted decoy amphora (with its chicken) is cut into shards.
+  13. `minigame ch2_agora_pipes`: painted terracotta tiles; the connected ones glow warm.
+  14. `minigame ch3_constellation_dome`, then `minigame solve`: the painted Sky Dome fades in over the rings.
+  15. `minigame ch4_olympian_symbols`: the symbols are painted gold medallions.
+  16. `minigame ch5_three_owls_lock`: painted relics and Athena's seal; `minigame solve`: the painted lock fades in.
+      (Continue after solving starts that puzzle's follow-up conversation, as in play.)
+
+  *The end screens*
+
+  17. `chapter` in any Chapter 1–4 room: the banner shows the partners' painted happy portraits. In
+      `room ch5_panathenaea_sunrise`, `chapter` shows THE END with the same two portraits.
+  18. **Output panel:** yellow `AssetLoader: missing …` lines only (the shoppers' portrait, achievement pictures, sounds
+      and voices), and **no red** (except the Chapter 1 lines of §13 Q55, if you played them).
+
+  *Optional checks*
+
+  19. **Crash-proof:** close the game, move the `art` folder out of the project folder, and press F5. Everything plays
+      with the blockouts and checkerboards, as before Stage 12. Move it back.
+  20. **Data check:** `python3 tools/validate_data.py` ends with `0 error(s), 0 warning(s)`.
+  21. **Re-running the tool** (only with a copy of the raw pictures): see §27.
+
 ### Next stage (proposed, waiting for the owner's go-ahead)
-- **Stage 12, polish for release (every chapter is now built):**
+- **Stage 13, polish for release (every chapter is built, and its art is in):**
   - The owner's answers to §13 Q1 (store SDKs), Q28 / Q34 (after the banner), Q32 (Readable font), Q37–Q45
-    (Chapter 1), Q46–Q55 (Chapter 2, and the 25 long Chapter 1 lines), Q56–Q65 (Chapter 3), Q66–Q75 (Chapter 4) and
-    Q76–Q86 (Chapter 5 and the ending).
+    (Chapter 1), Q46–Q55 (Chapter 2, and the 25 long Chapter 1 lines), Q56–Q65 (Chapter 3), Q66–Q75 (Chapter 4),
+    Q76–Q86 (Chapter 5 and the ending) and Q87–Q95 (the art).
+  - Every chapter played through with the Stage 12 room layouts, and fixes for anything that stands in the wrong place.
   - Chapter 4 played through live in Godot (Stage 10's steps), and fixes for anything it finds.
   - Splitting the 25 long Chapter 1 lines (§13 Q55), so a full playthrough logs no red errors.
   - A Pause menu (Resume, Settings, Detective Scroll, Title screen) on layer 40, if wanted instead of Esc opening Settings.
   - AudioManager: ducking music under voice, ready for voice acting.
-  - Then the art and sound passes (§12), which replace the blockouts and placeholders chapter by chapter.
+  - The art still missing (§12: the shoppers' portrait, THE END's picture, the achievement pictures, the partners'
+    walk and fly strips, and whatever Q88–Q91 decide), and then the sound pass.
 
 ---
 
-## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–10)
+## 16. Rooms, Characters & Cursor (built in Stage 1, updated in Stages 2–12)
 
 **Making a room.** Scene → *New Inherited Scene* from `scenes/core/BaseRoom.tscn`, save it as `scenes/rooms/chN/<room_id>.tscn`, then set:
 - `room_id`. The background loads from `art/backgrounds/bg_<room_id>.png`, or from `background_path` if set. The room also needs an entry in `data/chN/rooms.json` (§10) before doors and the City Map can reach it.
@@ -2997,10 +3201,10 @@ At the end of **every** stage:
 
 | Node | What to do with it |
 |---|---|
-| `Background` | Nothing; BaseRoom loads it. Placeholder geometry goes in a child node in the **`blockout` group**. It shows only while the background art is missing, and hides the checkerboard. Since Stage 8, a blockout prop listed in a hotspot's `linked_visuals` stays hidden while the hotspot's `hide_when_flag` holds, also when the room reloads (`BaseRoom.is_blockout_shown()`). Since Stage 9 it also stays hidden until the hotspot's `show_when_flag` holds. A blockout may animate itself with an `AnimationPlayer` (Chapter 3's study lamps and Chapter 4's forge fire flicker), because it holds no art. |
+| `Background` | Nothing; BaseRoom loads it. Placeholder geometry goes in a child node in the **`blockout` group**. It shows only while the background art is missing, and hides the checkerboard. Since Stage 8, a blockout prop listed in a hotspot's `linked_visuals` stays hidden while the hotspot's `hide_when_flag` holds, also when the room reloads (`BaseRoom.is_blockout_shown()`). Since Stage 9 it also stays hidden until the hotspot's `show_when_flag` holds. A blockout may animate itself with an `AnimationPlayer` (Chapter 3's study lamps and Chapter 4's forge fire flicker), because it holds no art. Since Stage 12, a story change the painting cannot show is an `ArtProp` under `Background/ArtProps` (§27): it draws a painted picture over the painting while its `show_when_flag` holds, and nothing while the blockout shows. |
 | `WalkableArea` | Draw the floor **outline** in its NavigationPolygon. Add a `NavigationObstacle2D` child (with *Affect Navigation Mesh* on) over each piece of furniture on the floor. BaseRoom re-bakes the floor on load, so it never goes stale. |
 | `DepthBounds/TopY`, `BottomY` | Put TopY where the floor meets the back wall and BottomY at the front edge of the floor. Only their y matters. |
-| `YSortEntities` | Itaios, Melo, NPCs, and props people can walk behind. Each prop's origin goes at its base on the floor. An NPC is a `Node2D` with `src/core/Npc.gd` and its `npc_id` set, with its origin at the feet (art: `art/characters/<npc_id>/<npc_id>_idle.png`). Since Stage 7 its `hide_when_flag` hides it while a flag condition holds, for someone who leaves after a cutscene; hide its hotspot with the same flag. Start the condition with `!` for someone who arrives later (Chapter 3's Pegasus: `!ch3_pegasus_summoned`). Its `frame_size` (default 48×64) is the art's frame size; Pegasus is 96×72 (§13 Q60). |
+| `YSortEntities` | Itaios, Melo, NPCs, and props people can walk behind. Each prop's origin goes at its base on the floor. An NPC is a `Node2D` with `src/core/Npc.gd` and its `npc_id` set, with its origin at the feet (art: `art/characters/<npc_id>/<npc_id>_idle.png`). Since Stage 7 its `hide_when_flag` hides it while a flag condition holds, for someone who leaves after a cutscene; hide its hotspot with the same flag. Start the condition with `!` for someone who arrives later (Chapter 3's Pegasus: `!ch3_pegasus_summoned`). Its `frame_size` (default 48×64) is the art's frame size; Pegasus is 96×72 (§13 Q60). Since Stage 12 each NPC's `frame_size` is its painted sprite's size (adults 72–86 tall, Pegasus 97×100, §27, §13 Q94). |
 | `ForegroundProps` | Things always in front of the characters. |
 | `Hotspots` | `Area2D` nodes with `src/core/Hotspot.gd` and a collision shape. Set `hotspot_id` (it must exist in `rooms.json`), `interaction_type` and `walk_marker_offset` (where Itaios stands, or where Melo flies for `MELO_REACH`; the editor draws it as a dashed line and a dot). The other properties are in §17. A `TALK` hotspot with a `conversation_id` starts that conversation (§18). |
 | `EntryMarkers` | One `EntryMarker` per way in. `Default` is used for the City Map, the console and fresh starts; add one named after each neighbouring room ID for its door. Tick `facing_left` to have the partners look left on arrival. |
@@ -3510,6 +3714,14 @@ finds, and Send Melo to the rafters for the scroll scrap (§22).
   becomes Continue. `consumes_item` (the seal) leaves the satchel at once.
 - Leaving keeps the pieces (`get_progress()`: `{"placed": [relic IDs], "ring": step, "ring_locked", "seal"}`), in the
   save too. Line situations: `intro`, `resume`, `snap`, `wrong`, `ring`, `seal_early`, `help` and `complete`.
+
+**Painted parts** (Stage 12). The four puzzles drawn in code use the mini-game's picture (`art/backgrounds/mg_<id>.png`)
+when it exists, through `MiniGame.load_art()` (null while it is missing, which is still listed as missing) and
+`MiniGame.art_region()` (one region of it). Each falls back to its own drawing, piece by piece. The layouts are fixed
+(§27): the pipe tiles are a 32×32 strip (straight, elbow, T, cross, stone, glow); the Sky Dome is one picture that
+fades in once the rings are aligned; the medallions are 32×32 pictures in a row with 16×16 copies under them; the vault
+picture is the painted lock (150×180) followed by the amphora, coin stamp, astrolabe and seal in the same 32 + 16
+layout, and the lock fades in once it is in harmony. The Vase Reconstruction cuts its picture into shards, as before.
 
 **Chapter Complete.**
 - `data/chN/chapter.json` names the chapter's `complete_flag`. When that flag becomes set, `GameUI` waits until no
@@ -4377,3 +4589,117 @@ the mini-game's title "The Three Owls Harmony Lock" and instructions "Return eac
 texts "Lock pieces: {placed} of {total}", "The vault is in harmony!", "Pick up {name}", "Put {item} in the {name}
 niche", "The {name} niche", "Turn the olive-leaf ring", "Place {item} in the center" and "Point at a niche or a
 relic to learn more!", and THE END's "THE END" and "Return to Title".
+
+---
+
+## 27. Art Integration (built in Stage 12)
+
+The owner's 77 generated pictures (uploaded as `raw_gpt_assets/`, removed once placed) were turned into the **153 files**
+in `art/` by `tools/import_raw_art.py`. The game never runs the tool: it loads `art/` through `AssetLoader` as always, so
+every rule of §7 still holds, and every scene still runs with `art/` empty (the blockouts, checkerboards and code
+drawings come back).
+
+**Re-running the tool** (only needed if the raw pictures change):
+
+```bash
+pip install pillow numpy opencv-python-headless
+python3 tools/import_raw_art.py <folder with the raw pictures> --report
+```
+
+- It writes only the files listed below, and overwrites them; other files in `art/` are left alone. Without OpenCV it
+  skips Itaios's and Melo's sprites, with a note. Once the artist has replaced one of its files by hand, do not re-run
+  it over that file.
+- Sheets are read in reading order (left to right, then top to bottom). The tool's tables say which figure is which
+  (`SPRITE_SHEETS`, `ITEM_SHEETS`, `UI_KIT`, `MEDALLIONS`, `PIPE_TILES`); a sheet with a different number of figures
+  stops it with an error.
+- Then open Godot, so it imports the new files, and run `python3 tools/validate_data.py --assets`.
+
+**How pictures are cut.** Only the flat background colour that touches the picture's edge is removed, so a white tunic
+stays white. Each figure is shrunk once, with a filtered resize, to the size the game draws it at, and then every pixel is
+made fully opaque or fully clear, so edges stay crisp with Nearest filtering and nothing is scaled at run time (§3).
+Item and clue icons get a 1 px dark outline. Import settings: `project.godot`'s `[importer_defaults]` makes every
+texture Lossless with no mipmaps and no VRAM compression, and each `.import` file in `art/` says the same.
+
+**The map.**
+
+| Raw picture | Becomes (in `art/`) | How |
+|---|---|---|
+| `<room_id>.png` (27) and `title_bg.png` | `backgrounds/bg_<room_id>.png`, `backgrounds/bg_title.png` | As they are, 480×270 |
+| `sprites_ch1_npcs_sheet.png` | `characters/<id>/<id>_idle.png` for mother, meidias, hector, exekias, sarpedon | Each figure shrunk to its height: 72, 76, 84, 76, 74 px |
+| `sprites_ch2_npcs_sheet.png` | eleni, kallias, philon, kleon, argos | 72, 76, 76, 78, 34 px |
+| `sprites_ch3_npcs_sheet.png` | thales, kleobulina, zenon, eudoxus, pegasus | 78, 74, 80, 64, 100 px |
+| `sprites_ch4_olympians_a.png` | hermes, apollo, hephaestus, aphrodite | 78, 82, 80, 80 px |
+| `sprites_ch4_olympians_b.png` | athena, zeus, hera, eris | 84, 86, 82, 80 px |
+| `steam_capsule_art.png` | `characters/itaios/itaios_idle.png`, `characters/melo/melo_idle.png` (48×64), `ui/store_capsule.png` | The partners are cut out of the painting (OpenCV GrabCut with hint boxes) and shrunk to 64 px tall, feet on the bottom row |
+| `<speaker>_neutral.png` (23) | `portraits/<speaker>/<speaker>_neutral.png` | A square around the head, 64×64 |
+| `itaios_portraits_sheet.png`, `melo_portraits_sheet.png` | `portraits/<partner>/<partner>_<expression>.png` (6 each) | A 3×2 grid: neutral, happy, surprised; thinking, worried, suspicious |
+| `items_ch1_sheet.png` … `items_ch4_sheet.png` | `items/<icon>.png`, the 18 items of Chapters 1–4 | Fitted in 22×22 with an outline, on 24×24 |
+| `inspect_<id>.png` (5) | `backgrounds/insp_inspect_<id>.png` | A 360×270 crop around the details, shrunk to 256×192 |
+| `flashback_ch1_p1.png` … `_p3.png` | `backgrounds/fb_ch1_origin_memory_1.png` … `_3.png` | 320×180 |
+| `minigame_ch1_decoy_amphora.png` | `backgrounds/mg_ch1_vase_reconstruction.png` (112×176) | The pot alone; the puzzle cuts it into shards |
+| `minigame_ch2_pipes_sheet.png` | `backgrounds/mg_ch2_agora_pipes.png` (192×32) | Six 32×32 tiles: straight, elbow, T, cross, stone, glow |
+| `minigame_ch3_star_rings.png` | `backgrounds/mg_ch3_constellation_dome.png` (196×200) | The dome alone |
+| `minigame_ch4_olympian_medallions.png` | `backgrounds/mg_ch4_olympian_symbols.png` (256×48) | Eight medallions at 32 px, 16 px copies below, in symbol order (thunderbolt, peacock feather, owl, winged sandal, lyre, hammer, dove, trident) |
+| `minigame_ch5_vault_lock.png` | `backgrounds/mg_ch5_three_owls_lock.png` (278×180) | The lock (150×180), then the amphora, coin stamp, astrolabe and Athena's seal at 32 and 16 px |
+| `ui_frame_kit.png` | `ui/ui_hud_scroll.png`, `ui_hud_map.png`, `ui_hud_melo.png`, `ui_hud_settings.png` (16×16), `ui/ui_panel_parchment.png`, `ui_satchel_bar.png`, `ui_scroll_parchment.png` | The HUD buttons are used; the panels are not yet (§13 Q92) |
+
+**Made from other art** (§13 Q90). The pack has no picture of these, so they are cut or changed from one it has. A drawn
+picture with the same name replaces each.
+
+| File (in `art/`) | Made from |
+|---|---|
+| `characters/itaios/itaios_idle.png`, `characters/melo/melo_idle.png` | The store capsule painting (above) |
+| `characters/escort_guard/escort_guard_idle.png`, `portraits/escort_guard/escort_guard_neutral.png`, `portraits/guards/guards_neutral.png` | Hector's sprite and portrait, his blue turned red |
+| `portraits/herma/herma_neutral.png` | The Herma in the Agora painting |
+| `items/clue_backwards_stamp.png`, `clue_hollow_herma.png`, `clue_reflected_sunbeam.png`, `clue_echo_pebble.png`, `clue_mirror_prism.png`, `clue_eris_apple_crest.png`, `clue_vault_latch.png` | A detail of the close-up that gives the clue |
+| `items/clue_decoy_vase.png` | The decoy amphora |
+| `items/clue_chalk_scroll.png` | The torn scroll scrap (Chapter 1's item sheet) |
+| `items/clue_vault_of_wisdom.png`, `items/zenon_slate_note.png` | The vault lock and the slate in the Chapter 5 mini-game picture |
+| `items/clue_zenon_culprit.png` | Zenon's portrait |
+| `items/clue_mint_chalk.png`, `clue_three_owls_sketch.png`, `clue_kleon_ostrakon.png` | A detail of the Mint, Zenon's Study and the Bouleuterion paintings |
+| `items/clue_eris_tingle.png` | Melo's surprised portrait |
+| `items/clue_cloaked_buyer.png` | Zenon's sprite as a dusky purple silhouette |
+
+**Painted props** (`ArtProp`, `src/core/ArtProp.gd`). A room painting cannot change with the story, so a small picture is
+drawn over it while a flag condition holds. Add a `Node2D` with the script under the room's `Background/ArtProps`, put its
+position at the picture's top-left pixel in the painting, and set `texture_path` and `show_when_flag`. It draws nothing
+while the room shows its blockout (no painting). `tools/validate_data.py` checks the path and the flag.
+
+| Picture (`art/backgrounds/`) | Room, node | Shown while | What it shows |
+|---|---|---|---|
+| `prop_ch1_house_satchel_gone.png` | `ch1_house`, `SatchelGone` | `ch1_found_satchel` | The floor where the satchel was, copied from beside it |
+| `prop_ch1_workshop_decoy.png` | `ch1_workshop`, `DecoyAmphora` | `ch1_vase_rebuilt` | The mended chicken decoy on the workbench |
+| `prop_ch2_fountain_house_open_grate.png` | `ch2_fountain_house`, `OpenGrate` | `ch2_pipes_solved` | The open pit and the clay pipe elbow |
+| `prop_ch4_apollo_terrace_key_gone.png` | `ch4_apollo_terrace`, `TuningKeyGone` | `ch4_got_tuning_key` | Sky where the key glinted on the pillar |
+| `prop_ch5_erechtheion_vault_stairs.png` | `ch5_erechtheion`, `VaultStairs` | `ch5_vault_stairs_open` | Stairs down where the slab was |
+
+Things painted into a room that cannot be covered cleanly stay visible after they are taken (§13 Q88).
+
+**Rooms** (§13 Q87, Q93). Each room's floor outline and obstacles, `TopY` and `BottomY`, hotspots, walk markers, entry
+markers and NPCs follow its painting. All 27 paintings are 480 wide, so no room scrolls. A way out with no painted door
+is a door hotspot along the room's edge. The blockouts were not changed, so they no longer line up with the hotspots.
+
+**Characters** (§13 Q94). The pack has one still pose per character, so every character's art is a single-frame
+`<id>_idle.png`, and `CharacterSprite` moves it in whole pixels:
+
+| Motion | When | How |
+|---|---|---|
+| Breathing | Standing (idle) | Every 2.6 s (each character 85–115% of that, starting at its own moment, so a crowd never moves in step), the upper body rises 1 px for 42% of the breath. The art is drawn in two parts split at 56% of its height, and the waist row is repeated, so the figure stays whole |
+| Talking | While this character's conversation line is typing | The upper body nods 1 px, five times a second |
+| Step bob | Walking or flying | 1 px, two steps a second (as before) |
+| Hover | Melo, always | Her float, as before (§16) |
+| Facing | Walking, turning to talk | A horizontal flip, as before |
+
+Strips with several frames animate themselves and get none of this. **Fallbacks:** a missing `walk_side` or `fly_side`
+strip uses the character's idle art (so the partners walk and fly in their standing pose); a missing portrait expression
+uses `_neutral` (`PortraitFrame`). Itaios and Melo are both 48×64, as §6 requires. Every NPC's `frame_size` is its
+sprite's size, and the depth scale (§3) applies to all of them.
+
+**Not in the pack** (the game draws its own until they exist): the `shoppers` portrait, THE END's `bg_the_end.png`, the
+11 achievement pictures `ui_ach_<id>.png`, the partners' `walk_side` / `fly_side` strips, every cursor icon
+(`ui_cursor_<verb>.png`), the City Map (`ui_city_map.png`), its pins and close button, the satchel bag icon
+(`ui_satchel.png`), the title logo, and every sound.
+
+**Where the art and the data disagree** (§13 Q91): Aphrodite's medallion shows a rose and a mirror (her symbol is a
+dove); the forged-shard close-up has no test print (its intro line mentions one); the painted Sky Dome's constellations
+are not at the data's angles, so it only fades in once the rings are aligned.

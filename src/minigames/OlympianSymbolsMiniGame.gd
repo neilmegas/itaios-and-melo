@@ -49,6 +49,12 @@ const TRAY_COLUMNS := 4
 const TRAY_SLOT_RADIUS := 19
 const INFO_RECT := Rect2i(244, 126, 206, 60)
 const ICON_SIZE := 16
+## The painted medallions (Stage 12): art/backgrounds/mg_ch4_olympian_symbols.png
+## holds one per symbol in this order, 32x32 on the top row (the tray, the hand)
+## and 16x16 below (the sockets). Symbols without one are drawn in code.
+const ART_ORDER: Array[String] = ["thunderbolt", "peacock_feather", "owl", "winged_sandal", "lyre", "hammer", "dove", "trident"]
+const ART_BIG := 32
+const ART_SMALL := 16
 const DRAG_DISTANCE := 4.0
 const FLIGHT_SECONDS := 0.55
 const SHAKE_SECONDS := 0.35
@@ -282,6 +288,7 @@ var _aha_timer: float = -1.0
 var _started: bool = false
 var _background: ImageTexture
 var _pictures: Dictionary = {}  # picture ID -> ImageTexture
+var _art_pictures: Dictionary = {}  # "<picture ID>@<zoom>" -> AtlasTexture (Stage 12)
 var _plaques: Array[Label] = []
 var _plaque_rects: Array[Rect2i] = []
 var _info_title: Label
@@ -377,6 +384,7 @@ func _begin(progress: Dictionary) -> void:
 	_read_settings()
 	if not progress.is_empty():
 		_restore(progress)
+	_load_art_pictures()
 	_build_background()
 	_build_labels()
 	_started = true
@@ -931,9 +939,26 @@ func _draw_socket(index: int) -> void:
 		_ring(center, float(SOCKET_RADIUS) - 1.0, float(SOCKET_RADIUS) + 1.0, C_HOVER)
 
 
+## The painted medallions, if their picture exists (Stage 12).
+func _load_art_pictures() -> void:
+	_art_pictures.clear()
+	var art := load_art()
+	if art == null or art.get_width() < ART_BIG * ART_ORDER.size() or art.get_height() < ART_BIG + ART_SMALL:
+		return
+	for index in ART_ORDER.size():
+		_art_pictures["%s@2" % ART_ORDER[index]] = art_region(art, Rect2i(index * ART_BIG, 0, ART_BIG, ART_BIG))
+		_art_pictures["%s@1" % ART_ORDER[index]] = art_region(art, Rect2i(index * ART_BIG, ART_BIG, ART_SMALL, ART_SMALL))
+
+
 ## Draws picture [param picture_id] centred on [param center], at whole-number
-## [param zoom] (1 or 2), so its pixels stay square.
+## [param zoom] (1 or 2), so its pixels stay square. A painted medallion is drawn
+## at its own size instead (Stage 12).
 func _draw_picture(picture_id: String, center: Vector2i, zoom: int) -> void:
+	var art: AtlasTexture = _art_pictures.get("%s@%d" % [picture_id, zoom])
+	if art != null:
+		var size := Vector2i(art.get_size())
+		_play.draw_texture(art, Vector2(center - Vector2i(size.x >> 1, size.y >> 1)))
+		return
 	var texture: ImageTexture = _pictures.get(picture_id, _pictures.get(FALLBACK_PICTURE))
 	if texture == null:
 		return

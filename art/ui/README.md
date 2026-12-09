@@ -26,4 +26,10 @@ Stage 6, all optional (the game draws its own until they exist):
 
 Until a file exists, the game draws a built-in pixel icon (or the map blockout) in its place.
 
+Stage 12 (CLAUDE.md §27): `ui_hud_map.png`, `ui_hud_scroll.png`, `ui_hud_melo.png` and `ui_hud_settings.png` (16x16)
+are in, from the owner's UI kit. The kit's `ui_panel_parchment.png`, `ui_satchel_bar.png` and `ui_scroll_parchment.png`
+are here but not used yet (the interface chrome is drawn in code, §13 Q92). `store_capsule.png` is the store capsule
+painting; the game never shows it (§13 Q95). Still missing: the cursors, the City Map and its pins, the satchel icon, the
+close button, the title logo and the achievement pictures.
+
 See `CLAUDE.md` at the project root for the full contract.

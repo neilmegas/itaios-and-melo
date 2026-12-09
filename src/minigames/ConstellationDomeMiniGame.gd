@@ -38,6 +38,9 @@ const RING_OUTER: Array[int] = [45, 68, 93]
 const RIM_OUTER := 97
 ## The size of the pictures drawn over one ring (hover and locked looks).
 const OVERLAY_SIZE := 200
+## Stage 12: art/backgrounds/mg_ch3_constellation_dome.png, the painted Sky Dome
+## with its stars in place, fades in over the dome once every ring is locked.
+const REVEAL_SECONDS := 1.4
 const MAX_RINGS := 3
 ## Kleobulina's Golden Scroll, the visual guide.
 const GUIDE_RECT := Rect2i(214, 4, 246, 190)
@@ -126,6 +129,8 @@ var _time: float = 0.0
 var _twinkle: int = 0
 var _aha_timer: float = -1.0
 var _started: bool = false
+var _dome_art: Texture2D = null  # the painted dome, or null (Stage 12)
+var _reveal: float = 0.0  # 0..1, how far it has faded in
 var _background: ImageTexture
 var _hover_overlays: Array[ImageTexture] = []
 var _lock_overlays: Array[ImageTexture] = []
@@ -185,6 +190,9 @@ func _process(delta: float) -> void:
 		_aha_timer -= delta
 		if _aha_timer < 0.0:
 			AudioManager.play_ui(AudioManager.SOUND_AHA)
+	if is_solved() and _dome_art != null and _reveal < 1.0:
+		_reveal = minf(_reveal + delta / REVEAL_SECONDS, 1.0)
+		redraw = true
 	if redraw:
 		_play.queue_redraw()
 
@@ -224,6 +232,8 @@ func _begin(progress: Dictionary) -> void:
 		_shown[ring] = float(_turns[ring]) * step_degrees
 	_build_textures()
 	_build_labels()
+	_dome_art = load_art()
+	_reveal = 0.0
 	_started = true
 	_update_buttons()
 	_play.queue_redraw()
@@ -763,6 +773,9 @@ func _draw_play_area() -> void:
 		for constellation: Dictionary in _ring_constellations[ring]:
 			_draw_constellation(ring, constellation)
 	_draw_north_star()
+	if _dome_art != null and _reveal > 0.0:
+		var size := Vector2i(_dome_art.get_size())
+		_play.draw_texture(_dome_art, Vector2(DOME_CENTER - Vector2i(size.x >> 1, size.y >> 1)), Color(1, 1, 1, _reveal))
 
 
 ## Twelve little engraved marks that turn with the ring, so its turning shows.

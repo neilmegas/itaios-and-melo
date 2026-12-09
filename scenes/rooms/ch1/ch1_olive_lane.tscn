@@ -6,20 +6,20 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(8, 158, 472, 158, 476, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 192, 476, 192, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_olivetree"]
-size = Vector2(104, 128)
+size = Vector2(170, 174)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_shrine"]
-size = Vector2(44, 64)
+size = Vector2(112, 164)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_housedoor"]
-size = Vector2(38, 66)
+size = Vector2(22, 76)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_workshopdoor"]
-size = Vector2(48, 74)
+size = Vector2(22, 76)
 
 [node name="ch1_olive_lane" instance=ExtResource("1_base")]
 room_id = "ch1_olive_lane"
@@ -187,22 +187,17 @@ polygon = PackedVector2Array(0, 154, 480, 154, 480, 157, 0, 157)
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="TrunkFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(158, 162, 182, 162, 182, 172, 158, 172)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(240, 158)
+position = Vector2(240, 192)
 
 [node name="BottomY" parent="DepthBounds"]
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(240, 212)
+position = Vector2(240, 230)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(212, 209)
+position = Vector2(212, 227)
 
 [node name="MeloOliveTree" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(170, 168)
@@ -261,28 +256,28 @@ color = Color(0.384314, 0.509804, 0.243137, 1)
 polygon = PackedVector2Array(446, 226, 474, 226, 474, 234, 446, 234)
 
 [node name="OliveTree" type="Area2D" parent="Hotspots"]
-position = Vector2(170, 104)
+position = Vector2(95, 97)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_lane_olive_tree"
 interaction_type = 0
-walk_marker_offset = Vector2(30, 70)
+walk_marker_offset = Vector2(45, 109)
 flashback_id = "ch1_origin_memory"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/OliveTree"]
 shape = SubResource("RectangleShape2D_olivetree")
 
 [node name="Shrine" type="Area2D" parent="Hotspots"]
-position = Vector2(308, 122)
+position = Vector2(420, 106)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_lane_athena_shrine"
 interaction_type = 0
-walk_marker_offset = Vector2(0, 52)
+walk_marker_offset = Vector2(-10, 102)
 required_flag = "ch1_saw_origin_flashback"
 conversation_id = "ch1_lane_shrine"
 
@@ -290,28 +285,28 @@ conversation_id = "ch1_lane_shrine"
 shape = SubResource("RectangleShape2D_shrine")
 
 [node name="HouseDoor" type="Area2D" parent="Hotspots"]
-position = Vector2(51, 121)
+position = Vector2(11, 230)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_lane_door_house"
 interaction_type = 7
-walk_marker_offset = Vector2(0, 55)
+walk_marker_offset = Vector2(5, 0)
 target_room_id = "ch1_house"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/HouseDoor"]
 shape = SubResource("RectangleShape2D_housedoor")
 
 [node name="WorkshopDoor" type="Area2D" parent="Hotspots"]
-position = Vector2(424, 117)
+position = Vector2(469, 230)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_lane_door_workshop"
 interaction_type = 7
-walk_marker_offset = Vector2(0, 59)
+walk_marker_offset = Vector2(-5, 0)
 target_room_id = "ch1_workshop"
 required_flag = "ch1_heard_hector_shout"
 
@@ -319,13 +314,13 @@ required_flag = "ch1_heard_hector_shout"
 shape = SubResource("RectangleShape2D_workshopdoor")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(240, 212)
+position = Vector2(240, 230)
 
 [node name="ch1_house" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(60, 180)
+position = Vector2(44, 228)
 script = ExtResource("3_entry")
 
 [node name="ch1_workshop" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(420, 180)
+position = Vector2(436, 228)
 script = ExtResource("3_entry")
 facing_left = true

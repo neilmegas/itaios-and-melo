@@ -1,33 +1,36 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/core/BaseRoom.tscn" id="1_base"]
 [ext_resource type="Script" path="res://src/core/Hotspot.gd" id="2_hotspot"]
 [ext_resource type="Script" path="res://src/core/EntryMarker.gd" id="3_entry"]
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
+[ext_resource type="Script" path="res://src/core/ArtProp.gd" id="9_artprop"]
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(8, 156, 472, 156, 476, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 196, 476, 196, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mother"]
-size = Vector2(24, 48)
+size = Vector2(24, 71)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_crackedbowl"]
-size = Vector2(30, 20)
+size = Vector2(48, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_satchel"]
-size = Vector2(34, 22)
+size = Vector2(38, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_apron"]
-size = Vector2(26, 36)
+size = Vector2(46, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
-size = Vector2(50, 92)
+size = Vector2(22, 72)
 
 [node name="ch1_house" instance=ExtResource("1_base")]
 room_id = "ch1_house"
 arrival_conversation_id = "ch1_mother"
 arrival_condition = "!ch1_house_intro_done"
+
+[node name="Background" parent="."]
 
 [node name="Blockout" type="Node2D" parent="Background" groups=["blockout"]]
 
@@ -173,40 +176,39 @@ polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedIn
 color = Color(0.164706, 0.101961, 0.070588, 0.180392)
 polygon = PackedVector2Array(0, 152, 480, 152, 480, 155, 0, 155)
 
+[node name="ArtProps" type="Node2D" parent="Background"]
+
+[node name="SatchelGone" type="Node2D" parent="Background/ArtProps"]
+position = Vector2(299, 167)
+script = ExtResource("9_artprop")
+texture_path = "res://art/backgrounds/prop_ch1_house_satchel_gone.png"
+show_when_flag = "ch1_found_satchel"
+
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="TableFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(188, 166, 232, 166, 232, 174, 188, 174)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="StoolFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(286, 192, 314, 192, 314, 198, 286, 198)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
 [node name="MotherFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(88, 206, 112, 206, 112, 214, 88, 214)
+vertices = PackedVector2Array(62, 231, 82, 231, 82, 238, 62, 238)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(240, 156)
+position = Vector2(240, 196)
 
 [node name="BottomY" parent="DepthBounds"]
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(230, 214)
+position = Vector2(230, 232)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(202, 211)
+position = Vector2(202, 229)
 
 [node name="Mother" type="Node2D" parent="YSortEntities"]
-position = Vector2(100, 212)
+position = Vector2(72, 236)
 script = ExtResource("4_npc")
 npc_id = "mother"
+frame_size = Vector2i(30, 72)
 
 [node name="BowlTable" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(210, 172)
@@ -290,14 +292,14 @@ polygon = PackedVector2Array(-6, 8, -2, 8, -2, 11, -6, 11, 3, 13, 6, 13, 6, 16, 
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
 
 [node name="Mother" type="Area2D" parent="Hotspots"]
-position = Vector2(100, 186)
+position = Vector2(72, 202)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_house_mother"
 interaction_type = 3
-walk_marker_offset = Vector2(40, 26)
+walk_marker_offset = Vector2(46, 38)
 conversation_id = "ch1_mother"
 hover_priority = 2
 
@@ -305,28 +307,28 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_mother")
 
 [node name="CrackedBowl" type="Area2D" parent="Hotspots"]
-position = Vector2(210, 146)
+position = Vector2(246, 138)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_house_cracked_bowl"
 interaction_type = 0
-walk_marker_offset = Vector2(0, 42)
+walk_marker_offset = Vector2(-1, 70)
 hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/CrackedBowl"]
 shape = SubResource("RectangleShape2D_crackedbowl")
 
 [node name="Satchel" type="Area2D" parent="Hotspots"]
-position = Vector2(300, 190)
+position = Vector2(315, 179)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_house_satchel"
 interaction_type = 1
-walk_marker_offset = Vector2(-30, 10)
+walk_marker_offset = Vector2(-5, 31)
 required_flag = "ch1_sensed_house"
 hide_when_flag = "ch1_found_satchel"
 sets_flag = "ch1_found_satchel"
@@ -338,14 +340,14 @@ sensed_flag = "ch1_sensed_house"
 shape = SubResource("RectangleShape2D_satchel")
 
 [node name="Apron" type="Area2D" parent="Hotspots"]
-position = Vector2(236, 46)
+position = Vector2(285, 60)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_house_apron"
 interaction_type = 5
-walk_marker_offset = Vector2(0, 30)
+walk_marker_offset = Vector2(0, 68)
 required_flag = "ch1_found_satchel"
 hide_when_flag = "ch1_got_apron"
 gives_item_id = "item_apron"
@@ -356,14 +358,14 @@ linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/Apron")])
 shape = SubResource("RectangleShape2D_apron")
 
 [node name="Door" type="Area2D" parent="Hotspots"]
-position = Vector2(445, 106)
+position = Vector2(469, 232)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_house_door"
 interaction_type = 7
-walk_marker_offset = Vector2(-8, 66)
+walk_marker_offset = Vector2(-5, 0)
 target_room_id = "ch1_olive_lane"
 required_flag = "ch1_got_apron"
 
@@ -371,9 +373,9 @@ required_flag = "ch1_got_apron"
 shape = SubResource("RectangleShape2D_door")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(230, 214)
+position = Vector2(230, 232)
 
 [node name="ch1_olive_lane" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(434, 178)
+position = Vector2(440, 230)
 script = ExtResource("3_entry")
 facing_left = true

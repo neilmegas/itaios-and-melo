@@ -1,33 +1,36 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/core/BaseRoom.tscn" id="1_base"]
 [ext_resource type="Script" path="res://src/core/Hotspot.gd" id="2_hotspot"]
 [ext_resource type="Script" path="res://src/core/EntryMarker.gd" id="3_entry"]
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
+[ext_resource type="Script" path="res://src/core/ArtProp.gd" id="9_artprop"]
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(8, 154, 472, 154, 476, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 198, 476, 198, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_grate"]
-size = Vector2(74, 32)
+size = Vector2(56, 52)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pipeelbow"]
-size = Vector2(28, 24)
+size = Vector2(48, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hydria"]
-size = Vector2(24, 32)
+size = Vector2(44, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lionspout"]
-size = Vector2(24, 24)
+size = Vector2(34, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dooragora"]
-size = Vector2(36, 96)
+size = Vector2(90, 94)
 
 [node name="ch2_fountain_house" instance=ExtResource("1_base")]
 room_id = "ch2_fountain_house"
 arrival_conversation_id = "ch2_fountain_arrival"
 arrival_condition = "!ch2_fountain_arrived"
+
+[node name="Background" parent="."]
 
 [node name="Blockout" type="Node2D" parent="Background" groups=["blockout"]]
 
@@ -138,30 +141,28 @@ color = Color(0.54902, 0.521569, 0.47451, 1)
 polygon = PackedVector2Array(218, 196, 292, 196, 292, 198, 218, 198, 218, 222, 292, 222, 292, 224, 218, 224, 218, 196, 220, 196, 220, 224, 218, 224, 290, 196, 292, 196, 292, 224, 290, 224)
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15)]
 
+[node name="ArtProps" type="Node2D" parent="Background"]
+
+[node name="OpenGrate" type="Node2D" parent="Background/ArtProps"]
+position = Vector2(423, 90)
+script = ExtResource("9_artprop")
+texture_path = "res://art/backgrounds/prop_ch2_fountain_house_open_grate.png"
+show_when_flag = "ch2_pipes_solved"
+
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="PitFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(216, 194, 294, 194, 294, 226, 216, 226)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="HydriaFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(422, 186, 442, 186, 442, 194, 422, 194)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(240, 154)
+position = Vector2(240, 198)
 
 [node name="BottomY" parent="DepthBounds"]
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(92, 214)
+position = Vector2(130, 236)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(64, 211)
+position = Vector2(102, 233)
 
 [node name="LionSpout" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(240, 104)
@@ -266,14 +267,14 @@ polygon = PackedVector2Array(-4, -13, -2, -13, -2, -9, -4, -9, 2, -13, 4, -13, 4
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
 
 [node name="Grate" type="Area2D" parent="Hotspots"]
-position = Vector2(255, 210)
+position = Vector2(442, 106)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_fountain_grate"
 interaction_type = 2
-walk_marker_offset = Vector2(-60, 0)
+walk_marker_offset = Vector2(-2, 104)
 required_item_id = "item_olive_oil"
 consumes_required_item = false
 minigame_id = "ch2_agora_pipes"
@@ -286,14 +287,14 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_grate")
 
 [node name="PipeElbow" type="Area2D" parent="Hotspots"]
-position = Vector2(267, 212)
+position = Vector2(442, 106)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_fountain_pipe_elbow"
 interaction_type = 5
-walk_marker_offset = Vector2(0, 4)
+walk_marker_offset = Vector2(0, 44)
 required_flag = "ch2_sensed_echo_magic"
 hide_when_flag = "!ch2_pipes_solved"
 has_mythic_magic = true
@@ -306,50 +307,50 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_pipeelbow")
 
 [node name="Hydria" type="Area2D" parent="Hotspots"]
-position = Vector2(432, 178)
+position = Vector2(172, 100)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_fountain_hydria"
 interaction_type = 0
-walk_marker_offset = Vector2(-34, 16)
+walk_marker_offset = Vector2(0, 110)
 hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Hydria"]
 shape = SubResource("RectangleShape2D_hydria")
 
 [node name="LionSpout" type="Area2D" parent="Hotspots"]
-position = Vector2(240, 104)
+position = Vector2(303, 100)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_fountain_lion_spout"
 interaction_type = 4
-walk_marker_offset = Vector2(0, 72)
+walk_marker_offset = Vector2(-1, 110)
 linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/LionSpout")])
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/LionSpout"]
 shape = SubResource("RectangleShape2D_lionspout")
 
 [node name="DoorAgora" type="Area2D" parent="Hotspots"]
-position = Vector2(18, 104)
+position = Vector2(59, 103)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_fountain_door_agora"
 interaction_type = 7
-walk_marker_offset = Vector2(18, 72)
+walk_marker_offset = Vector2(1, 107)
 target_room_id = "ch2_agora_square"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/DoorAgora"]
 shape = SubResource("RectangleShape2D_dooragora")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(92, 214)
+position = Vector2(130, 236)
 
 [node name="ch2_agora_square" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(46, 196)
+position = Vector2(60, 218)
 script = ExtResource("3_entry")

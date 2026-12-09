@@ -6,23 +6,23 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(8, 156, 472, 156, 476, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 188, 476, 188, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_shard"]
-size = Vector2(32, 16)
+size = Vector2(74, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rafters"]
-size = Vector2(88, 30)
+size = Vector2(90, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_banner"]
-size = Vector2(34, 78)
+size = Vector2(56, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_incense"]
-size = Vector2(26, 42)
+size = Vector2(42, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
-size = Vector2(52, 98)
+size = Vector2(22, 80)
 
 [node name="ch1_pavilion" instance=ExtResource("1_base")]
 room_id = "ch1_pavilion"
@@ -145,22 +145,17 @@ polygon = PackedVector2Array(0, 152, 480, 152, 480, 155, 0, 155)
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="IncenseFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(368, 186, 392, 186, 392, 194, 368, 194)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(240, 156)
+position = Vector2(240, 188)
 
 [node name="BottomY" parent="DepthBounds"]
 position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(200, 214)
+position = Vector2(230, 234)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(172, 211)
+position = Vector2(202, 231)
 
 [node name="Shard" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(244, 178)
@@ -210,14 +205,14 @@ polygon = PackedVector2Array(-2, -30, 2, -30, 2, -24, -2, -24, 0, -36, 4, -36, 4
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)]
 
 [node name="Shard" type="Area2D" parent="Hotspots"]
-position = Vector2(243, 174)
+position = Vector2(343, 179)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_pavilion_shard"
 interaction_type = 6
-walk_marker_offset = Vector2(-26, 18)
+walk_marker_offset = Vector2(-3, 27)
 required_flag = "ch1_has_real_impression"
 inspection_id = "inspect_forged_shard"
 hover_priority = 1
@@ -226,14 +221,14 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_shard")
 
 [node name="Rafters" type="Area2D" parent="Hotspots"]
-position = Vector2(332, 22)
+position = Vector2(425, 22)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_pavilion_rafters"
 interaction_type = 5
-walk_marker_offset = Vector2(0, 46)
+walk_marker_offset = Vector2(0, 50)
 required_flag = "ch1_sensed_eris_magic"
 has_mythic_magic = true
 gives_item_id = "item_scroll_scrap"
@@ -246,27 +241,27 @@ sensed_clue_id = "clue_eris_tingle"
 shape = SubResource("RectangleShape2D_rafters")
 
 [node name="Banner" type="Area2D" parent="Hotspots"]
-position = Vector2(95, 86)
+position = Vector2(116, 88)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_pavilion_banner"
 interaction_type = 0
-walk_marker_offset = Vector2(0, 92)
+walk_marker_offset = Vector2(0, 114)
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Banner"]
 shape = SubResource("RectangleShape2D_banner")
 
 [node name="Incense" type="Area2D" parent="Hotspots"]
-position = Vector2(380, 174)
+position = Vector2(403, 158)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_pavilion_incense"
 interaction_type = 4
-walk_marker_offset = Vector2(-32, 12)
+walk_marker_offset = Vector2(-31, 50)
 linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/IncenseBurner")])
 hover_priority = 1
 
@@ -274,22 +269,22 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_incense")
 
 [node name="Exit" type="Area2D" parent="Hotspots"]
-position = Vector2(40, 104)
+position = Vector2(11, 228)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch1_pavilion_exit"
 interaction_type = 7
-walk_marker_offset = Vector2(6, 72)
+walk_marker_offset = Vector2(5, 2)
 target_room_id = "ch1_dipylon_gate"
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Exit"]
 shape = SubResource("RectangleShape2D_exit")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(200, 214)
+position = Vector2(230, 234)
 
 [node name="ch1_dipylon_gate" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(52, 180)
+position = Vector2(44, 230)
 script = ExtResource("3_entry")

@@ -126,6 +126,30 @@ func next_beat(situation: String) -> Array:
 	return beats[index % beats.size()]
 
 
+## The mini-game's picture (the record's "image_path", by default
+## art/backgrounds/mg_<id>.png), or null while it is missing. Missing files are
+## still requested through AssetLoader, so they are listed (Stage 12). Mini-games
+## that draw themselves in code use it to swap in painted parts.
+func load_art() -> Texture2D:
+	var path := String(definition.get("image_path", ""))
+	if path.is_empty():
+		return null
+	if AssetLoader.has_texture(path):
+		return AssetLoader.load_texture(path)
+	AssetLoader.load_texture(path)  # records the missing file
+	return null
+
+
+## A [param region] of [param texture] as its own texture (null if [param texture] is).
+static func art_region(texture: Texture2D, region: Rect2i) -> AtlasTexture:
+	if texture == null:
+		return null
+	var atlas := AtlasTexture.new()
+	atlas.atlas = texture
+	atlas.region = Rect2(region)
+	return atlas
+
+
 ## One string from data/ui/minigames.json ("" if missing).
 static func ui_text(key: String) -> String:
 	if _ui_text.is_empty():

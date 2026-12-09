@@ -9,7 +9,7 @@
         ]
       ],
       "details": [
-        {"id": "hs_reflected_beam", "label": "Low Reflected Sunbeam", "x": 0.62, "y": 0.45, "radius": 0.13, "clue": "clue_reflected_sunbeam", "sets_flag": "ch3_inspected_sundial", "lines": [[{"line_id": "ch3_insp_sundial_0002", "speaker": "itaios", "text": "Aha! Look at the angle of that second shadow, Melo—there's a bright beam of [b]reflected sunlight[/b] shining straight over here from the archway of the [b]Muses' Garden[/b]!"}, {"line_id": "ch3_insp_sundial_0003", "speaker": "itaios", "text": "A mirror flips the sun's horizontal angle, which makes the reflected shadow literally creep [i]backwards[/i] across the dial!"}]]}
+        {"id": "hs_reflected_beam", "label": "Low Reflected Sunbeam", "x": 0.3, "y": 0.5, "radius": 0.14, "clue": "clue_reflected_sunbeam", "sets_flag": "ch3_inspected_sundial", "lines": [[{"line_id": "ch3_insp_sundial_0002", "speaker": "itaios", "text": "Aha! Look at the angle of that second shadow, Melo—there's a bright beam of [b]reflected sunlight[/b] shining straight over here from the archway of the [b]Muses' Garden[/b]!"}, {"line_id": "ch3_insp_sundial_0003", "speaker": "itaios", "text": "A mirror flips the sun's horizontal angle, which makes the reflected shadow literally creep [i]backwards[/i] across the dial!"}]]}
       ],
       "complete_lines": [
         [

@@ -6,57 +6,57 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(4, 188, 876, 188, 876, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 190, 476, 190, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mother"]
-size = Vector2(24, 52)
+size = Vector2(24, 74)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_meidias"]
-size = Vector2(24, 52)
+size = Vector2(23, 69)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exekias"]
-size = Vector2(24, 52)
+size = Vector2(25, 78)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hector"]
-size = Vector2(24, 52)
+size = Vector2(34, 75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eleni"]
-size = Vector2(24, 52)
+size = Vector2(22, 74)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sarpedon"]
-size = Vector2(24, 52)
+size = Vector2(34, 67)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kallias"]
-size = Vector2(24, 52)
+size = Vector2(29, 78)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_philon"]
-size = Vector2(24, 52)
+size = Vector2(29, 69)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kleon"]
-size = Vector2(24, 52)
+size = Vector2(42, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_thales"]
-size = Vector2(24, 52)
+size = Vector2(26, 70)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kleobulina"]
-size = Vector2(24, 52)
+size = Vector2(25, 76)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eudoxus"]
-size = Vector2(24, 52)
+size = Vector2(20, 58)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_argos"]
-size = Vector2(36, 22)
+size = Vector2(37, 39)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_overlook"]
-size = Vector2(96, 40)
+size = Vector2(84, 54)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_stairsdown"]
-size = Vector2(24, 48)
+size = Vector2(22, 78)
 
 [node name="ch5_panathenaea_sunrise" instance=ExtResource("1_base")]
 room_id = "ch5_panathenaea_sunrise"
-room_size = Vector2i(880, 270)
+room_size = Vector2i(480, 270)
 
 [node name="Blockout" type="Node2D" parent="Background" groups=["blockout"]]
 
@@ -231,27 +231,89 @@ polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedIn
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="KlepsydraFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(628, 216, 644, 216, 644, 224, 628, 224)
+[node name="MeidiasFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(74, 205, 94, 205, 94, 212, 74, 212)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="ArgosFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(538, 216, 572, 216, 572, 224, 538, 224)
+[node name="HectorFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(128, 205, 148, 205, 148, 212, 128, 212)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="SarpedonFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(182, 205, 202, 205, 202, 212, 182, 212)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="PhilonFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(236, 205, 256, 205, 256, 212, 236, 212)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="ThalesFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(290, 205, 310, 205, 310, 212, 290, 212)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="EudoxusFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(342, 205, 362, 205, 362, 212, 342, 212)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="MotherFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(100, 239, 120, 239, 120, 246, 100, 246)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="ExekiasFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(154, 239, 174, 239, 174, 246, 154, 246)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="EleniFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(208, 239, 228, 239, 228, 246, 208, 246)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="KalliasFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(262, 239, 282, 239, 282, 246, 262, 246)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="KleonFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(316, 239, 336, 239, 336, 246, 316, 246)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="KleobulinaFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(370, 239, 390, 239, 390, 246, 370, 246)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="ArgosDogFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
+vertices = PackedVector2Array(232, 257, 260, 257, 260, 264, 232, 264)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(440, 186)
+position = Vector2(240, 190)
 
 [node name="BottomY" parent="DepthBounds"]
-position = Vector2(440, 266)
+position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(40, 226)
+position = Vector2(40, 236)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(18, 222)
+position = Vector2(12, 233)
+
+[node name="ArgosDog" type="Node2D" parent="YSortEntities"]
+position = Vector2(246, 262)
+script = ExtResource("4_npc")
+npc_id = "argos"
+frame_size = Vector2i(43, 34)
+facing_left = true
 
 [node name="Klepsydra" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(636, 222)
@@ -321,101 +383,113 @@ polygon = PackedVector2Array(-16, -13, -12, -13, -12, -10, -16, -10, -14, -10, -
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
 
 [node name="Mother" type="Node2D" parent="YSortEntities"]
-position = Vector2(92, 232)
+position = Vector2(110, 244)
 script = ExtResource("4_npc")
 npc_id = "mother"
 facing_left = true
+frame_size = Vector2i(30, 72)
 
 [node name="Meidias" type="Node2D" parent="YSortEntities"]
-position = Vector2(148, 202)
+position = Vector2(84, 210)
 script = ExtResource("4_npc")
 npc_id = "meidias"
 facing_left = true
+frame_size = Vector2i(32, 76)
 
 [node name="Exekias" type="Node2D" parent="YSortEntities"]
-position = Vector2(206, 234)
+position = Vector2(164, 244)
 script = ExtResource("4_npc")
 npc_id = "exekias"
 facing_left = true
+frame_size = Vector2i(31, 76)
 
 [node name="Hector" type="Node2D" parent="YSortEntities"]
-position = Vector2(270, 204)
+position = Vector2(138, 210)
 script = ExtResource("4_npc")
 npc_id = "hector"
 facing_left = true
+frame_size = Vector2i(48, 84)
 
 [node name="Eleni" type="Node2D" parent="YSortEntities"]
-position = Vector2(336, 234)
+position = Vector2(218, 244)
 script = ExtResource("4_npc")
 npc_id = "eleni"
 facing_left = true
+frame_size = Vector2i(27, 72)
 
 [node name="Sarpedon" type="Node2D" parent="YSortEntities"]
-position = Vector2(380, 204)
+position = Vector2(192, 210)
 script = ExtResource("4_npc")
 npc_id = "sarpedon"
 facing_left = true
+frame_size = Vector2i(48, 74)
 
 [node name="Kallias" type="Node2D" parent="YSortEntities"]
-position = Vector2(446, 234)
+position = Vector2(272, 244)
 script = ExtResource("4_npc")
 npc_id = "kallias"
 facing_left = true
+frame_size = Vector2i(36, 76)
 
 [node name="Philon" type="Node2D" parent="YSortEntities"]
-position = Vector2(512, 204)
+position = Vector2(246, 210)
 script = ExtResource("4_npc")
 npc_id = "philon"
 facing_left = true
+frame_size = Vector2i(41, 76)
 
 [node name="Kleon" type="Node2D" parent="YSortEntities"]
-position = Vector2(606, 234)
+position = Vector2(326, 244)
 script = ExtResource("4_npc")
 npc_id = "kleon"
 facing_left = true
+frame_size = Vector2i(52, 78)
 
 [node name="Thales" type="Node2D" parent="YSortEntities"]
-position = Vector2(672, 204)
+position = Vector2(300, 210)
 script = ExtResource("4_npc")
 npc_id = "thales"
 facing_left = true
+frame_size = Vector2i(37, 78)
 
 [node name="Kleobulina" type="Node2D" parent="YSortEntities"]
-position = Vector2(712, 234)
+position = Vector2(380, 244)
 script = ExtResource("4_npc")
 npc_id = "kleobulina"
 facing_left = true
+frame_size = Vector2i(31, 74)
 
 [node name="Eudoxus" type="Node2D" parent="YSortEntities"]
-position = Vector2(750, 204)
+position = Vector2(352, 210)
 script = ExtResource("4_npc")
 npc_id = "eudoxus"
 facing_left = true
+frame_size = Vector2i(26, 64)
 
 [node name="Mother" type="Area2D" parent="Hotspots"]
-position = Vector2(92, 206)
+position = Vector2(110, 209)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_mother"
 interaction_type = 3
-walk_marker_offset = Vector2(-32, 28)
+walk_marker_offset = Vector2(-26, 43)
 conversation_id = "ch5_reunion_mother"
-hover_priority = 2
+hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Mother"]
 shape = SubResource("RectangleShape2D_mother")
 
 [node name="Meidias" type="Area2D" parent="Hotspots"]
-position = Vector2(148, 176)
+position = Vector2(84, 178)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_meidias"
 interaction_type = 3
-walk_marker_offset = Vector2(-32, 28)
+walk_marker_offset = Vector2(-26, 44)
 conversation_id = "ch5_reunion_meidias"
 hover_priority = 2
 
@@ -423,29 +497,29 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_meidias")
 
 [node name="Exekias" type="Area2D" parent="Hotspots"]
-position = Vector2(206, 208)
+position = Vector2(164, 207)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_exekias"
 interaction_type = 3
-walk_marker_offset = Vector2(-32, 28)
+walk_marker_offset = Vector2(-26, 45)
 conversation_id = "ch5_reunion_exekias"
-hover_priority = 2
+hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Exekias"]
 shape = SubResource("RectangleShape2D_exekias")
 
 [node name="Hector" type="Area2D" parent="Hotspots"]
-position = Vector2(270, 178)
+position = Vector2(138, 174)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_hector"
 interaction_type = 3
-walk_marker_offset = Vector2(-32, 28)
+walk_marker_offset = Vector2(-26, 48)
 conversation_id = "ch5_reunion_hector"
 hover_priority = 2
 
@@ -453,29 +527,29 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_hector")
 
 [node name="Eleni" type="Area2D" parent="Hotspots"]
-position = Vector2(336, 208)
+position = Vector2(218, 209)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_eleni"
 interaction_type = 3
-walk_marker_offset = Vector2(-32, 28)
+walk_marker_offset = Vector2(-26, 43)
 conversation_id = "ch5_reunion_agora"
-hover_priority = 2
+hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Eleni"]
 shape = SubResource("RectangleShape2D_eleni")
 
 [node name="Sarpedon" type="Area2D" parent="Hotspots"]
-position = Vector2(380, 178)
+position = Vector2(192, 179)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_sarpedon"
 interaction_type = 3
-walk_marker_offset = Vector2(-32, 28)
+walk_marker_offset = Vector2(-26, 43)
 conversation_id = "ch5_reunion_agora"
 hover_priority = 2
 
@@ -483,29 +557,29 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_sarpedon")
 
 [node name="Kallias" type="Area2D" parent="Hotspots"]
-position = Vector2(446, 208)
+position = Vector2(272, 207)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_kallias"
 interaction_type = 3
-walk_marker_offset = Vector2(-32, 28)
+walk_marker_offset = Vector2(-26, 45)
 conversation_id = "ch5_reunion_kallias"
-hover_priority = 2
+hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Kallias"]
 shape = SubResource("RectangleShape2D_kallias")
 
 [node name="Philon" type="Area2D" parent="Hotspots"]
-position = Vector2(512, 178)
+position = Vector2(246, 178)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_philon"
 interaction_type = 3
-walk_marker_offset = Vector2(-32, 28)
+walk_marker_offset = Vector2(-26, 44)
 conversation_id = "ch5_reunion_philon"
 hover_priority = 2
 
@@ -513,29 +587,29 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_philon")
 
 [node name="Kleon" type="Area2D" parent="Hotspots"]
-position = Vector2(606, 208)
+position = Vector2(326, 206)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_kleon"
 interaction_type = 3
-walk_marker_offset = Vector2(-32, 28)
+walk_marker_offset = Vector2(-26, 46)
 conversation_id = "ch5_reunion_kleon"
-hover_priority = 2
+hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Kleon"]
 shape = SubResource("RectangleShape2D_kleon")
 
 [node name="Thales" type="Area2D" parent="Hotspots"]
-position = Vector2(672, 178)
+position = Vector2(300, 177)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_thales"
 interaction_type = 3
-walk_marker_offset = Vector2(-32, 28)
+walk_marker_offset = Vector2(-26, 45)
 conversation_id = "ch5_reunion_philosophers"
 hover_priority = 2
 
@@ -543,29 +617,29 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_thales")
 
 [node name="Kleobulina" type="Area2D" parent="Hotspots"]
-position = Vector2(712, 208)
+position = Vector2(380, 208)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_kleobulina"
 interaction_type = 3
-walk_marker_offset = Vector2(-32, 28)
+walk_marker_offset = Vector2(-26, 44)
 conversation_id = "ch5_reunion_philosophers"
-hover_priority = 2
+hover_priority = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Kleobulina"]
 shape = SubResource("RectangleShape2D_kleobulina")
 
 [node name="Eudoxus" type="Area2D" parent="Hotspots"]
-position = Vector2(750, 178)
+position = Vector2(352, 183)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_eudoxus"
 interaction_type = 3
-walk_marker_offset = Vector2(-32, 28)
+walk_marker_offset = Vector2(-26, 39)
 conversation_id = "ch5_reunion_philosophers"
 hover_priority = 2
 
@@ -573,29 +647,30 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_eudoxus")
 
 [node name="Argos" type="Area2D" parent="Hotspots"]
-position = Vector2(553, 210)
+position = Vector2(246, 244)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_argos"
 interaction_type = 3
-walk_marker_offset = Vector2(-30, 14)
+walk_marker_offset = Vector2(-32, 18)
 conversation_id = "ch5_reunion_philon"
 hover_priority = 2
+linked_visuals = Array[NodePath]([NodePath("../../YSortEntities/ArgosDog")])
 
 [node name="Shape" type="CollisionShape2D" parent="Hotspots/Argos"]
 shape = SubResource("RectangleShape2D_argos")
 
 [node name="Overlook" type="Area2D" parent="Hotspots"]
-position = Vector2(830, 168)
+position = Vector2(438, 163)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_overlook"
 interaction_type = 0
-walk_marker_offset = Vector2(-18, 48)
+walk_marker_offset = Vector2(2, 51)
 conversation_id = "ch5_curtain_call"
 hover_priority = 1
 
@@ -603,14 +678,14 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_overlook")
 
 [node name="StairsDown" type="Area2D" parent="Hotspots"]
-position = Vector2(12, 216)
+position = Vector2(11, 229)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch5_sunrise_stairs_down"
 interaction_type = 7
-walk_marker_offset = Vector2(18, 10)
+walk_marker_offset = Vector2(5, 1)
 target_room_id = "ch5_parthenon_vault"
 hover_priority = 1
 
@@ -618,8 +693,8 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_stairsdown")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(40, 226)
+position = Vector2(40, 236)
 
 [node name="ch5_parthenon_vault" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(40, 226)
+position = Vector2(40, 236)
 script = ExtResource("3_entry")

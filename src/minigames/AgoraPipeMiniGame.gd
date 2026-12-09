@@ -27,8 +27,10 @@ extends MiniGame
 ## Lines: intro, resume, help, complete.
 ##
 ## Everything is drawn in code (a cut-away of the ground, the Bouleuterion and
-## the Herma), so the puzzle needs no art. Player-facing text comes from the
-## record and data/ui/minigames.json.
+## the Herma), so the puzzle needs no art. Since Stage 12 the tiles use the
+## painted pipes in art/backgrounds/mg_ch2_agora_pipes.png when it exists and the
+## tiles are 32 px (see [constant ART_SHAPES]); the echo then glows warm gold.
+## Player-facing text comes from the record and data/ui/minigames.json.
 
 const PLAY_SIZE := Vector2i(464, 198)
 const TILE_MAX := 32
@@ -70,6 +72,15 @@ const C_PIPE_LIT := Color("e08550")
 const C_PIPE_LIT_RING := Color("c06838")
 const C_ECHO := Color("8fe0d4")
 const C_ECHO_BRIGHT := Color("f4fff6")
+## With the painted pipes the echo glows like their glowing pipe (Stage 12).
+const C_ECHO_ART := Color("ffb347")
+const C_ECHO_ART_BRIGHT := Color("fff2b0")
+## The painted tiles (Stage 12): a strip of ART_TILE x ART_TILE tiles. Each entry is
+## the openings of that tile as painted; the game turns it in quarter turns. Then
+## a plain stone slab (no openings) and the straight pipe with the echo glowing in it.
+const ART_TILE := 32
+const ART_SHAPES: Array[int] = [DIR_W | DIR_E, DIR_W | DIR_S, DIR_W | DIR_E | DIR_S, DIR_N | DIR_E | DIR_S | DIR_W, 0]
+const ART_GLOW_TILE := 5
 const C_GLOW := Color(0.56, 0.88, 0.83, 0.16)
 const C_HOVER := Color(0.98, 0.93, 0.8, 0.75)
 const C_RIVET := Color("ffd45e")
@@ -120,6 +131,7 @@ var _wave_step: int = 0
 var _speckles: Array[Rect2i] = []
 var _speckle_colors: Array[Color] = []
 var _started: bool = false
+var _art: Texture2D = null  # the painted tiles, or null (drawn in code)
 
 @onready var _title: Label = %Title
 @onready var _instructions: Label = %Instructions
@@ -194,6 +206,9 @@ func _begin(progress: Dictionary) -> void:
 	_instructions.text = TextFormat.to_plain(String(definition.get("instructions", "")))
 	_read_settings()
 	_build_board()
+	_art = load_art()
+	if _art != null and (_tile != ART_TILE or _art.get_width() < ART_TILE * (ART_GLOW_TILE + 1)):
+		_art = null  # painted for 32 px tiles only
 	if not progress.is_empty():
 		_restore(progress)
 	_started = true
@@ -631,8 +646,9 @@ func _draw_play_area() -> void:
 		_rect(rect, C_CELL if (column + row) % 2 == 0 else C_CELL_ALT)
 		_rect(Rect2i(rect.position, Vector2i(rect.size.x, 1)), C_GRID)
 		_rect(Rect2i(rect.position, Vector2i(1, rect.size.y)), C_GRID)
-	for cell: int in _echo:
-		_draw_pipe(_tile_rect(cell).position, get_openings(cell), GLOW_HALF, C_GLOW)
+	if _art == null:
+		for cell: int in _echo:
+			_draw_pipe(_tile_rect(cell).position, get_openings(cell), GLOW_HALF, C_GLOW)
 	for cell in _bases.size():
 		_draw_tile(cell)
 	if _hover >= 0 and not is_solved() and not _locked[_hover]:
@@ -643,24 +659,69 @@ func _draw_tile(cell: int) -> void:
 	var at := _tile_rect(cell).position
 	var openings := get_openings(cell)
 	var lit := _echo.has(cell)
-	_draw_pipe(at, openings, PIPE_HALF + 1, C_PIPE_OUTLINE)
-	_draw_pipe(at, openings, PIPE_HALF, C_PIPE_LIT if lit else C_PIPE)
-	_draw_rings(at, openings, C_PIPE_LIT_RING if lit else C_PIPE_RING)
-	_draw_pipe(at, openings, CHANNEL_HALF, _channel_color(cell) if lit else C_CHANNEL)
-	var half := _tile >> 1
-	_rect(Rect2i(at + Vector2i(half - PIPE_HALF + 1, half - PIPE_HALF + 1), Vector2i(2, 1)), C_PIPE_LIGHT)
+	if not _draw_art_tile(cell, at, openings, lit):
+		_draw_pipe(at, openings, PIPE_HALF + 1, C_PIPE_OUTLINE)
+		_draw_pipe(at, openings, PIPE_HALF, C_PIPE_LIT if lit else C_PIPE)
+		_draw_rings(at, openings, C_PIPE_LIT_RING if lit else C_PIPE_RING)
+		_draw_pipe(at, openings, CHANNEL_HALF, _channel_color(cell) if lit else C_CHANNEL)
+		var half := _tile >> 1
+		_rect(Rect2i(at + Vector2i(half - PIPE_HALF + 1, half - PIPE_HALF + 1), Vector2i(2, 1)), C_PIPE_LIGHT)
 	if _locked[cell]:
 		for corner: Vector2i in [Vector2i(2, 2), Vector2i(_tile - 5, 2), Vector2i(2, _tile - 5), Vector2i(_tile - 5, _tile - 5)]:
 			_rect(Rect2i(at + corner, Vector2i(3, 3)), C_RIVET_DARK)
 			_rect(Rect2i(at + corner, Vector2i(2, 2)), C_RIVET)
 
 
+## Draws [param cell] with the painted tiles, turned in quarter turns (Stage 12).
+## Returns false (draw it in code) when there is no art or no painted tile fits.
+func _draw_art_tile(cell: int, at: Vector2i, openings: int, lit: bool) -> bool:
+	if _art == null:
+		return false
+	var shape := -1
+	var turns := 0
+	for index in ART_SHAPES.size():
+		var mask: int = ART_SHAPES[index]
+		for turn in 4:
+			if mask == openings:
+				shape = index
+				turns = turn
+				break
+			mask = ((mask << 1) | (mask >> 3)) & 15  # a quarter turn clockwise
+		if shape >= 0:
+			break
+	if shape < 0:
+		return false
+	var glowing := lit and shape == 0
+	if glowing:
+		shape = ART_GLOW_TILE
+	var half := ART_TILE >> 1
+	_play.draw_set_transform(Vector2(at + Vector2i(half, half)), float(turns) * PI * 0.5, Vector2.ONE)
+	_play.draw_texture_rect_region(_art, Rect2(-half, -half, ART_TILE, ART_TILE),
+			Rect2(shape * ART_TILE, 0, ART_TILE, ART_TILE))
+	_play.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if lit:
+		var pulse := _is_pulse(cell)
+		if not glowing or pulse:
+			_draw_pipe(at, openings, CHANNEL_HALF - (0 if pulse else 1), _echo_color(pulse))
+	return true
+
+
 ## The channel of a tile the echo reaches: a bright pulse runs along the route
 ## from the inlet, one tile at a time, like a sound wave.
 func _channel_color(cell: int) -> Color:
+	return _echo_color(_is_pulse(cell))
+
+
+func _is_pulse(cell: int) -> bool:
 	var distance: int = _echo.get(cell, 0)
-	var phase := posmod(_wave_step - distance * WAVE_SPACING, WAVE_PERIOD)
-	return C_ECHO_BRIGHT if phase < WAVE_SPACING else C_ECHO
+	return posmod(_wave_step - distance * WAVE_SPACING, WAVE_PERIOD) < WAVE_SPACING
+
+
+## The echo's colour: teal in the code-drawn pipes, warm gold in the painted ones.
+func _echo_color(bright: bool) -> Color:
+	if _art != null:
+		return C_ECHO_ART_BRIGHT if bright else C_ECHO_ART
+	return C_ECHO_BRIGHT if bright else C_ECHO
 
 
 ## Draws the arms of a pipe with [param openings] in a tile at [param at],
@@ -725,7 +786,7 @@ func _draw_inlet() -> void:
 	_rect(Rect2i(pipe_x - 1, row_y - PIPE_HALF - 1, right - pipe_x + 1, PIPE_HALF * 2 + 2), C_PIPE_OUTLINE)
 	_rect(Rect2i(pipe_x, floor_y - 6, PIPE_HALF * 2, drop + PIPE_HALF), C_PIPE_LIT)
 	_rect(Rect2i(pipe_x, row_y - PIPE_HALF, right - pipe_x, PIPE_HALF * 2), C_PIPE_LIT)
-	var channel := C_ECHO_BRIGHT if posmod(_wave_step, WAVE_PERIOD) < WAVE_SPACING else C_ECHO
+	var channel := _echo_color(posmod(_wave_step, WAVE_PERIOD) < WAVE_SPACING)
 	_rect(Rect2i(bell_x - CHANNEL_HALF, floor_y - 6, CHANNEL_HALF * 2, drop + CHANNEL_HALF), channel)
 	_rect(Rect2i(bell_x - CHANNEL_HALF, row_y - CHANNEL_HALF, right - bell_x + CHANNEL_HALF, CHANNEL_HALF * 2), channel)
 	# The bronze bell-mouth that catches the voices in the Council House.
@@ -750,7 +811,7 @@ func _draw_outlet() -> void:
 	_rect(Rect2i(left - 2, row_y - PIPE_HALF, length, PIPE_HALF * 2), C_PIPE_LIT if lit else C_PIPE)
 	var pulse := posmod(_wave_step - _path.size() * WAVE_SPACING, WAVE_PERIOD) < WAVE_SPACING
 	_rect(Rect2i(left - 2, row_y - CHANNEL_HALF, length, CHANNEL_HALF * 2),
-			(C_ECHO_BRIGHT if pulse else C_ECHO) if lit else C_CHANNEL)
+			_echo_color(pulse) if lit else C_CHANNEL)
 	# The Herma: a smooth marble pillar with a friendly head, on a hollow base.
 	_rect(Rect2i(x - 14, base_top, 28, 26), C_MARBLE_DARK)
 	_rect(Rect2i(x - 13, base_top + 1, 26, 24), C_MARBLE)
@@ -784,7 +845,7 @@ func _herma_center_x() -> int:
 ## Three sound-wave chevrons, the brightest one at [param bright].
 func _wave(at: Vector2i, bright: int) -> void:
 	for i in 3:
-		var color := C_ECHO_BRIGHT if i == bright else C_ECHO
+		var color := _echo_color(i == bright)
 		for row in _WAVE.size():
 			var line: String = _WAVE[row]
 			for column in line.length():

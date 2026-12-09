@@ -29,4 +29,10 @@ in the chapter), and `pegasus`, `hector`, `zenon` and every returning friend aga
 `ch4_cloud_gates.tscn` and `ch5_propylaea.tscn`), so a
 winged horse fits; the frame count is the strip width divided by 96. Everyone else keeps 48x64.
 
+**Stage 12:** every character above has a painted `<id>_idle.png`, one still pose each (the owner's pack has no
+multi-frame sheets), so the game moves them in code: breathing, a nod while they talk, and a step bob while walking or
+flying (CLAUDE.md §27). Each NPC is drawn at its own size (adults 72-86 px tall, Pegasus 97x100, Argos 43x34), and its
+`frame_size` in the room scenes matches. Itaios and Melo stay 48x64. Their `walk_side` and `fly_side` strips are still
+missing; until they exist they walk and fly in their idle pose. `escort_guard` is a stand-in (Hector, recoloured).
+
 See `CLAUDE.md` at the project root for the full contract.

@@ -6,30 +6,30 @@
 [ext_resource type="Script" path="res://src/core/Npc.gd" id="4_npc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_floor"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(8, 154, 632, 154, 636, 266, 4, 266)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4, 188, 476, 188, 476, 266, 4, 266)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_herma"]
-size = Vector2(26, 64)
+size = Vector2(58, 156)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eleni"]
-size = Vector2(24, 48)
+size = Vector2(21, 70)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doorstoa"]
-size = Vector2(42, 80)
+size = Vector2(22, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doorbouleuterion"]
-size = Vector2(32, 58)
+size = Vector2(54, 76)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doormint"]
-size = Vector2(34, 54)
+size = Vector2(94, 112)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doorfountain"]
-size = Vector2(42, 80)
+size = Vector2(22, 80)
 
 [node name="ch2_agora_square" instance=ExtResource("1_base")]
 room_id = "ch2_agora_square"
-room_size = Vector2i(640, 270)
+room_size = Vector2i(480, 270)
 arrival_conversation_id = "ch2_agora_arrival"
 arrival_condition = "!ch2_agora_arrived"
 
@@ -250,27 +250,22 @@ polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedIn
 [node name="WalkableArea" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_floor")
 
-[node name="HermaFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(318, 194, 342, 194, 342, 204, 318, 204)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
 [node name="EleniFootprint" type="NavigationObstacle2D" parent="WalkableArea"]
-vertices = PackedVector2Array(116, 172, 140, 172, 140, 180, 116, 180)
+vertices = PackedVector2Array(140, 223, 160, 223, 160, 230, 140, 230)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
 [node name="TopY" parent="DepthBounds"]
-position = Vector2(320, 154)
+position = Vector2(240, 188)
 
 [node name="BottomY" parent="DepthBounds"]
-position = Vector2(320, 266)
+position = Vector2(240, 266)
 
 [node name="Itaios" parent="YSortEntities"]
-position = Vector2(262, 222)
+position = Vector2(260, 236)
 
 [node name="Melo" parent="YSortEntities"]
-position = Vector2(234, 219)
+position = Vector2(232, 233)
 
 [node name="Herma" type="Node2D" parent="YSortEntities" groups=["blockout"]]
 position = Vector2(330, 202)
@@ -323,9 +318,10 @@ polygon = PackedVector2Array(-7, -48, 7, -48, 7, -46, -7, -46, -2, -46, 2, -46, 
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7)]
 
 [node name="Eleni" type="Node2D" parent="YSortEntities"]
-position = Vector2(128, 178)
+position = Vector2(150, 228)
 script = ExtResource("4_npc")
 npc_id = "eleni"
+frame_size = Vector2i(27, 72)
 
 [node name="Basket" type="Node2D" parent="ForegroundProps" groups=["blockout"]]
 position = Vector2(588, 262)
@@ -348,14 +344,14 @@ color = Color(0.431373, 0.545098, 0.239216, 1)
 polygon = PackedVector2Array(-13, -18, 13, -18, 13, -14, -13, -14)
 
 [node name="Herma" type="Area2D" parent="Hotspots"]
-position = Vector2(330, 170)
+position = Vector2(251, 108)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_agora_herma"
 interaction_type = 6
-walk_marker_offset = Vector2(-32, 30)
+walk_marker_offset = Vector2(-1, 96)
 inspection_id = "inspect_herma_base"
 hover_priority = 1
 
@@ -363,14 +359,14 @@ hover_priority = 1
 shape = SubResource("RectangleShape2D_herma")
 
 [node name="Eleni" type="Area2D" parent="Hotspots"]
-position = Vector2(128, 152)
+position = Vector2(150, 195)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_agora_eleni"
 interaction_type = 3
-walk_marker_offset = Vector2(34, 14)
+walk_marker_offset = Vector2(38, 37)
 conversation_id = "ch2_eleni"
 hover_priority = 2
 
@@ -378,14 +374,14 @@ hover_priority = 2
 shape = SubResource("RectangleShape2D_eleni")
 
 [node name="DoorStoa" type="Area2D" parent="Hotspots"]
-position = Vector2(21, 114)
+position = Vector2(11, 228)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_agora_door_stoa"
 interaction_type = 7
-walk_marker_offset = Vector2(16, 64)
+walk_marker_offset = Vector2(5, 2)
 target_room_id = "ch2_stoa_poikile"
 required_flag = "ch2_heard_about_philon"
 
@@ -393,14 +389,14 @@ required_flag = "ch2_heard_about_philon"
 shape = SubResource("RectangleShape2D_doorstoa")
 
 [node name="DoorBouleuterion" type="Area2D" parent="Hotspots"]
-position = Vector2(220, 124)
+position = Vector2(191, 148)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_agora_door_bouleuterion"
 interaction_type = 7
-walk_marker_offset = Vector2(0, 52)
+walk_marker_offset = Vector2(1, 52)
 target_room_id = "ch2_bouleuterion"
 required_flag = "ch2_found_ostrakon"
 
@@ -408,14 +404,14 @@ required_flag = "ch2_found_ostrakon"
 shape = SubResource("RectangleShape2D_doorbouleuterion")
 
 [node name="DoorMint" type="Area2D" parent="Hotspots"]
-position = Vector2(494, 128)
+position = Vector2(411, 124)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_agora_door_mint"
 interaction_type = 7
-walk_marker_offset = Vector2(0, 48)
+walk_marker_offset = Vector2(-1, 74)
 target_room_id = "ch2_mint"
 required_flag = "ch2_inspected_herma_base"
 
@@ -423,14 +419,14 @@ required_flag = "ch2_inspected_herma_base"
 shape = SubResource("RectangleShape2D_doormint")
 
 [node name="DoorFountain" type="Area2D" parent="Hotspots"]
-position = Vector2(619, 114)
+position = Vector2(469, 228)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_hotspot")
 hotspot_id = "ch2_agora_door_fountain"
 interaction_type = 7
-walk_marker_offset = Vector2(-16, 64)
+walk_marker_offset = Vector2(-5, 2)
 target_room_id = "ch2_fountain_house"
 required_flag = "ch2_has_pipe_blueprint"
 
@@ -438,22 +434,22 @@ required_flag = "ch2_has_pipe_blueprint"
 shape = SubResource("RectangleShape2D_doorfountain")
 
 [node name="Default" parent="EntryMarkers"]
-position = Vector2(262, 222)
+position = Vector2(260, 236)
 
 [node name="ch2_stoa_poikile" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(44, 196)
+position = Vector2(44, 230)
 script = ExtResource("3_entry")
 
 [node name="ch2_bouleuterion" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(220, 184)
+position = Vector2(192, 208)
 script = ExtResource("3_entry")
 
 [node name="ch2_mint" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(494, 184)
+position = Vector2(410, 208)
 script = ExtResource("3_entry")
 facing_left = true
 
 [node name="ch2_fountain_house" type="Marker2D" parent="EntryMarkers"]
-position = Vector2(596, 196)
+position = Vector2(436, 230)
 script = ExtResource("3_entry")
 facing_left = true
